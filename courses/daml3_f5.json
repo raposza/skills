@@ -1,0 +1,1954 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "group": "Daml 3 Foundations",
+    "title": "Daml 3 Foundations Course 5: Basic Ledger Integration",
+    "trainingId": "175"
+  },
+  "cards": [
+    {
+      "id": "F5-U2-2.1-c01",
+      "prompt": "Which principal is on-ledger and can be a contract's signatory, observer or controller? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "A party",
+          "correct": true
+        },
+        {
+          "text": "A user",
+          "correct": false
+        },
+        {
+          "text": "A JWT",
+          "correct": false
+        },
+        {
+          "text": "An identity provider",
+          "correct": false
+        },
+        {
+          "text": "A `commandId`",
+          "correct": false
+        },
+        {
+          "text": "An admin token",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A party is the on-ledger principal; a user is the identity an application authenticates as when it talks to the participant.",
+      "reference": {
+        "title": "Parties and users on a Canton ledger",
+        "url": "https://docs.canton.network/appdev/deep-dives/manage-daml-parties#:~:text=Parties%20are%20unique%20across%20the%20entire%20Canton%20network"
+      },
+      "source": {
+        "unitId": "F5-U2",
+        "lmsUnitId": "2848",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U2-2.1-c02",
+      "prompt": "Where do a user's rights to act as parties live? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "On the participant, in user management; the token names only the user",
+          "correct": true
+        },
+        {
+          "text": "In the JWT, as an `actAs` claim",
+          "correct": false
+        },
+        {
+          "text": "In the project's daml.yaml",
+          "correct": false
+        },
+        {
+          "text": "In an on-ledger contract owned by each party",
+          "correct": false
+        },
+        {
+          "text": "In the uploaded DAR",
+          "correct": false
+        },
+        {
+          "text": "In the `commandId` of each request",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Tokens identify users; the participant looks the user up and checks the rights it holds, so no party list travels in the token.",
+      "reference": {
+        "title": "Authorization: User Access Tokens",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=a%20dynamic%20set%20of%20users%20as%20well%20as%20their%20rights"
+      },
+      "source": {
+        "unitId": "F5-U2",
+        "lmsUnitId": "2848",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U2-2.1-c03",
+      "prompt": "Which three conditions must all hold for an authenticated request to get past authorization? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "The user exists, it holds the rights the request needs, and the token's `aud` matches the participant",
+          "correct": true
+        },
+        {
+          "text": "The party has a user account, the DAR is uploaded, and the token lists `actAs`",
+          "correct": false
+        },
+        {
+          "text": "The token is signed with RS256, it carries `iat`, and the user has a `primaryParty`",
+          "correct": false
+        },
+        {
+          "text": "The `commandId` is unique, the user exists, and the party is a signatory",
+          "correct": false
+        },
+        {
+          "text": "The user exists, the token lists the parties, and `scope` names the template",
+          "correct": false
+        },
+        {
+          "text": "The party is allocated, the user is deactivated, and `aud` is empty",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Miss any of the three and the call fails before the command body is processed.",
+      "reference": {
+        "title": "Authorization: Acquire and Use Access Tokens",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=issued%20by%20one%20of%20its%20trusted%20token%20issuers"
+      },
+      "source": {
+        "unitId": "F5-U2",
+        "lmsUnitId": "2848",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U2-2.2-c01",
+      "prompt": "On a freshly started sandbox, which users exist for your application? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "None; you provision them with `POST /v2/users`",
+          "correct": true
+        },
+        {
+          "text": "One user for each allocated party",
+          "correct": false
+        },
+        {
+          "text": "A default `asset-service` user",
+          "correct": false
+        },
+        {
+          "text": "One user for each uploaded DAR",
+          "correct": false
+        },
+        {
+          "text": "Whatever user the first token's `sub` names, created on first use",
+          "correct": false
+        },
+        {
+          "text": "One user per template in the project",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A freshly started sandbox does not auto-create users; you create them with a `userId` and a `rights` array.",
+      "reference": {
+        "title": "POST /v2/users",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2users#:~:text=Create%20a%20new%20user"
+      },
+      "source": {
+        "unitId": "F5-U2",
+        "lmsUnitId": "2848",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U2-2.2-c02",
+      "prompt": "What does a user record's `primaryParty` do? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "It is optional metadata for UIs that show a default identity; it grants no authorization",
+          "correct": true
+        },
+        {
+          "text": "It grants `CanActAs` for that party",
+          "correct": false
+        },
+        {
+          "text": "It must be set before the user can send any request",
+          "correct": false
+        },
+        {
+          "text": "It is the only party the user may ever act as",
+          "correct": false
+        },
+        {
+          "text": "It replaces `actAs` in command requests",
+          "correct": false
+        },
+        {
+          "text": "It links the user to an identity provider",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Authorization comes from the `rights` array; `primaryParty` only names a default identity for display.",
+      "reference": {
+        "title": "POST /v2/users",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2users#:~:text=by%20default%20on%20the%20ledger%20provided%20it%20has%20the%20corresponding"
+      },
+      "source": {
+        "unitId": "F5-U2",
+        "lmsUnitId": "2848",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U2-2.2-c03",
+      "prompt": "A request returns 403 and you want to see exactly what the user `asset-service` may do. Which call? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "`GET /v2/users/asset-service/rights`",
+          "correct": true
+        },
+        {
+          "text": "`GET /v2/parties`",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/packages`",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/state/ledger-end`",
+          "correct": false
+        },
+        {
+          "text": "`GET /livez`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/users` with the same `userId`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Listing the user's rights shows whether a 403 comes from a missing right for a party in `actAs`.",
+      "reference": {
+        "title": "GET /v2/users/:user-id/rights",
+        "url": "https://docs.canton.network/reference/json-api-reference/get-v2users:user-idrights#:~:text=List%20the%20set%20of%20all%20rights%20granted%20to%20a%20user"
+      },
+      "source": {
+        "unitId": "F5-U2",
+        "lmsUnitId": "2848",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U2-2.3-c01",
+      "prompt": "Which JWT claim links a token to a user in user management? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "`sub`",
+          "correct": true
+        },
+        {
+          "text": "`aud`",
+          "correct": false
+        },
+        {
+          "text": "`scope`",
+          "correct": false
+        },
+        {
+          "text": "`iat`",
+          "correct": false
+        },
+        {
+          "text": "`exp`",
+          "correct": false
+        },
+        {
+          "text": "`actAs`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The participant looks the user up by the token's `sub`; `aud` is the audience and `exp` the expiry.",
+      "reference": {
+        "title": "Authorization: Audience-Based Tokens",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=is%20a%20required%20field%20which%20specifies%20the%20participant%20user%27s%20ID"
+      },
+      "source": {
+        "unitId": "F5-U2",
+        "lmsUnitId": "2848",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.6",
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U2-2.3-c02",
+      "prompt": "Code copied from older examples puts an `actAs` array and an `applicationId` claim in the JWT. What happens with a Daml 3 participant? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "Those are Daml 2 patterns; Daml 3 takes party rights from the user record, not from the token",
+          "correct": true
+        },
+        {
+          "text": "The `actAs` claim overrides the user's rights",
+          "correct": false
+        },
+        {
+          "text": "It works as long as `applicationId` equals the user ID",
+          "correct": false
+        },
+        {
+          "text": "The participant merges the token's `actAs` with the request's",
+          "correct": false
+        },
+        {
+          "text": "Daml 3 requires these claims in production",
+          "correct": false
+        },
+        {
+          "text": "The participant reads `actAs` from the token only when the body omits it",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The token format changed with the rights model: no `actAs`, `readAs`, `applicationId` or `ledgerId` claims in Daml 3 tokens.",
+      "reference": {
+        "title": "Authorization: User Access Tokens",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=a%20dynamic%20set%20of%20users%20as%20well%20as%20their%20rights"
+      },
+      "source": {
+        "unitId": "F5-U2",
+        "lmsUnitId": "2848",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.6",
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U2-2.3-c03",
+      "prompt": "A sandbox returns 401 for a token that otherwise looks correct. What do you check first? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "The `aud` claim",
+          "correct": true
+        },
+        {
+          "text": "The signing secret",
+          "correct": false
+        },
+        {
+          "text": "The `iat` claim",
+          "correct": false
+        },
+        {
+          "text": "The user's `CanActAs` rights",
+          "correct": false
+        },
+        {
+          "text": "Whether the DAR has been uploaded",
+          "correct": false
+        },
+        {
+          "text": "The `commandId`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A token whose `aud` does not match the participant is rejected with 401; a missing right is a permission problem and gives 403 instead.",
+      "reference": {
+        "title": "Development Issues: Auth token issues",
+        "url": "https://docs.canton.network/appdev/troubleshooting-guide/development-issues#:~:text=have%20the%20wrong%20audience"
+      },
+      "source": {
+        "unitId": "F5-U2",
+        "lmsUnitId": "2848",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.6",
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U2-2.4-c01",
+      "prompt": "A user holds only `CanActAs(Alice)`, and a request sets `\"actAs\": [Alice, Bob]` (full IDs). What happens? (Unit 2.4)",
+      "choices": [
+        {
+          "text": "It is rejected: a request can narrow the user's rights but not go beyond them",
+          "correct": true
+        },
+        {
+          "text": "It runs as Alice only, and Bob is silently dropped",
+          "correct": false
+        },
+        {
+          "text": "It runs as both, because `actAs` is set per request",
+          "correct": false
+        },
+        {
+          "text": "It runs as Bob only, the last party listed",
+          "correct": false
+        },
+        {
+          "text": "The participant grants Bob's right temporarily",
+          "correct": false
+        },
+        {
+          "text": "It runs as Alice, with Bob treated as `readAs`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The user's rights are the upper bound; `actAs` can select a subset of them but cannot escalate beyond them.",
+      "reference": {
+        "title": "Ledger API Errors: PERMISSION_DENIED",
+        "url": "https://docs.canton.network/appdev/troubleshooting-guide/ledger-api-errors#:~:text=does%20not%20have%20rights%20to%20act%20as%20the%20requested%20party"
+      },
+      "source": {
+        "unitId": "F5-U2",
+        "lmsUnitId": "2848",
+        "topicId": "2.4",
+        "eo": [
+          "EO-1.7"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U2-2.4-c02",
+      "prompt": "A command acts as Alice, but a choice body must fetch a contract that only Bob can see, and the user has rights for both. What should the request add? (Unit 2.4)",
+      "choices": [
+        {
+          "text": "Bob in `readAs`",
+          "correct": true
+        },
+        {
+          "text": "A second token signed for Bob",
+          "correct": false
+        },
+        {
+          "text": "Bob as the user's `primaryParty`",
+          "correct": false
+        },
+        {
+          "text": "A `WildcardFilter` on Bob",
+          "correct": false
+        },
+        {
+          "text": "A new `commandId`",
+          "correct": false
+        },
+        {
+          "text": "Bob's party ID in `workflowId`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`readAs` gives visibility for reads and for contract fetches inside choice bodies, without using Bob's authority to act.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait#:~:text=This%20affects%20Daml%20operations%20such%20as%20fetch"
+      },
+      "source": {
+        "unitId": "F5-U2",
+        "lmsUnitId": "2848",
+        "topicId": "2.4",
+        "eo": [
+          "EO-1.7"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U2-2.4-c03",
+      "prompt": "What changes for tokens when you move from the sandbox to a production participant? (Unit 2.4)",
+      "choices": [
+        {
+          "text": "Tokens must be signed by a key the participant trusts via JWKS, typically issued by your identity provider",
+          "correct": true
+        },
+        {
+          "text": "Tokens start carrying an `actAs` list",
+          "correct": false
+        },
+        {
+          "text": "The claims change completely",
+          "correct": false
+        },
+        {
+          "text": "Production participants do not use tokens",
+          "correct": false
+        },
+        {
+          "text": "Production ignores the `aud` claim",
+          "correct": false
+        },
+        {
+          "text": "Requests no longer specify `actAs` per call",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The token format, the claims and the `actAs`/`readAs` fields stay the same; what changes is that the signature is verified.",
+      "reference": {
+        "title": "Authorization: Identity providers",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=will%20use%20to%20retrieve%20the%20cryptographic%20data%20needed%20to%20verify"
+      },
+      "source": {
+        "unitId": "F5-U2",
+        "lmsUnitId": "2848",
+        "topicId": "2.4",
+        "eo": [
+          "EO-1.7"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U3-3.1-c01",
+      "prompt": "Which combination is the command deduplication key? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "`userId`, `commandId` and the set of `actAs` parties",
+          "correct": true
+        },
+        {
+          "text": "`userId`, `workflowId` and the set of `actAs` parties",
+          "correct": false
+        },
+        {
+          "text": "`commandId`, `templateId` and the offset",
+          "correct": false
+        },
+        {
+          "text": "The token, `commandId` and the `readAs` parties",
+          "correct": false
+        },
+        {
+          "text": "`userId`, `commandId` and the submission time",
+          "correct": false
+        },
+        {
+          "text": "The `actAs` parties, the `readAs` parties and `commandId`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Within the deduplication period, a second submission with the same triple is rejected with `ALREADY_EXISTS`.",
+      "reference": {
+        "title": "Command Deduplication: How Command Deduplication Works",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=The%20first%20three%20form%20the%20change%20ID"
+      },
+      "source": {
+        "unitId": "F5-U3",
+        "lmsUnitId": "2849",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.9"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U3-3.1-c02",
+      "prompt": "You want every submission to be treated as new. What do you do? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "Generate a fresh UUID as the `commandId` for each request",
+          "correct": true
+        },
+        {
+          "text": "Leave `commandId` out of the request",
+          "correct": false
+        },
+        {
+          "text": "Send an empty string as `commandId`",
+          "correct": false
+        },
+        {
+          "text": "Reuse one `commandId` for all requests",
+          "correct": false
+        },
+        {
+          "text": "Set a `workflowId` instead",
+          "correct": false
+        },
+        {
+          "text": "Set `deduplicationPeriod` to the participant default",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`commandId` is required; a unique value per request gives each submission its own deduplication key.",
+      "reference": {
+        "title": "Command Deduplication: Unknown Processing Time Bounds",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=Choose%20a%20fresh%20command%20ID%20for%20the%20ledger%20change"
+      },
+      "source": {
+        "unitId": "F5-U3",
+        "lmsUnitId": "2849",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.9"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U3-3.1-c03",
+      "prompt": "Which `templateId` lets the participant choose the package version at submission, by package name? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "`#asset-app:Main:Asset`",
+          "correct": true
+        },
+        {
+          "text": "`6fd1d461…:Main:Asset`",
+          "correct": false
+        },
+        {
+          "text": "`Main:Asset`",
+          "correct": false
+        },
+        {
+          "text": "`asset-app/Main/Asset`",
+          "correct": false
+        },
+        {
+          "text": "`Asset`",
+          "correct": false
+        },
+        {
+          "text": "`#Main:Asset@asset-app`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "With `#package-name:Module:Template` the Ledger API resolves the name at submission: by default it picks a version of that package known by all participants involved in the transaction. The hash form names one specific package.",
+      "reference": {
+        "title": "Smart Contract Upgrade: Package Preference",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=for%20each%20package%20name%20the%20Ledger%20API%20picks%20a%20package%20version"
+      },
+      "source": {
+        "unitId": "F5-U3",
+        "lmsUnitId": "2849",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.9"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U3-3.2-c01",
+      "prompt": "An `Optional Text` field `note` holds `Some \"urgent\"`. How is it written in `createArguments`? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "`\"note\": \"urgent\"`",
+          "correct": true
+        },
+        {
+          "text": "`\"note\": {\"Some\": \"urgent\"}`",
+          "correct": false
+        },
+        {
+          "text": "`\"note\": [\"urgent\"]`",
+          "correct": false
+        },
+        {
+          "text": "`\"note\": \"Some urgent\"`",
+          "correct": false
+        },
+        {
+          "text": "`\"note\": {\"value\": \"urgent\"}`",
+          "correct": false
+        },
+        {
+          "text": "`\"note\": null`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`Some x` is encoded as the value `x` directly and `None` as `null`; there is no wrapper object.",
+      "reference": {
+        "title": "Daml-LF Reference: Daml-LF JSON encoding",
+        "url": "https://docs.canton.network/appdev/reference/daml-lf-reference#:~:text=JSON%20value%20when%20defined"
+      },
+      "source": {
+        "unitId": "F5-U3",
+        "lmsUnitId": "2849",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.10",
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U3-3.2-c02",
+      "prompt": "In which JSON form does a Daml `Decimal` such as `10.00` appear in `createArguments` and `createArgument`? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "As a JSON string, `\"10.00\"`, which preserves precision",
+          "correct": true
+        },
+        {
+          "text": "As a JSON number, `10.00`",
+          "correct": false
+        },
+        {
+          "text": "As an object, `{\"decimal\": 10.00}`",
+          "correct": false
+        },
+        {
+          "text": "As an integer in minor units, `1000`",
+          "correct": false
+        },
+        {
+          "text": "As an array of digits",
+          "correct": false
+        },
+        {
+          "text": "As a Base64-encoded string",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Daml-LF JSON encoding renders `Decimal` values as strings, so a serializer must emit Decimal fields as strings.",
+      "reference": {
+        "title": "Daml-LF Reference: Daml-LF JSON encoding",
+        "url": "https://docs.canton.network/appdev/reference/daml-lf-reference#:~:text=Strings%20are%20preferred%20for%20Int%20and%20Decimal%20values%20because"
+      },
+      "source": {
+        "unitId": "F5-U3",
+        "lmsUnitId": "2849",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.10",
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U3-3.2-c03",
+      "prompt": "`createArguments` lists the record's fields in a different order from the template's `with` clause. What happens? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "It is fine: field order does not matter, but every required field must be present",
+          "correct": true
+        },
+        {
+          "text": "It is rejected, because fields must follow the `with` clause order",
+          "correct": false
+        },
+        {
+          "text": "Values are assigned by position, so fields get swapped",
+          "correct": false
+        },
+        {
+          "text": "It works only when `verbose` is true",
+          "correct": false
+        },
+        {
+          "text": "Fields must be listed in alphabetical order",
+          "correct": false
+        },
+        {
+          "text": "The participant reorders them and returns a warning",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A record is a JSON object keyed by field name, so order is irrelevant; a missing required field is rejected.",
+      "reference": {
+        "title": "Daml-LF Reference: Daml-LF JSON encoding",
+        "url": "https://docs.canton.network/appdev/reference/daml-lf-reference#:~:text=JSON%20object%20with%20one%20property%20per%20record%20field"
+      },
+      "source": {
+        "unitId": "F5-U3",
+        "lmsUnitId": "2849",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.10",
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U3-3.3-c01",
+      "prompt": "Which four fields does an `ExerciseCommand` require? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "`templateId`, `contractId`, `choice` and `choiceArgument`",
+          "correct": true
+        },
+        {
+          "text": "`templateId`, `createArguments`, `choice` and `actAs`",
+          "correct": false
+        },
+        {
+          "text": "`contractId`, `choice`, `controller` and `choiceArgument`",
+          "correct": false
+        },
+        {
+          "text": "`templateId`, `contractId`, `choice` and `commandId`",
+          "correct": false
+        },
+        {
+          "text": "`contractId`, `choice`, `newOwner` and `actAs`",
+          "correct": false
+        },
+        {
+          "text": "`templateId`, `choice`, `choiceArgument` and `offset`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The command names the template, the contract, the choice and the choice's argument; `actAs` and `commandId` belong to the surrounding `JsCommands`.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait#:~:text=The%20name%20of%20the%20choice%20the%20client%20wants%20to%20exercise"
+      },
+      "source": {
+        "unitId": "F5-U3",
+        "lmsUnitId": "2849",
+        "topicId": "3.3",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U3-3.3-c02",
+      "prompt": "`Archive_Asset` is controlled by `issuer`. On an `Asset` with issuer Alice and owner Bob, which `actAs` satisfies it? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "`[\"Alice::…\"]`",
+          "correct": true
+        },
+        {
+          "text": "`[\"Bob::…\"]`",
+          "correct": false
+        },
+        {
+          "text": "An empty `actAs` with Alice in `readAs`",
+          "correct": false
+        },
+        {
+          "text": "Bob in `actAs` and Alice in `readAs`",
+          "correct": false
+        },
+        {
+          "text": "Any party the user holds rights for",
+          "correct": false
+        },
+        {
+          "text": "`[\"asset-service\"]`, the user ID",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The `actAs` parties must satisfy the choice's controller, which here is the issuer, Alice.",
+      "reference": {
+        "title": "Choices: Choices as methods",
+        "url": "https://docs.canton.network/appdev/modules/m3-choices#:~:text=is%20the%20only%20party%20that%20is%20allowed%20to%20exercise%20them"
+      },
+      "source": {
+        "unitId": "F5-U3",
+        "lmsUnitId": "2849",
+        "topicId": "3.3",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U3-3.3-c03",
+      "prompt": "An `ExerciseCommand` returns 404 `NOT_FOUND`. What does that indicate? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "The contract ID does not name an active contract: it was archived, for example by an earlier exercise, or never existed",
+          "correct": true
+        },
+        {
+          "text": "The user lacks `CanActAs` for the controller",
+          "correct": false
+        },
+        {
+          "text": "The token has expired",
+          "correct": false
+        },
+        {
+          "text": "The DAR has not been uploaded",
+          "correct": false
+        },
+        {
+          "text": "The `commandId` was used before",
+          "correct": false
+        },
+        {
+          "text": "The `choiceArgument` fields are in the wrong order",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Query the ACS at the latest offset to find the current contract ID; a consuming choice gives its successor a new ID.",
+      "reference": {
+        "title": "Error Handling: Command Rejection",
+        "url": "https://docs.canton.network/appdev/modules/m7-error-handling#:~:text=The%20referenced%20contract%20ID%20does%20not%20exist"
+      },
+      "source": {
+        "unitId": "F5-U3",
+        "lmsUnitId": "2849",
+        "topicId": "3.3",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U3-3.4-c01",
+      "prompt": "Which fields does a `submit-and-wait` response carry? (Unit 3.4)",
+      "choices": [
+        {
+          "text": "`updateId` and `completionOffset`",
+          "correct": true
+        },
+        {
+          "text": "`contractId` and `updateId`",
+          "correct": false
+        },
+        {
+          "text": "A `transaction` with its `events`",
+          "correct": false
+        },
+        {
+          "text": "`offset` and `createdEvent`",
+          "correct": false
+        },
+        {
+          "text": "`commandId` and `contractId`",
+          "correct": false
+        },
+        {
+          "text": "Nothing beyond the HTTP status",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`submit-and-wait` returns only a commit acknowledgment, so it gives you no contract ID.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait#:~:text=transaction%20that%20resulted%20from%20the%20submitted%20command"
+      },
+      "source": {
+        "unitId": "F5-U3",
+        "lmsUnitId": "2849",
+        "topicId": "3.4",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U3-3.4-c02",
+      "prompt": "A client must inspect the choices that an exercised choice triggered in turn. Which `transactionShape` does it need? (Unit 3.4)",
+      "choices": [
+        {
+          "text": "`TRANSACTION_SHAPE_LEDGER_EFFECTS`",
+          "correct": true
+        },
+        {
+          "text": "`TRANSACTION_SHAPE_ACS_DELTA`",
+          "correct": false
+        },
+        {
+          "text": "None; plain `submit-and-wait` includes them",
+          "correct": false
+        },
+        {
+          "text": "`async/submit` with no shape",
+          "correct": false
+        },
+        {
+          "text": "A `WildcardFilter`",
+          "correct": false
+        },
+        {
+          "text": "`verbose: true`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The ledger-effects shape is the full witness view, including the consequences of choices that exercised other choices.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Transactions and transaction Trees",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=If%20you%20need%20the%20entire%20transactions%20visible"
+      },
+      "source": {
+        "unitId": "F5-U3",
+        "lmsUnitId": "2849",
+        "topicId": "3.4",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U3-3.4-c03",
+      "prompt": "In a `submit-and-wait-for-transaction` response with the ACS-delta shape, where is a new contract's ID? (Unit 3.4)",
+      "choices": [
+        {
+          "text": "In the `CreatedEvent` inside the transaction's `events` array",
+          "correct": true
+        },
+        {
+          "text": "In the top-level `updateId`",
+          "correct": false
+        },
+        {
+          "text": "In `completionOffset`",
+          "correct": false
+        },
+        {
+          "text": "In `commandId`",
+          "correct": false
+        },
+        {
+          "text": "In `synchronizerId`",
+          "correct": false
+        },
+        {
+          "text": "In a response header",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Created events carry the contract ID and its arguments, so the next `ExerciseCommand` needs no separate query.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait-for-transaction",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait-for-transaction#:~:text=The%20ID%20of%20the%20created%20contract"
+      },
+      "source": {
+        "unitId": "F5-U3",
+        "lmsUnitId": "2849",
+        "topicId": "3.4",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U4-4.1-c01",
+      "prompt": "What does offset `0` mean? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Before any transactions; the first valid offset is `1`",
+          "correct": true
+        },
+        {
+          "text": "The most recent transaction",
+          "correct": false
+        },
+        {
+          "text": "The first transaction ever committed",
+          "correct": false
+        },
+        {
+          "text": "The time the participant started",
+          "correct": false
+        },
+        {
+          "text": "An invalid value that every call rejects",
+          "correct": false
+        },
+        {
+          "text": "The offset of the last pruning",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Offsets are 64-bit integers that increase with every transaction; 0 marks the point before any of them.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=valid%20absolute%20offset%20%28positive%20integer%29%20or%20ledger%20begin%20offset"
+      },
+      "source": {
+        "unitId": "F5-U4",
+        "lmsUnitId": "2850",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.14",
+          "EO-1.16"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U4-4.1-c02",
+      "prompt": "Two ACS queries for the same party and filter run a minute apart, both with `activeAtOffset: 30` (not pruned), while new transactions keep committing. How do their results compare? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Both return the same set of active contracts",
+          "correct": true
+        },
+        {
+          "text": "The second also includes contracts committed since the first",
+          "correct": false
+        },
+        {
+          "text": "The first is empty, because offset 30 is in the past",
+          "correct": false
+        },
+        {
+          "text": "The second fails, because offset 30 is stale",
+          "correct": false
+        },
+        {
+          "text": "They differ unpredictably",
+          "correct": false
+        },
+        {
+          "text": "The second returns only contracts created since the first",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An ACS query returns exactly the set of contracts that were active at the given offset, regardless of transactions committed since, as long as that offset has not been pruned. Both queries therefore return the same set.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=the%20snapshot%20of%20the%20active%20contracts%20will%20be%20computed"
+      },
+      "source": {
+        "unitId": "F5-U4",
+        "lmsUnitId": "2850",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.14",
+          "EO-1.16"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U4-4.1-c03",
+      "prompt": "How do you get the offset to query the most recent state? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "`GET /v2/state/ledger-end`",
+          "correct": true
+        },
+        {
+          "text": "`GET /livez`",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/packages`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/state/active-contracts` with offset `0`",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/parties`",
+          "correct": false
+        },
+        {
+          "text": "Read it from the token's `iat` claim",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The ledger end is the current offset; use it as `activeAtOffset`, and reuse it for a consistent multi-query view.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2 guide: Get All Active Contracts",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=If%20you%20do%20not%20have%20desired%20ledger%20offset"
+      },
+      "source": {
+        "unitId": "F5-U4",
+        "lmsUnitId": "2850",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.14",
+          "EO-1.16"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U4-4.2-c01",
+      "prompt": "Which identifier filter matches contracts of any template that implements a given interface? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "`InterfaceFilter`",
+          "correct": true
+        },
+        {
+          "text": "`TemplateFilter`",
+          "correct": false
+        },
+        {
+          "text": "`WildcardFilter`",
+          "correct": false
+        },
+        {
+          "text": "`Empty`",
+          "correct": false
+        },
+        {
+          "text": "`filtersForAnyParty`",
+          "correct": false
+        },
+        {
+          "text": "`PartyFilter`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`InterfaceFilter` names an `interfaceId`; `TemplateFilter` names one template, and `WildcardFilter` matches every template.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=The%20interface%20that%20a%20matching%20contract%20must%20implement"
+      },
+      "source": {
+        "unitId": "F5-U4",
+        "lmsUnitId": "2850",
+        "topicId": "4.2",
+        "eo": [
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U4-4.2-c02",
+      "prompt": "When should `includeCreatedEventBlob` be `true`? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "When you will later use the contract as a disclosed input on another command",
+          "correct": true
+        },
+        {
+          "text": "Always, in production code",
+          "correct": false
+        },
+        {
+          "text": "When you need the contract's field values",
+          "correct": false
+        },
+        {
+          "text": "When you want archived contracts included",
+          "correct": false
+        },
+        {
+          "text": "When you want human-readable identifiers",
+          "correct": false
+        },
+        {
+          "text": "When you need the contract IDs",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The blob is the binary disclosed-contract payload; field values and contract IDs come back without it.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=for%20submitting%20it%20as%20a%20disclosed%20contract%20with%20future%20commands"
+      },
+      "source": {
+        "unitId": "F5-U4",
+        "lmsUnitId": "2850",
+        "topicId": "4.2",
+        "eo": [
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U4-4.2-c03",
+      "prompt": "In an ACS result entry, where are the contract's field values? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "In `createdEvent.createArgument`",
+          "correct": true
+        },
+        {
+          "text": "In `createdEvent.offset`",
+          "correct": false
+        },
+        {
+          "text": "In `createdEvent.templateId`",
+          "correct": false
+        },
+        {
+          "text": "In `synchronizerId`",
+          "correct": false
+        },
+        {
+          "text": "In `reassignmentCounter`",
+          "correct": false
+        },
+        {
+          "text": "In `contractEntry.value`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each entry wraps a `JsActiveContract` whose `createdEvent` carries `contractId`, `templateId`, `createArgument` and `offset`.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=The%20arguments%20that%20have%20been%20used%20to%20create%20the%20contract"
+      },
+      "source": {
+        "unitId": "F5-U4",
+        "lmsUnitId": "2850",
+        "topicId": "4.2",
+        "eo": [
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U4-4.3-c01",
+      "prompt": "What does the v2 ACS filter operate on? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "Identifiers: party, template and interface",
+          "correct": true
+        },
+        {
+          "text": "Contract field values",
+          "correct": false
+        },
+        {
+          "text": "SQL predicates",
+          "correct": false
+        },
+        {
+          "text": "Creation timestamps",
+          "correct": false
+        },
+        {
+          "text": "Contract ID prefixes",
+          "correct": false
+        },
+        {
+          "text": "Full-text search over arguments",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The filter model is identifier-only; it cannot select contracts by the values of their fields.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=The%20union%20of%20a%20set%20of%20template%20filters"
+      },
+      "source": {
+        "unitId": "F5-U4",
+        "lmsUnitId": "2850",
+        "topicId": "4.3",
+        "eo": [
+          "EO-1.17"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U4-4.3-c02",
+      "prompt": "When is client-side filtering of ACS results acceptable? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "When the result sets are small, hundreds of contracts rather than millions",
+          "correct": true
+        },
+        {
+          "text": "Always, including production read paths at scale",
+          "correct": false
+        },
+        {
+          "text": "Only together with a `WildcardFilter`",
+          "correct": false
+        },
+        {
+          "text": "Only over the gRPC Ledger API",
+          "correct": false
+        },
+        {
+          "text": "Only when `verbose` is true",
+          "correct": false
+        },
+        {
+          "text": "Never; the API forbids it",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "For production-scale reads by attribute, use PQS instead, because result sizes grow with usage.",
+      "reference": {
+        "title": "PQS (Participant Query Store): When to Use PQS",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs#:~:text=active%20contract%20set%20query%20works%20fine%20without%20PQS"
+      },
+      "source": {
+        "unitId": "F5-U4",
+        "lmsUnitId": "2850",
+        "topicId": "4.3",
+        "eo": [
+          "EO-1.17"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U4-4.3-c03",
+      "prompt": "What is the Participant Query Store (PQS)? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "A separate service that mirrors the participant's transaction stream into PostgreSQL for SQL queries",
+          "correct": true
+        },
+        {
+          "text": "An option of the JSON API that enables field filters",
+          "correct": false
+        },
+        {
+          "text": "The WebSocket variant of the ACS endpoint",
+          "correct": false
+        },
+        {
+          "text": "A filter type alongside `TemplateFilter`",
+          "correct": false
+        },
+        {
+          "text": "A participant setting that adds a `where` field",
+          "correct": false
+        },
+        {
+          "text": "A gRPC-only query service",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS subscribes to the transaction stream, writes to PostgreSQL and supports field-value filtering, joins and aggregations.",
+      "reference": {
+        "title": "PQS (Participant Query Store)",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs#:~:text=projects%20contract%20data%20into%20a%20PostgreSQL%20database"
+      },
+      "source": {
+        "unitId": "F5-U4",
+        "lmsUnitId": "2850",
+        "topicId": "4.3",
+        "eo": [
+          "EO-1.17"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U5-5.1-c01",
+      "prompt": "Two participants, each with its own namespace, allocate a party with `partyIdHint: \"Alice\"` using default settings. How do the two returned party IDs compare? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "They differ after `::`: each carries its participant's namespace fingerprint, so the hint alone identifies neither",
+          "correct": true
+        },
+        {
+          "text": "They are identical, because a party ID is derived from the hint alone",
+          "correct": false
+        },
+        {
+          "text": "Both are the bare string `Alice`, with no suffix",
+          "correct": false
+        },
+        {
+          "text": "They are identical, with the synchronizer ID after `::`",
+          "correct": false
+        },
+        {
+          "text": "They differ only in letter case, which each participant adjusts",
+          "correct": false
+        },
+        {
+          "text": "They are identical, with the allocating user's ID after `::`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "With default allocation, the part after `::` is the fingerprint of the allocating participant's namespace. The two participants have different namespaces, so the IDs differ although the hints match; the hint plus the fingerprint is what identifies a party.",
+      "reference": {
+        "title": "Parties and users on a Canton ledger: Party ID hints and attributes",
+        "url": "https://docs.canton.network/appdev/deep-dives/manage-daml-parties#:~:text=the%20hints%20embedded%20in%20the%20prefixes%20are%20not%20universally%20unique"
+      },
+      "source": {
+        "unitId": "F5-U5",
+        "lmsUnitId": "2851",
+        "topicId": "5.1",
+        "eo": [
+          "EO-1.18"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U5-5.1-c02",
+      "prompt": "Which value goes into `actAs` and into a `Party` field of `createArguments`? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "The full party ID returned at allocation",
+          "correct": true
+        },
+        {
+          "text": "The party hint",
+          "correct": false
+        },
+        {
+          "text": "The user ID",
+          "correct": false
+        },
+        {
+          "text": "The name of the `primaryParty` field",
+          "correct": false
+        },
+        {
+          "text": "The fingerprint alone",
+          "correct": false
+        },
+        {
+          "text": "The hint joined with the user ID",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The full ID is the identifier; using the bare hint fails because no party by that name exists.",
+      "reference": {
+        "title": "Parties and users on a Canton ledger: Working with parties",
+        "url": "https://docs.canton.network/appdev/deep-dives/manage-daml-parties#:~:text=is%20as%20a%20result%20of%20a%20party%20allocation"
+      },
+      "source": {
+        "unitId": "F5-U5",
+        "lmsUnitId": "2851",
+        "topicId": "5.1",
+        "eo": [
+          "EO-1.18"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U5-5.1-c03",
+      "prompt": "An earlier setup step allocated a party with hint `Treasury` but did not store the returned party ID. How does your code recover the full ID? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "List the parties with `GET /v2/parties`, keep the entries with `isLocal` set to true whose ID starts with `Treasury::`, and stop with an error if more than one remains",
+          "correct": true
+        },
+        {
+          "text": "Use `Treasury` directly; the participant expands the hint",
+          "correct": false
+        },
+        {
+          "text": "Take the first entry starting with `Treasury::`; hints are unique across the network",
+          "correct": false
+        },
+        {
+          "text": "Call `GET /v2/state/ledger-end`, which returns the last allocated party",
+          "correct": false
+        },
+        {
+          "text": "Read it from the `sub` claim of the user's token",
+          "correct": false
+        },
+        {
+          "text": "Concatenate `Treasury::` with the user ID",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`GET /v2/parties` lists every party the participant knows, page by page through `nextPageToken`, including parties hosted elsewhere; `isLocal` marks the ones it hosts. A hint does not identify a party on its own, so more than one match is an error, not a choice. Storing the ID returned at allocation avoids the lookup.",
+      "reference": {
+        "title": "Parties and users on a Canton ledger: How to query for existing parties",
+        "url": "https://docs.canton.network/appdev/deep-dives/manage-daml-parties#:~:text=To%20list%20all%20parties%20known%20to%20the%20participant"
+      },
+      "source": {
+        "unitId": "F5-U5",
+        "lmsUnitId": "2851",
+        "topicId": "5.1",
+        "eo": [
+          "EO-1.18"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U5-5.2-c01",
+      "prompt": "What is the bootstrap order for a new application? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Build the DAR → allocate parties → upload the DAR → provision users → submit commands",
+          "correct": true
+        },
+        {
+          "text": "Provision users → allocate parties → build the DAR → upload the DAR → submit commands",
+          "correct": false
+        },
+        {
+          "text": "Submit commands → upload the DAR → allocate parties → provision users → build the DAR",
+          "correct": false
+        },
+        {
+          "text": "Build the DAR → provision users → allocate parties → upload the DAR → submit commands",
+          "correct": false
+        },
+        {
+          "text": "Upload the DAR → build the DAR → provision users → allocate parties → submit commands",
+          "correct": false
+        },
+        {
+          "text": "Allocate parties → submit commands → build the DAR → upload the DAR → provision users",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Allocating parties and uploading the DAR may swap places, but provisioning users needs the party IDs and comes after both.",
+      "reference": {
+        "title": "How to upload and query Daml packages: Prerequisites",
+        "url": "https://docs.canton.network/appdev/modules/m5-manage-daml-packages#:~:text=ensure%20to%20build%20the%20model%20into%20a%20.dar%20file"
+      },
+      "source": {
+        "unitId": "F5-U5",
+        "lmsUnitId": "2851",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.19",
+          "EO-1.20"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U5-5.2-c02",
+      "prompt": "Why must parties be allocated before users are provisioned? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "The user-rights grant references the full party IDs",
+          "correct": true
+        },
+        {
+          "text": "Users are stored inside party records",
+          "correct": false
+        },
+        {
+          "text": "The DAR upload needs the users",
+          "correct": false
+        },
+        {
+          "text": "The participant rejects users without a `primaryParty`",
+          "correct": false
+        },
+        {
+          "text": "Tokens can only be signed after parties exist",
+          "correct": false
+        },
+        {
+          "text": "Each party needs exactly one user",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A `CanActAs` right names a party ID, which only exists once the party has been allocated.",
+      "reference": {
+        "title": "Parties and users on a Canton ledger: Authorization and user management",
+        "url": "https://docs.canton.network/appdev/deep-dives/manage-daml-parties#:~:text=a%20dynamic%20set%20of%20actAs%20and%20readAs%20claims"
+      },
+      "source": {
+        "unitId": "F5-U5",
+        "lmsUnitId": "2851",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.19",
+          "EO-1.20"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U5-5.2-c03",
+      "prompt": "Your Daml package is named `billing-app` at version `2.1.0`. After a successful `dpm build`, which file do you send to `POST /v2/dars`? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "`.daml/dist/billing-app-2.1.0.dar`",
+          "correct": true
+        },
+        {
+          "text": "`.daml/dist/billing-app.dar`",
+          "correct": false
+        },
+        {
+          "text": "`.daml/dist/Main-2.1.0.dar`",
+          "correct": false
+        },
+        {
+          "text": "`.daml/dist/2.1.0-billing-app.dar`",
+          "correct": false
+        },
+        {
+          "text": "`.daml/dist/billing-app-2.1.0.zip`",
+          "correct": false
+        },
+        {
+          "text": "`.daml/dist/billing-app-2.1.0.json`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "dpm writes its build output to `.daml/dist/<package-name>-<version>.dar`, and the participant can only resolve `#billing-app` template IDs once that DAR has been uploaded.",
+      "reference": {
+        "title": "How to upload and query Daml packages",
+        "url": "https://docs.canton.network/appdev/modules/m5-manage-daml-packages#how-to-upload-and-query-daml-packages"
+      },
+      "source": {
+        "unitId": "F5-U5",
+        "lmsUnitId": "2851",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.19",
+          "EO-1.20"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U6-6.1-c01",
+      "prompt": "Every call returns 401 `UNAUTHENTICATED`. What are the likely causes? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "A wrong `aud` claim, an expired token, or a missing `Bearer` prefix",
+          "correct": true
+        },
+        {
+          "text": "The user lacks the right for a party in `actAs`",
+          "correct": false
+        },
+        {
+          "text": "The DAR has not been uploaded",
+          "correct": false
+        },
+        {
+          "text": "The contract was archived",
+          "correct": false
+        },
+        {
+          "text": "The `commandId` is a duplicate",
+          "correct": false
+        },
+        {
+          "text": "The sandbox is not running",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "401 is a token problem; missing rights give 403, a missing DAR 400, an archived contract 404 and a duplicate 409.",
+      "reference": {
+        "title": "Ledger API Errors: AUTH_INVALID_TOKEN",
+        "url": "https://docs.canton.network/appdev/troubleshooting-guide/ledger-api-errors#:~:text=The%20bearer%20token%20is%20missing"
+      },
+      "source": {
+        "unitId": "F5-U6",
+        "lmsUnitId": "2852",
+        "topicId": "6.1",
+        "eo": [
+          "EO-1.21"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U6-6.1-c02",
+      "prompt": "The error's `cause` text doesn't tell you enough. What gets you the full details? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "Searching the participant log for the response's `correlationId`",
+          "correct": true
+        },
+        {
+          "text": "Retrying with `verbose: true`",
+          "correct": false
+        },
+        {
+          "text": "Resending with `curl -i`",
+          "correct": false
+        },
+        {
+          "text": "Signing a token with a longer expiry",
+          "correct": false
+        },
+        {
+          "text": "Querying the ACS at the latest offset",
+          "correct": false
+        },
+        {
+          "text": "Calling `/livez`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The JSON response is intentionally compact; the matching log entry carries the full context, and the `correlationId` links them.",
+      "reference": {
+        "title": "Debugging Tools: Why did my transaction fail?",
+        "url": "https://docs.canton.network/appdev/tooling/debugging-tools#:~:text=Search%20the%20validator%20logs%20for%20that%20command%20ID"
+      },
+      "source": {
+        "unitId": "F5-U6",
+        "lmsUnitId": "2852",
+        "topicId": "6.1",
+        "eo": [
+          "EO-1.21"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U6-6.1-c03",
+      "prompt": "You suspect the request never reaches the participant as intended, for example because of a missing `Content-Type` header. Which tool shows that? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "`curl -v`, which prints the raw HTTP exchange",
+          "correct": true
+        },
+        {
+          "text": "`curl -i http://localhost:$PORT/livez`",
+          "correct": false
+        },
+        {
+          "text": "The `correlationId` in the error body",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/users/<id>/rights`",
+          "correct": false
+        },
+        {
+          "text": "`dpm test`",
+          "correct": false
+        },
+        {
+          "text": "A token with a longer lifetime",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`-v` prints every request and response header plus connection details, for failures that happen below the JSON body.",
+      "reference": {
+        "title": "Ledger API Errors",
+        "url": "https://docs.canton.network/appdev/troubleshooting-guide/ledger-api-errors"
+      },
+      "source": {
+        "unitId": "F5-U6",
+        "lmsUnitId": "2852",
+        "topicId": "6.1",
+        "eo": [
+          "EO-1.21"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    }
+  ]
+}

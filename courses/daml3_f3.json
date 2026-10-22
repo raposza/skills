@@ -1,0 +1,1963 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "group": "Daml 3 Foundations",
+    "title": "Daml 3 Foundations Course 3: Development Environment",
+    "trainingId": "174"
+  },
+  "cards": [
+    {
+      "id": "F3-U1-1.1-c01",
+      "prompt": "A new Daml developer asks which Java setup the SDK tools need. What is the accurate answer? (Unit 1.1)",
+      "choices": [
+        {
+          "text": "A JDK 17 or newer with `JAVA_HOME` pointing at it; no Java IDE is required",
+          "correct": true
+        },
+        {
+          "text": "IntelliJ or Eclipse, because Daml development happens in a Java IDE",
+          "correct": false
+        },
+        {
+          "text": "Any Java runtime 8 or newer that is on the `PATH`",
+          "correct": false
+        },
+        {
+          "text": "No Java at all, because dpm bundles its own runtime",
+          "correct": false
+        },
+        {
+          "text": "A JDK 11 with `JAVA_HOME` pointing at the dpm directory",
+          "correct": false
+        },
+        {
+          "text": "A Daml-specific JRE downloaded by the dpm installer",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The compiler, sandbox and other SDK components run on the JVM and need JDK 17+; the editor is VS Code with the Daml extension, not a Java IDE.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): Pre-requisites",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=installed%20and%20part%20of%20your%20JAVA_HOME"
+      },
+      "source": {
+        "unitId": "F3-U1",
+        "lmsUnitId": "2841",
+        "topicId": "1.1",
+        "eo": [
+          "EO-1.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U1-1.1-c02",
+      "prompt": "Right after a default dpm install on Linux, a new terminal reports `dpm: command not found`. What fixes it? (Unit 1.1)",
+      "choices": [
+        {
+          "text": "Add `$HOME/.dpm/bin` to the `PATH` in your shell configuration",
+          "correct": true
+        },
+        {
+          "text": "Install JDK 17 and set `JAVA_HOME`",
+          "correct": false
+        },
+        {
+          "text": "Set `JAVA_HOME` to `$HOME/.dpm`",
+          "correct": false
+        },
+        {
+          "text": "Add `~/.daml/bin` to the `PATH`",
+          "correct": false
+        },
+        {
+          "text": "Run `dpm version --active` once to register the command",
+          "correct": false
+        },
+        {
+          "text": "Set `DPM_HOME` to `/usr/bin` and reinstall",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The PATH entry did not persist; dpm's `bin` directory sits under `DPM_HOME`, which defaults to `$HOME/.dpm`.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): Installation",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=You%20should%20then%20add%20%24%7BHOME%7D%2F.dpm%2Fbin%20to%20your%20PATH"
+      },
+      "source": {
+        "unitId": "F3-U1",
+        "lmsUnitId": "2841",
+        "topicId": "1.1",
+        "eo": [
+          "EO-1.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U1-1.1-c03",
+      "prompt": "You need the version of the dpm executable itself, not the SDK. Which command prints it? (Unit 1.1)",
+      "choices": [
+        {
+          "text": "`dpm --version`",
+          "correct": true
+        },
+        {
+          "text": "`dpm version`",
+          "correct": false
+        },
+        {
+          "text": "`dpm version --active`",
+          "correct": false
+        },
+        {
+          "text": "`dpm version --all`",
+          "correct": false
+        },
+        {
+          "text": "`dpm version -o json`",
+          "correct": false
+        },
+        {
+          "text": "`java -version`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`dpm --version` reports the dpm executable; the `dpm version` subcommand and its flags report SDK versions.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): Verifying the Installation",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=Once%20installed%2C%20verify%20the%20installation"
+      },
+      "source": {
+        "unitId": "F3-U1",
+        "lmsUnitId": "2841",
+        "topicId": "1.1",
+        "eo": [
+          "EO-1.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U1-1.2-c01",
+      "prompt": "A project's daml.yaml declares an SDK version that is not installed yet. Which command reads that version from daml.yaml and installs it? (Unit 1.2)",
+      "choices": [
+        {
+          "text": "`dpm install package`",
+          "correct": true
+        },
+        {
+          "text": "`dpm install 3.5.1`",
+          "correct": false
+        },
+        {
+          "text": "`dpm version --active`",
+          "correct": false
+        },
+        {
+          "text": "`dpm version --all`",
+          "correct": false
+        },
+        {
+          "text": "`dpm build --all`",
+          "correct": false
+        },
+        {
+          "text": "`dpm new --template`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`dpm install package` reads the `sdk-version` field from daml.yaml and installs that version if it is missing; `dpm install 3.5.1` installs a version you name yourself.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): Project Management",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=To%20install%20the%20SDK%20version%20specified%20in%20the%20daml.yaml"
+      },
+      "source": {
+        "unitId": "F3-U1",
+        "lmsUnitId": "2841",
+        "topicId": "1.2",
+        "eo": [
+          "EO-1.2",
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U1-1.2-c02",
+      "prompt": "Project A pins SDK 3.5.0 and project B pins 3.5.1, and both are installed. What must the developer do when moving from working in A to working in B? (Unit 1.2)",
+      "choices": [
+        {
+          "text": "Nothing; dpm uses each project's `sdk-version` automatically",
+          "correct": true
+        },
+        {
+          "text": "Run `dpm install package` every time they switch",
+          "correct": false
+        },
+        {
+          "text": "Uninstall 3.5.0 so it cannot interfere",
+          "correct": false
+        },
+        {
+          "text": "Make 3.5.1 the active version before running any command in B",
+          "correct": false
+        },
+        {
+          "text": "Set a different `DPM_HOME` for each project",
+          "correct": false
+        },
+        {
+          "text": "Keep only one SDK version installed at a time",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Inside a project directory dpm reads that project's `sdk-version` and uses it, so projects on different versions coexist without manual switching.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): daml.yaml",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=pin%20the%20project%20to%20a%20specific%20version%20regardless%20of"
+      },
+      "source": {
+        "unitId": "F3-U1",
+        "lmsUnitId": "2841",
+        "topicId": "1.2",
+        "eo": [
+          "EO-1.2",
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U1-1.2-c03",
+      "prompt": "A CI script needs both the installed and the remotely available SDK versions, as machine-readable output. Which command fits? (Unit 1.2)",
+      "choices": [
+        {
+          "text": "`dpm version --all -o json`",
+          "correct": true
+        },
+        {
+          "text": "`dpm version -o json`",
+          "correct": false
+        },
+        {
+          "text": "`dpm version --all`",
+          "correct": false
+        },
+        {
+          "text": "`dpm --version -o json`",
+          "correct": false
+        },
+        {
+          "text": "`dpm version --active --all`",
+          "correct": false
+        },
+        {
+          "text": "`dpm install --all -o json`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`--all` adds remotely available versions to the installed ones, and `-o json` makes the output machine-readable.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): Project Management",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=To%20get%20the%20list%20in%20a%20machine%20readable%20format"
+      },
+      "source": {
+        "unitId": "F3-U1",
+        "lmsUnitId": "2841",
+        "topicId": "1.2",
+        "eo": [
+          "EO-1.2",
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U1-1.3-c01",
+      "prompt": "Where does dpm look for its optional global configuration file? (Unit 1.3)",
+      "choices": [
+        {
+          "text": "`$DPM_HOME/dpm-config.yaml`",
+          "correct": true
+        },
+        {
+          "text": "`daml.yaml` in the project root",
+          "correct": false
+        },
+        {
+          "text": "`~/.daml/daml-config.yaml`",
+          "correct": false
+        },
+        {
+          "text": "`$JAVA_HOME/dpm-config.yaml`",
+          "correct": false
+        },
+        {
+          "text": "`multi-package.yaml` in the repository root",
+          "correct": false
+        },
+        {
+          "text": "`.daml/dpm-config.yaml` inside each project",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The global file lives under `DPM_HOME`; daml.yaml and multi-package.yaml are per-project configuration.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): dpm-config.yaml",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=It%20is%20stored%20at%20%24%7BDPM_HOME%7D%2Fdpm%2Dconfig.yaml"
+      },
+      "source": {
+        "unitId": "F3-U1",
+        "lmsUnitId": "2841",
+        "topicId": "1.3",
+        "eo": [
+          "EO-1.3",
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U1-1.3-c02",
+      "prompt": "An internal registry serves SDK downloads over plain HTTP rather than HTTPS. Which part of the global config addresses that? (Unit 1.3)",
+      "choices": [
+        {
+          "text": "The insecure-registry setting, which allows HTTP connections",
+          "correct": true
+        },
+        {
+          "text": "The authentication setting, which points to registry credentials",
+          "correct": false
+        },
+        {
+          "text": "The `source` field in daml.yaml",
+          "correct": false
+        },
+        {
+          "text": "The `build-options` field in daml.yaml",
+          "correct": false
+        },
+        {
+          "text": "The `data-dependencies` field in daml.yaml",
+          "correct": false
+        },
+        {
+          "text": "Nothing: dpm downloads SDKs only over HTTPS",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "dpm-config.yaml can override the registry URL, point to credentials and allow an insecure (HTTP) registry for internal setups.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): dpm-config.yaml",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=Allow%20HTTP%20connections%20to%20a%20registry"
+      },
+      "source": {
+        "unitId": "F3-U1",
+        "lmsUnitId": "2841",
+        "topicId": "1.3",
+        "eo": [
+          "EO-1.3",
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U1-1.3-c03",
+      "prompt": "On one CI runner, dpm behaves unexpectedly when downloading SDKs. What do you check first? (Unit 1.3)",
+      "choices": [
+        {
+          "text": "That `DPM_HOME` is set correctly and that dpm-config.yaml, if present, has no conflicting settings",
+          "correct": true
+        },
+        {
+          "text": "That every daml.yaml in the repository has the same `sdk-version`",
+          "correct": false
+        },
+        {
+          "text": "That `JAVA_HOME` points at the dpm directory",
+          "correct": false
+        },
+        {
+          "text": "That the `.daml/` build directory has been committed",
+          "correct": false
+        },
+        {
+          "text": "That the Daml extension in VS Code is up to date",
+          "correct": false
+        },
+        {
+          "text": "That multi-package.yaml lists the registry URL",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Knowing where dpm stores its configuration matters when troubleshooting or setting up CI: check `DPM_HOME` and dpm-config.yaml first.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): dpm-config.yaml",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=stores%20global%20dpm%20configuration%20such%20as%20SDK%20installation%20paths"
+      },
+      "source": {
+        "unitId": "F3-U1",
+        "lmsUnitId": "2841",
+        "topicId": "1.3",
+        "eo": [
+          "EO-1.3",
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U2-2.1-c01",
+      "prompt": "What does `dpm new payments` create when no `--template` flag is given? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "A `payments` directory with a minimal project and an empty source directory",
+          "correct": true
+        },
+        {
+          "text": "A `payments` directory with the `daml-intro-contracts` sample files",
+          "correct": false
+        },
+        {
+          "text": "Nothing: `dpm new` fails without a `--template` flag",
+          "correct": false
+        },
+        {
+          "text": "A `payments` project together with a pre-built DAR",
+          "correct": false
+        },
+        {
+          "text": "A minimal project in the current directory, named after that directory",
+          "correct": false
+        },
+        {
+          "text": "A running sandbox called `payments`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Without `--template`, `dpm new` gives a minimal project with an empty source directory; a template adds sample source files.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): Project Management",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=Create%20a%20new%20project%20from%20a%20template"
+      },
+      "source": {
+        "unitId": "F3-U2",
+        "lmsUnitId": "2842",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U2-2.1-c02",
+      "prompt": "Which part of a Daml project should you never edit by hand? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "The `.daml/` directory, because it is regenerated on every build",
+          "correct": true
+        },
+        {
+          "text": "The `daml/` source directory",
+          "correct": false
+        },
+        {
+          "text": "The daml.yaml file",
+          "correct": false
+        },
+        {
+          "text": "The directory named by the `source` field",
+          "correct": false
+        },
+        {
+          "text": "The project's root directory",
+          "correct": false
+        },
+        {
+          "text": "Every `.daml` file once it has been built",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`.daml/` is created automatically on build and holds compiled output such as the DAR; edits there are overwritten by the next build.",
+      "reference": {
+        "title": "Building and Packaging: How to build Daml packages",
+        "url": "https://docs.canton.network/appdev/modules/m3-building-packaging#:~:text=By%20default%20these%20will%20create%20a%20Daml%20Archive"
+      },
+      "source": {
+        "unitId": "F3-U2",
+        "lmsUnitId": "2842",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U2-2.1-c03",
+      "prompt": "Which source file path follows Daml's naming rule for directories and files? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "`daml/Trading/OrderBook.daml`",
+          "correct": true
+        },
+        {
+          "text": "`daml/trading/order_book.daml`",
+          "correct": false
+        },
+        {
+          "text": "`daml/trading/OrderBook.daml`",
+          "correct": false
+        },
+        {
+          "text": "`daml/Trading/order-book.daml`",
+          "correct": false
+        },
+        {
+          "text": "`daml/TRADING/ORDERBOOK.daml`",
+          "correct": false
+        },
+        {
+          "text": "`daml/trading-app/orderBook.daml`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Directory and file names in the source directory must be UpperCamelCase, matching the module headers inside each file.",
+      "reference": {
+        "title": "Daml Language Reference: File Structure",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=Must%20be%20the%20same%20as%20the%20Daml%20file%20name"
+      },
+      "source": {
+        "unitId": "F3-U2",
+        "lmsUnitId": "2842",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U2-2.2-c01",
+      "prompt": "A team keeps its Daml code in `contracts/` rather than `daml/`. Which daml.yaml setting makes dpm find it? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "`source: contracts`",
+          "correct": true
+        },
+        {
+          "text": "`name: contracts`",
+          "correct": false
+        },
+        {
+          "text": "`dependencies: [contracts]`",
+          "correct": false
+        },
+        {
+          "text": "`data-dependencies: [contracts]`",
+          "correct": false
+        },
+        {
+          "text": "`build-options: [contracts]`",
+          "correct": false
+        },
+        {
+          "text": "`sdk-version: contracts`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`source` names the directory containing the `.daml` files, relative to the project root.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): daml.yaml",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=Directory%20containing%20Daml%20source%20files"
+      },
+      "source": {
+        "unitId": "F3-U2",
+        "lmsUnitId": "2842",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.6",
+          "EO-1.7"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U2-2.2-c02",
+      "prompt": "Why should Daml Script tests live in a separate package from the code they test? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "So the `daml-script` package never has to be uploaded to a production ledger",
+          "correct": true
+        },
+        {
+          "text": "Because `dpm test` only runs tests that live in a separate package",
+          "correct": false
+        },
+        {
+          "text": "Because a DAR can hold only one module",
+          "correct": false
+        },
+        {
+          "text": "Because Daml Studio shows Script results only for separate packages",
+          "correct": false
+        },
+        {
+          "text": "Because test packages compile without an `sdk-version`",
+          "correct": false
+        },
+        {
+          "text": "Because interfaces and tests must share a package",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Tests depend on `daml-script`, which must not be uploaded to any production ledger, so they belong in their own package.",
+      "reference": {
+        "title": "Building and Packaging: How to decide what Daml code to put into what package",
+        "url": "https://docs.canton.network/appdev/modules/m3-building-packaging#:~:text=Specifically%20avoid%20uploading%20the%20daml%2Dscript%20package%20to%20any%20production%20ledger"
+      },
+      "source": {
+        "unitId": "F3-U2",
+        "lmsUnitId": "2842",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.6",
+          "EO-1.7"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U2-2.2-c03",
+      "prompt": "multi-package.yaml lists `./core-models`, `./business-logic` and `./tests`, and `tests` takes the other two packages' DARs as data-dependencies. What happens when you run `dpm build` inside `./tests`? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "dpm detects the dependencies and builds the upstream packages first",
+          "correct": true
+        },
+        {
+          "text": "Only `tests` is built, and it fails because the other DARs are missing",
+          "correct": false
+        },
+        {
+          "text": "It fails: multi-package builds must use `--all` from the root",
+          "correct": false
+        },
+        {
+          "text": "All three are built in the order they are listed",
+          "correct": false
+        },
+        {
+          "text": "`tests` is built first, then the packages it depends on",
+          "correct": false
+        },
+        {
+          "text": "dpm ignores multi-package.yaml when run inside a sub-package",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "When a package depends on DARs of packages listed in multi-package.yaml, `dpm build` builds those packages first, in the correct order; `dpm build --all` from the root builds every listed package.",
+      "reference": {
+        "title": "Building and Packaging: How to depend on Daml packages",
+        "url": "https://docs.canton.network/appdev/modules/m3-building-packaging#:~:text=build%20the%20relevant%20packages%20in%20the%20correct%20order"
+      },
+      "source": {
+        "unitId": "F3-U2",
+        "lmsUnitId": "2842",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.6",
+          "EO-1.7"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U2-2.3-c01",
+      "prompt": "daml.yaml contains `version: 1.0.$BUILD_NUMBER` and the shell has `BUILD_NUMBER=42` exported. Which version does the build use? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "`1.0.42`",
+          "correct": true
+        },
+        {
+          "text": "`1.0.$BUILD_NUMBER`",
+          "correct": false
+        },
+        {
+          "text": "`1.0.0`",
+          "correct": false
+        },
+        {
+          "text": "`42`",
+          "correct": false
+        },
+        {
+          "text": "`1.0.BUILD_NUMBER`",
+          "correct": false
+        },
+        {
+          "text": "None: the build fails because `version` cannot contain variables",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "At build time dpm resolves `$VARIABLE` references in daml.yaml from the shell's environment variables.",
+      "reference": {
+        "title": "Building and Packaging: Environment variables in configuration files",
+        "url": "https://docs.canton.network/appdev/modules/m3-building-packaging#:~:text=Variables%20can%20also%20be%20placed%20inline"
+      },
+      "source": {
+        "unitId": "F3-U2",
+        "lmsUnitId": "2842",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U2-2.3-c02",
+      "prompt": "You need the literal text `$LITERAL` in daml.yaml, not an interpolated variable. How do you write it? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "Escape it with a backslash, as in `\\$LITERAL`",
+          "correct": true
+        },
+        {
+          "text": "Double the dollar sign, as in `$$LITERAL`",
+          "correct": false
+        },
+        {
+          "text": "Wrap it in braces, as in `${LITERAL}`",
+          "correct": false
+        },
+        {
+          "text": "Set an environment variable `LITERAL` to `$`",
+          "correct": false
+        },
+        {
+          "text": "You can't: a `$` is always interpolated",
+          "correct": false
+        },
+        {
+          "text": "Put it in dpm-config.yaml instead, which does not interpolate",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A backslash before `$` stops interpolation, so `\\$LITERAL` stays literal text.",
+      "reference": {
+        "title": "Environment Configuration: Environment variable interpolation",
+        "url": "https://docs.canton.network/appdev/modules/m5-environment-configuration#:~:text=Escape%20with%20%5C%20prefix%3A%20%5C%24%7BNOT_INTERPOLATED%7D"
+      },
+      "source": {
+        "unitId": "F3-U2",
+        "lmsUnitId": "2842",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U2-2.3-c03",
+      "prompt": "Which configuration files support `$VARIABLE` interpolation? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "daml.yaml and dpm-config.yaml",
+          "correct": true
+        },
+        {
+          "text": "Only daml.yaml",
+          "correct": false
+        },
+        {
+          "text": "Only dpm-config.yaml",
+          "correct": false
+        },
+        {
+          "text": "Only multi-package.yaml",
+          "correct": false
+        },
+        {
+          "text": "The `.daml` source files",
+          "correct": false
+        },
+        {
+          "text": "None: CI pipelines must rewrite the files before building",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Both daml.yaml and dpm-config.yaml resolve `$VARIABLE` references, which is useful when CI sets the SDK version or build number.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): Variable interpolation",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=Both%20daml.yaml%20and%20dpm%2Dconfig.yaml%20support%20variable%20interpolation"
+      },
+      "source": {
+        "unitId": "F3-U2",
+        "lmsUnitId": "2842",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U3-3.1-c01",
+      "prompt": "In which order does `dpm build` work? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "Read daml.yaml → type-check → transform to Daml-LF → package into a DAR",
+          "correct": true
+        },
+        {
+          "text": "Type-check → read daml.yaml → package into a DAR → transform to Daml-LF",
+          "correct": false
+        },
+        {
+          "text": "Transform to Daml-LF → type-check → read daml.yaml → package into a DAR",
+          "correct": false
+        },
+        {
+          "text": "Read daml.yaml → package into a DAR → type-check → transform to Daml-LF",
+          "correct": false
+        },
+        {
+          "text": "Package into a DAR → read daml.yaml → transform to Daml-LF → type-check",
+          "correct": false
+        },
+        {
+          "text": "Read daml.yaml → transform to Daml-LF → package into a DAR → type-check",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "dpm reads the configuration, damlc type-checks the sources, the code becomes Daml-LF, and Daml-LF is packaged with dependencies and metadata into a DAR.",
+      "reference": {
+        "title": "Building and Packaging: Building with dpm",
+        "url": "https://docs.canton.network/appdev/modules/m3-building-packaging#:~:text=wraps%20the%20Daml%20compiler%20and%20build%20system"
+      },
+      "source": {
+        "unitId": "F3-U3",
+        "lmsUnitId": "2843",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.9"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U3-3.1-c02",
+      "prompt": "What is inside a DAR file? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "A ZIP of compiled Daml-LF packages (DALFs) with source code, interface files and a manifest",
+          "correct": true
+        },
+        {
+          "text": "A JVM jar of compiled bytecode",
+          "correct": false
+        },
+        {
+          "text": "Only the project's `.daml` source files",
+          "correct": false
+        },
+        {
+          "text": "A container image of the Canton sandbox",
+          "correct": false
+        },
+        {
+          "text": "Only the main package, without its dependencies",
+          "correct": false
+        },
+        {
+          "text": "A copy of daml.yaml and multi-package.yaml",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The main DALF holds your project's code and the others hold dependencies such as `daml-prim` and `daml-stdlib`; each package has an ID that is a hash of its contents.",
+      "reference": {
+        "title": "Daml-LF Reference: Structure of an archive file",
+        "url": "https://docs.canton.network/appdev/reference/daml-lf-reference#:~:text=A%20DAR%20is%20actually%20a%20zip%20file%20which%20contains"
+      },
+      "source": {
+        "unitId": "F3-U3",
+        "lmsUnitId": "2843",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.9"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U3-3.1-c03",
+      "prompt": "You need every package in a DAR with its package ID, as machine-readable output. Which command? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "`dpm damlc inspect-dar --json <dar>`",
+          "correct": true
+        },
+        {
+          "text": "`dpm damlc inspect-dar <dar>`",
+          "correct": false
+        },
+        {
+          "text": "`dpm damlc inspect <dar>`",
+          "correct": false
+        },
+        {
+          "text": "`dpm build --json`",
+          "correct": false
+        },
+        {
+          "text": "`daml merge-dars <dar>`",
+          "correct": false
+        },
+        {
+          "text": "`dpm version -o json`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`inspect-dar` lists the files and packages with their IDs, and `--json` makes the output machine-readable; `inspect` shows the compiled Daml-LF instead.",
+      "reference": {
+        "title": "Daml-LF Reference: Inspecting a DAR file as JSON",
+        "url": "https://docs.canton.network/appdev/reference/daml-lf-reference#:~:text=you%20can%20also%20get%20the%20output%20as%20JSON"
+      },
+      "source": {
+        "unitId": "F3-U3",
+        "lmsUnitId": "2843",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.9"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U3-3.2-c01",
+      "prompt": "`dpm test` prints `daml/Tests.daml:testSettle: ok, 1 active contracts, 7 transactions.` What does `1 active contracts` mean? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "One contract was still active when that test finished",
+          "correct": true
+        },
+        {
+          "text": "One contract was created during the whole test",
+          "correct": false
+        },
+        {
+          "text": "One contract was left over from the previous test",
+          "correct": false
+        },
+        {
+          "text": "One test in the file passed",
+          "correct": false
+        },
+        {
+          "text": "The test touched one template",
+          "correct": false
+        },
+        {
+          "text": "One contract failed its `ensure` check",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each line reports the result, the active contracts at the end and the transaction count; every test starts on its own empty ledger.",
+      "reference": {
+        "title": "Testing Daml Contracts: Run all scripts with dpm",
+        "url": "https://docs.canton.network/appdev/modules/m3-testing#:~:text=and%20active%20contracts%20at%20the%20end%20of%20the%20script"
+      },
+      "source": {
+        "unitId": "F3-U3",
+        "lmsUnitId": "2843",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.10"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U3-3.2-c02",
+      "prompt": "Which top-level declarations does `dpm test` run? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "Values of type `Script ()`",
+          "correct": true
+        },
+        {
+          "text": "Every function whose name starts with `test`",
+          "correct": false
+        },
+        {
+          "text": "Every template that has an `ensure` clause",
+          "correct": false
+        },
+        {
+          "text": "Every choice defined in the package",
+          "correct": false
+        },
+        {
+          "text": "Values of type `Update ()`",
+          "correct": false
+        },
+        {
+          "text": "Only the scripts listed in daml.yaml",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`dpm test` runs all Daml Script test declarations, which are top-level values of type `Script ()`, against the IDE Ledger.",
+      "reference": {
+        "title": "Testing Daml Contracts: Run all scripts with dpm",
+        "url": "https://docs.canton.network/appdev/modules/m3-testing#:~:text=can%20run%20all%20the%20scripts%20inside%20a%20package"
+      },
+      "source": {
+        "unitId": "F3-U3",
+        "lmsUnitId": "2843",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.10"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U3-3.2-c03",
+      "prompt": "Besides the result of each test, what else does `dpm test` report? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "Code coverage: which templates and choices were exercised, split into internal and external",
+          "correct": true
+        },
+        {
+          "text": "The time each module took to compile",
+          "correct": false
+        },
+        {
+          "text": "The traffic cost of each transaction",
+          "correct": false
+        },
+        {
+          "text": "The response times of the JSON API",
+          "correct": false
+        },
+        {
+          "text": "The size of the DAR produced",
+          "correct": false
+        },
+        {
+          "text": "The SDK versions available in the registry",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`dpm test` also reports coverage of templates and choices, separated into those defined in this package and those from dependencies.",
+      "reference": {
+        "title": "Testing Daml Contracts: Run all scripts with dpm",
+        "url": "https://docs.canton.network/appdev/modules/m3-testing#:~:text=It%20shows%20you%20how%20many%20templates%20and%20choices%20are%20tested"
+      },
+      "source": {
+        "unitId": "F3-U3",
+        "lmsUnitId": "2843",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.10"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U3-3.3-c01",
+      "prompt": "From the directory holding multi-package.yaml, how do you build every listed package in dependency order? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "`dpm build --all`",
+          "correct": true
+        },
+        {
+          "text": "`dpm build --multi`",
+          "correct": false
+        },
+        {
+          "text": "`dpm test --all`",
+          "correct": false
+        },
+        {
+          "text": "`dpm install package`",
+          "correct": false
+        },
+        {
+          "text": "`dpm clean --all`",
+          "correct": false
+        },
+        {
+          "text": "Run `dpm build` in each listed directory in alphabetical order",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`dpm build --all` reads multi-package.yaml, works out the dependency order and builds every package.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): multi-package.yaml",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=builds%20all%20listed%20packages%20in%20dependency%20order"
+      },
+      "source": {
+        "unitId": "F3-U3",
+        "lmsUnitId": "2843",
+        "topicId": "3.3",
+        "eo": [
+          "EO-1.11",
+          "EO-1.12",
+          "EO-1.22"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U3-3.3-c02",
+      "prompt": "When is running `dpm clean` the right move? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "After switching SDK versions, on unexplained errors from cached output, or to confirm a clean build before committing",
+          "correct": true
+        },
+        {
+          "text": "Before every `dpm test`, because tests need an empty build directory",
+          "correct": false
+        },
+        {
+          "text": "After every sandbox restart",
+          "correct": false
+        },
+        {
+          "text": "Only when uninstalling dpm",
+          "correct": false
+        },
+        {
+          "text": "Whenever a `.daml` file is renamed",
+          "correct": false
+        },
+        {
+          "text": "Never, because `dpm build` always overwrites everything",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`dpm clean` deletes `.daml/` with all compiled DARs, which clears stale artifacts that a new SDK version may not handle.",
+      "reference": {
+        "title": "Building and Packaging: How to build Daml packages",
+        "url": "https://docs.canton.network/appdev/modules/m3-building-packaging#:~:text=If%20you%20face%20issues%20when%20changing%20configuration%20options%20like"
+      },
+      "source": {
+        "unitId": "F3-U3",
+        "lmsUnitId": "2843",
+        "topicId": "3.3",
+        "eo": [
+          "EO-1.11",
+          "EO-1.12",
+          "EO-1.22"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U3-3.3-c03",
+      "prompt": "multi-package.yaml lists `./core-models` and `./business-logic`, where `business-logic` has a data-dependency on `../core-models/.daml/dist/core-models-1.0.0.dar` but `core-models` has never been built. What happens with `dpm build --all` from the directory holding multi-package.yaml? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "`core-models` is built first, so its DAR exists when `business-logic` is built",
+          "correct": true
+        },
+        {
+          "text": "It fails because the DAR does not exist yet",
+          "correct": false
+        },
+        {
+          "text": "`business-logic` is built first, then `core-models`",
+          "correct": false
+        },
+        {
+          "text": "`core-models` is skipped because it is only a data-dependency",
+          "correct": false
+        },
+        {
+          "text": "Both are built in parallel without regard to order",
+          "correct": false
+        },
+        {
+          "text": "dpm asks which package to build first",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`dpm build --all` reads multi-package.yaml, sees that `business-logic` depends on `core-models` and builds in topological order, so the upstream DAR exists before the package that needs it is compiled.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): multi-package.yaml",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=from%20the%20root%20builds%20all%20listed%20packages%20in%20dependency%20order"
+      },
+      "source": {
+        "unitId": "F3-U3",
+        "lmsUnitId": "2843",
+        "topicId": "3.3",
+        "eo": [
+          "EO-1.11",
+          "EO-1.12",
+          "EO-1.22"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U4-4.1-c01",
+      "prompt": "Why should you start the editor with `dpm studio` rather than opening VS Code yourself? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "It installs and configures the Daml extension version that matches the project's SDK",
+          "correct": true
+        },
+        {
+          "text": "It starts the sandbox that the editor needs for diagnostics",
+          "correct": false
+        },
+        {
+          "text": "It builds the DAR before the editor opens",
+          "correct": false
+        },
+        {
+          "text": "It activates a license that VS Code requires for Daml files",
+          "correct": false
+        },
+        {
+          "text": "It opens a Java IDE configured for Daml",
+          "correct": false
+        },
+        {
+          "text": "It runs `dpm clean` so stale diagnostics disappear",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`dpm studio` makes sure the correct Daml extension is installed and matched to the project's SDK version; you do not install it manually.",
+      "reference": {
+        "title": "Daml Studio: Operate",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/daml-studio#:~:text=with%20the%20Daml%20extension%20installed%20and%20running"
+      },
+      "source": {
+        "unitId": "F3-U4",
+        "lmsUnitId": "2844",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.13",
+          "EO-1.14"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U4-4.1-c02",
+      "prompt": "You introduce a type error in a `.daml` file and have not saved it yet. When does Daml Studio show the error? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Right away, as a live inline diagnostic",
+          "correct": true
+        },
+        {
+          "text": "Only after you save the file",
+          "correct": false
+        },
+        {
+          "text": "Only after you run `dpm build`",
+          "correct": false
+        },
+        {
+          "text": "Only after you run `dpm test`",
+          "correct": false
+        },
+        {
+          "text": "Only after you click the Script results lens",
+          "correct": false
+        },
+        {
+          "text": "Only after you restart VS Code",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Daml Studio type-checks continuously as you edit; you need neither to save nor to run a build.",
+      "reference": {
+        "title": "Daml Studio: Type Checking and Inline Errors",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/daml-studio#:~:text=before%20you%20even%20save%20the%20file"
+      },
+      "source": {
+        "unitId": "F3-U4",
+        "lmsUnitId": "2844",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.13",
+          "EO-1.14"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U4-4.1-c03",
+      "prompt": "Daml Studio underlines a type error in a `.daml` file that has been saved, but a teammate says `dpm build` will still succeed. Who is right? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "The build fails with the same error, because both use the same compiler",
+          "correct": true
+        },
+        {
+          "text": "The teammate: the command-line build is more lenient",
+          "correct": false
+        },
+        {
+          "text": "Neither: the IDE reports only warnings",
+          "correct": false
+        },
+        {
+          "text": "The teammate, as long as the sandbox is stopped",
+          "correct": false
+        },
+        {
+          "text": "The teammate, as long as `dpm clean` is run before the build",
+          "correct": false
+        },
+        {
+          "text": "The IDE: it checks things the command-line compiler skips",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Daml Studio and `dpm build` run the same compiler on the same source, so the diagnostic the IDE shows is exactly the error the command-line build fails with; cleaning cached artifacts does not change the source.",
+      "reference": {
+        "title": "Daml Studio: Diagnostics",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/daml-studio#:~:text=that%20would%20be%20raised%20by%20calling%20dpm%20build"
+      },
+      "source": {
+        "unitId": "F3-U4",
+        "lmsUnitId": "2844",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.13",
+          "EO-1.14"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U4-4.2-c01",
+      "prompt": "You want to see the order in which a script created, exercised and archived contracts. Where do you look? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "The transaction view of the Script results panel",
+          "correct": true
+        },
+        {
+          "text": "The table view of the Script results panel",
+          "correct": false
+        },
+        {
+          "text": "The summary line printed by `dpm test`",
+          "correct": false
+        },
+        {
+          "text": "The hover tooltip over the script's name",
+          "correct": false
+        },
+        {
+          "text": "Peek Definition on the script",
+          "correct": false
+        },
+        {
+          "text": "The output of `dpm build`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The table view shows the active contracts at the end of the script; the transaction view shows the sequence of creates, exercises and archives with the parties involved.",
+      "reference": {
+        "title": "Daml Studio: Daml script results",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/daml-studio#:~:text=Transaction%20view%20shows%20the%20generated%20transaction"
+      },
+      "source": {
+        "unitId": "F3-U4",
+        "lmsUnitId": "2844",
+        "topicId": "4.2",
+        "eo": [
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U4-4.2-c02",
+      "prompt": "Daml Studio reports “Could not register service worker”. What fixes it? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "Close all VS Code windows, kill lingering processes and reopen with `dpm studio`",
+          "correct": true
+        },
+        {
+          "text": "Run `dpm clean` and rebuild",
+          "correct": false
+        },
+        {
+          "text": "Reinstall the JDK",
+          "correct": false
+        },
+        {
+          "text": "Uninstall and reinstall dpm",
+          "correct": false
+        },
+        {
+          "text": "Start the sandbox before opening the editor",
+          "correct": false
+        },
+        {
+          "text": "Switch the project to another SDK version",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "This error is fixed by fully closing VS Code, killing leftover processes and relaunching through `dpm studio`.",
+      "reference": {
+        "title": "Daml Studio: Troubleshoot",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/daml-studio#:~:text=Fix%20this%20by%20closing%20VSCode"
+      },
+      "source": {
+        "unitId": "F3-U4",
+        "lmsUnitId": "2844",
+        "topicId": "4.2",
+        "eo": [
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U4-4.2-c03",
+      "prompt": "In a multi-package project, Go to Definition does not jump into another package. What is needed? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "A configured multi-package.yaml",
+          "correct": true
+        },
+        {
+          "text": "A running sandbox",
+          "correct": false
+        },
+        {
+          "text": "Using Peek Definition instead",
+          "correct": false
+        },
+        {
+          "text": "Running `dpm test` once",
+          "correct": false
+        },
+        {
+          "text": "A Java IDE alongside VS Code",
+          "correct": false
+        },
+        {
+          "text": "Setting `DPM_HOME` for each package",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Go to Definition works across package boundaries when multi-package.yaml is configured.",
+      "reference": {
+        "title": "Daml Studio: Multi-package environments",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/daml-studio#:~:text=will%20allow%20Jump%20To%20Definition%20to%20jump%20to%20packages"
+      },
+      "source": {
+        "unitId": "F3-U4",
+        "lmsUnitId": "2844",
+        "topicId": "4.2",
+        "eo": [
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U5-5.1-c01",
+      "prompt": "A TypeScript integration test suite must create contracts and query them over HTTP. What should it run against? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "The Canton sandbox started with `dpm sandbox`",
+          "correct": true
+        },
+        {
+          "text": "`dpm test` and its IDE Ledger",
+          "correct": false
+        },
+        {
+          "text": "The Script results panel in Daml Studio",
+          "correct": false
+        },
+        {
+          "text": "The DAR produced by `dpm build`",
+          "correct": false
+        },
+        {
+          "text": "Daml Studio's inline diagnostics",
+          "correct": false
+        },
+        {
+          "text": "The coverage report from `dpm test`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The sandbox is a real ledger that external code drives through the JSON API v2; `dpm test` runs inside Daml with no API access.",
+      "reference": {
+        "title": "Sandbox: Connect a Backend",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/sandbox#:~:text=Point%20your%20Java%20or%20TypeScript%20backend%20at%20the"
+      },
+      "source": {
+        "unitId": "F3-U5",
+        "lmsUnitId": "2845",
+        "topicId": "5.1",
+        "eo": [
+          "EO-1.17",
+          "EO-1.18"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U5-5.1-c02",
+      "prompt": "You are iterating on a Daml Script test and want the fastest feedback with no external services. Which tool? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "`dpm test`",
+          "correct": true
+        },
+        {
+          "text": "`dpm sandbox`, then `curl` commands",
+          "correct": false
+        },
+        {
+          "text": "`dpm sandbox` with a TypeScript test suite",
+          "correct": false
+        },
+        {
+          "text": "`dpm build` alone",
+          "correct": false
+        },
+        {
+          "text": "Uploading the DAR to a production ledger",
+          "correct": false
+        },
+        {
+          "text": "`dpm version --active`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`dpm test` runs Daml Script tests against the lightweight IDE Ledger without needing a running sandbox.",
+      "reference": {
+        "title": "Sandbox: When to Use Sandbox vs Daml Script",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/sandbox#:~:text=It%20is%20the%20fastest%20way%20to%20test%20contract%20logic"
+      },
+      "source": {
+        "unitId": "F3-U5",
+        "lmsUnitId": "2845",
+        "topicId": "5.1",
+        "eo": [
+          "EO-1.17",
+          "EO-1.18"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U5-5.1-c03",
+      "prompt": "Which statement about the Canton sandbox is accurate? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "It is a Canton instance, so transactions, signatory and controller checks and the contract lifecycle behave as on a production ledger",
+          "correct": true
+        },
+        {
+          "text": "It skips signatory and controller checks to speed up testing",
+          "correct": false
+        },
+        {
+          "text": "It is the IDE Ledger with an HTTP front end",
+          "correct": false
+        },
+        {
+          "text": "It cannot allocate parties; only `dpm test` can",
+          "correct": false
+        },
+        {
+          "text": "Its contracts become real only after an upload to production",
+          "correct": false
+        },
+        {
+          "text": "It accepts only Daml Script submissions",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The ledger model is the same as in production. Operationally it is not a production deployment: a single participant connected to a local synchronizer, with in-memory storage that is lost on shutdown.",
+      "reference": {
+        "title": "Sandbox: Interacting with Sandbox's ledger",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/sandbox#:~:text=Because%20dpm%20sandbox%20is%20a%20Canton%20instance"
+      },
+      "source": {
+        "unitId": "F3-U5",
+        "lmsUnitId": "2845",
+        "topicId": "5.1",
+        "eo": [
+          "EO-1.17",
+          "EO-1.18"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U5-5.2-c01",
+      "prompt": "How do you confirm that the sandbox's JSON API is up? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "`curl -i http://localhost:$PORT/livez`, with the JSON API port from the startup output, and look for `200`",
+          "correct": true
+        },
+        {
+          "text": "`dpm version --active`",
+          "correct": false
+        },
+        {
+          "text": "`dpm test` against the running sandbox",
+          "correct": false
+        },
+        {
+          "text": "`java -version`",
+          "correct": false
+        },
+        {
+          "text": "`curl -i http://localhost:$PORT/v2/dars` with an empty body",
+          "correct": false
+        },
+        {
+          "text": "`dpm sandbox --status`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`/livez` is the JSON API v2 health endpoint; with `-i` the status line shows `200` when the service is running.",
+      "reference": {
+        "title": "JSON API: Authentication",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=the%20health%20endpoints%20%28%2Flivez%2C%20%2Freadyz%29"
+      },
+      "source": {
+        "unitId": "F3-U5",
+        "lmsUnitId": "2845",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.19"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U5-5.2-c02",
+      "prompt": "A developer used to Daml 2 types `daml start`. What replaces it in Daml 3? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "`dpm build` to produce the DAR, then `dpm sandbox` to start the ledger",
+          "correct": true
+        },
+        {
+          "text": "`dpm start`",
+          "correct": false
+        },
+        {
+          "text": "`dpm sandbox --build`",
+          "correct": false
+        },
+        {
+          "text": "`dpm studio`",
+          "correct": false
+        },
+        {
+          "text": "`dpm test --sandbox`",
+          "correct": false
+        },
+        {
+          "text": "`daml start`, which dpm still forwards",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "dpm splits the old one-step command into separate commands that can each be run on its own.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): daml start",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=Replace%20with%20dpm%20sandbox%20combined%20with%20dpm%20build"
+      },
+      "source": {
+        "unitId": "F3-U5",
+        "lmsUnitId": "2845",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.19"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U5-5.2-c03",
+      "prompt": "Besides the JSON Ledger API, which tool administers a running sandbox? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "The Canton Console",
+          "correct": true
+        },
+        {
+          "text": "Navigator",
+          "correct": false
+        },
+        {
+          "text": "The Daml Assistant",
+          "correct": false
+        },
+        {
+          "text": "The Script results panel",
+          "correct": false
+        },
+        {
+          "text": "dpm-config.yaml",
+          "correct": false
+        },
+        {
+          "text": "`dpm clean`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "DARs are uploaded through the JSON Ledger API's `/v2/dars` endpoint, and the Canton Console can be used for administration.",
+      "reference": {
+        "title": "Sandbox: How it works",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/sandbox#:~:text=interact%20with%20the%20running%20Sandbox%20using%20the%20console"
+      },
+      "source": {
+        "unitId": "F3-U5",
+        "lmsUnitId": "2845",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.19"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U5-5.3-c01",
+      "prompt": "Which sandbox component orders transactions? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "`sequencer1`",
+          "correct": true
+        },
+        {
+          "text": "`mediator1`",
+          "correct": false
+        },
+        {
+          "text": "The participant node `sandbox`",
+          "correct": false
+        },
+        {
+          "text": "The IDE Ledger",
+          "correct": false
+        },
+        {
+          "text": "The JSON API v2",
+          "correct": false
+        },
+        {
+          "text": "dpm itself",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The sequencer orders transactions for the synchronizer, and the mediator validates them by making sure participants agree before committing.",
+      "reference": {
+        "title": "Sandbox: Canton configuration",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/sandbox#:~:text=a%20sequencer%20named%20sequencer1"
+      },
+      "source": {
+        "unitId": "F3-U5",
+        "lmsUnitId": "2845",
+        "topicId": "5.3",
+        "eo": [
+          "EO-1.20"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U5-5.3-c02",
+      "prompt": "Which sandbox component stores contracts and exposes the Ledger API and JSON API v2? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "The participant node `sandbox`",
+          "correct": true
+        },
+        {
+          "text": "`sequencer1`",
+          "correct": false
+        },
+        {
+          "text": "`mediator1`",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer as a whole",
+          "correct": false
+        },
+        {
+          "text": "The Canton Console",
+          "correct": false
+        },
+        {
+          "text": "The `.daml/` build directory",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The participant node hosts your Daml application: it stores contracts, processes transactions and exposes the APIs.",
+      "reference": {
+        "title": "Sandbox: Canton configuration",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/sandbox#:~:text=to%20initialize%20a%20participant%20named%20sandbox"
+      },
+      "source": {
+        "unitId": "F3-U5",
+        "lmsUnitId": "2845",
+        "topicId": "5.3",
+        "eo": [
+          "EO-1.20"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U5-5.3-c03",
+      "prompt": "How does a production topology differ from the sandbox's? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "Several participants connect to one or more synchronizers, running the same protocol",
+          "correct": true
+        },
+        {
+          "text": "Production runs a different protocol from the sandbox",
+          "correct": false
+        },
+        {
+          "text": "Production has no mediator",
+          "correct": false
+        },
+        {
+          "text": "Production has no sequencer",
+          "correct": false
+        },
+        {
+          "text": "The sandbox is a simulation that production replaces with real nodes",
+          "correct": false
+        },
+        {
+          "text": "Production uses the IDE Ledger as its synchronizer",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The sandbox is one participant on one synchronizer; production has the same shape with more participants and possibly more synchronizers.",
+      "reference": {
+        "title": "Sandbox",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/sandbox#:~:text=The%20ledger%20uses%20the%20simplest%20topology%20possible"
+      },
+      "source": {
+        "unitId": "F3-U5",
+        "lmsUnitId": "2845",
+        "topicId": "5.3",
+        "eo": [
+          "EO-1.20"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    }
+  ]
+}

@@ -1,0 +1,1390 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "group": "Daml 3 Foundations",
+    "title": "Daml 3 Foundations Course 6: Daml 2 vs. Daml 3 Overview",
+    "trainingId": "185"
+  },
+  "cards": [
+    {
+      "id": "F6-U2-2.1-c01",
+      "prompt": "Which of these carries over from Daml 2 to Daml 3 unchanged? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "Signatories and observers governing authority and visibility",
+          "correct": true
+        },
+        {
+          "text": "The runtime guarantee of one active contract per key",
+          "correct": false
+        },
+        {
+          "text": "The name `domain` for the component that orders transactions",
+          "correct": false
+        },
+        {
+          "text": "The `agreement` clause in templates",
+          "correct": false
+        },
+        {
+          "text": "JSON API v1 as the front end's query path",
+          "correct": false
+        },
+        {
+          "text": "The `daml` CLI as the build tool",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Signatories must consent to a contract's creation and, with observers, see it, in Daml 3 as in Daml 2. Key uniqueness is no longer enforced, the domain is now a synchronizer, `agreement` is removed, and JSON API v1 and the `daml` CLI were replaced.",
+      "reference": {
+        "title": "Daml Language Reference: Signatory Parties",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=who%20must%20consent%20to%20the%20creation%20of%20this%20contract"
+      },
+      "source": {
+        "unitId": "F6-U2",
+        "lmsUnitId": "2910",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U2-2.1-c02",
+      "prompt": "Which Daml 2 construct still compiles in Daml 3, but with a deprecation warning? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "A template-local `let` block of definitions",
+          "correct": true
+        },
+        {
+          "text": "An `agreement` clause in a template",
+          "correct": false
+        },
+        {
+          "text": "A `signatory` declaration",
+          "correct": false
+        },
+        {
+          "text": "An `observer` declaration",
+          "correct": false
+        },
+        {
+          "text": "A `nonconsuming` choice",
+          "correct": false
+        },
+        {
+          "text": "A `do` block in a choice body",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Template-local definitions are deprecated: the compiler still accepts them with a warning, and the migration moves them to top-level definitions. `agreement` was removed and no longer compiles; signatories, observers, choices and `do` blocks compile as before.",
+      "reference": {
+        "title": "Daml Language Reference: Template-local Definitions (Deprecated): Turning off the warning",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=This%20is%20especially%20useful%20for%20gradually%20migrating%20code%20that%20used%20this%20syntax"
+      },
+      "source": {
+        "unitId": "F6-U2",
+        "lmsUnitId": "2910",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U2-2.1-c03",
+      "prompt": "A developer who learned only Daml 3 reviews a Daml 2 model. Which part can they read with what they already know? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "The templates' signatories, observers and choices",
+          "correct": true
+        },
+        {
+          "text": "The `agreement` clauses",
+          "correct": false
+        },
+        {
+          "text": "Nothing; the syntax is different",
+          "correct": false
+        },
+        {
+          "text": "Only its pure functions",
+          "correct": false
+        },
+        {
+          "text": "Only the parts already converted to interfaces",
+          "correct": false
+        },
+        {
+          "text": "Only the parts that use no contract keys",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Signatories, observers and choices are written and behave the same way in Daml 3, so that part of a Daml 2 model is familiar; constructs removed since, such as `agreement`, are not.",
+      "reference": {
+        "title": "Daml Language Reference: Observers",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=Observers%20are%20additional%20stakeholders"
+      },
+      "source": {
+        "unitId": "F6-U2",
+        "lmsUnitId": "2910",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U2-2.2-c01",
+      "prompt": "On Canton 3.5, two creates of `Invoice` use the same key `(issuer, invoiceNumber)`. What happens? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "Both succeed, and both contracts are active",
+          "correct": true
+        },
+        {
+          "text": "The second create is rejected as a duplicate key",
+          "correct": false
+        },
+        {
+          "text": "The first contract is archived when the second is created",
+          "correct": false
+        },
+        {
+          "text": "The two contracts are merged into one",
+          "correct": false
+        },
+        {
+          "text": "The code no longer compiles, because keys were removed",
+          "correct": false
+        },
+        {
+          "text": "The second stays inactive until the first is archived",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Under non-unique contract key (NUCK) semantics the runtime no longer rejects a second contract with the same key.",
+      "reference": {
+        "title": "Contract Keys: Enabling Contract Keys",
+        "url": "https://docs.canton.network/appdev/modules/m3-contract-keys#:~:text=contracts%20of%20the%20same%20template%20to%20share%20the%20same%20key"
+      },
+      "source": {
+        "unitId": "F6-U2",
+        "lmsUnitId": "2910",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U2-2.2-c02",
+      "prompt": "Invoice numbers must stay unique after migrating to Canton 3.5. Who has to enforce that? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "The application, for example by routing all issuance through one contract or party that owns allocation",
+          "correct": true
+        },
+        {
+          "text": "The runtime, exactly as in Daml 2",
+          "correct": false
+        },
+        {
+          "text": "A `lookupByKey` call that returns `None` before each create",
+          "correct": false
+        },
+        {
+          "text": "A `lookupNByKey` check, which rejects a second contract under the same key",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer, which rejects duplicate keys",
+          "correct": false
+        },
+        {
+          "text": "The Participant Query Store, which blocks duplicate inserts",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Under NUCK the runtime no longer rejects a second contract with the same key, so uniqueness becomes the application's job; a negative `lookupByKey` only shows nothing is visible in this participant's view, and `lookupNByKey` only fetches contracts.",
+      "reference": {
+        "title": "Contract Keys: Enabling Contract Keys",
+        "url": "https://docs.canton.network/appdev/modules/m3-contract-keys#:~:text=key%20uniqueness%20is%20guaranteed%20outside%20of%20the%20Daml%20engine"
+      },
+      "source": {
+        "unitId": "F6-U2",
+        "lmsUnitId": "2910",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U2-2.2-c03",
+      "prompt": "Why is the change to contract keys easy to miss during a migration? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "`lookupByKey`, `fetchByKey` and `exerciseByKey` keep their signatures, so the code compiles while its meaning changes",
+          "correct": true
+        },
+        {
+          "text": "The compiler warns about it only in verbose mode",
+          "correct": false
+        },
+        {
+          "text": "The key functions were renamed, which hides the change",
+          "correct": false
+        },
+        {
+          "text": "Contract keys were removed entirely, so the code is deleted",
+          "correct": false
+        },
+        {
+          "text": "It shows up only as a runtime error in production",
+          "correct": false
+        },
+        {
+          "text": "The upgrade check reports it as a minor change",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The code still compiles and runs; only the meaning of a missing or duplicate key changes, so nothing flags it. Removed features such as `agreement`, by contrast, stop the build.",
+      "reference": {
+        "title": "Contract Keys: Contract Lookups",
+        "url": "https://docs.canton.network/appdev/modules/m3-contract-keys#:~:text=these%20functions%20return%20the%20first%20contract"
+      },
+      "source": {
+        "unitId": "F6-U2",
+        "lmsUnitId": "2910",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U2-2.3-c01",
+      "prompt": "What does `failWithStatus` give a client that a typed exception's prose message did not? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "A stable `errorId` to dispatch on, plus a category saying whether retrying can help",
+          "correct": true
+        },
+        {
+          "text": "A full stack trace of the choice body",
+          "correct": false
+        },
+        {
+          "text": "Automatic retries on the participant",
+          "correct": false
+        },
+        {
+          "text": "A translated message in the client's language",
+          "correct": false
+        },
+        {
+          "text": "A contract on the ledger that records the error",
+          "correct": false
+        },
+        {
+          "text": "The ability to catch the failure and resume the transaction",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`FailureStatus` carries an `errorId`, a category, a message and key/value metadata, so a reworded message no longer breaks the client.",
+      "reference": {
+        "title": "DA.Fail: data FailureStatus",
+        "url": "https://docs.canton.network/appdev/reference/daml-standard-library/da-fail#:~:text=which%20determines%20how%20clients%20are%20expected%20to%20handle%20the%20error"
+      },
+      "source": {
+        "unitId": "F6-U2",
+        "lmsUnitId": "2910",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U2-2.3-c02",
+      "prompt": "A Daml 2 template contains an `agreement` clause. What does migrating it require? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "Delete the block; `agreement` is removed from the language",
+          "correct": true
+        },
+        {
+          "text": "Rename it to `description`",
+          "correct": false
+        },
+        {
+          "text": "Move it to a module-level function",
+          "correct": false
+        },
+        {
+          "text": "Turn it into an observer declaration",
+          "correct": false
+        },
+        {
+          "text": "Keep it; Daml 3 ignores it",
+          "correct": false
+        },
+        {
+          "text": "Replace it with `failWithStatus`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Removing `agreement` takes one edit: the compiler points at it and you delete the block.",
+      "reference": {
+        "title": "Daml Language Reference: Migration",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=this%20feature%20has%20been%20fully%20removed%20from%20the%20language"
+      },
+      "source": {
+        "unitId": "F6-U2",
+        "lmsUnitId": "2910",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U2-2.3-c03",
+      "prompt": "A type defined in the test package is used as a template field in the model. What does migration require? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "Move the shared type into the model package, because script packages are non-serializable",
+          "correct": true
+        },
+        {
+          "text": "Mark the type serializable inside the test package",
+          "correct": false
+        },
+        {
+          "text": "Turn the type into an exception",
+          "correct": false
+        },
+        {
+          "text": "Keep it, and accept a deprecation warning",
+          "correct": false
+        },
+        {
+          "text": "Replace `submit` with `submitMulti` in the tests",
+          "correct": false
+        },
+        {
+          "text": "Copy the type into every test module",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "In Daml 3 a type defined next to the tests can no longer be a template field, so shared types belong in the model package.",
+      "reference": {
+        "title": "Daml Language Reference: Serializable Types",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=and%20thus%20may%20not%20be%20used%20in%20templates"
+      },
+      "source": {
+        "unitId": "F6-U2",
+        "lmsUnitId": "2910",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U3-3.1-c01",
+      "prompt": "Which Daml 2 commands map directly onto dpm commands? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "`daml build` to `dpm build`, and `daml test` to `dpm test`",
+          "correct": true
+        },
+        {
+          "text": "`daml start` to `dpm start`",
+          "correct": false
+        },
+        {
+          "text": "`daml merge-dars` to `dpm merge-dars`",
+          "correct": false
+        },
+        {
+          "text": "`daml upload-dar` to `dpm upload-dar`",
+          "correct": false
+        },
+        {
+          "text": "`daml start` to a single `dpm build`",
+          "correct": false
+        },
+        {
+          "text": "`daml build` to `dpm sandbox`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The everyday commands map one to one; `daml start` becomes `dpm sandbox` plus `dpm build` as separate steps, and some commands have no direct replacement.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): Migration steps",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=Most%20commands%20map%20directly."
+      },
+      "source": {
+        "unitId": "F6-U3",
+        "lmsUnitId": "2911",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U3-3.1-c02",
+      "prompt": "`daml upload-dar` no longer exists. How do you upload a DAR? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "Through the Ledger API or the Canton Console",
+          "correct": true
+        },
+        {
+          "text": "With `dpm upload-dar`",
+          "correct": false
+        },
+        {
+          "text": "By merging DARs with `daml merge-dars` first",
+          "correct": false
+        },
+        {
+          "text": "With `daml start`, which uploads on startup",
+          "correct": false
+        },
+        {
+          "text": "Through Navigator",
+          "correct": false
+        },
+        {
+          "text": "With `dpm build --upload`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Uploading is no longer a CLI verb; it goes through the Ledger API or the Canton Console.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): Migration steps",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=commands%20have%20been%20removed%20and%20replaced%20with%20Declarative%20API"
+      },
+      "source": {
+        "unitId": "F6-U3",
+        "lmsUnitId": "2911",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U3-3.1-c03",
+      "prompt": "When was the `daml` CLI deprecated, and when was it removed? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "Deprecated in Canton 3.4, removed in 3.5",
+          "correct": true
+        },
+        {
+          "text": "Deprecated in 3.3, removed in 3.4",
+          "correct": false
+        },
+        {
+          "text": "Deprecated in 3.5, to be removed in 3.6",
+          "correct": false
+        },
+        {
+          "text": "Deprecated in 3.4, and still shipped alongside dpm in 3.5",
+          "correct": false
+        },
+        {
+          "text": "Removed in 3.3 without a deprecation release",
+          "correct": false
+        },
+        {
+          "text": "Never removed; dpm is optional",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Deprecation in 3.4 left the Assistant working next to dpm for one more release; 3.5 removes it, which is why a 3.5 pipeline must call dpm.",
+      "reference": {
+        "title": "Daml Assistant (3.4)",
+        "url": "https://archived.docs.digitalasset.com/build/3.4/component-howtos/smart-contracts/assistant.html#:~:text=Daml%20Assistant%20is%20deprecated%20from%203.4.x%2C%20and%20will%20be%20removed%20in%203.5"
+      },
+      "source": {
+        "unitId": "F6-U3",
+        "lmsUnitId": "2911",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U3-3.2-c01",
+      "prompt": "Why is moving from JSON API v1 to the JSON Ledger API v2 more than a version bump? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "v2 is a different API, with different endpoints, configuration and request and response shapes",
+          "correct": true
+        },
+        {
+          "text": "v2 only adds endpoints to the v1 set",
+          "correct": false
+        },
+        {
+          "text": "v2 differs from v1 only in its URL prefix",
+          "correct": false
+        },
+        {
+          "text": "v2 takes the same requests and changes only authentication",
+          "correct": false
+        },
+        {
+          "text": "v2 is v1 under a new name",
+          "correct": false
+        },
+        {
+          "text": "v2 is reachable only over gRPC",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "JSON API v1 was removed in Canton 3.4; the v2 API that replaces it is not a new version of the same API.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2 guide",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=it%20diverges%20substantially%20in%20some%20aspects%20from%20V1%20API"
+      },
+      "source": {
+        "unitId": "F6-U3",
+        "lmsUnitId": "2911",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U3-3.2-c02",
+      "prompt": "A front end lists unpaid invoices through the v1 query-by-attribute endpoint. What is the v2 equivalent? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "There is none; attribute queries move to the Participant Query Store",
+          "correct": true
+        },
+        {
+          "text": "A query-by-attribute endpoint under `/v2/query`",
+          "correct": false
+        },
+        {
+          "text": "An ACS filter on the `amount` field",
+          "correct": false
+        },
+        {
+          "text": "Navigator's query view",
+          "correct": false
+        },
+        {
+          "text": "Daml Shell, called over HTTP",
+          "correct": false
+        },
+        {
+          "text": "A `lookupByKey` per invoice",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The v1 query-by-attribute endpoint has no v2 counterpart; PQS is the designated home for that workload.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2 guide: Get All Active Contracts Matching a Given Query",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=suitable%20for%20more%20demanding%20use%20cases"
+      },
+      "source": {
+        "unitId": "F6-U3",
+        "lmsUnitId": "2911",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U3-3.2-c03",
+      "prompt": "Why do `@daml/ledger` and `@daml/react` stop working against a Canton 3 participant? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "They were written for JSON API v1, and the v2 API of Canton 3 diverges substantially from it",
+          "correct": true
+        },
+        {
+          "text": "They require a commercial license on Canton 3",
+          "correct": false
+        },
+        {
+          "text": "They need dpm installed on the client machine",
+          "correct": false
+        },
+        {
+          "text": "They work only over gRPC",
+          "correct": false
+        },
+        {
+          "text": "They work only after user-based tokens are configured",
+          "correct": false
+        },
+        {
+          "text": "They were renamed without other changes",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The JSON Ledger API v2 differs from v1 in endpoints, request shapes and queries, so a client library built for v1 cannot simply be pointed at it; the front end's ledger-facing code is a rewrite, not a version bump.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2 guide",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=it%20diverges%20substantially%20in%20some%20aspects%20from%20V1%20API"
+      },
+      "source": {
+        "unitId": "F6-U3",
+        "lmsUnitId": "2911",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U3-3.2-c04",
+      "prompt": "In Daml 3, what does an authentication token name? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "A user, which the participant maps to its rights",
+          "correct": true
+        },
+        {
+          "text": "An `application_id` with custom claims",
+          "correct": false
+        },
+        {
+          "text": "The parties the request may act as",
+          "correct": false
+        },
+        {
+          "text": "A domain to connect to",
+          "correct": false
+        },
+        {
+          "text": "A template the request may use",
+          "correct": false
+        },
+        {
+          "text": "The OAuth middleware that translates claims",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Authentication moves from claim-based to user-based tokens, so the claim-translating middleware is no longer needed.",
+      "reference": {
+        "title": "Authorization: User Access Tokens",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=encode%20such%20participant%20user%20on%20whose%20behalf%20the%20request"
+      },
+      "source": {
+        "unitId": "F6-U3",
+        "lmsUnitId": "2911",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U3-3.2-c05",
+      "prompt": "A backend consumes the gRPC tree-shaped transaction services. What replaces them? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "A unified `GetUpdates` stream with a `transaction_shape` parameter",
+          "correct": true
+        },
+        {
+          "text": "The same services under new names",
+          "correct": false
+        },
+        {
+          "text": "JSON API v1 streaming endpoints",
+          "correct": false
+        },
+        {
+          "text": "Navigator's transaction view",
+          "correct": false
+        },
+        {
+          "text": "Only the Participant Query Store",
+          "correct": false
+        },
+        {
+          "text": "Daml Shell",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The gRPC Ledger API was consolidated in Canton 3.4, so a backend that consumes it directly needs a code change.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Transactions and transaction Trees",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=The%20most%20commonly%20used%20is%20GetUpdates%20configured%20to%20deliver"
+      },
+      "source": {
+        "unitId": "F6-U3",
+        "lmsUnitId": "2911",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U3-3.2-c06",
+      "prompt": "Which identifier formats changed in the consolidated gRPC Ledger API? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "Offsets became integers, and event IDs became an offset plus a node-id pair",
+          "correct": true
+        },
+        {
+          "text": "Party IDs lost their namespace fingerprint",
+          "correct": false
+        },
+        {
+          "text": "Contract IDs became integers",
+          "correct": false
+        },
+        {
+          "text": "Template IDs dropped the module name",
+          "correct": false
+        },
+        {
+          "text": "Offsets became strings",
+          "correct": false
+        },
+        {
+          "text": "Event IDs became UUIDs",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Code that stores or parses offsets and event IDs has to follow the new formats.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Offset",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=An%20offset%20describes%20a%20specific%20point%20in%20the%20stream"
+      },
+      "source": {
+        "unitId": "F6-U3",
+        "lmsUnitId": "2911",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U4-4.1-c01",
+      "prompt": "Under Smart Contract Upgrades, what do the `name` and `version` fields in daml.yaml do? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "`name` identifies the upgrade lineage and `version` orders it",
+          "correct": true
+        },
+        {
+          "text": "Both stay advisory, as in Daml 2",
+          "correct": false
+        },
+        {
+          "text": "`version` selects the SDK version",
+          "correct": false
+        },
+        {
+          "text": "`name` only sets the DAR's output folder",
+          "correct": false
+        },
+        {
+          "text": "`version` must stay `0.0.1` for upgrades to work",
+          "correct": false
+        },
+        {
+          "text": "`name` sets the default party",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "SCU gives real consequences to two fields Daml 2 treated as advisory, so a never-touched `version` means a configuration change.",
+      "reference": {
+        "title": "Smart Contract Upgrades Overview: Package Versioning",
+        "url": "https://docs.canton.network/appdev/modules/m6-overview#:~:text=Every%20Daml%20package%20has%20a%20name%20and%20version"
+      },
+      "source": {
+        "unitId": "F6-U4",
+        "lmsUnitId": "2912",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U4-4.1-c02",
+      "prompt": "What does Smart Contract Upgrades let you do with a deployed application? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Publish a new version under the same package name, and existing contracts are read under it without archive-and-recreate",
+          "correct": true
+        },
+        {
+          "text": "Archive every existing contract and recreate it under the new package version",
+          "correct": false
+        },
+        {
+          "text": "Publish the new version under a new package name, so old and new packages run side by side",
+          "correct": false
+        },
+        {
+          "text": "Move contracts between synchronizers",
+          "correct": false
+        },
+        {
+          "text": "Query contracts by attribute",
+          "correct": false
+        },
+        {
+          "text": "Leave `version` at `0.0.1`, since SCU keeps the field advisory",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Under SCU the package `name` identifies the upgrade lineage and `version` orders it, so a new version under the same name reinterprets existing contracts in place instead of archiving and recreating them. Moving contracts is multi-synchronizer reassignment, and attribute queries belong to PQS.",
+      "reference": {
+        "title": "Smart Contract Upgrades Overview: Package Versioning",
+        "url": "https://docs.canton.network/appdev/modules/m6-overview#:~:text=Old%20contracts%20don%27t%20need%20to%20be%20migrated"
+      },
+      "source": {
+        "unitId": "F6-U4",
+        "lmsUnitId": "2912",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U4-4.1-c03",
+      "prompt": "What trade does the Participant Query Store bring? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Real SQL query power, at the cost of one more component to operate",
+          "correct": true
+        },
+        {
+          "text": "None; it is built into the participant",
+          "correct": false
+        },
+        {
+          "text": "Faster reads at the cost of slower writes",
+          "correct": false
+        },
+        {
+          "text": "Query power at the cost of contract privacy",
+          "correct": false
+        },
+        {
+          "text": "It needs the gRPC API instead of JSON",
+          "correct": false
+        },
+        {
+          "text": "It replaces the participant node",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS streams the participant's contract data into PostgreSQL, so reads move into a database you run yourself.",
+      "reference": {
+        "title": "PQS (Participant Query Store)",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs#:~:text=Your%20backend%20queries%20this%20database%20with%20standard%20SQL"
+      },
+      "source": {
+        "unitId": "F6-U4",
+        "lmsUnitId": "2912",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U4-4.2-c01",
+      "prompt": "In Daml 3 vocabulary, what is a Daml 2 \"domain\" now called? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "A synchronizer",
+          "correct": true
+        },
+        {
+          "text": "A sequencer",
+          "correct": false
+        },
+        {
+          "text": "A validator",
+          "correct": false
+        },
+        {
+          "text": "A participant",
+          "correct": false
+        },
+        {
+          "text": "A mediator",
+          "correct": false
+        },
+        {
+          "text": "A network",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The component and its role are unchanged; Canton 3 calls it a synchronizer, and API fields follow, so `domain_id` became `synchronizer_id`.",
+      "reference": {
+        "title": "Upgrading from Previous Versions: From Canton 2.x to 3.x",
+        "url": "https://docs.canton.network/appdev/get-started/upgrading-from-previous-versions#:~:text=is%20now%20called%20a%20synchronizer%20throughout%20the%20APIs%20and%20documentation"
+      },
+      "source": {
+        "unitId": "F6-U4",
+        "lmsUnitId": "2912",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U4-4.2-c02",
+      "prompt": "Which rename lies behind the move to user-based tokens? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "`application_id` became `user_id`",
+          "correct": true
+        },
+        {
+          "text": "Domain became synchronizer",
+          "correct": false
+        },
+        {
+          "text": "`client_id` became `user_id`",
+          "correct": false
+        },
+        {
+          "text": "Party became user",
+          "correct": false
+        },
+        {
+          "text": "`ledgerId` became `synchronizerId`",
+          "correct": false
+        },
+        {
+          "text": "Participant became validator",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Tokens now name a user, which is why `application_id` was renamed to `user_id`.",
+      "reference": {
+        "title": "gRPC Ledger API Migration Guide: Application ID to User ID rename",
+        "url": "https://archived.docs.digitalasset.com/build/3.5/reference/lapi-migration-guide.html#:~:text=Application%20ID%20was%20already%20synonymous%20with%20the%20User%20ID"
+      },
+      "source": {
+        "unitId": "F6-U4",
+        "lmsUnitId": "2912",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U4-4.2-c03",
+      "prompt": "Where do the Daml 3 renames have no runtime effect at all? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "In documents and in how the team talks",
+          "correct": true
+        },
+        {
+          "text": "In configuration keys",
+          "correct": false
+        },
+        {
+          "text": "In token claims",
+          "correct": false
+        },
+        {
+          "text": "In API fields",
+          "correct": false
+        },
+        {
+          "text": "Everywhere, since they are only names",
+          "correct": false
+        },
+        {
+          "text": "Nowhere; every occurrence affects the runtime",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Configuration keys and token claims are real changes; renaming words in a wiki is work, but not engineering work.",
+      "reference": {
+        "title": "Upgrading from Previous Versions: From Canton 2.x to 3.x",
+        "url": "https://docs.canton.network/appdev/get-started/upgrading-from-previous-versions#:~:text=is%20now%20called%20a%20synchronizer%20throughout%20the%20APIs%20and%20documentation"
+      },
+      "source": {
+        "unitId": "F6-U4",
+        "lmsUnitId": "2912",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U5-5.1-c01",
+      "prompt": "Moving a Daml 2 project to Daml 3, which of these items is dealt with by editing `.daml` source? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "Replacing a custom exception thrown in a choice with `failWithStatus`",
+          "correct": true
+        },
+        {
+          "text": "The `sdk-version` line in `daml.yaml`",
+          "correct": false
+        },
+        {
+          "text": "A CI step that runs `daml test`",
+          "correct": false
+        },
+        {
+          "text": "A runbook that talks about the domain",
+          "correct": false
+        },
+        {
+          "text": "The token audience configured in the identity provider",
+          "correct": false
+        },
+        {
+          "text": "A log alert that matches `application_id`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Exceptions are deprecated rather than removed, so the old code still works; moving it to `failWithStatus` is a change to the choice body. The other items live in configuration, pipelines, documentation or monitoring.",
+      "reference": {
+        "title": "DA.Exception",
+        "url": "https://docs.canton.network/appdev/reference/daml-standard-library/da-exception#:~:text=Exceptions%20are%20deprecated%2C%20prefer%20failWithStatus%2C%20and%20avoid%20using%20catch"
+      },
+      "source": {
+        "unitId": "F6-U5",
+        "lmsUnitId": "2913",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U5-5.1-c02",
+      "prompt": "A Daml 2 setup issues tokens that list `actAs` parties. Which parts of the system does the move to Daml 3 touch? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "The code that requests tokens and the identity provider's configuration, since parties now come from the user's rights",
+          "correct": true
+        },
+        {
+          "text": "Only the Daml templates, which must declare parties differently",
+          "correct": false
+        },
+        {
+          "text": "Only `daml.yaml`",
+          "correct": false
+        },
+        {
+          "text": "Only the documentation",
+          "correct": false
+        },
+        {
+          "text": "Nothing; tokens with party lists are still accepted",
+          "correct": false
+        },
+        {
+          "text": "Only the DAR uploaded to the participant",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A Daml 3 participant looks up the current rights of the user the token names instead of reading parties from it, so both the token-requesting code and the identity provider setup change.",
+      "reference": {
+        "title": "Authorization: User Access Tokens",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=participant%20nodes%20look%20up%20the%20participant%20user%27s%20current%20rights"
+      },
+      "source": {
+        "unitId": "F6-U5",
+        "lmsUnitId": "2913",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U5-5.1-c03",
+      "prompt": "A migration list includes updating every CI script that calls `daml build` and `daml test`. Who is the natural owner of that item? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "Whoever owns the build pipeline; no `.daml` file changes",
+          "correct": true
+        },
+        {
+          "text": "The Daml developers, because the change is in `.daml` files",
+          "correct": false
+        },
+        {
+          "text": "The technical writer, because it is only a rename",
+          "correct": false
+        },
+        {
+          "text": "The identity provider team",
+          "correct": false
+        },
+        {
+          "text": "Nobody; `daml` commands keep working in Daml 3",
+          "correct": false
+        },
+        {
+          "text": "The participant operator, because it changes the node configuration",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The pipeline scripts move from `daml` to the corresponding `dpm` commands; the Daml sources stay as they are, so the work sits with whoever maintains the pipeline.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): Migration steps",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=Update%20any%20CI%2FCD%20pipeline%20scripts%20that%20reference%20daml%20commands"
+      },
+      "source": {
+        "unitId": "F6-U5",
+        "lmsUnitId": "2913",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U5-5.2-c01",
+      "prompt": "A developer has installed dpm and `dpm version` runs, but the Daml Assistant is still installed. What comes next? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Take `~/.daml/bin` out of the PATH, then delete `~/.daml`",
+          "correct": true
+        },
+        {
+          "text": "Keep both; dpm forwards unknown commands to `daml`",
+          "correct": false
+        },
+        {
+          "text": "Run `dpm import ~/.daml` to migrate the installed SDKs",
+          "correct": false
+        },
+        {
+          "text": "Rename `daml.yaml` to `dpm.yaml`",
+          "correct": false
+        },
+        {
+          "text": "Nothing; the two never conflict",
+          "correct": false
+        },
+        {
+          "text": "Reinstall the Assistant inside `${DPM_HOME}`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The migration removes `~/.daml/bin` from the PATH and then deletes the Assistant's `~/.daml` directory with everything installed there, so do it once no project still needs the old SDK; after that only dpm remains for the project configuration and pipelines.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): Migration steps",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=Remove%20the%20Daml%20assistant"
+      },
+      "source": {
+        "unitId": "F6-U5",
+        "lmsUnitId": "2913",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U5-5.2-c02",
+      "prompt": "A Daml 2 client filters `GetActiveContracts` by a template ID built from the package-ID hash, `abcd1234:Iou:Iou`. What must it use against a Canton 3.5.1 or later participant? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "`#iou-app:Iou:Iou`, the package-name form",
+          "correct": true
+        },
+        {
+          "text": "The same hash; template IDs did not change",
+          "correct": false
+        },
+        {
+          "text": "`iou-app:Iou:Iou`, the package name without a prefix",
+          "correct": false
+        },
+        {
+          "text": "Only the template name, `Iou`",
+          "correct": false
+        },
+        {
+          "text": "The DAR file name, `iou-app-1.0.0.dar`",
+          "correct": false
+        },
+        {
+          "text": "The hash with a version suffix, `abcd1234@1.0.0:Iou:Iou`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "From Canton 3.5.1, query operations such as `GetActiveContracts` fail validation on a package-ID reference; the package-name form names the package rather than one build, so it also keeps working across upgrades.",
+      "reference": {
+        "title": "Canton 3.5.1 release notes: Only PackageName is accepted on Ledger API",
+        "url": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-5-1#:~:text=now%20the%20validation%20will%20fail%20if%20used"
+      },
+      "source": {
+        "unitId": "F6-U5",
+        "lmsUnitId": "2913",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    },
+    {
+      "id": "F6-U5-5.2-c03",
+      "prompt": "Two Daml 2 applications are sized for migration: a large one with no keys or exceptions, and a small one whose logic relies on contract keys being unique. Which needs more design work? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "The small one: key uniqueness is no longer guaranteed by the engine, so its logic needs a design decision",
+          "correct": true
+        },
+        {
+          "text": "The large one, because migration effort scales with the number of templates",
+          "correct": false
+        },
+        {
+          "text": "Neither; both migrate by recompiling",
+          "correct": false
+        },
+        {
+          "text": "The large one, because templates without keys cannot be upgraded",
+          "correct": false
+        },
+        {
+          "text": "The small one, but only because it must change its package name",
+          "correct": false
+        },
+        {
+          "text": "Both equally, since every template must be rewritten",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Renames and tooling changes are mechanical whatever the size, but lost key uniqueness changes behaviour: the application has to enforce uniqueness itself, which is a design decision rather than an edit.",
+      "reference": {
+        "title": "Contract Keys: Enabling Contract Keys",
+        "url": "https://docs.canton.network/appdev/modules/m3-contract-keys#:~:text=key%20uniqueness%20is%20guaranteed%20outside%20of%20the%20Daml%20engine"
+      },
+      "source": {
+        "unitId": "F6-U5",
+        "lmsUnitId": "2913",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F6"
+    }
+  ]
+}

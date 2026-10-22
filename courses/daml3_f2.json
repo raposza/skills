@@ -1,0 +1,1804 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "group": "Daml 3 Foundations",
+    "title": "Daml 3 Foundations Course 2: Templates & Choices",
+    "trainingId": "183"
+  },
+  "cards": [
+    {
+      "id": "F2-U1-1.1-c01",
+      "prompt": "You compile a module that declares `template Asset` and nothing else runs. How many `Asset` contracts are on the ledger? (Unit 1.1)",
+      "choices": [
+        {
+          "text": "None; the template only describes what an `Asset` is",
+          "correct": true
+        },
+        {
+          "text": "Exactly one, created automatically with default field values",
+          "correct": false
+        },
+        {
+          "text": "One for each party allocated on the ledger",
+          "correct": false
+        },
+        {
+          "text": "One for each field the template declares",
+          "correct": false
+        },
+        {
+          "text": "One for each signatory named in the `where` block",
+          "correct": false
+        },
+        {
+          "text": "One, held inactive until a choice activates it",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Defining a template creates nothing on the ledger; like a record type, it describes a shape, and contracts appear only when something creates them.",
+      "reference": {
+        "title": "Contract Templates: Templates",
+        "url": "https://docs.canton.network/appdev/modules/m3-contract-templates#:~:text=defines%20a%20type%20of%20contract%20that%20can%20be%20created"
+      },
+      "source": {
+        "unitId": "F2-U1",
+        "lmsUnitId": "2889",
+        "topicId": "1.1",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U1-1.1-c02",
+      "prompt": "Alice owns three separate `Asset` contracts. Which statement is accurate? (Unit 1.1)",
+      "choices": [
+        {
+          "text": "They are three independent instances of the one `Asset` template, each with its own `ContractId`",
+          "correct": true
+        },
+        {
+          "text": "They share one `ContractId`, because they come from the same template",
+          "correct": false
+        },
+        {
+          "text": "The ledger merges them into a single `Asset` holding the total amount",
+          "correct": false
+        },
+        {
+          "text": "Alice needed three separate `Asset` templates to hold three contracts",
+          "correct": false
+        },
+        {
+          "text": "Only the newest is live, because a template backs one active contract at a time",
+          "correct": false
+        },
+        {
+          "text": "They are copies of one contract and change together when one changes",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "One template, many contracts: each contract is a separate instance with concrete field values, referenced by its own `ContractId`.",
+      "reference": {
+        "title": "Contract Templates: Templates",
+        "url": "https://docs.canton.network/appdev/modules/m3-contract-templates#:~:text=Contracts%20are%20instances%20of%20templates"
+      },
+      "source": {
+        "unitId": "F2-U1",
+        "lmsUnitId": "2889",
+        "topicId": "1.1",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U1-1.1-c03",
+      "prompt": "A function expects a `ContractId Asset`. What happens if you pass it a `ContractId` of a different template? (Unit 1.1)",
+      "choices": [
+        {
+          "text": "It does not compile, because a `ContractId`'s type records which template it points at",
+          "correct": true
+        },
+        {
+          "text": "It compiles, and the runtime converts the other contract into an `Asset`",
+          "correct": false
+        },
+        {
+          "text": "It compiles, because every `ContractId` has the same type",
+          "correct": false
+        },
+        {
+          "text": "It compiles and reads only the fields both templates share",
+          "correct": false
+        },
+        {
+          "text": "It compiles with a warning, and the call fails only when the contract is archived",
+          "correct": false
+        },
+        {
+          "text": "It compiles, because a `ContractId` carries the data and not the template",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`ContractId t` is a typed reference to an instance of template `t`, so the compiler stops you from handing an `Asset` reference to code that expects something else, and vice versa.",
+      "reference": {
+        "title": "Daml Language Reference: Contract Identifiers",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=of%20type%20ContractId%20%3Cname%20of%20template%3E"
+      },
+      "source": {
+        "unitId": "F2-U1",
+        "lmsUnitId": "2889",
+        "topicId": "1.1",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U1-1.2-c01",
+      "prompt": "A template's `where` block declares `observer owner` but no signatory. What does the model say about it? (Unit 1.2)",
+      "choices": [
+        {
+          "text": "It is not allowed: every contract must have at least one signatory",
+          "correct": true
+        },
+        {
+          "text": "The owner is promoted to signatory automatically",
+          "correct": false
+        },
+        {
+          "text": "Anyone may create it, because no authority is required",
+          "correct": false
+        },
+        {
+          "text": "It can be created but never archived",
+          "correct": false
+        },
+        {
+          "text": "The submitting party is used as the signatory",
+          "correct": false
+        },
+        {
+          "text": "It becomes a read-only contract visible only to the owner",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A contract with nobody accountable for it would be a record no party agreed to, so every contract needs at least one signatory.",
+      "reference": {
+        "title": "Contract Templates: Signatories",
+        "url": "https://docs.canton.network/appdev/modules/m3-contract-templates#:~:text=Every%20contract%20must%20have%20at%20least%20one%20signatory"
+      },
+      "source": {
+        "unitId": "F2-U1",
+        "lmsUnitId": "2889",
+        "topicId": "1.2",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U1-1.2-c02",
+      "prompt": "Why is a signatory guaranteed to see its contract being archived? (Unit 1.2)",
+      "choices": [
+        {
+          "text": "Archiving uses the signatory's authority, and the ledger always shows a party the transactions that use its authority",
+          "correct": true
+        },
+        {
+          "text": "Signatories poll the ledger for changes to their contracts",
+          "correct": false
+        },
+        {
+          "text": "Observers forward every change on to the signatories",
+          "correct": false
+        },
+        {
+          "text": "Every archival is broadcast to all parties on the ledger",
+          "correct": false
+        },
+        {
+          "text": "A signatory sees it only if it is also listed as an observer",
+          "correct": false
+        },
+        {
+          "text": "A signatory sees it only if it submitted the archive itself",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A signatory's authority is needed to create and to archive the contract, and a party always sees the transactions that use its authority.",
+      "reference": {
+        "title": "Contract Templates: Signatories",
+        "url": "https://docs.canton.network/appdev/modules/m3-contract-templates#:~:text=are%20guaranteed%20to%20see%20the%20creation%20and%20archival"
+      },
+      "source": {
+        "unitId": "F2-U1",
+        "lmsUnitId": "2889",
+        "topicId": "1.2",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U1-1.2-c03",
+      "prompt": "You want the owner to be able to transfer an `Asset` without being accountable for it. What is the right model? (Unit 1.2)",
+      "choices": [
+        {
+          "text": "Keep the owner as an observer and add a choice with `controller owner`",
+          "correct": true
+        },
+        {
+          "text": "Make the owner a signatory, since only signatories can act on a contract",
+          "correct": false
+        },
+        {
+          "text": "Nothing extra: observers can already archive and recreate the contract",
+          "correct": false
+        },
+        {
+          "text": "List the owner as an observer twice to grant transfer rights",
+          "correct": false
+        },
+        {
+          "text": "List the owner as both signatory and observer",
+          "correct": false
+        },
+        {
+          "text": "Make the owner the issuer, so the owner signs and transfers",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An observer only sees; the power to act comes from a choice that names that party as the controller, and that gives no accountability for the contract.",
+      "reference": {
+        "title": "Daml Language Reference: Controllers",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=make%20sure%20that%20the%20controller%20parties%20are%20observers"
+      },
+      "source": {
+        "unitId": "F2-U1",
+        "lmsUnitId": "2889",
+        "topicId": "1.2",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U2-2.1-c01",
+      "prompt": "In this `Transfer` choice body, what does `this` refer to?\n```\ncreate this with owner = newOwner\n```\n(Unit 2.1)",
+      "choices": [
+        {
+          "text": "The current `Asset` contract's data, so the successor copies every field except `owner`",
+          "correct": true
+        },
+        {
+          "text": "The `ContractId` of the current contract",
+          "correct": false
+        },
+        {
+          "text": "The party exercising the choice",
+          "correct": false
+        },
+        {
+          "text": "The new owner passed as the choice parameter",
+          "correct": false
+        },
+        {
+          "text": "The template definition, so the other fields reset to defaults",
+          "correct": false
+        },
+        {
+          "text": "The choice's own parameter record",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`this` is the data of the contract the choice runs on; `create this with owner = newOwner` builds an identical `Asset` except for the owner.",
+      "reference": {
+        "title": "Daml Language Reference: this and self",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=to%20represent%20the%20data%20of%20the%20current%20contract"
+      },
+      "source": {
+        "unitId": "F2-U2",
+        "lmsUnitId": "2890",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U2-2.1-c02",
+      "prompt": "Which declaration follows the Daml 3 choice-first order? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "`choice Gift : ContractId Asset with recipient : Party controller owner do ...`",
+          "correct": true
+        },
+        {
+          "text": "`controller owner can Gift : ContractId Asset with recipient : Party do ...`",
+          "correct": false
+        },
+        {
+          "text": "`choice Gift controller owner : ContractId Asset with recipient : Party do ...`",
+          "correct": false
+        },
+        {
+          "text": "`choice Gift with recipient : Party : ContractId Asset controller owner do ...`",
+          "correct": false
+        },
+        {
+          "text": "`choice : ContractId Asset Gift with recipient : Party controller owner do ...`",
+          "correct": false
+        },
+        {
+          "text": "`choice Gift : ContractId Asset do ... controller owner with recipient : Party`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Choice-first order is the name, the return type, the `with` parameters, then `controller`, then `do` and the body.",
+      "reference": {
+        "title": "Daml Language Reference: Choice Structure",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=must%20precede%20the%20mandatory%20controller%20keyword"
+      },
+      "source": {
+        "unitId": "F2-U2",
+        "lmsUnitId": "2890",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U2-2.1-c03",
+      "prompt": "A choice body must read one contract and create another. In which context does the body run, and which actions does it use? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "`Update`, with `fetch`, `create`, `exercise` and `archive`",
+          "correct": true
+        },
+        {
+          "text": "`Script`, with `createCmd`, `exerciseCmd` and `archiveCmd`",
+          "correct": false
+        },
+        {
+          "text": "`Script`, with `submit` and `allocateParty`",
+          "correct": false
+        },
+        {
+          "text": "Pure code, with no actions, only expressions",
+          "correct": false
+        },
+        {
+          "text": "`Update`, with `create` only, because reading belongs in scripts",
+          "correct": false
+        },
+        {
+          "text": "`Update`, with `createCmd` and `fetchCmd`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A choice body runs in the `Update` context, where the available ledger actions are `create`, `exercise`, `archive` and `fetch`.",
+      "reference": {
+        "title": "Choices: Choices as methods",
+        "url": "https://docs.canton.network/appdev/modules/m3-choices#:~:text=permissioned%20functions%20that%20result%20in%20an%20Update"
+      },
+      "source": {
+        "unitId": "F2-U2",
+        "lmsUnitId": "2890",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U2-2.1-c04",
+      "prompt": "Alice exercises the consuming `Transfer` on `assetCid`, then tries another choice on the same `assetCid`. What happens? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "It fails, because `assetCid` refers to an archived contract and the successor has a new `ContractId`",
+          "correct": true
+        },
+        {
+          "text": "It succeeds, because `assetCid` now points at the updated contract",
+          "correct": false
+        },
+        {
+          "text": "It succeeds on the archived version, which remains usable in the history",
+          "correct": false
+        },
+        {
+          "text": "It acts on both the old and the new contract at once",
+          "correct": false
+        },
+        {
+          "text": "It succeeds, because a `ContractId` is reused when its contract is recreated",
+          "correct": false
+        },
+        {
+          "text": "It fails, because a contract can be exercised only once in its life",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A consuming choice ends the contract's life; the successor is a different contract with its own `ContractId`.",
+      "reference": {
+        "title": "Choices: Choices in the ledger model",
+        "url": "https://docs.canton.network/appdev/modules/m3-choices#:~:text=changes%20the%20contract%27s%20status%20from%20active%20to%20archived"
+      },
+      "source": {
+        "unitId": "F2-U2",
+        "lmsUnitId": "2890",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U2-2.1-c05",
+      "prompt": "An auditor wants to know who owned an `Asset` before a `Transfer`. Where is that information? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "In the archived original, which the ledger keeps in its history",
+          "correct": true
+        },
+        {
+          "text": "Nowhere, because the `owner` field was overwritten",
+          "correct": false
+        },
+        {
+          "text": "Only in the value the `Transfer` choice returned",
+          "correct": false
+        },
+        {
+          "text": "In a `previousOwner` field the ledger adds to the successor",
+          "correct": false
+        },
+        {
+          "text": "Only in the observer's local copy of the contract",
+          "correct": false
+        },
+        {
+          "text": "Nowhere, because the original is deleted when the successor is created",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A consuming choice archives rather than overwrites, so the archived version stays in the ledger's history as an audit trail.",
+      "reference": {
+        "title": "Choices: A simple cash model",
+        "url": "https://docs.canton.network/appdev/modules/m3-choices#:~:text=the%20provenance%20of%20all%20transactions%20would%20be%20on%20the%20ledger"
+      },
+      "source": {
+        "unitId": "F2-U2",
+        "lmsUnitId": "2890",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U2-2.1-c06",
+      "prompt": "Why does Daml represent a change of owner as archive-plus-create rather than an edit? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "Contracts on the ledger are immutable, so a change is a new contract and the old one becomes history",
+          "correct": true
+        },
+        {
+          "text": "Editing is possible but slower than recreating",
+          "correct": false
+        },
+        {
+          "text": "Editing requires the consent of every observer",
+          "correct": false
+        },
+        {
+          "text": "Only the signatory fields are fixed; other fields can be edited in place",
+          "correct": false
+        },
+        {
+          "text": "Daml has no syntax for producing a changed record",
+          "correct": false
+        },
+        {
+          "text": "The ledger limits each contract to one field change",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A contract cannot be modified; the only way to represent a change is to archive the current contract and create a successor with the new values.",
+      "reference": {
+        "title": "Choices: Introduction",
+        "url": "https://docs.canton.network/appdev/modules/m3-choices#:~:text=change%20data%20on%20a%20contract%20by%20archiving%20it"
+      },
+      "source": {
+        "unitId": "F2-U2",
+        "lmsUnitId": "2890",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U2-2.3-c01",
+      "prompt": "A `Grant` contract offers a standing right through `choice UseGrant`, written with no keyword in front of `choice`. What happens on the first use? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "The `Grant` is archived, because choices are consuming by default",
+          "correct": true
+        },
+        {
+          "text": "Nothing; choices are nonconsuming unless marked `consuming`",
+          "correct": false
+        },
+        {
+          "text": "It fails to compile, because every choice needs a keyword",
+          "correct": false
+        },
+        {
+          "text": "The `Grant` is archived only if the body calls `archive`",
+          "correct": false
+        },
+        {
+          "text": "The `Grant` survives the first use and is archived on the second",
+          "correct": false
+        },
+        {
+          "text": "The runtime notices the repeated use and keeps the `Grant` active",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Consuming is the default, so a standing right that should survive must be marked `nonconsuming`.",
+      "reference": {
+        "title": "Daml Language Reference: Choices",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=By%20default%2C%20choices%20are%20consuming"
+      },
+      "source": {
+        "unitId": "F2-U2",
+        "lmsUnitId": "2890",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U2-2.3-c02",
+      "prompt": "Why is `pure balance` a valid body for this choice?\n```\nnonconsuming choice CheckBalance : Decimal\n  controller customer\n  do pure balance\n```\n(Unit 2.3)",
+      "choices": [
+        {
+          "text": "`pure` wraps a plain value as an action that does nothing, so the choice returns `balance` without changing the ledger",
+          "correct": true
+        },
+        {
+          "text": "`pure` fetches the latest balance from the ledger",
+          "correct": false
+        },
+        {
+          "text": "`pure` archives the contract and returns the field",
+          "correct": false
+        },
+        {
+          "text": "It is not valid: `pure` works only in Script",
+          "correct": false
+        },
+        {
+          "text": "`pure` creates a new contract holding the balance",
+          "correct": false
+        },
+        {
+          "text": "`pure` is what makes the choice nonconsuming",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Inside an `Update`, `pure` produces a value without touching the ledger; the `nonconsuming` keyword is what keeps the contract active.",
+      "reference": {
+        "title": "Daml Language Reference: return",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=Used%20to%20return%20a%20value%20from%20do%20block"
+      },
+      "source": {
+        "unitId": "F2-U2",
+        "lmsUnitId": "2890",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U2-2.3-c03",
+      "prompt": "A choice is marked `postconsuming` instead of using the consuming default. What changes for the contract's observers? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "They see only that the contract was archived, not the full consequences of the choice",
+          "correct": true
+        },
+        {
+          "text": "Nothing; observers see the full consequences as before",
+          "correct": false
+        },
+        {
+          "text": "They see nothing at all, not even the archival",
+          "correct": false
+        },
+        {
+          "text": "They become controllers of the choice",
+          "correct": false
+        },
+        {
+          "text": "The contract stays active for observers and archived for signatories",
+          "correct": false
+        },
+        {
+          "text": "They see the full consequences while signatories see only the archival",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "With `preconsuming` or `postconsuming`, only signatories and controllers see the full consequences; observers see only the archive.",
+      "reference": {
+        "title": "Daml Language Reference: Postconsuming Choices",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=Other%20stakeholders%20merely%20see%20an%20archive%20action"
+      },
+      "source": {
+        "unitId": "F2-U2",
+        "lmsUnitId": "2890",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U3-3.1-c01",
+      "prompt": "What is bound to `assetCid` here?\n```\nassetCid <- submit alice do createCmd Asset with ...\n```\n(Unit 3.1)",
+      "choices": [
+        {
+          "text": "The `ContractId` of the newly created `Asset`",
+          "correct": true
+        },
+        {
+          "text": "A copy of the `Asset`'s field values",
+          "correct": false
+        },
+        {
+          "text": "The party `alice`",
+          "correct": false
+        },
+        {
+          "text": "Unit, because `createCmd` returns nothing",
+          "correct": false
+        },
+        {
+          "text": "The `Asset` template itself",
+          "correct": false
+        },
+        {
+          "text": "A `Bool` reporting whether the create succeeded",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Creating a contract hands back its `ContractId`, which the script binds with `<-` so later commands can act on that exact contract.",
+      "reference": {
+        "title": "Daml Script: Archive contracts",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/daml-script#:~:text=Retrieve%20the%20contract%20id%20from%20the%20ledger"
+      },
+      "source": {
+        "unitId": "F2-U3",
+        "lmsUnitId": "2891",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U3-3.1-c02",
+      "prompt": "Inside a choice body a developer writes this line. What is wrong?\n```\nexerciseCmd assetCid Transfer with newOwner = bob\n```\n(Unit 3.1)",
+      "choices": [
+        {
+          "text": "`exerciseCmd` is the script command form; a choice body uses the bare `exercise` action",
+          "correct": true
+        },
+        {
+          "text": "Nothing; both forms work inside choice bodies",
+          "correct": false
+        },
+        {
+          "text": "It should be wrapped as `submit owner do ...` inside the body",
+          "correct": false
+        },
+        {
+          "text": "Choice bodies cannot exercise other choices at all",
+          "correct": false
+        },
+        {
+          "text": "It must be preceded by a `createCmd` in the same body",
+          "correct": false
+        },
+        {
+          "text": "`exerciseCmd` lacks authority unless it follows an `assertMsg`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The `Cmd` forms submit ledger commands from a script, while choice bodies use the bare `create`, `exercise` and `archive` actions.",
+      "reference": {
+        "title": "Choices: Choices as methods",
+        "url": "https://docs.canton.network/appdev/modules/m3-choices#:~:text=within%20a%20choice%20we%20use%20create%20instead%20of%20createCmd"
+      },
+      "source": {
+        "unitId": "F2-U3",
+        "lmsUnitId": "2891",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U3-3.1-c03",
+      "prompt": "What does `submit alice do ...` give the commands inside it? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "Alice's authority: the commands run on her behalf",
+          "correct": true
+        },
+        {
+          "text": "It makes Alice an observer of every contract the commands create",
+          "correct": false
+        },
+        {
+          "text": "It allocates Alice as a new party on the test ledger",
+          "correct": false
+        },
+        {
+          "text": "It runs the commands on behalf of every allocated party",
+          "correct": false
+        },
+        {
+          "text": "It skips authorization checks, because this is a test",
+          "correct": false
+        },
+        {
+          "text": "It only records Alice's name for logging",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`submit alice` runs the commands with Alice's authority, so the usual authorization rules then decide whether they are accepted.",
+      "reference": {
+        "title": "Daml Script: Command Submission",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/daml-script#:~:text=Use%20submit%20to%20send%20commands%20as%20a%20specific%20party"
+      },
+      "source": {
+        "unitId": "F2-U3",
+        "lmsUnitId": "2891",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U3-3.2-c01",
+      "prompt": "Alice is the owner and controller, and a script runs this line. What is the outcome?\n```\nsubmitMustFail alice do exerciseCmd assetCid Transfer with newOwner = bob\n```\n(Unit 3.2)",
+      "choices": [
+        {
+          "text": "The script fails, because the transfer goes through and `submitMustFail` expected a rejection",
+          "correct": true
+        },
+        {
+          "text": "The line passes, because Alice is authorized",
+          "correct": false
+        },
+        {
+          "text": "The transfer is rolled back and the line passes",
+          "correct": false
+        },
+        {
+          "text": "The line is skipped, because Alice is the controller",
+          "correct": false
+        },
+        {
+          "text": "The script passes but logs a warning",
+          "correct": false
+        },
+        {
+          "text": "It fails to compile, because Alice is the controller",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`submitMustFail` passes only when the submission inside it is rejected; if the submission succeeds, the script fails.",
+      "reference": {
+        "title": "Daml Script: Test for failure",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/daml-script#:~:text=or%20fail%20if%20the%20submission%20succeeds"
+      },
+      "source": {
+        "unitId": "F2-U3",
+        "lmsUnitId": "2891",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U3-3.2-c02",
+      "prompt": "You added an `assertMsg` to a choice. How do you show in a script that it blocks the case it should? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "Submit a violating exercise inside `submitMustFail`",
+          "correct": true
+        },
+        {
+          "text": "Submit the violating exercise with `submit` and expect the script to pass",
+          "correct": false
+        },
+        {
+          "text": "Rely on the compiler, which checks `assertMsg` conditions statically",
+          "correct": false
+        },
+        {
+          "text": "Read the debug output after a successful submission",
+          "correct": false
+        },
+        {
+          "text": "Create the contract with an invalid field value and check that it exists",
+          "correct": false
+        },
+        {
+          "text": "Nothing: rules inside choices cannot be tested from a script",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`submitMustFail` is a positive test: it proves that a rule you built actually stops the thing it is meant to stop.",
+      "reference": {
+        "title": "Daml Script: Command Submission",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/daml-script#:~:text=to%20assert%20that%20a%20command%20should%20be%20rejected"
+      },
+      "source": {
+        "unitId": "F2-U3",
+        "lmsUnitId": "2891",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U3-3.2-c03",
+      "prompt": "After a script runs, what does the IDE's transaction view show? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "A tree of the creates and exercises that happened, and which parties saw each node",
+          "correct": true
+        },
+        {
+          "text": "Only the final balance of each party",
+          "correct": false
+        },
+        {
+          "text": "The compiler warnings for each template",
+          "correct": false
+        },
+        {
+          "text": "The source code of every template the script used",
+          "correct": false
+        },
+        {
+          "text": "Only the submissions that failed",
+          "correct": false
+        },
+        {
+          "text": "A timeline of each party's logins",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Read the tree top to bottom to confirm that the contracts you expected exist and that the ones you expected to be archived are.",
+      "reference": {
+        "title": "Testing Daml Contracts: Run a script in VS Code",
+        "url": "https://docs.canton.network/appdev/modules/m3-testing#:~:text=shows%20you%20all%20the%20transactions"
+      },
+      "source": {
+        "unitId": "F2-U3",
+        "lmsUnitId": "2891",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U4-4.1-c01",
+      "prompt": "`Asset` declares `ensure amount > 0.0`, and a script submits a `createCmd Asset` with `amount = 0.0`. What happens? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "The create fails and no `Asset` appears on the ledger",
+          "correct": true
+        },
+        {
+          "text": "The `Asset` is created with a warning attached",
+          "correct": false
+        },
+        {
+          "text": "The `Asset` is created and archived at its next transfer",
+          "correct": false
+        },
+        {
+          "text": "The amount is corrected to the smallest positive value",
+          "correct": false
+        },
+        {
+          "text": "It fails to compile, because the literal violates `ensure`",
+          "correct": false
+        },
+        {
+          "text": "The `Asset` is created but hidden from its observers",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "If the `ensure` expression evaluates to `False`, the creation fails and no contract comes into existence.",
+      "reference": {
+        "title": "Daml Language Reference: Preconditions",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=can%20only%20be%20created%20if%20the%20boolean%20condition%20is%20true"
+      },
+      "source": {
+        "unitId": "F2-U4",
+        "lmsUnitId": "2892",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U4-4.1-c02",
+      "prompt": "Which clause states that every `Asset` must carry a non-empty currency? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "`ensure currency /= \"\"`",
+          "correct": true
+        },
+        {
+          "text": "`ensure currency`",
+          "correct": false
+        },
+        {
+          "text": "`ensure currency == \"\"`",
+          "correct": false
+        },
+        {
+          "text": "`ensure currency > 0.0`",
+          "correct": false
+        },
+        {
+          "text": "`assertMsg \"empty currency\" (currency /= \"\")` inside `Transfer`",
+          "correct": false
+        },
+        {
+          "text": "`observer currency`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`ensure` takes a boolean expression that must hold for every contract of the template to exist; `currency /= \"\"` is `True` exactly when the text is non-empty, whereas an `assertMsg` inside `Transfer` would only gate that one action and never stop an empty-currency `Asset` from being created.",
+      "reference": {
+        "title": "Daml Language Reference: Preconditions",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=limits%20the%20values%20on%20parameters%20that%20can%20be%20passed"
+      },
+      "source": {
+        "unitId": "F2-U4",
+        "lmsUnitId": "2892",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U4-4.1-c03",
+      "prompt": "`Transfer` has no checks of its own, but `Asset` has an `ensure`. At which point in a transfer is the `ensure` evaluated? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "At the `create` of the successor `Asset` inside `Transfer`",
+          "correct": true
+        },
+        {
+          "text": "At the start of the exercise, before the body runs",
+          "correct": false
+        },
+        {
+          "text": "When the original `Asset` is archived",
+          "correct": false
+        },
+        {
+          "text": "Twice, at the archive and at the create",
+          "correct": false
+        },
+        {
+          "text": "Never, because `ensure` applies only to creates from a script",
+          "correct": false
+        },
+        {
+          "text": "After the transaction commits, as a cleanup check",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`ensure` is checked every time a contract of the template is created, including a `create` inside a choice body.",
+      "reference": {
+        "title": "Daml Language Reference: Preconditions",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=Used%20on%20contract%20creation"
+      },
+      "source": {
+        "unitId": "F2-U4",
+        "lmsUnitId": "2892",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U4-4.2-c01",
+      "prompt": "Assets in any currency may exist, but only `\"USD\"` assets may be transferred. Where does that rule belong? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "Inside `Transfer`, as `assertMsg` on the currency",
+          "correct": true
+        },
+        {
+          "text": "In `ensure currency == \"USD\"`",
+          "correct": false
+        },
+        {
+          "text": "In the script that calls `Transfer`",
+          "correct": false
+        },
+        {
+          "text": "In the `observer` clause",
+          "correct": false
+        },
+        {
+          "text": "In a second `ensure` that runs only during transfers",
+          "correct": false
+        },
+        {
+          "text": "In the `signatory` clause, by making the currency a party",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The rule gates one action, not the contract's existence; an `ensure` would forbid non-USD assets altogether.",
+      "reference": {
+        "title": "Daml Language Reference: assert",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=the%20arguments%20that%20can%20be%20supplied%20to%20a%20contract%20choice"
+      },
+      "source": {
+        "unitId": "F2-U4",
+        "lmsUnitId": "2892",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U4-4.2-c02",
+      "prompt": "Inside a choice, how does `assertMsg` differ from `assert`? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "Both fail the exercise when the condition is `False`; `assertMsg` also gives the submitter a custom message",
+          "correct": true
+        },
+        {
+          "text": "`assert` fails at compile time and `assertMsg` at runtime",
+          "correct": false
+        },
+        {
+          "text": "`assertMsg` only logs the message and lets the exercise continue",
+          "correct": false
+        },
+        {
+          "text": "`assert` runs on create and `assertMsg` runs on archive",
+          "correct": false
+        },
+        {
+          "text": "`assertMsg` works only in scripts",
+          "correct": false
+        },
+        {
+          "text": "`assert` takes a message and `assertMsg` does not",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`assertMsg` takes a message and a boolean; the named failure reason is what makes a rejection easy to debug.",
+      "reference": {
+        "title": "Prelude: assertMsg",
+        "url": "https://docs.canton.network/appdev/reference/daml-standard-library/prelude#:~:text=abort%20the%20transaction%20with%20a%20message"
+      },
+      "source": {
+        "unitId": "F2-U4",
+        "lmsUnitId": "2892",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U4-4.2-c03",
+      "prompt": "Which rule for a `Loan` template belongs in `ensure` rather than inside a choice? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "The interest rate is always between `0.0` and `1.0`",
+          "correct": true
+        },
+        {
+          "text": "A loan cannot be transferred to its current lender",
+          "correct": false
+        },
+        {
+          "text": "A repayment must not exceed the outstanding balance",
+          "correct": false
+        },
+        {
+          "text": "A loan can be closed only once the balance is zero",
+          "correct": false
+        },
+        {
+          "text": "An extension must name a later due date than the current one",
+          "correct": false
+        },
+        {
+          "text": "A transfer must name a holder different from the current one",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "If violating the rule means the contract should never have existed, it is an `ensure`; if it only forbids one particular move, it is a choice-level check.",
+      "reference": {
+        "title": "Daml Language Reference: Preconditions",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=can%20only%20be%20created%20if%20the%20boolean%20condition%20is%20true"
+      },
+      "source": {
+        "unitId": "F2-U4",
+        "lmsUnitId": "2892",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U5-5.1-c01",
+      "prompt": "A `Loan` template declares `signatory lender, borrower`. Whose authority does creating a `Loan` require? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "Both the lender's and the borrower's",
+          "correct": true
+        },
+        {
+          "text": "Only the submitting party's",
+          "correct": false
+        },
+        {
+          "text": "Either the lender's or the borrower's",
+          "correct": false
+        },
+        {
+          "text": "Only the lender's; the second signatory just sees it",
+          "correct": false
+        },
+        {
+          "text": "Both signatories' plus every observer's",
+          "correct": false
+        },
+        {
+          "text": "No one's, when the create comes from a script",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A create requires the signatories of the new contract, all of them.",
+      "reference": {
+        "title": "Authorization Model: Daml's authorization model",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=required%20authorizers%20of%20a%20create%20action%20are%20the%20signatories"
+      },
+      "source": {
+        "unitId": "F2-U5",
+        "lmsUnitId": "2893",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U5-5.1-c02",
+      "prompt": "Why can the parties who create a contract also archive it? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "Archive is an implicit choice, and the signatories are its controllers",
+          "correct": true
+        },
+        {
+          "text": "Archiving requires the observers, who are the creators",
+          "correct": false
+        },
+        {
+          "text": "Archiving requires only the submitting party",
+          "correct": false
+        },
+        {
+          "text": "Any party who can see a contract may archive it",
+          "correct": false
+        },
+        {
+          "text": "Archiving creates an empty contract, which needs the signatories",
+          "correct": false
+        },
+        {
+          "text": "Archiving needs no authority at all",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An archive requires the signatories, because archive is an implicit choice controlled by them.",
+      "reference": {
+        "title": "Authorization Model: Daml's authorization model",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=just%20an%20implicit%20choice%20with%20the%20signatories%20as%20controllers"
+      },
+      "source": {
+        "unitId": "F2-U5",
+        "lmsUnitId": "2893",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U5-5.1-c03",
+      "prompt": "A contract has `signatory bank` and `observer client`, and its `Approve` choice has `controller client`. Whose authority is required to exercise `Approve`? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "The client's, as the controller",
+          "correct": true
+        },
+        {
+          "text": "The bank's, as the signatory",
+          "correct": false
+        },
+        {
+          "text": "Both the bank's and the client's",
+          "correct": false
+        },
+        {
+          "text": "The client's plus every other observer's",
+          "correct": false
+        },
+        {
+          "text": "Whoever submits the transaction, whatever their role",
+          "correct": false
+        },
+        {
+          "text": "The bank's, because observers can never act",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An exercise requires the controllers of the choice; a choice can give an observer the power to act.",
+      "reference": {
+        "title": "Daml Language Reference: Controllers",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=are%20required%20to%20authorize%20when%20this%20choice%20is%20exercised"
+      },
+      "source": {
+        "unitId": "F2-U5",
+        "lmsUnitId": "2893",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U5-5.2-c01",
+      "prompt": "`Asset` has `signatory issuer` and `Transfer` has `controller owner`. When the owner exercises `Transfer`, where does the issuer's authority for the inner `create` come from? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "An exercise's consequences are authorized by its controller plus the signatories of the exercised contract",
+          "correct": true
+        },
+        {
+          "text": "The owner presents a copy of the issuer's signature",
+          "correct": false
+        },
+        {
+          "text": "Creates inside a choice body need no authority",
+          "correct": false
+        },
+        {
+          "text": "The issuer must co-submit every transfer",
+          "correct": false
+        },
+        {
+          "text": "Observers lend their authority to the choice body",
+          "correct": false
+        },
+        {
+          "text": "The runtime skips authorization for creates inside choices",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The exercised `Asset`'s signatory authority (the issuer's) carries into the choice body, so the `create` has the authority it requires.",
+      "reference": {
+        "title": "Authorization Model: Daml's authorization model",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=authorized%20by%20the%20actors%20of%20that%20action%20plus%20the%20signatories"
+      },
+      "source": {
+        "unitId": "F2-U5",
+        "lmsUnitId": "2893",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U5-5.2-c02",
+      "prompt": "`Asset` has `signatory issuer, owner`, and Alice runs this line. What happens?\n```\nsubmit alice do createCmd Asset with issuer = alice, owner = bob, ...\n```\n(Unit 5.2)",
+      "choices": [
+        {
+          "text": "It is rejected: the required authorizers {Alice, Bob} are not a subset of {Alice}",
+          "correct": true
+        },
+        {
+          "text": "It succeeds, because Alice is the issuer",
+          "correct": false
+        },
+        {
+          "text": "It succeeds, and Bob is downgraded to an observer",
+          "correct": false
+        },
+        {
+          "text": "It succeeds, and Bob's signature is added when he first sees it",
+          "correct": false
+        },
+        {
+          "text": "It is rejected, because Alice cannot be both issuer and submitter",
+          "correct": false
+        },
+        {
+          "text": "It fails to compile, because Bob is not the submitter",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The create needs both signatories' authority, and Alice's submission carries only her own, so nobody can place an obligation on Bob without his consent.",
+      "reference": {
+        "title": "Authorization Model: Daml's authorization model",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=a%20subset%20of%20the%20authorizers%20of%20the%20parent%20transaction"
+      },
+      "source": {
+        "unitId": "F2-U5",
+        "lmsUnitId": "2893",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U5-5.2-c03",
+      "prompt": "How can you predict whether a submission will pass authorization before running it? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "List each action's required authorizers and the transaction's authorizers, then check that the first set is contained in the second",
+          "correct": true
+        },
+        {
+          "text": "Check that there are more signatories than observers",
+          "correct": false
+        },
+        {
+          "text": "Check that the submitter is a signatory of every contract involved",
+          "correct": false
+        },
+        {
+          "text": "Check that every party in the `where` block took part in the submission",
+          "correct": false
+        },
+        {
+          "text": "Compare the number of controllers with the number of fields",
+          "correct": false
+        },
+        {
+          "text": "Run the submission and read the result, since authorization can't be predicted",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The required authorizers of every action must be a subset of the authorizers available; if one is missing, the submission fails.",
+      "reference": {
+        "title": "Authorization Model: Daml's authorization model",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=the%20required%20authorizers%20of%20every%20action%20are%20a%20subset"
+      },
+      "source": {
+        "unitId": "F2-U5",
+        "lmsUnitId": "2893",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U5-5.3-c01",
+      "prompt": "When does an `exercise` inside a choice body succeed? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "When the inner choice's controllers are among the authorizers present at that point in the transaction",
+          "correct": true
+        },
+        {
+          "text": "Always, because the outer choice was already authorized",
+          "correct": false
+        },
+        {
+          "text": "Never, because a choice body cannot exercise another choice",
+          "correct": false
+        },
+        {
+          "text": "Only when both contracts come from the same template",
+          "correct": false
+        },
+        {
+          "text": "When the submitter is an observer of the inner contract",
+          "correct": false
+        },
+        {
+          "text": "When both choices are marked `nonconsuming`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each action is checked against the authority actually present at that point; composition is allowed whenever that authority is genuinely there.",
+      "reference": {
+        "title": "Authorization Model: Daml's authorization model",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=are%20the%20controllers%20on%20the%20corresponding%20choice"
+      },
+      "source": {
+        "unitId": "F2-U5",
+        "lmsUnitId": "2893",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U5-5.3-c02",
+      "prompt": "In `NonTransitive`, `TryA` creates a contract with the fields swapped, so `partyB` is its signatory. Even if `partyA`'s authority were present for `TryA`, what else would be missing? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "`partyB`'s authority for that `create`, which `TryA`'s body does not carry",
+          "correct": true
+        },
+        {
+          "text": "Nothing, because creates inside a choice body are always authorized",
+          "correct": false
+        },
+        {
+          "text": "The observer's authority over the new contract",
+          "correct": false
+        },
+        {
+          "text": "A passing `ensure` clause, which `NonTransitive` lacks",
+          "correct": false
+        },
+        {
+          "text": "`partyA`'s authority a second time, once for each choice",
+          "correct": false
+        },
+        {
+          "text": "Nothing, because the submitter's authority covers the whole transaction",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The new contract's signatory is `partyB`, but `TryA`'s consequences carry only `partyA`'s authority, so the inner create fails as well.",
+      "reference": {
+        "title": "Authorization Model: An authorization example",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=Bob%27s%20authority%20is%20now%20missing%20to%20create%20the%20flipped%20NonTransitive"
+      },
+      "source": {
+        "unitId": "F2-U5",
+        "lmsUnitId": "2893",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U5-5.3-c03",
+      "prompt": "A teammate says: “My choice runs with Alice's and Bob's authority and exercises `Pay`, so everything inside `Pay` can use both.” What is the flaw? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "Inside `Pay`, only `Pay`'s controllers and the signatories of its contract authorize; the outer authority does not carry into its consequences",
+          "correct": true
+        },
+        {
+          "text": "The authority of the outer choice is used up by the time `Pay` runs",
+          "correct": false
+        },
+        {
+          "text": "Nested exercises are checked at compile time, not at runtime",
+          "correct": false
+        },
+        {
+          "text": "Nothing: every party authorizing the outer choice also authorizes everything inside `Pay`",
+          "correct": false
+        },
+        {
+          "text": "It is flawed only when `Pay` is nonconsuming",
+          "correct": false
+        },
+        {
+          "text": "A choice is never allowed to call another choice",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The consequences of an exercise are authorized by its actors plus the signatories of the contract it was exercised on. Authority is not transferred transitively, so Bob's authority reaches `Pay`'s consequences only if Bob is an actor of `Pay` or a signatory of its contract.",
+      "reference": {
+        "title": "Authorization Model: An authorization example",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=authority%20is%20not%20automatically%20transferred%20transitively"
+      },
+      "source": {
+        "unitId": "F2-U5",
+        "lmsUnitId": "2893",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U6-6.1-c01",
+      "prompt": "A proposal template has accept and reject choices for the receiver but no cancel. What risk does that create? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "An open proposal becomes a standing option the proposer cannot retract",
+          "correct": true
+        },
+        {
+          "text": "The receiver can no longer reject the proposal",
+          "correct": false
+        },
+        {
+          "text": "The proposal is archived as soon as it is created",
+          "correct": false
+        },
+        {
+          "text": "The proposer can accept on the receiver's behalf",
+          "correct": false
+        },
+        {
+          "text": "None, because the reject choice covers the same case",
+          "correct": false
+        },
+        {
+          "text": "It fails to compile, because the triple is mandatory",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Without a cancel controlled by the proposer, a proposal the receiver never acts on stays open as an option that can be abused.",
+      "reference": {
+        "title": "Authorization Model: Use Propose-Accept workflow for one-off authorization",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=could%20abuse%20an%20open%20TransferProposal%20as%20an%20option"
+      },
+      "source": {
+        "unitId": "F2-U6",
+        "lmsUnitId": "2894",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U6-6.1-c02",
+      "prompt": "Why is the accept choice named `AssetProposal_Accept` rather than just `Accept`? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "Each choice defines a record type, and two choices with the same name cannot coexist in the same scope",
+          "correct": true
+        },
+        {
+          "text": "The compiler requires every choice name to start with its template name",
+          "correct": false
+        },
+        {
+          "text": "The underscore marks the choice as consuming",
+          "correct": false
+        },
+        {
+          "text": "The ledger runs choices in alphabetical order",
+          "correct": false
+        },
+        {
+          "text": "Only prefixed choices can be controlled by an observer",
+          "correct": false
+        },
+        {
+          "text": "An unprefixed name is parsed as controller-first syntax",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Qualifying the choice name with the template keeps names unique across a growing model, following the common `Template_Action` convention.",
+      "reference": {
+        "title": "Daml Language Reference: Choice Name",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=defined%20in%20the%20same%20module%20cannot%20share%20a%20choice%20name"
+      },
+      "source": {
+        "unitId": "F2-U6",
+        "lmsUnitId": "2894",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    },
+    {
+      "id": "F2-U6-6.1-c03",
+      "prompt": "One party will move assets on another's behalf many times over a long-running relationship. Which pattern fits best? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "A role contract created once with both parties' authority, usually with `nonconsuming` choices",
+          "correct": true
+        },
+        {
+          "text": "A new propose-accept workflow for every move",
+          "correct": false
+        },
+        {
+          "text": "A multi-controller choice that both parties sign each time",
+          "correct": false
+        },
+        {
+          "text": "Making the acting party an observer of each asset",
+          "correct": false
+        },
+        {
+          "text": "Marking the transfer choice `postconsuming`",
+          "correct": false
+        },
+        {
+          "text": "Submitting each move on behalf of both parties at once",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Propose-accept fits one-off authorizations; a role contract captures a standing relationship whose choices draw on the authority baked into it.",
+      "reference": {
+        "title": "Authorization Model: Use role contracts for ongoing authorization",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=the%20sender%20can%20use%20the%20contract%20to%20send%20multiple%20Ious"
+      },
+      "source": {
+        "unitId": "F2-U6",
+        "lmsUnitId": "2894",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "F2"
+    }
+  ]
+}
