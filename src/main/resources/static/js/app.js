@@ -44,7 +44,7 @@
   /** current run */
   const run = {
     topic: null,    // { id, title, cards }
-    lstAll: [],     // all card indexes in the run's original order (summary order)
+    lstAll: [],     // all card indexes in file order (play and summary order)
     order: [],      // card indexes in play order
     pos: 0,         // position in order
     results: {},    // card index -> { correct: boolean }
@@ -264,7 +264,6 @@
   function startRun(topic) {
     run.topic = topic;
     run.lstAll = topic.cards.map((_, i) => i);
-    shuffle(run.lstAll);
     run.order = run.lstAll.slice();
     run.pos = 0;
     run.results = {};
@@ -386,7 +385,7 @@
     function redoMissed() {
       run.single = false;
       run.done = false;
-      run.order = shuffle(lstMissed.slice());
+      run.order = lstMissed.slice();
       run.pos = 0;
       for (const i of lstMissed) {
         delete run.results[i];

@@ -8,6 +8,7 @@ cards. Each card has one prompt, a pool of choices with exactly one correct, and
 
 The player uses "hidden multiple choice". The prompt is shown alone first. When the student asks for the choices, the
 player shows the correct choice plus `show − 1` incorrect ones picked at random from the pool, in random order.
+The cards are played in file order, every run; a redo of the missed cards keeps that order.
 
 ---
 
@@ -310,4 +311,3 @@ These apply to `prompt`, `choices[].text` and `explanation`.
 3. **Card id scope.** Is `cards[].id` unique within the file only, or across all courses?
 4. **Several correct choices.** Should a card be allowed to have several correct choices, with one shown at random
    (more variation)? Currently the rule is exactly one.
-5. **Card order.** Shuffle the cards, or play them in file order? The Daml file is in curriculum order.
