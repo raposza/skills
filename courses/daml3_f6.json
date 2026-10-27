@@ -11,27 +11,27 @@
       "prompt": "Which of these carries over from Daml 2 to Daml 3 unchanged? (Unit 2.1)",
       "choices": [
         {
-          "text": "Signatories and observers governing authority and visibility",
+          "text": "Signatories and observers",
           "correct": true
         },
         {
-          "text": "The runtime guarantee of one active contract per key",
+          "text": "One active contract per key",
           "correct": false
         },
         {
-          "text": "The name `domain` for the component that orders transactions",
+          "text": "The name `domain`",
           "correct": false
         },
         {
-          "text": "The `agreement` clause in templates",
+          "text": "The `agreement` clause",
           "correct": false
         },
         {
-          "text": "JSON API v1 as the front end's query path",
+          "text": "JSON API v1 for queries",
           "correct": false
         },
         {
-          "text": "The `daml` CLI as the build tool",
+          "text": "The `daml` CLI",
           "correct": false
         }
       ],
@@ -57,7 +57,7 @@
       "prompt": "Which Daml 2 construct still compiles in Daml 3, but with a deprecation warning? (Unit 2.1)",
       "choices": [
         {
-          "text": "A template-local `let` block of definitions",
+          "text": "Template-local `let` definitions",
           "correct": true
         },
         {
@@ -103,7 +103,7 @@
       "prompt": "A developer who learned only Daml 3 reviews a Daml 2 model. Which part can they read with what they already know? (Unit 2.1)",
       "choices": [
         {
-          "text": "The templates' signatories, observers and choices",
+          "text": "Signatories, observers and choices",
           "correct": true
         },
         {
@@ -111,7 +111,7 @@
           "correct": false
         },
         {
-          "text": "Nothing; the syntax is different",
+          "text": "Nothing; the syntax differs",
           "correct": false
         },
         {
@@ -119,11 +119,11 @@
           "correct": false
         },
         {
-          "text": "Only the parts already converted to interfaces",
+          "text": "Only the parts using interfaces",
           "correct": false
         },
         {
-          "text": "Only the parts that use no contract keys",
+          "text": "Only the parts without contract keys",
           "correct": false
         }
       ],
@@ -149,27 +149,27 @@
       "prompt": "On Canton 3.5, two creates of `Invoice` use the same key `(issuer, invoiceNumber)`. What happens? (Unit 2.2)",
       "choices": [
         {
-          "text": "Both succeed, and both contracts are active",
+          "text": "Both succeed and stay active",
           "correct": true
         },
         {
-          "text": "The second create is rejected as a duplicate key",
+          "text": "The second is rejected as a duplicate",
           "correct": false
         },
         {
-          "text": "The first contract is archived when the second is created",
+          "text": "The first is archived",
           "correct": false
         },
         {
-          "text": "The two contracts are merged into one",
+          "text": "The two are merged into one",
           "correct": false
         },
         {
-          "text": "The code no longer compiles, because keys were removed",
+          "text": "It no longer compiles",
           "correct": false
         },
         {
-          "text": "The second stays inactive until the first is archived",
+          "text": "The second stays inactive",
           "correct": false
         }
       ],
@@ -195,32 +195,32 @@
       "prompt": "Invoice numbers must stay unique after migrating to Canton 3.5. Who has to enforce that? (Unit 2.2)",
       "choices": [
         {
-          "text": "The application, for example by routing all issuance through one contract or party that owns allocation",
+          "text": "The application",
           "correct": true
         },
         {
-          "text": "The runtime, exactly as in Daml 2",
+          "text": "The runtime, as in Daml 2",
           "correct": false
         },
         {
-          "text": "A `lookupByKey` call that returns `None` before each create",
+          "text": "A `lookupByKey` returning `None` first",
           "correct": false
         },
         {
-          "text": "A `lookupNByKey` check, which rejects a second contract under the same key",
+          "text": "A `lookupNByKey` check",
           "correct": false
         },
         {
-          "text": "The synchronizer, which rejects duplicate keys",
+          "text": "The synchronizer",
           "correct": false
         },
         {
-          "text": "The Participant Query Store, which blocks duplicate inserts",
+          "text": "The Participant Query Store",
           "correct": false
         }
       ],
       "show": 4,
-      "explanation": "Under NUCK the runtime no longer rejects a second contract with the same key, so uniqueness becomes the application's job; a negative `lookupByKey` only shows nothing is visible in this participant's view, and `lookupNByKey` only fetches contracts.",
+      "explanation": "Under NUCK the runtime no longer rejects a second contract with the same key, so uniqueness is the application's job, for example by routing all issuance through one contract or party. A negative `lookupByKey` only shows nothing is visible in this participant's view, and `lookupNByKey` only fetches contracts.",
       "reference": {
         "title": "Contract Keys: Enabling Contract Keys",
         "url": "https://docs.canton.network/appdev/modules/m3-contract-keys#:~:text=key%20uniqueness%20is%20guaranteed%20outside%20of%20the%20Daml%20engine"
@@ -241,27 +241,27 @@
       "prompt": "Why is the change to contract keys easy to miss during a migration? (Unit 2.2)",
       "choices": [
         {
-          "text": "`lookupByKey`, `fetchByKey` and `exerciseByKey` keep their signatures, so the code compiles while its meaning changes",
+          "text": "The key functions keep their signatures",
           "correct": true
         },
         {
-          "text": "The compiler warns about it only in verbose mode",
+          "text": "The compiler warns only in verbose mode",
           "correct": false
         },
         {
-          "text": "The key functions were renamed, which hides the change",
+          "text": "The key functions were renamed",
           "correct": false
         },
         {
-          "text": "Contract keys were removed entirely, so the code is deleted",
+          "text": "Keys were removed, so the code is deleted",
           "correct": false
         },
         {
-          "text": "It shows up only as a runtime error in production",
+          "text": "It shows only as a production error",
           "correct": false
         },
         {
-          "text": "The upgrade check reports it as a minor change",
+          "text": "The upgrade check calls it minor",
           "correct": false
         }
       ],
@@ -287,7 +287,7 @@
       "prompt": "What does `failWithStatus` give a client that a typed exception's prose message did not? (Unit 2.3)",
       "choices": [
         {
-          "text": "A stable `errorId` to dispatch on, plus a category saying whether retrying can help",
+          "text": "A stable `errorId` and a retry category",
           "correct": true
         },
         {
@@ -299,15 +299,15 @@
           "correct": false
         },
         {
-          "text": "A translated message in the client's language",
+          "text": "A message in the client's language",
           "correct": false
         },
         {
-          "text": "A contract on the ledger that records the error",
+          "text": "A contract recording the error",
           "correct": false
         },
         {
-          "text": "The ability to catch the failure and resume the transaction",
+          "text": "A way to catch it and resume",
           "correct": false
         }
       ],
@@ -333,7 +333,7 @@
       "prompt": "A Daml 2 template contains an `agreement` clause. What does migrating it require? (Unit 2.3)",
       "choices": [
         {
-          "text": "Delete the block; `agreement` is removed from the language",
+          "text": "Delete the block",
           "correct": true
         },
         {
@@ -358,7 +358,7 @@
         }
       ],
       "show": 4,
-      "explanation": "Removing `agreement` takes one edit: the compiler points at it and you delete the block.",
+      "explanation": "`agreement` is removed from the language: the compiler points at it and you delete the block.",
       "reference": {
         "title": "Daml Language Reference: Migration",
         "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=this%20feature%20has%20been%20fully%20removed%20from%20the%20language"
@@ -379,11 +379,11 @@
       "prompt": "A type defined in the test package is used as a template field in the model. What does migration require? (Unit 2.3)",
       "choices": [
         {
-          "text": "Move the shared type into the model package, because script packages are non-serializable",
+          "text": "Move the type into the model package",
           "correct": true
         },
         {
-          "text": "Mark the type serializable inside the test package",
+          "text": "Mark it serializable in the test package",
           "correct": false
         },
         {
@@ -391,11 +391,11 @@
           "correct": false
         },
         {
-          "text": "Keep it, and accept a deprecation warning",
+          "text": "Keep it, with a deprecation warning",
           "correct": false
         },
         {
-          "text": "Replace `submit` with `submitMulti` in the tests",
+          "text": "Replace `submit` with `submitMulti`",
           "correct": false
         },
         {
@@ -404,7 +404,7 @@
         }
       ],
       "show": 4,
-      "explanation": "In Daml 3 a type defined next to the tests can no longer be a template field, so shared types belong in the model package.",
+      "explanation": "Script packages are non-serializable, so in Daml 3 a type defined next to the tests can no longer be a template field; shared types belong in the model package.",
       "reference": {
         "title": "Daml Language Reference: Serializable Types",
         "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=and%20thus%20may%20not%20be%20used%20in%20templates"
@@ -425,7 +425,7 @@
       "prompt": "Which Daml 2 commands map directly onto dpm commands? (Unit 3.1)",
       "choices": [
         {
-          "text": "`daml build` to `dpm build`, and `daml test` to `dpm test`",
+          "text": "`daml build` to `dpm build`",
           "correct": true
         },
         {
@@ -450,7 +450,7 @@
         }
       ],
       "show": 4,
-      "explanation": "The everyday commands map one to one; `daml start` becomes `dpm sandbox` plus `dpm build` as separate steps, and some commands have no direct replacement.",
+      "explanation": "The everyday commands map one to one, `daml build` to `dpm build` and `daml test` to `dpm test`; `daml start` becomes `dpm sandbox` plus `dpm build` as separate steps, and some commands have no direct replacement.",
       "reference": {
         "title": "dpm (Daml Package Manager): Migration steps",
         "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=Most%20commands%20map%20directly."
@@ -471,7 +471,7 @@
       "prompt": "`daml upload-dar` no longer exists. How do you upload a DAR? (Unit 3.1)",
       "choices": [
         {
-          "text": "Through the Ledger API or the Canton Console",
+          "text": "Through the Ledger API",
           "correct": true
         },
         {
@@ -517,7 +517,7 @@
       "prompt": "When was the `daml` CLI deprecated, and when was it removed? (Unit 3.1)",
       "choices": [
         {
-          "text": "Deprecated in Canton 3.4, removed in 3.5",
+          "text": "Deprecated in 3.4, removed in 3.5",
           "correct": true
         },
         {
@@ -529,7 +529,7 @@
           "correct": false
         },
         {
-          "text": "Deprecated in 3.4, and still shipped alongside dpm in 3.5",
+          "text": "Deprecated in 3.4, still shipped in 3.5",
           "correct": false
         },
         {
@@ -563,23 +563,23 @@
       "prompt": "Why is moving from JSON API v1 to the JSON Ledger API v2 more than a version bump? (Unit 3.2)",
       "choices": [
         {
-          "text": "v2 is a different API, with different endpoints, configuration and request and response shapes",
+          "text": "It is a different API",
           "correct": true
         },
         {
-          "text": "v2 only adds endpoints to the v1 set",
+          "text": "v2 only adds endpoints to v1",
           "correct": false
         },
         {
-          "text": "v2 differs from v1 only in its URL prefix",
+          "text": "Only the URL prefix differs",
           "correct": false
         },
         {
-          "text": "v2 takes the same requests and changes only authentication",
+          "text": "Only authentication changes",
           "correct": false
         },
         {
-          "text": "v2 is v1 under a new name",
+          "text": "v2 is v1 renamed",
           "correct": false
         },
         {
@@ -588,7 +588,7 @@
         }
       ],
       "show": 4,
-      "explanation": "JSON API v1 was removed in Canton 3.4; the v2 API that replaces it is not a new version of the same API.",
+      "explanation": "JSON API v1 was removed in Canton 3.4; v2 has different endpoints, configuration and request and response shapes, so it is not a new version of the same API.",
       "reference": {
         "title": "JSON Ledger API Migration to V2 guide",
         "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=it%20diverges%20substantially%20in%20some%20aspects%20from%20V1%20API"
@@ -609,7 +609,7 @@
       "prompt": "A front end lists unpaid invoices through the v1 query-by-attribute endpoint. What is the v2 equivalent? (Unit 3.2)",
       "choices": [
         {
-          "text": "There is none; attribute queries move to the Participant Query Store",
+          "text": "None; use the Participant Query Store",
           "correct": true
         },
         {
@@ -655,15 +655,15 @@
       "prompt": "Why do `@daml/ledger` and `@daml/react` stop working against a Canton 3 participant? (Unit 3.2)",
       "choices": [
         {
-          "text": "They were written for JSON API v1, and the v2 API of Canton 3 diverges substantially from it",
+          "text": "They were written for JSON API v1",
           "correct": true
         },
         {
-          "text": "They require a commercial license on Canton 3",
+          "text": "They need a commercial license",
           "correct": false
         },
         {
-          "text": "They need dpm installed on the client machine",
+          "text": "They need dpm on the client",
           "correct": false
         },
         {
@@ -671,11 +671,11 @@
           "correct": false
         },
         {
-          "text": "They work only after user-based tokens are configured",
+          "text": "They need user-based tokens first",
           "correct": false
         },
         {
-          "text": "They were renamed without other changes",
+          "text": "They were only renamed",
           "correct": false
         }
       ],
@@ -701,7 +701,7 @@
       "prompt": "In Daml 3, what does an authentication token name? (Unit 3.2)",
       "choices": [
         {
-          "text": "A user, which the participant maps to its rights",
+          "text": "A user, mapped to its rights",
           "correct": true
         },
         {
@@ -709,7 +709,7 @@
           "correct": false
         },
         {
-          "text": "The parties the request may act as",
+          "text": "The parties it may act as",
           "correct": false
         },
         {
@@ -717,11 +717,11 @@
           "correct": false
         },
         {
-          "text": "A template the request may use",
+          "text": "A template it may use",
           "correct": false
         },
         {
-          "text": "The OAuth middleware that translates claims",
+          "text": "The OAuth middleware",
           "correct": false
         }
       ],
@@ -747,11 +747,11 @@
       "prompt": "A backend consumes the gRPC tree-shaped transaction services. What replaces them? (Unit 3.2)",
       "choices": [
         {
-          "text": "A unified `GetUpdates` stream with a `transaction_shape` parameter",
+          "text": "A unified `GetUpdates` stream",
           "correct": true
         },
         {
-          "text": "The same services under new names",
+          "text": "The same services, renamed",
           "correct": false
         },
         {
@@ -793,11 +793,11 @@
       "prompt": "Which identifier formats changed in the consolidated gRPC Ledger API? (Unit 3.2)",
       "choices": [
         {
-          "text": "Offsets became integers, and event IDs became an offset plus a node-id pair",
+          "text": "Offsets became integers",
           "correct": true
         },
         {
-          "text": "Party IDs lost their namespace fingerprint",
+          "text": "Party IDs lost their fingerprint",
           "correct": false
         },
         {
@@ -805,7 +805,7 @@
           "correct": false
         },
         {
-          "text": "Template IDs dropped the module name",
+          "text": "Template IDs dropped the module",
           "correct": false
         },
         {
@@ -818,7 +818,7 @@
         }
       ],
       "show": 4,
-      "explanation": "Code that stores or parses offsets and event IDs has to follow the new formats.",
+      "explanation": "Offsets became integers, and event IDs became an offset plus a node-id pair; code that stores or parses them has to follow the new formats.",
       "reference": {
         "title": "gRPC Ledger API Services: Offset",
         "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=An%20offset%20describes%20a%20specific%20point%20in%20the%20stream"
@@ -839,7 +839,7 @@
       "prompt": "Under Smart Contract Upgrades, what do the `name` and `version` fields in daml.yaml do? (Unit 4.1)",
       "choices": [
         {
-          "text": "`name` identifies the upgrade lineage and `version` orders it",
+          "text": "They identify and order the lineage",
           "correct": true
         },
         {
@@ -851,11 +851,11 @@
           "correct": false
         },
         {
-          "text": "`name` only sets the DAR's output folder",
+          "text": "`name` only sets the DAR folder",
           "correct": false
         },
         {
-          "text": "`version` must stay `0.0.1` for upgrades to work",
+          "text": "`version` must stay `0.0.1`",
           "correct": false
         },
         {
@@ -864,7 +864,7 @@
         }
       ],
       "show": 4,
-      "explanation": "SCU gives real consequences to two fields Daml 2 treated as advisory, so a never-touched `version` means a configuration change.",
+      "explanation": "`name` identifies the upgrade lineage and `version` orders it: SCU gives real consequences to two fields Daml 2 treated as advisory, so a never-touched `version` means a configuration change.",
       "reference": {
         "title": "Smart Contract Upgrades Overview: Package Versioning",
         "url": "https://docs.canton.network/appdev/modules/m6-overview#:~:text=Every%20Daml%20package%20has%20a%20name%20and%20version"
@@ -885,15 +885,15 @@
       "prompt": "What does Smart Contract Upgrades let you do with a deployed application? (Unit 4.1)",
       "choices": [
         {
-          "text": "Publish a new version under the same package name, and existing contracts are read under it without archive-and-recreate",
+          "text": "Upgrade in place under the same name",
           "correct": true
         },
         {
-          "text": "Archive every existing contract and recreate it under the new package version",
+          "text": "Archive and recreate every contract",
           "correct": false
         },
         {
-          "text": "Publish the new version under a new package name, so old and new packages run side by side",
+          "text": "Publish under a new package name",
           "correct": false
         },
         {
@@ -905,7 +905,7 @@
           "correct": false
         },
         {
-          "text": "Leave `version` at `0.0.1`, since SCU keeps the field advisory",
+          "text": "Keep `version` at `0.0.1`",
           "correct": false
         }
       ],
@@ -931,23 +931,23 @@
       "prompt": "What trade does the Participant Query Store bring? (Unit 4.1)",
       "choices": [
         {
-          "text": "Real SQL query power, at the cost of one more component to operate",
+          "text": "SQL power for one more component",
           "correct": true
         },
         {
-          "text": "None; it is built into the participant",
+          "text": "None; it is built in",
           "correct": false
         },
         {
-          "text": "Faster reads at the cost of slower writes",
+          "text": "Faster reads, slower writes",
           "correct": false
         },
         {
-          "text": "Query power at the cost of contract privacy",
+          "text": "Query power for less privacy",
           "correct": false
         },
         {
-          "text": "It needs the gRPC API instead of JSON",
+          "text": "It needs gRPC instead of JSON",
           "correct": false
         },
         {
@@ -1069,7 +1069,7 @@
       "prompt": "Where do the Daml 3 renames have no runtime effect at all? (Unit 4.2)",
       "choices": [
         {
-          "text": "In documents and in how the team talks",
+          "text": "In documents and team talk",
           "correct": true
         },
         {
@@ -1115,7 +1115,7 @@
       "prompt": "Moving a Daml 2 project to Daml 3, which of these items is dealt with by editing `.daml` source? (Unit 5.1)",
       "choices": [
         {
-          "text": "Replacing a custom exception thrown in a choice with `failWithStatus`",
+          "text": "Moving to `failWithStatus`",
           "correct": true
         },
         {
@@ -1127,15 +1127,15 @@
           "correct": false
         },
         {
-          "text": "A runbook that talks about the domain",
+          "text": "A runbook mentioning the domain",
           "correct": false
         },
         {
-          "text": "The token audience configured in the identity provider",
+          "text": "The identity provider's token audience",
           "correct": false
         },
         {
-          "text": "A log alert that matches `application_id`",
+          "text": "A log alert matching `application_id`",
           "correct": false
         }
       ],
@@ -1161,11 +1161,11 @@
       "prompt": "A Daml 2 setup issues tokens that list `actAs` parties. Which parts of the system does the move to Daml 3 touch? (Unit 5.1)",
       "choices": [
         {
-          "text": "The code that requests tokens and the identity provider's configuration, since parties now come from the user's rights",
+          "text": "The token setup",
           "correct": true
         },
         {
-          "text": "Only the Daml templates, which must declare parties differently",
+          "text": "Only the templates' party declarations",
           "correct": false
         },
         {
@@ -1177,11 +1177,11 @@
           "correct": false
         },
         {
-          "text": "Nothing; tokens with party lists are still accepted",
+          "text": "Nothing; party lists still work",
           "correct": false
         },
         {
-          "text": "Only the DAR uploaded to the participant",
+          "text": "Only the uploaded DAR",
           "correct": false
         }
       ],
@@ -1207,15 +1207,15 @@
       "prompt": "A migration list includes updating every CI script that calls `daml build` and `daml test`. Who is the natural owner of that item? (Unit 5.1)",
       "choices": [
         {
-          "text": "Whoever owns the build pipeline; no `.daml` file changes",
+          "text": "The build pipeline's owner",
           "correct": true
         },
         {
-          "text": "The Daml developers, because the change is in `.daml` files",
+          "text": "The Daml developers: `.daml` files change",
           "correct": false
         },
         {
-          "text": "The technical writer, because it is only a rename",
+          "text": "The technical writer: it is a rename",
           "correct": false
         },
         {
@@ -1223,11 +1223,11 @@
           "correct": false
         },
         {
-          "text": "Nobody; `daml` commands keep working in Daml 3",
+          "text": "Nobody; `daml` still works",
           "correct": false
         },
         {
-          "text": "The participant operator, because it changes the node configuration",
+          "text": "The participant operator",
           "correct": false
         }
       ],
@@ -1253,15 +1253,15 @@
       "prompt": "A developer has installed dpm and `dpm version` runs, but the Daml Assistant is still installed. What comes next? (Unit 5.2)",
       "choices": [
         {
-          "text": "Take `~/.daml/bin` out of the PATH, then delete `~/.daml`",
+          "text": "Remove the Assistant",
           "correct": true
         },
         {
-          "text": "Keep both; dpm forwards unknown commands to `daml`",
+          "text": "Keep both; dpm forwards to `daml`",
           "correct": false
         },
         {
-          "text": "Run `dpm import ~/.daml` to migrate the installed SDKs",
+          "text": "Run `dpm import ~/.daml`",
           "correct": false
         },
         {
@@ -1273,7 +1273,7 @@
           "correct": false
         },
         {
-          "text": "Reinstall the Assistant inside `${DPM_HOME}`",
+          "text": "Reinstall the Assistant in `${DPM_HOME}`",
           "correct": false
         }
       ],
@@ -1299,27 +1299,27 @@
       "prompt": "A Daml 2 client filters `GetActiveContracts` by a template ID built from the package-ID hash, `abcd1234:Iou:Iou`. What must it use against a Canton 3.5.1 or later participant? (Unit 5.2)",
       "choices": [
         {
-          "text": "`#iou-app:Iou:Iou`, the package-name form",
+          "text": "`#iou-app:Iou:Iou`",
           "correct": true
         },
         {
-          "text": "The same hash; template IDs did not change",
+          "text": "The same hash",
           "correct": false
         },
         {
-          "text": "`iou-app:Iou:Iou`, the package name without a prefix",
+          "text": "`iou-app:Iou:Iou`",
           "correct": false
         },
         {
-          "text": "Only the template name, `Iou`",
+          "text": "Only `Iou`",
           "correct": false
         },
         {
-          "text": "The DAR file name, `iou-app-1.0.0.dar`",
+          "text": "The DAR name, `iou-app-1.0.0.dar`",
           "correct": false
         },
         {
-          "text": "The hash with a version suffix, `abcd1234@1.0.0:Iou:Iou`",
+          "text": "`abcd1234@1.0.0:Iou:Iou`",
           "correct": false
         }
       ],
@@ -1345,27 +1345,27 @@
       "prompt": "Two Daml 2 applications are sized for migration: a large one with no keys or exceptions, and a small one whose logic relies on contract keys being unique. Which needs more design work? (Unit 5.2)",
       "choices": [
         {
-          "text": "The small one: key uniqueness is no longer guaranteed by the engine, so its logic needs a design decision",
+          "text": "The small one",
           "correct": true
         },
         {
-          "text": "The large one, because migration effort scales with the number of templates",
+          "text": "The large one",
           "correct": false
         },
         {
-          "text": "Neither; both migrate by recompiling",
+          "text": "Neither; both just recompile",
           "correct": false
         },
         {
-          "text": "The large one, because templates without keys cannot be upgraded",
+          "text": "The one with more modules",
           "correct": false
         },
         {
-          "text": "The small one, but only because it must change its package name",
+          "text": "Whichever has more users",
           "correct": false
         },
         {
-          "text": "Both equally, since every template must be rewritten",
+          "text": "Both equally",
           "correct": false
         }
       ],

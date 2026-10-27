@@ -57,7 +57,7 @@
       "prompt": "Where do a user's rights to act as parties live? (Unit 2.1)",
       "choices": [
         {
-          "text": "On the participant, in user management; the token names only the user",
+          "text": "On the participant",
           "correct": true
         },
         {
@@ -69,7 +69,7 @@
           "correct": false
         },
         {
-          "text": "In an on-ledger contract owned by each party",
+          "text": "In an on-ledger contract per party",
           "correct": false
         },
         {
@@ -77,7 +77,7 @@
           "correct": false
         },
         {
-          "text": "In the `commandId` of each request",
+          "text": "In each request's `commandId`",
           "correct": false
         }
       ],
@@ -103,27 +103,27 @@
       "prompt": "Which three conditions must all hold for an authenticated request to get past authorization? (Unit 2.1)",
       "choices": [
         {
-          "text": "The user exists, it holds the rights the request needs, and the token's `aud` matches the participant",
+          "text": "User exists, has the rights, `aud` matches",
           "correct": true
         },
         {
-          "text": "The party has a user account, the DAR is uploaded, and the token lists `actAs`",
+          "text": "Party has a user, DAR uploaded, token lists `actAs`",
           "correct": false
         },
         {
-          "text": "The token is signed with RS256, it carries `iat`, and the user has a `primaryParty`",
+          "text": "RS256 signature, an `iat`, a `primaryParty`",
           "correct": false
         },
         {
-          "text": "The `commandId` is unique, the user exists, and the party is a signatory",
+          "text": "Unique `commandId`, user exists, party signs",
           "correct": false
         },
         {
-          "text": "The user exists, the token lists the parties, and `scope` names the template",
+          "text": "User exists, token lists parties, `scope` names template",
           "correct": false
         },
         {
-          "text": "The party is allocated, the user is deactivated, and `aud` is empty",
+          "text": "Party allocated, user deactivated, `aud` empty",
           "correct": false
         }
       ],
@@ -149,11 +149,11 @@
       "prompt": "On a freshly started sandbox, which users exist for your application? (Unit 2.2)",
       "choices": [
         {
-          "text": "None; you provision them with `POST /v2/users`",
+          "text": "None until you create them",
           "correct": true
         },
         {
-          "text": "One user for each allocated party",
+          "text": "One user per allocated party",
           "correct": false
         },
         {
@@ -161,20 +161,20 @@
           "correct": false
         },
         {
-          "text": "One user for each uploaded DAR",
+          "text": "One user per uploaded DAR",
           "correct": false
         },
         {
-          "text": "Whatever user the first token's `sub` names, created on first use",
+          "text": "The first token's `sub`, created on use",
           "correct": false
         },
         {
-          "text": "One user per template in the project",
+          "text": "One user per template",
           "correct": false
         }
       ],
       "show": 4,
-      "explanation": "A freshly started sandbox does not auto-create users; you create them with a `userId` and a `rights` array.",
+      "explanation": "A freshly started sandbox does not auto-create users; you create them with `POST /v2/users`, giving a `userId` and a `rights` array.",
       "reference": {
         "title": "POST /v2/users",
         "url": "https://docs.canton.network/reference/json-api-reference/post-v2users#:~:text=Create%20a%20new%20user"
@@ -195,7 +195,7 @@
       "prompt": "What does a user record's `primaryParty` do? (Unit 2.2)",
       "choices": [
         {
-          "text": "It is optional metadata for UIs that show a default identity; it grants no authorization",
+          "text": "It names a default identity only",
           "correct": true
         },
         {
@@ -203,15 +203,15 @@
           "correct": false
         },
         {
-          "text": "It must be set before the user can send any request",
+          "text": "It must be set before any request",
           "correct": false
         },
         {
-          "text": "It is the only party the user may ever act as",
+          "text": "It is the only party the user may act as",
           "correct": false
         },
         {
-          "text": "It replaces `actAs` in command requests",
+          "text": "It replaces `actAs` in commands",
           "correct": false
         },
         {
@@ -334,7 +334,7 @@
       "prompt": "Code copied from older examples puts an `actAs` array and an `applicationId` claim in the JWT. What happens with a Daml 3 participant? (Unit 2.3)",
       "choices": [
         {
-          "text": "Those are Daml 2 patterns; Daml 3 takes party rights from the user record, not from the token",
+          "text": "Rights come from the user record, not the token",
           "correct": true
         },
         {
@@ -342,11 +342,11 @@
           "correct": false
         },
         {
-          "text": "It works as long as `applicationId` equals the user ID",
+          "text": "It works if `applicationId` equals the user ID",
           "correct": false
         },
         {
-          "text": "The participant merges the token's `actAs` with the request's",
+          "text": "The token's `actAs` merges with the request's",
           "correct": false
         },
         {
@@ -354,7 +354,7 @@
           "correct": false
         },
         {
-          "text": "The participant reads `actAs` from the token only when the body omits it",
+          "text": "`actAs` is read from the token if the body omits it",
           "correct": false
         }
       ],
@@ -428,27 +428,27 @@
       "prompt": "A user holds only `CanActAs(Alice)`, and a request sets `\"actAs\": [Alice, Bob]` (full IDs). What happens? (Unit 2.4)",
       "choices": [
         {
-          "text": "It is rejected: a request can narrow the user's rights but not go beyond them",
+          "text": "It is rejected",
           "correct": true
         },
         {
-          "text": "It runs as Alice only, and Bob is silently dropped",
+          "text": "It runs as Alice only",
           "correct": false
         },
         {
-          "text": "It runs as both, because `actAs` is set per request",
+          "text": "It runs as both",
           "correct": false
         },
         {
-          "text": "It runs as Bob only, the last party listed",
+          "text": "It runs as Bob only",
           "correct": false
         },
         {
-          "text": "The participant grants Bob's right temporarily",
+          "text": "Bob's right is granted temporarily",
           "correct": false
         },
         {
-          "text": "It runs as Alice, with Bob treated as `readAs`",
+          "text": "Bob is treated as `readAs`",
           "correct": false
         }
       ],
@@ -520,7 +520,7 @@
       "prompt": "What changes for tokens when you move from the sandbox to a production participant? (Unit 2.4)",
       "choices": [
         {
-          "text": "Tokens must be signed by a key the participant trusts via JWKS, typically issued by your identity provider",
+          "text": "Their signatures are verified",
           "correct": true
         },
         {
@@ -532,7 +532,7 @@
           "correct": false
         },
         {
-          "text": "Production participants do not use tokens",
+          "text": "Production participants use no tokens",
           "correct": false
         },
         {
@@ -540,12 +540,12 @@
           "correct": false
         },
         {
-          "text": "Requests no longer specify `actAs` per call",
+          "text": "`actAs` is no longer set per call",
           "correct": false
         }
       ],
       "show": 4,
-      "explanation": "The token format, the claims and the `actAs`/`readAs` fields stay the same; what changes is that the signature is verified.",
+      "explanation": "The token format, the claims and the `actAs`/`readAs` fields stay the same; what changes is that the signature is verified against a key the participant trusts via JWKS, typically issued by your identity provider.",
       "reference": {
         "title": "Authorization: Identity providers",
         "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=will%20use%20to%20retrieve%20the%20cryptographic%20data%20needed%20to%20verify"
@@ -612,19 +612,19 @@
       "prompt": "You want every submission to be treated as new. What do you do? (Unit 3.1)",
       "choices": [
         {
-          "text": "Generate a fresh UUID as the `commandId` for each request",
+          "text": "A fresh UUID as each `commandId`",
           "correct": true
         },
         {
-          "text": "Leave `commandId` out of the request",
+          "text": "Leave `commandId` out",
           "correct": false
         },
         {
-          "text": "Send an empty string as `commandId`",
+          "text": "An empty `commandId`",
           "correct": false
         },
         {
-          "text": "Reuse one `commandId` for all requests",
+          "text": "One `commandId` for all requests",
           "correct": false
         },
         {
@@ -632,7 +632,7 @@
           "correct": false
         },
         {
-          "text": "Set `deduplicationPeriod` to the participant default",
+          "text": "The default `deduplicationPeriod`",
           "correct": false
         }
       ],
@@ -751,7 +751,7 @@
       "prompt": "In which JSON form does a Daml `Decimal` such as `10.00` appear in `createArguments` and `createArgument`? (Unit 3.2)",
       "choices": [
         {
-          "text": "As a JSON string, `\"10.00\"`, which preserves precision",
+          "text": "As a JSON string, `\"10.00\"`",
           "correct": true
         },
         {
@@ -763,7 +763,7 @@
           "correct": false
         },
         {
-          "text": "As an integer in minor units, `1000`",
+          "text": "As minor units, `1000`",
           "correct": false
         },
         {
@@ -771,7 +771,7 @@
           "correct": false
         },
         {
-          "text": "As a Base64-encoded string",
+          "text": "As a Base64 string",
           "correct": false
         }
       ],
@@ -798,27 +798,27 @@
       "prompt": "`createArguments` lists the record's fields in a different order from the template's `with` clause. What happens? (Unit 3.2)",
       "choices": [
         {
-          "text": "It is fine: field order does not matter, but every required field must be present",
+          "text": "It is fine; order does not matter",
           "correct": true
         },
         {
-          "text": "It is rejected, because fields must follow the `with` clause order",
+          "text": "It is rejected: order must follow `with`",
           "correct": false
         },
         {
-          "text": "Values are assigned by position, so fields get swapped",
+          "text": "Values are assigned by position",
           "correct": false
         },
         {
-          "text": "It works only when `verbose` is true",
+          "text": "It works only with `verbose` true",
           "correct": false
         },
         {
-          "text": "Fields must be listed in alphabetical order",
+          "text": "Fields must be alphabetical",
           "correct": false
         },
         {
-          "text": "The participant reorders them and returns a warning",
+          "text": "It is reordered, with a warning",
           "correct": false
         }
       ],
@@ -937,7 +937,7 @@
       "prompt": "An `ExerciseCommand` returns 404 `NOT_FOUND`. What does that indicate? (Unit 3.3)",
       "choices": [
         {
-          "text": "The contract ID does not name an active contract: it was archived, for example by an earlier exercise, or never existed",
+          "text": "No active contract has that ID",
           "correct": true
         },
         {
@@ -957,12 +957,12 @@
           "correct": false
         },
         {
-          "text": "The `choiceArgument` fields are in the wrong order",
+          "text": "The `choiceArgument` fields are misordered",
           "correct": false
         }
       ],
       "show": 4,
-      "explanation": "Query the ACS at the latest offset to find the current contract ID; a consuming choice gives its successor a new ID.",
+      "explanation": "The contract was archived, for example by an earlier consuming exercise, or never existed. Query the ACS at the latest offset to find the current contract ID; a consuming choice gives its successor a new ID.",
       "reference": {
         "title": "Error Handling: Command Rejection",
         "url": "https://docs.canton.network/appdev/modules/m7-error-handling#:~:text=The%20referenced%20contract%20ID%20does%20not%20exist"
@@ -1075,7 +1075,7 @@
       "prompt": "In a `submit-and-wait-for-transaction` response with the ACS-delta shape, where is a new contract's ID? (Unit 3.4)",
       "choices": [
         {
-          "text": "In the `CreatedEvent` inside the transaction's `events` array",
+          "text": "In its `CreatedEvent`",
           "correct": true
         },
         {
@@ -1121,7 +1121,7 @@
       "prompt": "What does offset `0` mean? (Unit 4.1)",
       "choices": [
         {
-          "text": "Before any transactions; the first valid offset is `1`",
+          "text": "Before any transaction",
           "correct": true
         },
         {
@@ -1129,24 +1129,24 @@
           "correct": false
         },
         {
-          "text": "The first transaction ever committed",
+          "text": "The first committed transaction",
           "correct": false
         },
         {
-          "text": "The time the participant started",
+          "text": "When the participant started",
           "correct": false
         },
         {
-          "text": "An invalid value that every call rejects",
+          "text": "An invalid value every call rejects",
           "correct": false
         },
         {
-          "text": "The offset of the last pruning",
+          "text": "The last pruning offset",
           "correct": false
         }
       ],
       "show": 4,
-      "explanation": "Offsets are 64-bit integers that increase with every transaction; 0 marks the point before any of them.",
+      "explanation": "Offsets are 64-bit integers that increase with every transaction; 0 marks the point before any of them, and the first valid offset is 1.",
       "reference": {
         "title": "POST /v2/state/active-contracts",
         "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=valid%20absolute%20offset%20%28positive%20integer%29%20or%20ledger%20begin%20offset"
@@ -1168,19 +1168,19 @@
       "prompt": "Two ACS queries for the same party and filter run a minute apart, both with `activeAtOffset: 30` (not pruned), while new transactions keep committing. How do their results compare? (Unit 4.1)",
       "choices": [
         {
-          "text": "Both return the same set of active contracts",
+          "text": "They return the same set",
           "correct": true
         },
         {
-          "text": "The second also includes contracts committed since the first",
+          "text": "The second adds contracts committed since",
           "correct": false
         },
         {
-          "text": "The first is empty, because offset 30 is in the past",
+          "text": "The first is empty: offset 30 is past",
           "correct": false
         },
         {
-          "text": "The second fails, because offset 30 is stale",
+          "text": "The second fails: offset 30 is stale",
           "correct": false
         },
         {
@@ -1188,7 +1188,7 @@
           "correct": false
         },
         {
-          "text": "The second returns only contracts created since the first",
+          "text": "The second returns only newer contracts",
           "correct": false
         }
       ],
@@ -1308,7 +1308,7 @@
       "prompt": "When should `includeCreatedEventBlob` be `true`? (Unit 4.2)",
       "choices": [
         {
-          "text": "When you will later use the contract as a disclosed input on another command",
+          "text": "For disclosed-contract use",
           "correct": true
         },
         {
@@ -1316,15 +1316,15 @@
           "correct": false
         },
         {
-          "text": "When you need the contract's field values",
+          "text": "When you need the field values",
           "correct": false
         },
         {
-          "text": "When you want archived contracts included",
+          "text": "When you want archived contracts",
           "correct": false
         },
         {
-          "text": "When you want human-readable identifiers",
+          "text": "When you want readable identifiers",
           "correct": false
         },
         {
@@ -1400,7 +1400,7 @@
       "prompt": "What does the v2 ACS filter operate on? (Unit 4.3)",
       "choices": [
         {
-          "text": "Identifiers: party, template and interface",
+          "text": "Party and template IDs",
           "correct": true
         },
         {
@@ -1446,15 +1446,15 @@
       "prompt": "When is client-side filtering of ACS results acceptable? (Unit 4.3)",
       "choices": [
         {
-          "text": "When the result sets are small, hundreds of contracts rather than millions",
+          "text": "For small result sets",
           "correct": true
         },
         {
-          "text": "Always, including production read paths at scale",
+          "text": "Always, even at production scale",
           "correct": false
         },
         {
-          "text": "Only together with a `WildcardFilter`",
+          "text": "Only with a `WildcardFilter`",
           "correct": false
         },
         {
@@ -1492,11 +1492,11 @@
       "prompt": "What is the Participant Query Store (PQS)? (Unit 4.3)",
       "choices": [
         {
-          "text": "A separate service that mirrors the participant's transaction stream into PostgreSQL for SQL queries",
+          "text": "A PostgreSQL mirror for SQL queries",
           "correct": true
         },
         {
-          "text": "An option of the JSON API that enables field filters",
+          "text": "A JSON API option for field filters",
           "correct": false
         },
         {
@@ -1504,11 +1504,11 @@
           "correct": false
         },
         {
-          "text": "A filter type alongside `TemplateFilter`",
+          "text": "A filter type beside `TemplateFilter`",
           "correct": false
         },
         {
-          "text": "A participant setting that adds a `where` field",
+          "text": "A setting that adds a `where` field",
           "correct": false
         },
         {
@@ -1538,27 +1538,27 @@
       "prompt": "Two participants, each with its own namespace, allocate a party with `partyIdHint: \"Alice\"` using default settings. How do the two returned party IDs compare? (Unit 5.1)",
       "choices": [
         {
-          "text": "They differ after `::`: each carries its participant's namespace fingerprint, so the hint alone identifies neither",
+          "text": "They differ after `::`",
           "correct": true
         },
         {
-          "text": "They are identical, because a party ID is derived from the hint alone",
+          "text": "Identical: derived from the hint alone",
           "correct": false
         },
         {
-          "text": "Both are the bare string `Alice`, with no suffix",
+          "text": "Both are the bare string `Alice`",
           "correct": false
         },
         {
-          "text": "They are identical, with the synchronizer ID after `::`",
+          "text": "Identical, with the synchronizer ID after `::`",
           "correct": false
         },
         {
-          "text": "They differ only in letter case, which each participant adjusts",
+          "text": "They differ only in letter case",
           "correct": false
         },
         {
-          "text": "They are identical, with the allocating user's ID after `::`",
+          "text": "Identical, with the user ID after `::`",
           "correct": false
         }
       ],
@@ -1584,7 +1584,7 @@
       "prompt": "Which value goes into `actAs` and into a `Party` field of `createArguments`? (Unit 5.1)",
       "choices": [
         {
-          "text": "The full party ID returned at allocation",
+          "text": "The full party ID",
           "correct": true
         },
         {
@@ -1630,27 +1630,27 @@
       "prompt": "An earlier setup step allocated a party with hint `Treasury` but did not store the returned party ID. How does your code recover the full ID? (Unit 5.1)",
       "choices": [
         {
-          "text": "List the parties with `GET /v2/parties`, keep the entries with `isLocal` set to true whose ID starts with `Treasury::`, and stop with an error if more than one remains",
+          "text": "Look it up with `GET /v2/parties`",
           "correct": true
         },
         {
-          "text": "Use `Treasury` directly; the participant expands the hint",
+          "text": "Use `Treasury`; the participant expands it",
           "correct": false
         },
         {
-          "text": "Take the first entry starting with `Treasury::`; hints are unique across the network",
+          "text": "From `GET /v2/packages`",
           "correct": false
         },
         {
-          "text": "Call `GET /v2/state/ledger-end`, which returns the last allocated party",
+          "text": "From `GET /v2/state/ledger-end`",
           "correct": false
         },
         {
-          "text": "Read it from the `sub` claim of the user's token",
+          "text": "From the `sub` claim of the token",
           "correct": false
         },
         {
-          "text": "Concatenate `Treasury::` with the user ID",
+          "text": "Concatenate `Treasury::` and the user ID",
           "correct": false
         }
       ],
@@ -1723,7 +1723,7 @@
       "prompt": "Why must parties be allocated before users are provisioned? (Unit 5.2)",
       "choices": [
         {
-          "text": "The user-rights grant references the full party IDs",
+          "text": "Rights grants name the party IDs",
           "correct": true
         },
         {
@@ -1735,11 +1735,11 @@
           "correct": false
         },
         {
-          "text": "The participant rejects users without a `primaryParty`",
+          "text": "Users need a `primaryParty`",
           "correct": false
         },
         {
-          "text": "Tokens can only be signed after parties exist",
+          "text": "Tokens need parties to exist",
           "correct": false
         },
         {
@@ -1817,11 +1817,11 @@
       "prompt": "Every call returns 401 `UNAUTHENTICATED`. What are the likely causes? (Unit 6.1)",
       "choices": [
         {
-          "text": "A wrong `aud` claim, an expired token, or a missing `Bearer` prefix",
+          "text": "A bad or missing token",
           "correct": true
         },
         {
-          "text": "The user lacks the right for a party in `actAs`",
+          "text": "Missing rights for a party in `actAs`",
           "correct": false
         },
         {
@@ -1842,7 +1842,7 @@
         }
       ],
       "show": 4,
-      "explanation": "401 is a token problem; missing rights give 403, a missing DAR 400, an archived contract 404 and a duplicate 409.",
+      "explanation": "401 is a token problem: a wrong `aud`, an expired token or a missing `Bearer` prefix. Missing rights give 403, a missing DAR 400, an archived contract 404 and a duplicate 409.",
       "reference": {
         "title": "Ledger API Errors: AUTH_INVALID_TOKEN",
         "url": "https://docs.canton.network/appdev/troubleshooting-guide/ledger-api-errors#:~:text=The%20bearer%20token%20is%20missing"
@@ -1863,7 +1863,7 @@
       "prompt": "The error's `cause` text doesn't tell you enough. What gets you the full details? (Unit 6.1)",
       "choices": [
         {
-          "text": "Searching the participant log for the response's `correlationId`",
+          "text": "The participant log",
           "correct": true
         },
         {
@@ -1875,11 +1875,11 @@
           "correct": false
         },
         {
-          "text": "Signing a token with a longer expiry",
+          "text": "A token with a longer expiry",
           "correct": false
         },
         {
-          "text": "Querying the ACS at the latest offset",
+          "text": "An ACS query at the latest offset",
           "correct": false
         },
         {
@@ -1909,15 +1909,15 @@
       "prompt": "You suspect the request never reaches the participant as intended, for example because of a missing `Content-Type` header. Which tool shows that? (Unit 6.1)",
       "choices": [
         {
-          "text": "`curl -v`, which prints the raw HTTP exchange",
+          "text": "`curl -v`",
           "correct": true
         },
         {
-          "text": "`curl -i http://localhost:$PORT/livez`",
+          "text": "`curl -i`",
           "correct": false
         },
         {
-          "text": "The `correlationId` in the error body",
+          "text": "The error's `correlationId`",
           "correct": false
         },
         {
@@ -1929,7 +1929,7 @@
           "correct": false
         },
         {
-          "text": "A token with a longer lifetime",
+          "text": "A longer-lived token",
           "correct": false
         }
       ],

@@ -11,27 +11,27 @@
       "prompt": "You compile a module that declares `template Asset` and nothing else runs. How many `Asset` contracts are on the ledger? (Unit 1.1)",
       "choices": [
         {
-          "text": "None; the template only describes what an `Asset` is",
+          "text": "None until one is created",
           "correct": true
         },
         {
-          "text": "Exactly one, created automatically with default field values",
+          "text": "One, with default field values",
           "correct": false
         },
         {
-          "text": "One for each party allocated on the ledger",
+          "text": "One per allocated party",
           "correct": false
         },
         {
-          "text": "One for each field the template declares",
+          "text": "One per declared field",
           "correct": false
         },
         {
-          "text": "One for each signatory named in the `where` block",
+          "text": "One per signatory",
           "correct": false
         },
         {
-          "text": "One, held inactive until a choice activates it",
+          "text": "One, inactive until a choice runs",
           "correct": false
         }
       ],
@@ -57,27 +57,27 @@
       "prompt": "Alice owns three separate `Asset` contracts. Which statement is accurate? (Unit 1.1)",
       "choices": [
         {
-          "text": "They are three independent instances of the one `Asset` template, each with its own `ContractId`",
+          "text": "Three separate contracts, three `ContractId`s",
           "correct": true
         },
         {
-          "text": "They share one `ContractId`, because they come from the same template",
+          "text": "They share one `ContractId`, being from one template",
           "correct": false
         },
         {
-          "text": "The ledger merges them into a single `Asset` holding the total amount",
+          "text": "The ledger merges them into a single `Asset`",
           "correct": false
         },
         {
-          "text": "Alice needed three separate `Asset` templates to hold three contracts",
+          "text": "Alice needed three separate `Asset` templates",
           "correct": false
         },
         {
-          "text": "Only the newest is live, because a template backs one active contract at a time",
+          "text": "Only the newest is live; the others are inactive",
           "correct": false
         },
         {
-          "text": "They are copies of one contract and change together when one changes",
+          "text": "They are copies that change together",
           "correct": false
         }
       ],
@@ -103,27 +103,27 @@
       "prompt": "A function expects a `ContractId Asset`. What happens if you pass it a `ContractId` of a different template? (Unit 1.1)",
       "choices": [
         {
-          "text": "It does not compile, because a `ContractId`'s type records which template it points at",
+          "text": "It does not compile",
           "correct": true
         },
         {
-          "text": "It compiles, and the runtime converts the other contract into an `Asset`",
+          "text": "It compiles; the runtime converts it",
           "correct": false
         },
         {
-          "text": "It compiles, because every `ContractId` has the same type",
+          "text": "It compiles: all `ContractId`s share one type",
           "correct": false
         },
         {
-          "text": "It compiles and reads only the fields both templates share",
+          "text": "It compiles and reads the shared fields",
           "correct": false
         },
         {
-          "text": "It compiles with a warning, and the call fails only when the contract is archived",
+          "text": "It compiles with a warning",
           "correct": false
         },
         {
-          "text": "It compiles, because a `ContractId` carries the data and not the template",
+          "text": "It compiles: the ID carries no template",
           "correct": false
         }
       ],
@@ -149,7 +149,7 @@
       "prompt": "A template's `where` block declares `observer owner` but no signatory. What does the model say about it? (Unit 1.2)",
       "choices": [
         {
-          "text": "It is not allowed: every contract must have at least one signatory",
+          "text": "Not allowed: a contract needs a signatory",
           "correct": true
         },
         {
@@ -157,7 +157,7 @@
           "correct": false
         },
         {
-          "text": "Anyone may create it, because no authority is required",
+          "text": "Anyone may create it",
           "correct": false
         },
         {
@@ -169,7 +169,7 @@
           "correct": false
         },
         {
-          "text": "It becomes a read-only contract visible only to the owner",
+          "text": "It becomes read-only, visible to the owner",
           "correct": false
         }
       ],
@@ -195,27 +195,27 @@
       "prompt": "Why is a signatory guaranteed to see its contract being archived? (Unit 1.2)",
       "choices": [
         {
-          "text": "Archiving uses the signatory's authority, and the ledger always shows a party the transactions that use its authority",
+          "text": "Archiving requires its authority",
           "correct": true
         },
         {
-          "text": "Signatories poll the ledger for changes to their contracts",
+          "text": "Signatories poll the ledger for changes",
           "correct": false
         },
         {
-          "text": "Observers forward every change on to the signatories",
+          "text": "Observers forward every change to them",
           "correct": false
         },
         {
-          "text": "Every archival is broadcast to all parties on the ledger",
+          "text": "Every archival is broadcast to all parties",
           "correct": false
         },
         {
-          "text": "A signatory sees it only if it is also listed as an observer",
+          "text": "Only if it is also an observer",
           "correct": false
         },
         {
-          "text": "A signatory sees it only if it submitted the archive itself",
+          "text": "Only if it submitted the archive itself",
           "correct": false
         }
       ],
@@ -238,35 +238,35 @@
     },
     {
       "id": "F2-U1-1.2-c03",
-      "prompt": "You want the owner to be able to transfer an `Asset` without being accountable for it. What is the right model? (Unit 1.2)",
+      "prompt": "The issuer must stay the only signatory of an `Asset`, and the owner is an observer. What lets the owner transfer it? (Unit 1.2)",
       "choices": [
         {
-          "text": "Keep the owner as an observer and add a choice with `controller owner`",
+          "text": "A choice with `controller owner`",
           "correct": true
         },
         {
-          "text": "Make the owner a signatory, since only signatories can act on a contract",
+          "text": "Adding the owner as a signatory",
           "correct": false
         },
         {
-          "text": "Nothing extra: observers can already archive and recreate the contract",
+          "text": "Nothing: observers can already transfer it",
           "correct": false
         },
         {
-          "text": "List the owner as an observer twice to grant transfer rights",
+          "text": "Listing the owner as an observer twice",
           "correct": false
         },
         {
-          "text": "List the owner as both signatory and observer",
+          "text": "An `ensure` clause naming the owner",
           "correct": false
         },
         {
-          "text": "Make the owner the issuer, so the owner signs and transfers",
+          "text": "Making the owner the issuer",
           "correct": false
         }
       ],
       "show": 4,
-      "explanation": "An observer only sees; the power to act comes from a choice that names that party as the controller, and that gives no accountability for the contract.",
+      "explanation": "An observer only sees the contract; the power to act comes from a choice whose controller is that party. The issuer stays the only signatory.",
       "reference": {
         "title": "Daml Language Reference: Controllers",
         "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=make%20sure%20that%20the%20controller%20parties%20are%20observers"
@@ -287,7 +287,7 @@
       "prompt": "In this `Transfer` choice body, what does `this` refer to?\n```\ncreate this with owner = newOwner\n```\n(Unit 2.1)",
       "choices": [
         {
-          "text": "The current `Asset` contract's data, so the successor copies every field except `owner`",
+          "text": "The current contract's data",
           "correct": true
         },
         {
@@ -299,11 +299,11 @@
           "correct": false
         },
         {
-          "text": "The new owner passed as the choice parameter",
+          "text": "The new owner passed as the parameter",
           "correct": false
         },
         {
-          "text": "The template definition, so the other fields reset to defaults",
+          "text": "The template, with fields reset to defaults",
           "correct": false
         },
         {
@@ -379,23 +379,23 @@
       "prompt": "A choice body must read one contract and create another. In which context does the body run, and which actions does it use? (Unit 2.1)",
       "choices": [
         {
-          "text": "`Update`, with `fetch`, `create`, `exercise` and `archive`",
+          "text": "`Update`, with `fetch` and `create`",
           "correct": true
         },
         {
-          "text": "`Script`, with `createCmd`, `exerciseCmd` and `archiveCmd`",
+          "text": "`Script`, with `createCmd` and `exerciseCmd`",
           "correct": false
         },
         {
-          "text": "`Script`, with `submit` and `allocateParty`",
+          "text": "`Script`, with `submit`",
           "correct": false
         },
         {
-          "text": "Pure code, with no actions, only expressions",
+          "text": "Pure code, with no actions",
           "correct": false
         },
         {
-          "text": "`Update`, with `create` only, because reading belongs in scripts",
+          "text": "`Update`, with `create` only",
           "correct": false
         },
         {
@@ -425,27 +425,27 @@
       "prompt": "Alice exercises the consuming `Transfer` on `assetCid`, then tries another choice on the same `assetCid`. What happens? (Unit 2.1)",
       "choices": [
         {
-          "text": "It fails, because `assetCid` refers to an archived contract and the successor has a new `ContractId`",
+          "text": "It fails: that contract is archived",
           "correct": true
         },
         {
-          "text": "It succeeds, because `assetCid` now points at the updated contract",
+          "text": "It succeeds on the updated contract",
           "correct": false
         },
         {
-          "text": "It succeeds on the archived version, which remains usable in the history",
+          "text": "It succeeds on the archived version",
           "correct": false
         },
         {
-          "text": "It acts on both the old and the new contract at once",
+          "text": "It acts on both old and new contracts",
           "correct": false
         },
         {
-          "text": "It succeeds, because a `ContractId` is reused when its contract is recreated",
+          "text": "It succeeds: the `ContractId` is reused",
           "correct": false
         },
         {
-          "text": "It fails, because a contract can be exercised only once in its life",
+          "text": "It fails: a contract allows one exercise ever",
           "correct": false
         }
       ],
@@ -471,27 +471,27 @@
       "prompt": "An auditor wants to know who owned an `Asset` before a `Transfer`. Where is that information? (Unit 2.1)",
       "choices": [
         {
-          "text": "In the archived original, which the ledger keeps in its history",
+          "text": "In the archived original",
           "correct": true
         },
         {
-          "text": "Nowhere, because the `owner` field was overwritten",
+          "text": "Nowhere; `owner` was overwritten",
           "correct": false
         },
         {
-          "text": "Only in the value the `Transfer` choice returned",
+          "text": "Only in what `Transfer` returned",
           "correct": false
         },
         {
-          "text": "In a `previousOwner` field the ledger adds to the successor",
+          "text": "In a `previousOwner` field on the successor",
           "correct": false
         },
         {
-          "text": "Only in the observer's local copy of the contract",
+          "text": "Only in the observer's local copy",
           "correct": false
         },
         {
-          "text": "Nowhere, because the original is deleted when the successor is created",
+          "text": "Nowhere; the original is deleted",
           "correct": false
         }
       ],
@@ -517,27 +517,27 @@
       "prompt": "Why does Daml represent a change of owner as archive-plus-create rather than an edit? (Unit 2.1)",
       "choices": [
         {
-          "text": "Contracts on the ledger are immutable, so a change is a new contract and the old one becomes history",
+          "text": "Ledger contracts are immutable",
           "correct": true
         },
         {
-          "text": "Editing is possible but slower than recreating",
+          "text": "Editing is possible but slower",
           "correct": false
         },
         {
-          "text": "Editing requires the consent of every observer",
+          "text": "Editing needs every observer's consent",
           "correct": false
         },
         {
-          "text": "Only the signatory fields are fixed; other fields can be edited in place",
+          "text": "Only the signatory fields are fixed",
           "correct": false
         },
         {
-          "text": "Daml has no syntax for producing a changed record",
+          "text": "Daml has no syntax for a changed record",
           "correct": false
         },
         {
-          "text": "The ledger limits each contract to one field change",
+          "text": "A contract allows one field change",
           "correct": false
         }
       ],
@@ -563,15 +563,15 @@
       "prompt": "A `Grant` contract offers a standing right through `choice UseGrant`, written with no keyword in front of `choice`. What happens on the first use? (Unit 2.3)",
       "choices": [
         {
-          "text": "The `Grant` is archived, because choices are consuming by default",
+          "text": "The `Grant` is archived",
           "correct": true
         },
         {
-          "text": "Nothing; choices are nonconsuming unless marked `consuming`",
+          "text": "Nothing; choices are nonconsuming by default",
           "correct": false
         },
         {
-          "text": "It fails to compile, because every choice needs a keyword",
+          "text": "It does not compile without a keyword",
           "correct": false
         },
         {
@@ -579,11 +579,11 @@
           "correct": false
         },
         {
-          "text": "The `Grant` survives the first use and is archived on the second",
+          "text": "It survives once and is archived on the second use",
           "correct": false
         },
         {
-          "text": "The runtime notices the repeated use and keeps the `Grant` active",
+          "text": "The runtime keeps the `Grant` active",
           "correct": false
         }
       ],
@@ -609,7 +609,7 @@
       "prompt": "Why is `pure balance` a valid body for this choice?\n```\nnonconsuming choice CheckBalance : Decimal\n  controller customer\n  do pure balance\n```\n(Unit 2.3)",
       "choices": [
         {
-          "text": "`pure` wraps a plain value as an action that does nothing, so the choice returns `balance` without changing the ledger",
+          "text": "`pure` returns a value without touching the ledger",
           "correct": true
         },
         {
@@ -625,7 +625,7 @@
           "correct": false
         },
         {
-          "text": "`pure` creates a new contract holding the balance",
+          "text": "`pure` creates a contract holding the balance",
           "correct": false
         },
         {
@@ -655,27 +655,27 @@
       "prompt": "A choice is marked `postconsuming` instead of using the consuming default. What changes for the contract's observers? (Unit 2.3)",
       "choices": [
         {
-          "text": "They see only that the contract was archived, not the full consequences of the choice",
+          "text": "They see only the archival",
           "correct": true
         },
         {
-          "text": "Nothing; observers see the full consequences as before",
+          "text": "Nothing changes for them",
           "correct": false
         },
         {
-          "text": "They see nothing at all, not even the archival",
+          "text": "They see nothing at all",
           "correct": false
         },
         {
-          "text": "They become controllers of the choice",
+          "text": "They become controllers",
           "correct": false
         },
         {
-          "text": "The contract stays active for observers and archived for signatories",
+          "text": "It stays active for observers only",
           "correct": false
         },
         {
-          "text": "They see the full consequences while signatories see only the archival",
+          "text": "They see everything; signatories see only the archival",
           "correct": false
         }
       ],
@@ -701,7 +701,7 @@
       "prompt": "What is bound to `assetCid` here?\n```\nassetCid <- submit alice do createCmd Asset with ...\n```\n(Unit 3.1)",
       "choices": [
         {
-          "text": "The `ContractId` of the newly created `Asset`",
+          "text": "The new `Asset`'s `ContractId`",
           "correct": true
         },
         {
@@ -747,27 +747,27 @@
       "prompt": "Inside a choice body a developer writes this line. What is wrong?\n```\nexerciseCmd assetCid Transfer with newOwner = bob\n```\n(Unit 3.1)",
       "choices": [
         {
-          "text": "`exerciseCmd` is the script command form; a choice body uses the bare `exercise` action",
+          "text": "Use `exercise`; `exerciseCmd` is for scripts",
           "correct": true
         },
         {
-          "text": "Nothing; both forms work inside choice bodies",
+          "text": "Nothing; both forms work in choice bodies",
           "correct": false
         },
         {
-          "text": "It should be wrapped as `submit owner do ...` inside the body",
+          "text": "It must be wrapped in `submit owner do ...`",
           "correct": false
         },
         {
-          "text": "Choice bodies cannot exercise other choices at all",
+          "text": "Choice bodies cannot exercise choices",
           "correct": false
         },
         {
-          "text": "It must be preceded by a `createCmd` in the same body",
+          "text": "It needs a `createCmd` before it",
           "correct": false
         },
         {
-          "text": "`exerciseCmd` lacks authority unless it follows an `assertMsg`",
+          "text": "It needs an `assertMsg` first, for authority",
           "correct": false
         }
       ],
@@ -793,27 +793,27 @@
       "prompt": "What does `submit alice do ...` give the commands inside it? (Unit 3.1)",
       "choices": [
         {
-          "text": "Alice's authority: the commands run on her behalf",
+          "text": "Alice's authority for those commands",
           "correct": true
         },
         {
-          "text": "It makes Alice an observer of every contract the commands create",
+          "text": "It makes Alice an observer of new contracts",
           "correct": false
         },
         {
-          "text": "It allocates Alice as a new party on the test ledger",
+          "text": "It allocates Alice as a new party",
           "correct": false
         },
         {
-          "text": "It runs the commands on behalf of every allocated party",
+          "text": "Every allocated party's authority",
           "correct": false
         },
         {
-          "text": "It skips authorization checks, because this is a test",
+          "text": "It skips authorization checks",
           "correct": false
         },
         {
-          "text": "It only records Alice's name for logging",
+          "text": "It records Alice's name for logging",
           "correct": false
         }
       ],
@@ -836,35 +836,35 @@
     },
     {
       "id": "F2-U3-3.2-c01",
-      "prompt": "Alice is the owner and controller, and a script runs this line. What is the outcome?\n```\nsubmitMustFail alice do exerciseCmd assetCid Transfer with newOwner = bob\n```\n(Unit 3.2)",
+      "prompt": "The submission inside `submitMustFail` is accepted by the ledger. What happens to the script? (Unit 3.2)",
       "choices": [
         {
-          "text": "The script fails, because the transfer goes through and `submitMustFail` expected a rejection",
+          "text": "The script fails",
           "correct": true
         },
         {
-          "text": "The line passes, because Alice is authorized",
+          "text": "The script passes",
           "correct": false
         },
         {
-          "text": "The transfer is rolled back and the line passes",
+          "text": "It is rolled back and the script passes",
           "correct": false
         },
         {
-          "text": "The line is skipped, because Alice is the controller",
+          "text": "The line is skipped",
           "correct": false
         },
         {
-          "text": "The script passes but logs a warning",
+          "text": "The script passes with a warning",
           "correct": false
         },
         {
-          "text": "It fails to compile, because Alice is the controller",
+          "text": "The line is retried until it fails",
           "correct": false
         }
       ],
       "show": 4,
-      "explanation": "`submitMustFail` passes only when the submission inside it is rejected; if the submission succeeds, the script fails.",
+      "explanation": "`submitMustFail` expects the submission to be rejected; when it is accepted instead, the script fails.",
       "reference": {
         "title": "Daml Script: Test for failure",
         "url": "https://docs.canton.network/sdks-tools/cli-tools/daml-script#:~:text=or%20fail%20if%20the%20submission%20succeeds"
@@ -885,27 +885,27 @@
       "prompt": "You added an `assertMsg` to a choice. How do you show in a script that it blocks the case it should? (Unit 3.2)",
       "choices": [
         {
-          "text": "Submit a violating exercise inside `submitMustFail`",
+          "text": "Exercise the violation inside `submitMustFail`",
           "correct": true
         },
         {
-          "text": "Submit the violating exercise with `submit` and expect the script to pass",
+          "text": "Use `submit` and expect the script to pass",
           "correct": false
         },
         {
-          "text": "Rely on the compiler, which checks `assertMsg` conditions statically",
+          "text": "Rely on the compiler to check it statically",
           "correct": false
         },
         {
-          "text": "Read the debug output after a successful submission",
+          "text": "Read the debug output after a success",
           "correct": false
         },
         {
-          "text": "Create the contract with an invalid field value and check that it exists",
+          "text": "Create an invalid contract and check it exists",
           "correct": false
         },
         {
-          "text": "Nothing: rules inside choices cannot be tested from a script",
+          "text": "Nothing: choice rules cannot be tested",
           "correct": false
         }
       ],
@@ -931,7 +931,7 @@
       "prompt": "After a script runs, what does the IDE's transaction view show? (Unit 3.2)",
       "choices": [
         {
-          "text": "A tree of the creates and exercises that happened, and which parties saw each node",
+          "text": "A tree of the creates and exercises",
           "correct": true
         },
         {
@@ -977,27 +977,27 @@
       "prompt": "`Asset` declares `ensure amount > 0.0`, and a script submits a `createCmd Asset` with `amount = 0.0`. What happens? (Unit 4.1)",
       "choices": [
         {
-          "text": "The create fails and no `Asset` appears on the ledger",
+          "text": "The create fails",
           "correct": true
         },
         {
-          "text": "The `Asset` is created with a warning attached",
+          "text": "It is created with a warning",
           "correct": false
         },
         {
-          "text": "The `Asset` is created and archived at its next transfer",
+          "text": "It is created, then archived at its next transfer",
           "correct": false
         },
         {
-          "text": "The amount is corrected to the smallest positive value",
+          "text": "The amount is raised to the smallest positive value",
           "correct": false
         },
         {
-          "text": "It fails to compile, because the literal violates `ensure`",
+          "text": "It fails to compile",
           "correct": false
         },
         {
-          "text": "The `Asset` is created but hidden from its observers",
+          "text": "It is created but hidden from observers",
           "correct": false
         }
       ],
@@ -1069,27 +1069,27 @@
       "prompt": "`Transfer` has no checks of its own, but `Asset` has an `ensure`. At which point in a transfer is the `ensure` evaluated? (Unit 4.1)",
       "choices": [
         {
-          "text": "At the `create` of the successor `Asset` inside `Transfer`",
+          "text": "At the `create` of the successor",
           "correct": true
         },
         {
-          "text": "At the start of the exercise, before the body runs",
+          "text": "Before the body runs",
           "correct": false
         },
         {
-          "text": "When the original `Asset` is archived",
+          "text": "When the original is archived",
           "correct": false
         },
         {
-          "text": "Twice, at the archive and at the create",
+          "text": "Twice, at the archive and the create",
           "correct": false
         },
         {
-          "text": "Never, because `ensure` applies only to creates from a script",
+          "text": "Never; it covers script creates only",
           "correct": false
         },
         {
-          "text": "After the transaction commits, as a cleanup check",
+          "text": "After the transaction commits",
           "correct": false
         }
       ],
@@ -1115,7 +1115,7 @@
       "prompt": "Assets in any currency may exist, but only `\"USD\"` assets may be transferred. Where does that rule belong? (Unit 4.2)",
       "choices": [
         {
-          "text": "Inside `Transfer`, as `assertMsg` on the currency",
+          "text": "Inside `Transfer`, as `assertMsg`",
           "correct": true
         },
         {
@@ -1131,11 +1131,11 @@
           "correct": false
         },
         {
-          "text": "In a second `ensure` that runs only during transfers",
+          "text": "In a second `ensure` for transfers",
           "correct": false
         },
         {
-          "text": "In the `signatory` clause, by making the currency a party",
+          "text": "In the `signatory` clause",
           "correct": false
         }
       ],
@@ -1161,19 +1161,19 @@
       "prompt": "Inside a choice, how does `assertMsg` differ from `assert`? (Unit 4.2)",
       "choices": [
         {
-          "text": "Both fail the exercise when the condition is `False`; `assertMsg` also gives the submitter a custom message",
+          "text": "`assertMsg` also carries a custom message",
           "correct": true
         },
         {
-          "text": "`assert` fails at compile time and `assertMsg` at runtime",
+          "text": "`assert` fails at compile time, `assertMsg` at runtime",
           "correct": false
         },
         {
-          "text": "`assertMsg` only logs the message and lets the exercise continue",
+          "text": "`assertMsg` only logs and lets it continue",
           "correct": false
         },
         {
-          "text": "`assert` runs on create and `assertMsg` runs on archive",
+          "text": "`assert` runs on create, `assertMsg` on archive",
           "correct": false
         },
         {
@@ -1181,7 +1181,7 @@
           "correct": false
         },
         {
-          "text": "`assert` takes a message and `assertMsg` does not",
+          "text": "`assert` takes a message; `assertMsg` does not",
           "correct": false
         }
       ],
@@ -1299,7 +1299,7 @@
       "prompt": "Why can the parties who create a contract also archive it? (Unit 5.1)",
       "choices": [
         {
-          "text": "Archive is an implicit choice, and the signatories are its controllers",
+          "text": "Signatories control `Archive`",
           "correct": true
         },
         {
@@ -1315,7 +1315,7 @@
           "correct": false
         },
         {
-          "text": "Archiving creates an empty contract, which needs the signatories",
+          "text": "Archiving creates an empty contract",
           "correct": false
         },
         {
@@ -1391,15 +1391,15 @@
       "prompt": "`Asset` has `signatory issuer` and `Transfer` has `controller owner`. When the owner exercises `Transfer`, where does the issuer's authority for the inner `create` come from? (Unit 5.2)",
       "choices": [
         {
-          "text": "An exercise's consequences are authorized by its controller plus the signatories of the exercised contract",
+          "text": "From the signatories of the exercised contract",
           "correct": true
         },
         {
-          "text": "The owner presents a copy of the issuer's signature",
+          "text": "From a copy of the issuer's signature",
           "correct": false
         },
         {
-          "text": "Creates inside a choice body need no authority",
+          "text": "Creates inside a choice need no authority",
           "correct": false
         },
         {
@@ -1407,11 +1407,11 @@
           "correct": false
         },
         {
-          "text": "Observers lend their authority to the choice body",
+          "text": "From the observers of the contract",
           "correct": false
         },
         {
-          "text": "The runtime skips authorization for creates inside choices",
+          "text": "The runtime skips the check inside choices",
           "correct": false
         }
       ],
@@ -1437,27 +1437,27 @@
       "prompt": "`Asset` has `signatory issuer, owner`, and Alice runs this line. What happens?\n```\nsubmit alice do createCmd Asset with issuer = alice, owner = bob, ...\n```\n(Unit 5.2)",
       "choices": [
         {
-          "text": "It is rejected: the required authorizers {Alice, Bob} are not a subset of {Alice}",
+          "text": "It is rejected",
           "correct": true
         },
         {
-          "text": "It succeeds, because Alice is the issuer",
+          "text": "It succeeds",
           "correct": false
         },
         {
-          "text": "It succeeds, and Bob is downgraded to an observer",
+          "text": "Bob becomes an observer",
           "correct": false
         },
         {
-          "text": "It succeeds, and Bob's signature is added when he first sees it",
+          "text": "Bob signs when he sees it",
           "correct": false
         },
         {
-          "text": "It is rejected, because Alice cannot be both issuer and submitter",
+          "text": "It succeeds once Bob is notified",
           "correct": false
         },
         {
-          "text": "It fails to compile, because Bob is not the submitter",
+          "text": "It fails to compile",
           "correct": false
         }
       ],
@@ -1483,7 +1483,7 @@
       "prompt": "How can you predict whether a submission will pass authorization before running it? (Unit 5.2)",
       "choices": [
         {
-          "text": "List each action's required authorizers and the transaction's authorizers, then check that the first set is contained in the second",
+          "text": "Check required authorizers against those present",
           "correct": true
         },
         {
@@ -1491,19 +1491,19 @@
           "correct": false
         },
         {
-          "text": "Check that the submitter is a signatory of every contract involved",
+          "text": "Check that the submitter signs every contract",
           "correct": false
         },
         {
-          "text": "Check that every party in the `where` block took part in the submission",
+          "text": "Check that every party in `where` took part",
           "correct": false
         },
         {
-          "text": "Compare the number of controllers with the number of fields",
+          "text": "Compare the number of controllers and fields",
           "correct": false
         },
         {
-          "text": "Run the submission and read the result, since authorization can't be predicted",
+          "text": "You can't; run it and see",
           "correct": false
         }
       ],
@@ -1529,27 +1529,27 @@
       "prompt": "When does an `exercise` inside a choice body succeed? (Unit 5.3)",
       "choices": [
         {
-          "text": "When the inner choice's controllers are among the authorizers present at that point in the transaction",
+          "text": "When its controllers' authority is present there",
           "correct": true
         },
         {
-          "text": "Always, because the outer choice was already authorized",
+          "text": "Always: the outer choice was authorized",
           "correct": false
         },
         {
-          "text": "Never, because a choice body cannot exercise another choice",
+          "text": "Never: bodies cannot exercise choices",
           "correct": false
         },
         {
-          "text": "Only when both contracts come from the same template",
+          "text": "Only for contracts of the same template",
           "correct": false
         },
         {
-          "text": "When the submitter is an observer of the inner contract",
+          "text": "When the submitter observes the inner contract",
           "correct": false
         },
         {
-          "text": "When both choices are marked `nonconsuming`",
+          "text": "When both choices are `nonconsuming`",
           "correct": false
         }
       ],
@@ -1575,11 +1575,11 @@
       "prompt": "In `NonTransitive`, `TryA` creates a contract with the fields swapped, so `partyB` is its signatory. Even if `partyA`'s authority were present for `TryA`, what else would be missing? (Unit 5.3)",
       "choices": [
         {
-          "text": "`partyB`'s authority for that `create`, which `TryA`'s body does not carry",
+          "text": "`partyB`'s authority for that `create`",
           "correct": true
         },
         {
-          "text": "Nothing, because creates inside a choice body are always authorized",
+          "text": "Nothing; creates in a choice body are always authorized",
           "correct": false
         },
         {
@@ -1587,15 +1587,15 @@
           "correct": false
         },
         {
-          "text": "A passing `ensure` clause, which `NonTransitive` lacks",
+          "text": "A passing `ensure`, which `NonTransitive` lacks",
           "correct": false
         },
         {
-          "text": "`partyA`'s authority a second time, once for each choice",
+          "text": "`partyA`'s authority a second time",
           "correct": false
         },
         {
-          "text": "Nothing, because the submitter's authority covers the whole transaction",
+          "text": "Nothing; the submitter's authority covers it all",
           "correct": false
         }
       ],
@@ -1621,27 +1621,27 @@
       "prompt": "A teammate says: “My choice runs with Alice's and Bob's authority and exercises `Pay`, so everything inside `Pay` can use both.” What is the flaw? (Unit 5.3)",
       "choices": [
         {
-          "text": "Inside `Pay`, only `Pay`'s controllers and the signatories of its contract authorize; the outer authority does not carry into its consequences",
+          "text": "Outer authority does not carry into `Pay`",
           "correct": true
         },
         {
-          "text": "The authority of the outer choice is used up by the time `Pay` runs",
+          "text": "The outer authority is used up by then",
           "correct": false
         },
         {
-          "text": "Nested exercises are checked at compile time, not at runtime",
+          "text": "Nested exercises are checked at compile time",
           "correct": false
         },
         {
-          "text": "Nothing: every party authorizing the outer choice also authorizes everything inside `Pay`",
+          "text": "Nothing: both parties authorize all of `Pay`",
           "correct": false
         },
         {
-          "text": "It is flawed only when `Pay` is nonconsuming",
+          "text": "It is flawed only if `Pay` is nonconsuming",
           "correct": false
         },
         {
-          "text": "A choice is never allowed to call another choice",
+          "text": "A choice may never call another choice",
           "correct": false
         }
       ],
@@ -1667,27 +1667,27 @@
       "prompt": "A proposal template has accept and reject choices for the receiver but no cancel. What risk does that create? (Unit 6.1)",
       "choices": [
         {
-          "text": "An open proposal becomes a standing option the proposer cannot retract",
+          "text": "The proposer cannot retract it",
           "correct": true
         },
         {
-          "text": "The receiver can no longer reject the proposal",
+          "text": "The receiver can no longer reject it",
           "correct": false
         },
         {
-          "text": "The proposal is archived as soon as it is created",
+          "text": "It is archived as soon as it is created",
           "correct": false
         },
         {
-          "text": "The proposer can accept on the receiver's behalf",
+          "text": "The proposer can accept for the receiver",
           "correct": false
         },
         {
-          "text": "None, because the reject choice covers the same case",
+          "text": "None; reject covers the same case",
           "correct": false
         },
         {
-          "text": "It fails to compile, because the triple is mandatory",
+          "text": "It fails to compile without cancel",
           "correct": false
         }
       ],
@@ -1713,32 +1713,32 @@
       "prompt": "Why is the accept choice named `AssetProposal_Accept` rather than just `Accept`? (Unit 6.1)",
       "choices": [
         {
-          "text": "Each choice defines a record type, and two choices with the same name cannot coexist in the same scope",
+          "text": "Two `Accept` choices in one module would clash",
           "correct": true
         },
         {
-          "text": "The compiler requires every choice name to start with its template name",
+          "text": "Choice names must start with the template name",
           "correct": false
         },
         {
-          "text": "The underscore marks the choice as consuming",
+          "text": "The underscore marks it as consuming",
           "correct": false
         },
         {
-          "text": "The ledger runs choices in alphabetical order",
+          "text": "Choices run in alphabetical order",
           "correct": false
         },
         {
-          "text": "Only prefixed choices can be controlled by an observer",
+          "text": "Only prefixed choices allow observer controllers",
           "correct": false
         },
         {
-          "text": "An unprefixed name is parsed as controller-first syntax",
+          "text": "Unprefixed names parse as controller-first",
           "correct": false
         }
       ],
       "show": 4,
-      "explanation": "Qualifying the choice name with the template keeps names unique across a growing model, following the common `Template_Action` convention.",
+      "explanation": "Each choice defines a record type named after the choice, so two `Accept` choices in one module clash; prefixing the template name, the common `Template_Action` convention, keeps names unique.",
       "reference": {
         "title": "Daml Language Reference: Choice Name",
         "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=defined%20in%20the%20same%20module%20cannot%20share%20a%20choice%20name"
@@ -1759,27 +1759,27 @@
       "prompt": "One party will move assets on another's behalf many times over a long-running relationship. Which pattern fits best? (Unit 6.1)",
       "choices": [
         {
-          "text": "A role contract created once with both parties' authority, usually with `nonconsuming` choices",
+          "text": "A role contract with `nonconsuming` choices",
           "correct": true
         },
         {
-          "text": "A new propose-accept workflow for every move",
+          "text": "A propose-accept workflow per move",
           "correct": false
         },
         {
-          "text": "A multi-controller choice that both parties sign each time",
+          "text": "A multi-controller choice signed each time",
           "correct": false
         },
         {
-          "text": "Making the acting party an observer of each asset",
+          "text": "Making the actor an observer of each asset",
           "correct": false
         },
         {
-          "text": "Marking the transfer choice `postconsuming`",
+          "text": "Marking the transfer `postconsuming`",
           "correct": false
         },
         {
-          "text": "Submitting each move on behalf of both parties at once",
+          "text": "Submitting each move as both parties",
           "correct": false
         }
       ],

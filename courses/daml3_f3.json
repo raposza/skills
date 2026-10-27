@@ -11,27 +11,27 @@
       "prompt": "A new Daml developer asks which Java setup the SDK tools need. What is the accurate answer? (Unit 1.1)",
       "choices": [
         {
-          "text": "A JDK 17 or newer with `JAVA_HOME` pointing at it; no Java IDE is required",
+          "text": "A JDK 17 or newer, via `JAVA_HOME`",
           "correct": true
         },
         {
-          "text": "IntelliJ or Eclipse, because Daml development happens in a Java IDE",
+          "text": "IntelliJ or Eclipse as the Daml IDE",
           "correct": false
         },
         {
-          "text": "Any Java runtime 8 or newer that is on the `PATH`",
+          "text": "Any Java 8+ runtime on the `PATH`",
           "correct": false
         },
         {
-          "text": "No Java at all, because dpm bundles its own runtime",
+          "text": "No Java: dpm bundles its own runtime",
           "correct": false
         },
         {
-          "text": "A JDK 11 with `JAVA_HOME` pointing at the dpm directory",
+          "text": "A JDK 11 with `JAVA_HOME` set to dpm",
           "correct": false
         },
         {
-          "text": "A Daml-specific JRE downloaded by the dpm installer",
+          "text": "A Daml-specific JRE from the dpm installer",
           "correct": false
         }
       ],
@@ -57,7 +57,7 @@
       "prompt": "Right after a default dpm install on Linux, a new terminal reports `dpm: command not found`. What fixes it? (Unit 1.1)",
       "choices": [
         {
-          "text": "Add `$HOME/.dpm/bin` to the `PATH` in your shell configuration",
+          "text": "Add `$HOME/.dpm/bin` to the `PATH`",
           "correct": true
         },
         {
@@ -73,7 +73,7 @@
           "correct": false
         },
         {
-          "text": "Run `dpm version --active` once to register the command",
+          "text": "Run `dpm version --active` once",
           "correct": false
         },
         {
@@ -196,11 +196,11 @@
       "prompt": "Project A pins SDK 3.5.0 and project B pins 3.5.1, and both are installed. What must the developer do when moving from working in A to working in B? (Unit 1.2)",
       "choices": [
         {
-          "text": "Nothing; dpm uses each project's `sdk-version` automatically",
+          "text": "Nothing; dpm handles it",
           "correct": true
         },
         {
-          "text": "Run `dpm install package` every time they switch",
+          "text": "Run `dpm install package` on every switch",
           "correct": false
         },
         {
@@ -208,15 +208,15 @@
           "correct": false
         },
         {
-          "text": "Make 3.5.1 the active version before running any command in B",
+          "text": "Make 3.5.1 the active version first",
           "correct": false
         },
         {
-          "text": "Set a different `DPM_HOME` for each project",
+          "text": "Set a different `DPM_HOME` per project",
           "correct": false
         },
         {
-          "text": "Keep only one SDK version installed at a time",
+          "text": "Keep one SDK version installed at a time",
           "correct": false
         }
       ],
@@ -337,11 +337,11 @@
       "prompt": "An internal registry serves SDK downloads over plain HTTP rather than HTTPS. Which part of the global config addresses that? (Unit 1.3)",
       "choices": [
         {
-          "text": "The insecure-registry setting, which allows HTTP connections",
+          "text": "The insecure-registry setting",
           "correct": true
         },
         {
-          "text": "The authentication setting, which points to registry credentials",
+          "text": "The authentication setting",
           "correct": false
         },
         {
@@ -357,7 +357,7 @@
           "correct": false
         },
         {
-          "text": "Nothing: dpm downloads SDKs only over HTTPS",
+          "text": "Nothing: dpm downloads only over HTTPS",
           "correct": false
         }
       ],
@@ -384,27 +384,27 @@
       "prompt": "On one CI runner, dpm behaves unexpectedly when downloading SDKs. What do you check first? (Unit 1.3)",
       "choices": [
         {
-          "text": "That `DPM_HOME` is set correctly and that dpm-config.yaml, if present, has no conflicting settings",
+          "text": "`DPM_HOME` and dpm-config.yaml",
           "correct": true
         },
         {
-          "text": "That every daml.yaml in the repository has the same `sdk-version`",
+          "text": "The `sdk-version` in every daml.yaml",
           "correct": false
         },
         {
-          "text": "That `JAVA_HOME` points at the dpm directory",
+          "text": "Whether `JAVA_HOME` points at dpm",
           "correct": false
         },
         {
-          "text": "That the `.daml/` build directory has been committed",
+          "text": "Whether `.daml/` was committed",
           "correct": false
         },
         {
-          "text": "That the Daml extension in VS Code is up to date",
+          "text": "The VS Code Daml extension version",
           "correct": false
         },
         {
-          "text": "That multi-package.yaml lists the registry URL",
+          "text": "The registry URL in multi-package.yaml",
           "correct": false
         }
       ],
@@ -431,23 +431,23 @@
       "prompt": "What does `dpm new payments` create when no `--template` flag is given? (Unit 2.1)",
       "choices": [
         {
-          "text": "A `payments` directory with a minimal project and an empty source directory",
+          "text": "A minimal project in `payments/`",
           "correct": true
         },
         {
-          "text": "A `payments` directory with the `daml-intro-contracts` sample files",
+          "text": "A `payments` directory with sample contracts",
           "correct": false
         },
         {
-          "text": "Nothing: `dpm new` fails without a `--template` flag",
+          "text": "Nothing: it needs `--template`",
           "correct": false
         },
         {
-          "text": "A `payments` project together with a pre-built DAR",
+          "text": "A `payments` project with a pre-built DAR",
           "correct": false
         },
         {
-          "text": "A minimal project in the current directory, named after that directory",
+          "text": "A minimal project in the current directory",
           "correct": false
         },
         {
@@ -477,7 +477,7 @@
       "prompt": "Which part of a Daml project should you never edit by hand? (Unit 2.1)",
       "choices": [
         {
-          "text": "The `.daml/` directory, because it is regenerated on every build",
+          "text": "The `.daml/` directory",
           "correct": true
         },
         {
@@ -489,7 +489,7 @@
           "correct": false
         },
         {
-          "text": "The directory named by the `source` field",
+          "text": "The directory named by `source`",
           "correct": false
         },
         {
@@ -497,7 +497,7 @@
           "correct": false
         },
         {
-          "text": "Every `.daml` file once it has been built",
+          "text": "Every `.daml` file once built",
           "correct": false
         }
       ],
@@ -616,27 +616,27 @@
       "prompt": "Why should Daml Script tests live in a separate package from the code they test? (Unit 2.2)",
       "choices": [
         {
-          "text": "So the `daml-script` package never has to be uploaded to a production ledger",
+          "text": "To keep `daml-script` off production",
           "correct": true
         },
         {
-          "text": "Because `dpm test` only runs tests that live in a separate package",
+          "text": "`dpm test` only runs tests in a separate package",
           "correct": false
         },
         {
-          "text": "Because a DAR can hold only one module",
+          "text": "A DAR can hold only one module",
           "correct": false
         },
         {
-          "text": "Because Daml Studio shows Script results only for separate packages",
+          "text": "Daml Studio shows Script results only there",
           "correct": false
         },
         {
-          "text": "Because test packages compile without an `sdk-version`",
+          "text": "Test packages need no `sdk-version`",
           "correct": false
         },
         {
-          "text": "Because interfaces and tests must share a package",
+          "text": "Interfaces and tests must share a package",
           "correct": false
         }
       ],
@@ -663,27 +663,27 @@
       "prompt": "multi-package.yaml lists `./core-models`, `./business-logic` and `./tests`, and `tests` takes the other two packages' DARs as data-dependencies. What happens when you run `dpm build` inside `./tests`? (Unit 2.2)",
       "choices": [
         {
-          "text": "dpm detects the dependencies and builds the upstream packages first",
+          "text": "It builds the upstream packages first",
           "correct": true
         },
         {
-          "text": "Only `tests` is built, and it fails because the other DARs are missing",
+          "text": "Only `tests` is built, and it fails",
           "correct": false
         },
         {
-          "text": "It fails: multi-package builds must use `--all` from the root",
+          "text": "It fails: use `--all` from the root",
           "correct": false
         },
         {
-          "text": "All three are built in the order they are listed",
+          "text": "All three, in the listed order",
           "correct": false
         },
         {
-          "text": "`tests` is built first, then the packages it depends on",
+          "text": "`tests` first, then its dependencies",
           "correct": false
         },
         {
-          "text": "dpm ignores multi-package.yaml when run inside a sub-package",
+          "text": "dpm ignores multi-package.yaml there",
           "correct": false
         }
       ],
@@ -756,27 +756,27 @@
       "prompt": "You need the literal text `$LITERAL` in daml.yaml, not an interpolated variable. How do you write it? (Unit 2.3)",
       "choices": [
         {
-          "text": "Escape it with a backslash, as in `\\$LITERAL`",
+          "text": "Escape it: `\\$LITERAL`",
           "correct": true
         },
         {
-          "text": "Double the dollar sign, as in `$$LITERAL`",
+          "text": "Double it: `$$LITERAL`",
           "correct": false
         },
         {
-          "text": "Wrap it in braces, as in `${LITERAL}`",
+          "text": "Brace it: `${LITERAL}`",
           "correct": false
         },
         {
-          "text": "Set an environment variable `LITERAL` to `$`",
+          "text": "Set `LITERAL` to `$`",
           "correct": false
         },
         {
-          "text": "You can't: a `$` is always interpolated",
+          "text": "You can't; `$` always interpolates",
           "correct": false
         },
         {
-          "text": "Put it in dpm-config.yaml instead, which does not interpolate",
+          "text": "Move it to dpm-config.yaml",
           "correct": false
         }
       ],
@@ -894,7 +894,7 @@
       "prompt": "What is inside a DAR file? (Unit 3.1)",
       "choices": [
         {
-          "text": "A ZIP of compiled Daml-LF packages (DALFs) with source code, interface files and a manifest",
+          "text": "A ZIP of compiled Daml-LF packages",
           "correct": true
         },
         {
@@ -902,15 +902,15 @@
           "correct": false
         },
         {
-          "text": "Only the project's `.daml` source files",
+          "text": "Only the project's `.daml` sources",
           "correct": false
         },
         {
-          "text": "A container image of the Canton sandbox",
+          "text": "A container image of the sandbox",
           "correct": false
         },
         {
-          "text": "Only the main package, without its dependencies",
+          "text": "Only the main package, no dependencies",
           "correct": false
         },
         {
@@ -986,15 +986,15 @@
       "prompt": "`dpm test` prints `daml/Tests.daml:testSettle: ok, 1 active contracts, 7 transactions.` What does `1 active contracts` mean? (Unit 3.2)",
       "choices": [
         {
-          "text": "One contract was still active when that test finished",
+          "text": "One contract was still active at the end",
           "correct": true
         },
         {
-          "text": "One contract was created during the whole test",
+          "text": "One contract was created in the whole test",
           "correct": false
         },
         {
-          "text": "One contract was left over from the previous test",
+          "text": "One contract was left from the previous test",
           "correct": false
         },
         {
@@ -1006,7 +1006,7 @@
           "correct": false
         },
         {
-          "text": "One contract failed its `ensure` check",
+          "text": "One contract failed its `ensure`",
           "correct": false
         }
       ],
@@ -1078,11 +1078,11 @@
       "prompt": "Besides the result of each test, what else does `dpm test` report? (Unit 3.2)",
       "choices": [
         {
-          "text": "Code coverage: which templates and choices were exercised, split into internal and external",
+          "text": "Coverage of templates and choices",
           "correct": true
         },
         {
-          "text": "The time each module took to compile",
+          "text": "The compile time of each module",
           "correct": false
         },
         {
@@ -1090,7 +1090,7 @@
           "correct": false
         },
         {
-          "text": "The response times of the JSON API",
+          "text": "The JSON API response times",
           "correct": false
         },
         {
@@ -1098,7 +1098,7 @@
           "correct": false
         },
         {
-          "text": "The SDK versions available in the registry",
+          "text": "The SDK versions in the registry",
           "correct": false
         }
       ],
@@ -1172,11 +1172,11 @@
       "prompt": "When is running `dpm clean` the right move? (Unit 3.3)",
       "choices": [
         {
-          "text": "After switching SDK versions, on unexplained errors from cached output, or to confirm a clean build before committing",
+          "text": "After switching SDK versions",
           "correct": true
         },
         {
-          "text": "Before every `dpm test`, because tests need an empty build directory",
+          "text": "Before every `dpm test`",
           "correct": false
         },
         {
@@ -1192,7 +1192,7 @@
           "correct": false
         },
         {
-          "text": "Never, because `dpm build` always overwrites everything",
+          "text": "Never; `dpm build` overwrites everything",
           "correct": false
         }
       ],
@@ -1220,27 +1220,27 @@
       "prompt": "multi-package.yaml lists `./core-models` and `./business-logic`, where `business-logic` has a data-dependency on `../core-models/.daml/dist/core-models-1.0.0.dar` but `core-models` has never been built. What happens with `dpm build --all` from the directory holding multi-package.yaml? (Unit 3.3)",
       "choices": [
         {
-          "text": "`core-models` is built first, so its DAR exists when `business-logic` is built",
+          "text": "`core-models` is built first",
           "correct": true
         },
         {
-          "text": "It fails because the DAR does not exist yet",
+          "text": "It fails: the DAR does not exist yet",
           "correct": false
         },
         {
-          "text": "`business-logic` is built first, then `core-models`",
+          "text": "`business-logic` is built first",
           "correct": false
         },
         {
-          "text": "`core-models` is skipped because it is only a data-dependency",
+          "text": "`core-models` is skipped",
           "correct": false
         },
         {
-          "text": "Both are built in parallel without regard to order",
+          "text": "Both build in parallel, in any order",
           "correct": false
         },
         {
-          "text": "dpm asks which package to build first",
+          "text": "dpm asks which to build first",
           "correct": false
         }
       ],
@@ -1268,27 +1268,27 @@
       "prompt": "Why should you start the editor with `dpm studio` rather than opening VS Code yourself? (Unit 4.1)",
       "choices": [
         {
-          "text": "It installs and configures the Daml extension version that matches the project's SDK",
+          "text": "It sets up the matching Daml extension",
           "correct": true
         },
         {
-          "text": "It starts the sandbox that the editor needs for diagnostics",
+          "text": "It starts the sandbox the editor needs",
           "correct": false
         },
         {
-          "text": "It builds the DAR before the editor opens",
+          "text": "It builds the DAR before opening",
           "correct": false
         },
         {
-          "text": "It activates a license that VS Code requires for Daml files",
+          "text": "It activates a VS Code license for Daml",
           "correct": false
         },
         {
-          "text": "It opens a Java IDE configured for Daml",
+          "text": "It opens a Java IDE set up for Daml",
           "correct": false
         },
         {
-          "text": "It runs `dpm clean` so stale diagnostics disappear",
+          "text": "It runs `dpm clean` first",
           "correct": false
         }
       ],
@@ -1315,7 +1315,7 @@
       "prompt": "You introduce a type error in a `.daml` file and have not saved it yet. When does Daml Studio show the error? (Unit 4.1)",
       "choices": [
         {
-          "text": "Right away, as a live inline diagnostic",
+          "text": "Right away, as you type",
           "correct": true
         },
         {
@@ -1362,11 +1362,11 @@
       "prompt": "Daml Studio underlines a type error in a `.daml` file that has been saved, but a teammate says `dpm build` will still succeed. Who is right? (Unit 4.1)",
       "choices": [
         {
-          "text": "The build fails with the same error, because both use the same compiler",
+          "text": "The IDE; the build fails with the same error",
           "correct": true
         },
         {
-          "text": "The teammate: the command-line build is more lenient",
+          "text": "The teammate: the CLI build is more lenient",
           "correct": false
         },
         {
@@ -1374,15 +1374,15 @@
           "correct": false
         },
         {
-          "text": "The teammate, as long as the sandbox is stopped",
+          "text": "The teammate, if the sandbox is stopped",
           "correct": false
         },
         {
-          "text": "The teammate, as long as `dpm clean` is run before the build",
+          "text": "The teammate, if `dpm clean` runs first",
           "correct": false
         },
         {
-          "text": "The IDE: it checks things the command-line compiler skips",
+          "text": "Neither: the CLI skips type checks",
           "correct": false
         }
       ],
@@ -1409,27 +1409,27 @@
       "prompt": "You want to see the order in which a script created, exercised and archived contracts. Where do you look? (Unit 4.2)",
       "choices": [
         {
-          "text": "The transaction view of the Script results panel",
+          "text": "The transaction view",
           "correct": true
         },
         {
-          "text": "The table view of the Script results panel",
+          "text": "The table view",
           "correct": false
         },
         {
-          "text": "The summary line printed by `dpm test`",
+          "text": "The `dpm test` summary line",
           "correct": false
         },
         {
-          "text": "The hover tooltip over the script's name",
+          "text": "The hover tooltip on the script",
           "correct": false
         },
         {
-          "text": "Peek Definition on the script",
+          "text": "Peek Definition",
           "correct": false
         },
         {
-          "text": "The output of `dpm build`",
+          "text": "The `dpm build` output",
           "correct": false
         }
       ],
@@ -1455,7 +1455,7 @@
       "prompt": "Daml Studio reports “Could not register service worker”. What fixes it? (Unit 4.2)",
       "choices": [
         {
-          "text": "Close all VS Code windows, kill lingering processes and reopen with `dpm studio`",
+          "text": "Restart VS Code via `dpm studio`",
           "correct": true
         },
         {
@@ -1471,11 +1471,11 @@
           "correct": false
         },
         {
-          "text": "Start the sandbox before opening the editor",
+          "text": "Start the sandbox before the editor",
           "correct": false
         },
         {
-          "text": "Switch the project to another SDK version",
+          "text": "Switch to another SDK version",
           "correct": false
         }
       ],
@@ -1547,7 +1547,7 @@
       "prompt": "A TypeScript integration test suite must create contracts and query them over HTTP. What should it run against? (Unit 5.1)",
       "choices": [
         {
-          "text": "The Canton sandbox started with `dpm sandbox`",
+          "text": "The Canton sandbox, via `dpm sandbox`",
           "correct": true
         },
         {
@@ -1598,19 +1598,19 @@
           "correct": true
         },
         {
-          "text": "`dpm sandbox`, then `curl` commands",
+          "text": "`dpm sandbox` and `curl`",
           "correct": false
         },
         {
-          "text": "`dpm sandbox` with a TypeScript test suite",
+          "text": "`dpm sandbox` with TypeScript",
           "correct": false
         },
         {
-          "text": "`dpm build` alone",
+          "text": "`dpm build`",
           "correct": false
         },
         {
-          "text": "Uploading the DAR to a production ledger",
+          "text": "A production ledger",
           "correct": false
         },
         {
@@ -1641,23 +1641,23 @@
       "prompt": "Which statement about the Canton sandbox is accurate? (Unit 5.1)",
       "choices": [
         {
-          "text": "It is a Canton instance, so transactions, signatory and controller checks and the contract lifecycle behave as on a production ledger",
+          "text": "Ledger rules behave as in production",
           "correct": true
         },
         {
-          "text": "It skips signatory and controller checks to speed up testing",
+          "text": "It skips signatory and controller checks",
           "correct": false
         },
         {
-          "text": "It is the IDE Ledger with an HTTP front end",
+          "text": "It is the IDE Ledger behind HTTP",
           "correct": false
         },
         {
-          "text": "It cannot allocate parties; only `dpm test` can",
+          "text": "It cannot allocate parties",
           "correct": false
         },
         {
-          "text": "Its contracts become real only after an upload to production",
+          "text": "Contracts are real only after an upload to production",
           "correct": false
         },
         {
@@ -1688,7 +1688,7 @@
       "prompt": "How do you confirm that the sandbox's JSON API is up? (Unit 5.2)",
       "choices": [
         {
-          "text": "`curl -i http://localhost:$PORT/livez`, with the JSON API port from the startup output, and look for `200`",
+          "text": "`curl -i http://localhost:$PORT/livez`",
           "correct": true
         },
         {
@@ -1696,7 +1696,7 @@
           "correct": false
         },
         {
-          "text": "`dpm test` against the running sandbox",
+          "text": "`dpm test` against the sandbox",
           "correct": false
         },
         {
@@ -1704,7 +1704,7 @@
           "correct": false
         },
         {
-          "text": "`curl -i http://localhost:$PORT/v2/dars` with an empty body",
+          "text": "`ping localhost`",
           "correct": false
         },
         {
@@ -1713,7 +1713,7 @@
         }
       ],
       "show": 4,
-      "explanation": "`/livez` is the JSON API v2 health endpoint; with `-i` the status line shows `200` when the service is running.",
+      "explanation": "`/livez` is the JSON API v2 health endpoint; take the JSON API port from the startup output, and with `-i` the status line shows `200` when the service is running.",
       "reference": {
         "title": "JSON API: Authentication",
         "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=the%20health%20endpoints%20%28%2Flivez%2C%20%2Freadyz%29"
@@ -1734,7 +1734,7 @@
       "prompt": "A developer used to Daml 2 types `daml start`. What replaces it in Daml 3? (Unit 5.2)",
       "choices": [
         {
-          "text": "`dpm build` to produce the DAR, then `dpm sandbox` to start the ledger",
+          "text": "`dpm build`, then `dpm sandbox`",
           "correct": true
         },
         {
@@ -1872,7 +1872,7 @@
       "prompt": "Which sandbox component stores contracts and exposes the Ledger API and JSON API v2? (Unit 5.3)",
       "choices": [
         {
-          "text": "The participant node `sandbox`",
+          "text": "The participant `sandbox`",
           "correct": true
         },
         {
@@ -1918,11 +1918,11 @@
       "prompt": "How does a production topology differ from the sandbox's? (Unit 5.3)",
       "choices": [
         {
-          "text": "Several participants connect to one or more synchronizers, running the same protocol",
+          "text": "More participants, same protocol",
           "correct": true
         },
         {
-          "text": "Production runs a different protocol from the sandbox",
+          "text": "A different protocol from the sandbox",
           "correct": false
         },
         {
@@ -1934,11 +1934,11 @@
           "correct": false
         },
         {
-          "text": "The sandbox is a simulation that production replaces with real nodes",
+          "text": "The sandbox only simulates real nodes",
           "correct": false
         },
         {
-          "text": "Production uses the IDE Ledger as its synchronizer",
+          "text": "The IDE Ledger is its synchronizer",
           "correct": false
         }
       ],

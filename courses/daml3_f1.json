@@ -11,27 +11,27 @@
       "prompt": "Your code only uses `Decimal`, yet a compile error talks about `Numeric 10`. What is the most likely reading? (Unit 1.1)",
       "choices": [
         {
-          "text": "The error is about your `Decimal` values, because `Decimal` is an alias for `Numeric 10`",
+          "text": "`Decimal` is an alias for `Numeric 10`",
           "correct": true
         },
         {
-          "text": "The compiler has converted your `Decimal` values into 10-digit integers",
+          "text": "Your `Decimal` values became 10-digit integers",
           "correct": false
         },
         {
-          "text": "Another module defines a separate `Numeric 10` type that clashes with `Decimal`",
+          "text": "Another module defines a clashing `Numeric 10`",
           "correct": false
         },
         {
-          "text": "`Numeric 10` is a different type, so you must convert with `intToDecimal`",
+          "text": "`Numeric 10` is a different type; convert with `intToDecimal`",
           "correct": false
         },
         {
-          "text": "A value has overflowed 10 digits and the compiler reports it as `Numeric 10`",
+          "text": "A value overflowed 10 digits",
           "correct": false
         },
         {
-          "text": "`Decimal` is deprecated and the compiler is asking you to switch to `Numeric 10`",
+          "text": "`Decimal` is deprecated in favour of `Numeric 10`",
           "correct": false
         }
       ],
@@ -57,11 +57,11 @@
       "prompt": "A record has this field. What does it hold?\n```\nacct : ContractId Account\n```\n(Unit 1.1)",
       "choices": [
         {
-          "text": "A reference to an `Account` contract on the ledger, not the contract's data",
+          "text": "A reference to an `Account` contract",
           "correct": true
         },
         {
-          "text": "A full copy of the `Account` contract's data",
+          "text": "A copy of the `Account` contract's data",
           "correct": false
         },
         {
@@ -69,7 +69,7 @@
           "correct": false
         },
         {
-          "text": "A `Text` identifier that any code can construct freely",
+          "text": "A `Text` identifier any code can build",
           "correct": false
         },
         {
@@ -77,7 +77,7 @@
           "correct": false
         },
         {
-          "text": "An `Optional Account` that is `None` until the contract is fetched",
+          "text": "An `Optional Account`, `None` until fetched",
           "correct": false
         }
       ],
@@ -103,27 +103,27 @@
       "prompt": "You need to record the day an invoice falls due; the time of day is irrelevant. Which primitive type fits best? (Unit 1.1)",
       "choices": [
         {
-          "text": "`Date`, a calendar date with no time-of-day component",
+          "text": "`Date`",
           "correct": true
         },
         {
-          "text": "`Time`, because every date on a ledger needs microsecond precision",
+          "text": "`Time`",
           "correct": false
         },
         {
-          "text": "`Text`, holding a formatted string such as \"2026-10-12\"",
+          "text": "`Text`",
           "correct": false
         },
         {
-          "text": "`Int`, counting days so that arithmetic stays exact",
+          "text": "`Int`",
           "correct": false
         },
         {
-          "text": "`Decimal`, because fixed precision avoids rounding the day",
+          "text": "`Decimal`",
           "correct": false
         },
         {
-          "text": "`Party`, because due dates belong to a ledger participant",
+          "text": "`Party`",
           "correct": false
         }
       ],
@@ -149,27 +149,27 @@
       "prompt": "How many arguments does `describeFee` take, and what does it return?\n```\ndescribeFee : Decimal -> Int -> Party -> Text\n```\n(Unit 1.2)",
       "choices": [
         {
-          "text": "Three arguments (`Decimal`, `Int`, `Party`), returning a `Text`",
+          "text": "Three; it returns `Text`",
           "correct": true
         },
         {
-          "text": "Four arguments, with no return type shown",
+          "text": "Four; no return type is shown",
           "correct": false
         },
         {
-          "text": "One argument, a tuple `(Decimal, Int, Party)`, returning a `Text`",
+          "text": "One tuple; it returns `Text`",
           "correct": false
         },
         {
-          "text": "Three arguments, returning the leftmost type, `Decimal`",
+          "text": "Three; it returns `Decimal`",
           "correct": false
         },
         {
-          "text": "It returns an `Int`, because the middle type is the result",
+          "text": "Two; it returns `Int`",
           "correct": false
         },
         {
-          "text": "One `Decimal` argument; the remaining types are optional extras",
+          "text": "One; the other types are optional",
           "correct": false
         }
       ],
@@ -241,7 +241,7 @@
       "prompt": "Why annotate every top-level function with an explicit type signature, even though the compiler can infer its type? (Unit 1.2)",
       "choices": [
         {
-          "text": "It documents the interface and pins down the intended type, so a mistake is reported at the definition",
+          "text": "It documents intent and pins errors to the definition",
           "correct": true
         },
         {
@@ -287,32 +287,32 @@
       "prompt": "Given:\n```\ncredit amount acc = acc with balance = acc.balance + amount\n```\n`acc.balance` is `100.0` and you evaluate `credit 50.0 acc`. What does `acc.balance` return afterwards? (Unit 2.1)",
       "choices": [
         {
-          "text": "`100.0`, because `credit` returns a new `Account` and `acc` is untouched",
+          "text": "`100.0`",
           "correct": true
         },
         {
-          "text": "`150.0`, because `credit` updates `acc` in place",
+          "text": "`150.0`",
           "correct": false
         },
         {
-          "text": "`50.0`, because `with` replaces the balance with the amount",
+          "text": "`50.0`",
           "correct": false
         },
         {
-          "text": "`150.0`, because the name `acc` is rebound to the result",
+          "text": "`250.0`",
           "correct": false
         },
         {
-          "text": "`0.0`, because the original record is reset after an update",
+          "text": "`0.0`",
           "correct": false
         },
         {
-          "text": "Nothing, because `acc` was consumed by `credit` and no longer exists",
+          "text": "Nothing: `acc` no longer exists",
           "correct": false
         }
       ],
       "show": 4,
-      "explanation": "Record update produces a new record; Daml has no in-place mutation, so the original `acc` keeps its balance.",
+      "explanation": "`credit` returns a new record; Daml has no in-place mutation, so the original `acc` keeps its balance.",
       "reference": {
         "title": "Language Fundamentals: Manipulate data",
         "url": "https://docs.canton.network/appdev/modules/m3-language-fundamentals#:~:text=All%20data%20in%20Daml%20is%20immutable"
@@ -333,27 +333,27 @@
       "prompt": "`Account` declares `owner`, `balance` and `label` in that order. What happens with this expression?\n```\nAccount with label = \"savings\", owner = p, balance = 0.0\n```\n(Unit 2.1)",
       "choices": [
         {
-          "text": "It compiles; field order in a `with` block doesn't matter because the fields are named",
+          "text": "It compiles as written",
           "correct": true
         },
         {
-          "text": "It fails to compile, because fields must follow the declaration order",
+          "text": "It fails: fields must follow declaration order",
           "correct": false
         },
         {
-          "text": "It compiles, but the values are assigned by position, so `owner` gets \"savings\"",
+          "text": "It compiles, but `owner` gets \"savings\"",
           "correct": false
         },
         {
-          "text": "It compiles only if the `deriving (Eq, Show)` clause is removed",
+          "text": "It compiles only without `deriving`",
           "correct": false
         },
         {
-          "text": "It compiles, but `balance` falls back to a default value",
+          "text": "It compiles, but `balance` gets a default",
           "correct": false
         },
         {
-          "text": "It fails to compile, because a `with` block may only update an existing record",
+          "text": "It fails: `with` only updates a record",
           "correct": false
         }
       ],
@@ -519,27 +519,27 @@
       "prompt": "A function looks up an account's closing date, which may not exist. Which return type fits Daml's type system? (Unit 2.2)",
       "choices": [
         {
-          "text": "`Optional Date`, returning `None` when there is no date",
+          "text": "`Optional Date`",
           "correct": true
         },
         {
-          "text": "`Date`, returning `null` when there is no date",
+          "text": "`Date`, or `null` when missing",
           "correct": false
         },
         {
-          "text": "`Date`, returning a far-future sentinel when there is no date",
+          "text": "`Date`, with a far-future sentinel",
           "correct": false
         },
         {
-          "text": "`Text`, returning an empty string when there is no date",
+          "text": "`Text`, empty when missing",
           "correct": false
         },
         {
-          "text": "`Some Date`, so the caller knows a date may be present",
+          "text": "`Some Date`",
           "correct": false
         },
         {
-          "text": "`Date`, with the compiler inserting `None` automatically when needed",
+          "text": "`Date`; the compiler inserts `None`",
           "correct": false
         }
       ],
@@ -612,27 +612,27 @@
       "prompt": "What happens with this definition?\n```\nfeeFor amount =\n  if amount <= 100.0\n    then 1.0\n    else \"percentage\"\n```\n(Unit 3.1)",
       "choices": [
         {
-          "text": "Compile error: both branches of `if` must have the same type",
+          "text": "A compile error",
           "correct": true
         },
         {
-          "text": "It compiles and returns `Text` for amounts above `100.0`",
+          "text": "It returns `Text` above `100.0`",
           "correct": false
         },
         {
-          "text": "It compiles and the `else` branch is ignored",
+          "text": "The `else` branch is ignored",
           "correct": false
         },
         {
-          "text": "It compiles with a warning about mixed types",
+          "text": "It compiles with a warning",
           "correct": false
         },
         {
-          "text": "It fails at runtime, but only when `amount` is above `100.0`",
+          "text": "It fails at runtime above `100.0`",
           "correct": false
         },
         {
-          "text": "It compiles, because `if` is a statement and produces no value",
+          "text": "It compiles: `if` is a statement",
           "correct": false
         }
       ],
@@ -658,27 +658,27 @@
       "prompt": "In the expression below, what is `\\x -> x * 3`, and what is the result?\n```\nmap (\\x -> x * 3) [1, 2]\n```\n(Unit 3.1)",
       "choices": [
         {
-          "text": "An anonymous function; the result is `[3, 6]`",
+          "text": "An anonymous function; `[3, 6]`",
           "correct": true
         },
         {
-          "text": "An anonymous function; the result is `9`",
+          "text": "An anonymous function; `9`",
           "correct": false
         },
         {
-          "text": "An anonymous function; the result is `[1, 2]`",
+          "text": "An anonymous function; `[1, 2]`",
           "correct": false
         },
         {
-          "text": "A named helper function; the result is `[3, 6]`",
+          "text": "A named helper; `[3, 6]`",
           "correct": false
         },
         {
-          "text": "A lambda applied to the whole list; the result is `[1, 2, 1, 2, 1, 2]`",
+          "text": "A lambda on the whole list; `[1, 2, 1, 2, 1, 2]`",
           "correct": false
         },
         {
-          "text": "A comment, because the backslash escapes the line",
+          "text": "A comment",
           "correct": false
         }
       ],
@@ -798,27 +798,27 @@
       "prompt": "What does this expression return for `Circle 1.0`?\n```\ncase shape of\n  _ -> 0.0\n  Circle r -> 3.14159 * r * r\n```\n(Unit 4.1)",
       "choices": [
         {
-          "text": "`0.0`, because patterns are tried top to bottom and the wildcard matches first",
+          "text": "`0.0`",
           "correct": true
         },
         {
-          "text": "`3.14159`, because a specific pattern takes priority over a wildcard",
+          "text": "`3.14159`",
           "correct": false
         },
         {
-          "text": "A compile error, because a wildcard is not allowed before other patterns",
+          "text": "A compile error",
           "correct": false
         },
         {
-          "text": "A runtime failure, because the match is non-exhaustive",
+          "text": "A runtime failure",
           "correct": false
         },
         {
-          "text": "`3.14159`, because the wildcard only matches constructors without data",
+          "text": "`1.0`",
           "correct": false
         },
         {
-          "text": "`3.14159`, because the last matching pattern wins",
+          "text": "`6.28318`",
           "correct": false
         }
       ],
@@ -853,19 +853,19 @@
           "correct": false
         },
         {
-          "text": "\"C\", because the last guard that holds wins",
+          "text": "\"C\"",
           "correct": false
         },
         {
-          "text": "\"F\", because `otherwise` always fires",
+          "text": "\"F\"",
           "correct": false
         },
         {
-          "text": "A compile error, because 85 satisfies more than one guard",
+          "text": "A compile error",
           "correct": false
         },
         {
-          "text": "A runtime failure, because no guard matches exactly 85",
+          "text": "A runtime failure",
           "correct": false
         }
       ],
@@ -892,27 +892,27 @@
       "prompt": "What happens when you build this and call `isRound Point`?\n```\nisRound : Shape -> Bool\nisRound shape = case shape of\n  Circle _ -> True\n```\n(Unit 4.1)",
       "choices": [
         {
-          "text": "It compiles with a warning and fails at runtime on `Point`",
+          "text": "It fails at runtime",
           "correct": true
         },
         {
-          "text": "It fails to compile until every constructor has a branch",
+          "text": "It does not compile",
           "correct": false
         },
         {
-          "text": "It returns `False`, the default for unmatched constructors",
+          "text": "It returns `False`",
           "correct": false
         },
         {
-          "text": "It returns `True`, because `_` matches every constructor",
+          "text": "It returns `True`",
           "correct": false
         },
         {
-          "text": "`Point` is treated as `Circle 0.0`, so it returns `True`",
+          "text": "`Point` is treated as `Circle 0.0`",
           "correct": false
         },
         {
-          "text": "The compiler silently adds a `_ -> False` branch",
+          "text": "The compiler adds `_ -> False`",
           "correct": false
         }
       ],
@@ -985,11 +985,11 @@
       "prompt": "When is it appropriate to use `where` rather than `let`? (Unit 4.2)",
       "choices": [
         {
-          "text": "When the main expression is the headline and the helpers are supporting detail",
+          "text": "When helpers read better after the body",
           "correct": true
         },
         {
-          "text": "When the helper bindings need to perform side effects",
+          "text": "When the helpers perform side effects",
           "correct": false
         },
         {
@@ -1001,7 +1001,7 @@
           "correct": false
         },
         {
-          "text": "When the helpers must be evaluated before the function runs",
+          "text": "When the helpers must be evaluated first",
           "correct": false
         },
         {
@@ -1077,27 +1077,27 @@
       "prompt": "You write `allocateParty \"Alice\"` in a Script. When is the party actually allocated? (Unit 5.1)",
       "choices": [
         {
-          "text": "When the Script is run; the expression only describes the allocation",
+          "text": "When the Script runs",
           "correct": true
         },
         {
-          "text": "At compile time, when the type checker sees the call",
+          "text": "At compile time",
           "correct": false
         },
         {
-          "text": "Immediately when the line is evaluated as a pure expression",
+          "text": "When the line is evaluated as a pure expression",
           "correct": false
         },
         {
-          "text": "When the module containing it is imported",
+          "text": "When its module is imported",
           "correct": false
         },
         {
-          "text": "When `pure ()` is reached at the end of the block",
+          "text": "When `pure ()` is reached",
           "correct": false
         },
         {
-          "text": "Never, because Actions are documentation only",
+          "text": "Never: Actions are documentation only",
           "correct": false
         }
       ],
@@ -1124,27 +1124,27 @@
       "prompt": "This block runs in Script. What is its type?\n```\ndo\n  p <- allocateParty name\n  debug \"ready\"\n  pure p\n```\n(Unit 5.1)",
       "choices": [
         {
-          "text": "`Script Party`, because the final expression `pure p` has that type",
+          "text": "`Script Party`",
           "correct": true
         },
         {
-          "text": "`Script ()`, because `debug` produces `()`",
+          "text": "`Script ()`",
           "correct": false
         },
         {
-          "text": "`Party`, because `pure` unwraps the Action",
+          "text": "`Party`",
           "correct": false
         },
         {
-          "text": "`Script Text`, because `name` is a `Text`",
+          "text": "`Script Text`",
           "correct": false
         },
         {
-          "text": "`[Party]`, because each line produces one value",
+          "text": "`[Party]`",
           "correct": false
         },
         {
-          "text": "`Script (Script Party)`, because each line adds a layer",
+          "text": "`Script (Script Party)`",
           "correct": false
         }
       ],
@@ -1171,27 +1171,27 @@
       "prompt": "What does `script` add here?\n```\nresolved = script do pure ()\n```\n(Unit 5.1)",
       "choices": [
         {
-          "text": "It pins the block to the `Script` Action type to resolve ambiguity; the value is unchanged",
+          "text": "It pins the Action type to `Script`",
           "correct": true
         },
         {
-          "text": "It runs the block immediately when the module loads",
+          "text": "It runs the block when the module loads",
           "correct": false
         },
         {
-          "text": "It is mandatory: a Script block without it does not compile",
+          "text": "It is mandatory in every Script block",
           "correct": false
         },
         {
-          "text": "It converts an `Update` block into a `Script` block",
+          "text": "It converts an `Update` block to `Script`",
           "correct": false
         },
         {
-          "text": "It makes the block pure, so it can be used outside Actions",
+          "text": "It makes the block pure",
           "correct": false
         },
         {
-          "text": "It wraps the block's result in `Optional`",
+          "text": "It wraps the result in `Optional`",
           "correct": false
         }
       ],
@@ -1406,7 +1406,7 @@
           "correct": true
         },
         {
-          "text": "`True`, because the wrapped text is empty",
+          "text": "`True`",
           "correct": false
         },
         {
@@ -1418,7 +1418,7 @@
           "correct": false
         },
         {
-          "text": "A compile error, because `Some` cannot wrap an empty string",
+          "text": "A compile error",
           "correct": false
         },
         {
@@ -1448,27 +1448,27 @@
       "prompt": "In this signature, what does `Eq a =>` mean?\n```\ncountOccurrences : Eq a => a -> [a] -> Int\n```\n(Unit 6.1)",
       "choices": [
         {
-          "text": "The function works for any type `a` whose values can be compared with `==`",
+          "text": "`a` must support `==`",
           "correct": true
         },
         {
-          "text": "The type `a` must be `Int`, the return type",
+          "text": "`a` must be `Int`",
           "correct": false
         },
         {
-          "text": "The first argument must equal an element of the list",
+          "text": "The first argument must be in the list",
           "correct": false
         },
         {
-          "text": "The function returns a `Bool` before returning the `Int`",
+          "text": "It returns a `Bool` first",
           "correct": false
         },
         {
-          "text": "Values of type `a` must be convertible to `Text` with `show`",
+          "text": "`a` must support `show`",
           "correct": false
         },
         {
-          "text": "A runtime check that the target occurs in the list",
+          "text": "A runtime check that the target occurs",
           "correct": false
         }
       ],
@@ -1540,15 +1540,15 @@
       "prompt": "A teammate adds `debug \"summing\"` inside the pure function `summarize : [Int] -> Int`. What happens? (Unit 6.2)",
       "choices": [
         {
-          "text": "Compile error: `debug` is an Action and cannot be called from pure code",
+          "text": "A compile error",
           "correct": true
         },
         {
-          "text": "It prints \"summing\" each time `summarize` runs",
+          "text": "It prints \"summing\" on every call",
           "correct": false
         },
         {
-          "text": "The call is silently ignored because the function is pure",
+          "text": "The call is silently ignored",
           "correct": false
         },
         {
@@ -1556,7 +1556,7 @@
           "correct": false
         },
         {
-          "text": "The return type becomes `Script Int` automatically",
+          "text": "The return type becomes `Script Int`",
           "correct": false
         },
         {
@@ -1586,27 +1586,27 @@
       "prompt": "A function reads the current time and computes a deadline from it. Is it pure or an Action? (Unit 6.2)",
       "choices": [
         {
-          "text": "An Action, because reading the time is an effect, so it returns `Update` or `Script`",
+          "text": "An Action: reading the time is an effect",
           "correct": true
         },
         {
-          "text": "Pure, because the current time is just a value of type `Time`",
+          "text": "Pure: the time is just a `Time` value",
           "correct": false
         },
         {
-          "text": "Pure, as long as it binds the time with `let now = getTime`",
+          "text": "Pure, if it uses `let now = getTime`",
           "correct": false
         },
         {
-          "text": "An Action only if it also writes to the ledger",
+          "text": "An Action only if it writes to the ledger",
           "correct": false
         },
         {
-          "text": "Pure, because computing a deadline is ordinary arithmetic",
+          "text": "Pure: a deadline is plain arithmetic",
           "correct": false
         },
         {
-          "text": "An Action, because any function that mentions `Time` or `Date` must be one",
+          "text": "Neither: the time is fixed at compile time",
           "correct": false
         }
       ],

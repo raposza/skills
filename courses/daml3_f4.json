@@ -11,19 +11,19 @@
       "prompt": "Which of these will `dpm test` run as a test? (Unit 1.1)",
       "choices": [
         {
-          "text": "`checkTransfer : Script ()` declared at the top level of a module",
+          "text": "A top-level `checkTransfer : Script ()`",
           "correct": true
         },
         {
-          "text": "`checkTransfer : Update ()` declared at the top level of a module",
+          "text": "A top-level `checkTransfer : Update ()`",
           "correct": false
         },
         {
-          "text": "`checkTransfer : Party -> Script ()` declared at the top level",
+          "text": "A top-level `checkTransfer : Party -> Script ()`",
           "correct": false
         },
         {
-          "text": "A `let checkTransfer = …` binding inside another test",
+          "text": "A `let checkTransfer` inside another test",
           "correct": false
         },
         {
@@ -31,7 +31,7 @@
           "correct": false
         },
         {
-          "text": "Any function whose name starts with `test`, whatever its type",
+          "text": "Any function named `test…`, whatever its type",
           "correct": false
         }
       ],
@@ -57,11 +57,11 @@
       "prompt": "`trivialTest` allocates Alice, submits a create of an `Asset`, and ends with `pure ()`. What does it verify? (Unit 1.1)",
       "choices": [
         {
-          "text": "Only that the create is accepted; it asserts nothing about the resulting state",
+          "text": "Only that the create is accepted",
           "correct": true
         },
         {
-          "text": "That the `Asset` exists with an amount of `100.0`",
+          "text": "That the `Asset` has an amount of `100.0`",
           "correct": false
         },
         {
@@ -77,7 +77,7 @@
           "correct": false
         },
         {
-          "text": "Nothing, because a test without assertions never submits",
+          "text": "Nothing; it never submits without assertions",
           "correct": false
         }
       ],
@@ -103,7 +103,7 @@
       "prompt": "Why does a test body end with `pure ()`? (Unit 1.1)",
       "choices": [
         {
-          "text": "To produce the `()` that the type `Script ()` promises",
+          "text": "To return the `()` it promises",
           "correct": true
         },
         {
@@ -149,27 +149,27 @@
       "prompt": "A teammate thinks test B fails because test A left a contract behind. Can that happen under `dpm test`? (Unit 1.2)",
       "choices": [
         {
-          "text": "No; each test runs on its own fresh, empty IDE Ledger, so the cause is inside test B",
+          "text": "No; each test gets a fresh ledger",
           "correct": true
         },
         {
-          "text": "Yes, because tests share one ledger and run in alphabetical order",
+          "text": "Yes; tests share one ledger, alphabetically",
           "correct": false
         },
         {
-          "text": "Yes, unless test A archives everything it created",
+          "text": "Yes, unless test A archives everything",
           "correct": false
         },
         {
-          "text": "No, but only because you must write teardown code after each test",
+          "text": "No, but only thanks to teardown code",
           "correct": false
         },
         {
-          "text": "Yes, for contracts whose parties use the same hint",
+          "text": "Yes, for parties with the same hint",
           "correct": false
         },
         {
-          "text": "No, because `dpm test` stops at the first test it runs",
+          "text": "No; `dpm test` stops after one test",
           "correct": false
         }
       ],
@@ -241,7 +241,7 @@
       "prompt": "What does the IDE Ledger lack compared with a Canton deployment? (Unit 1.2)",
       "choices": [
         {
-          "text": "A participant node, an API and a synchronizer; it runs inside Daml",
+          "text": "A participant node",
           "correct": true
         },
         {
@@ -266,7 +266,7 @@
         }
       ],
       "show": 4,
-      "explanation": "The IDE Ledger is a lightweight reference implementation of a Canton ledger with nothing extra to start, which is why `dpm test` needs no running services.",
+      "explanation": "The IDE Ledger runs inside Daml, with no participant node, API or synchronizer: a lightweight reference implementation with nothing extra to start, which is why `dpm test` needs no running services.",
       "reference": {
         "title": "Testing Daml Contracts: When to use sandbox vs Daml Script",
         "url": "https://docs.canton.network/appdev/modules/m3-testing#:~:text=Scripts%20run%20in%2Dprocess%20without%20a%20ledger"
@@ -287,11 +287,11 @@
       "prompt": "Why is a party bound with `alice <- allocateParty \"Alice\"` rather than `let alice = allocateParty \"Alice\"`? (Unit 2.1)",
       "choices": [
         {
-          "text": "`allocateParty` is an Action that produces a `Party`, so `<-` runs it and binds the result",
+          "text": "`allocateParty` is an Action",
           "correct": true
         },
         {
-          "text": "`let` would allocate a second party with the same hint",
+          "text": "`let` would allocate a second party",
           "correct": false
         },
         {
@@ -307,7 +307,7 @@
           "correct": false
         },
         {
-          "text": "They are equivalent; the choice is stylistic",
+          "text": "They are equivalent; it is style",
           "correct": false
         }
       ],
@@ -333,11 +333,11 @@
       "prompt": "Test A allocates Alice and creates an `Asset`, and test B wants to transfer that same `Asset`. What must test B do? (Unit 2.1)",
       "choices": [
         {
-          "text": "Allocate its own parties and create its own `Asset`, because its ledger starts empty",
+          "text": "Create its own parties and `Asset`",
           "correct": true
         },
         {
-          "text": "Call `allocateParty \"Alice\"` to get test A's Alice back",
+          "text": "Call `allocateParty \"Alice\"` to get Alice back",
           "correct": false
         },
         {
@@ -379,11 +379,11 @@
       "prompt": "What are the two setup steps every test needs before it can act? (Unit 2.1)",
       "choices": [
         {
-          "text": "Allocate the parties, then create the contracts the test needs",
+          "text": "Allocate parties, then create contracts",
           "correct": true
         },
         {
-          "text": "Create the contracts, then allocate the parties",
+          "text": "Create contracts, then allocate parties",
           "correct": false
         },
         {
@@ -391,7 +391,7 @@
           "correct": false
         },
         {
-          "text": "Start the sandbox, then allocate the parties",
+          "text": "Start the sandbox, then allocate parties",
           "correct": false
         },
         {
@@ -399,7 +399,7 @@
           "correct": false
         },
         {
-          "text": "Clear the ledger, then allocate the parties",
+          "text": "Clear the ledger, then allocate parties",
           "correct": false
         }
       ],
@@ -425,27 +425,27 @@
       "prompt": "Why does `setup` have type `Script AssetTest` rather than `Script ()`? (Unit 2.2)",
       "choices": [
         {
-          "text": "It returns a record holding the parties and contract id each test needs",
+          "text": "It returns handles the tests need",
           "correct": true
         },
         {
-          "text": "So that `dpm test` skips it",
+          "text": "So that it runs only once per suite",
           "correct": false
         },
         {
-          "text": "Because `AssetTest` is a template that `setup` creates on the ledger",
+          "text": "`AssetTest` is a template it creates",
           "correct": false
         },
         {
-          "text": "So that it runs automatically before every test",
+          "text": "So that `dpm test` runs it automatically",
           "correct": false
         },
         {
-          "text": "Because a Script's type must name a template",
+          "text": "A Script's type must name a template",
           "correct": false
         },
         {
-          "text": "So that its contracts are shared between tests",
+          "text": "So that its contracts are shared",
           "correct": false
         }
       ],
@@ -471,27 +471,27 @@
       "prompt": "`setup` ends with this line. Why can the `with` clause list just the names?\n```\npure (AssetTest with alice, bob, assetCid)\n```\n(Unit 2.2)",
       "choices": [
         {
-          "text": "The record's fields are named `alice`, `bob` and `assetCid`, so variables with those names fill them",
+          "text": "The variables share the fields' names",
           "correct": true
         },
         {
-          "text": "`with` copies every variable that is in scope",
+          "text": "`with` copies every variable in scope",
           "correct": false
         },
         {
-          "text": "The names are matched by position, not by name",
+          "text": "The names are matched by position",
           "correct": false
         },
         {
-          "text": "The compiler matches the variables to fields by their types",
+          "text": "The compiler matches them by type",
           "correct": false
         },
         {
-          "text": "`AssetTest` supplies default values for its fields",
+          "text": "`AssetTest` has default field values",
           "correct": false
         },
         {
-          "text": "`AssetTest` is a tuple, so it needs no field names",
+          "text": "`AssetTest` is a tuple",
           "correct": false
         }
       ],
@@ -517,27 +517,27 @@
       "prompt": "A test runs `submit alice do createCmd Asset with …` without binding the result, then needs to exercise `Transfer` on that `Asset`. What is the problem? (Unit 2.2)",
       "choices": [
         {
-          "text": "It has no `ContractId` with which to refer to the contract it created",
+          "text": "It has no `ContractId` for the contract",
           "correct": true
         },
         {
-          "text": "The create is rolled back because its result is unused",
+          "text": "The create is rolled back, being unused",
           "correct": false
         },
         {
-          "text": "The `Asset` is archived at the end of the submission",
+          "text": "The `Asset` is archived after the submission",
           "correct": false
         },
         {
-          "text": "It should have used the bare `create` instead",
+          "text": "It should have used the bare `create`",
           "correct": false
         },
         {
-          "text": "`Transfer` can only be exercised on a contract found by `queryFilter`",
+          "text": "`Transfer` needs a contract from `queryFilter`",
           "correct": false
         },
         {
-          "text": "There is none; `exerciseCmd` targets the latest `Asset` automatically",
+          "text": "None; `exerciseCmd` finds the latest `Asset`",
           "correct": false
         }
       ],
@@ -609,11 +609,11 @@
       "prompt": "What does `query @Asset s.alice` return? (Unit 3.1)",
       "choices": [
         {
-          "text": "A list of `(ContractId, payload)` pairs for every `Asset` Alice can see",
+          "text": "Every `Asset` Alice can see, with ids",
           "correct": true
         },
         {
-          "text": "Only the `Asset` contracts on which Alice is a signatory",
+          "text": "Only the `Asset`s Alice signs",
           "correct": false
         },
         {
@@ -621,15 +621,15 @@
           "correct": false
         },
         {
-          "text": "The number of `Asset` contracts on the ledger",
+          "text": "The number of `Asset` contracts",
           "correct": false
         },
         {
-          "text": "A list of `ContractId` values without payloads",
+          "text": "A list of `ContractId`s, no payloads",
           "correct": false
         },
         {
-          "text": "Every `Asset` on the ledger, whoever can see it",
+          "text": "Every `Asset`, whoever can see it",
           "correct": false
         }
       ],
@@ -655,15 +655,15 @@
       "prompt": "In `query @Asset s.alice`, what does `@Asset` do? (Unit 3.1)",
       "choices": [
         {
-          "text": "It is a type application that tells the query which template to read",
+          "text": "It names the template to read",
           "correct": true
         },
         {
-          "text": "It filters to contracts where Alice is the signatory",
+          "text": "It filters to Alice's signed contracts",
           "correct": false
         },
         {
-          "text": "It is an annotation that registers the query as a test",
+          "text": "It registers the query as a test",
           "correct": false
         },
         {
@@ -671,11 +671,11 @@
           "correct": false
         },
         {
-          "text": "It selects the package version to query",
+          "text": "It selects the package version",
           "correct": false
         },
         {
-          "text": "It marks the query as read-only",
+          "text": "It marks the query read-only",
           "correct": false
         }
       ],
@@ -747,15 +747,15 @@
       "prompt": "`Transfer` has a bug: it archives the original but never creates Bob's `Asset`. Which test catches it? (Unit 3.2)",
       "choices": [
         {
-          "text": "One that queries Bob's `Asset` contracts after the transfer and asserts the count is 1",
+          "text": "One that asserts Bob holds one `Asset`",
           "correct": true
         },
         {
-          "text": "One that checks that the `submit` returned without error",
+          "text": "One that checks the `submit` succeeded",
           "correct": false
         },
         {
-          "text": "One that only asserts that the original contract is archived",
+          "text": "One that asserts only that the original is archived",
           "correct": false
         },
         {
@@ -763,11 +763,11 @@
           "correct": false
         },
         {
-          "text": "One that queries Bob's `Asset` contracts but asserts nothing about them",
+          "text": "One that queries Bob's assets but asserts nothing",
           "correct": false
         },
         {
-          "text": "One that checks that `dpm build` succeeds",
+          "text": "One that checks `dpm build` succeeds",
           "correct": false
         }
       ],
@@ -793,7 +793,7 @@
       "prompt": "What does the `assertMsg` line check?\n```\noriginal <- queryContractId s.alice s.assetCid\nassertMsg \"…\" (isNone original)\n```\n(Unit 3.2)",
       "choices": [
         {
-          "text": "That no active contract was found for the original id, so it was archived",
+          "text": "That the original was archived",
           "correct": true
         },
         {
@@ -839,7 +839,7 @@
       "prompt": "`assertEq 1 (length bobAssets)` fails reporting `0`, and the table view shows one `Asset`, owned by Alice. What is the likeliest cause? (Unit 3.3)",
       "choices": [
         {
-          "text": "`Transfer` created the successor for the wrong party",
+          "text": "`Transfer` gave it to the wrong party",
           "correct": true
         },
         {
@@ -977,27 +977,27 @@
       "prompt": "A step must exercise a choice that Bob controls, and a teammate writes this. What happens?\n```\nsubmit (actAs alice <> readAs [bob]) do …\n```\n(Unit 4.1)",
       "choices": [
         {
-          "text": "It fails: `readAs` gives only visibility, so Bob must be under `actAs`",
+          "text": "It fails: Bob is only under `readAs`",
           "correct": true
         },
         {
-          "text": "It succeeds, because Bob is listed in the options",
+          "text": "It succeeds: Bob is in the options",
           "correct": false
         },
         {
-          "text": "It succeeds, because Alice's authority covers the exercise",
+          "text": "It succeeds on Alice's authority",
           "correct": false
         },
         {
-          "text": "It fails only because `readAs` must come before `actAs`",
+          "text": "It fails: `readAs` must come first",
           "correct": false
         },
         {
-          "text": "It succeeds on the IDE Ledger but would fail on a real ledger",
+          "text": "It works on the IDE Ledger only",
           "correct": false
         },
         {
-          "text": "It fails to compile, because options cannot be combined",
+          "text": "It fails to compile",
           "correct": false
         }
       ],
@@ -1023,7 +1023,7 @@
       "prompt": "What is `submit alice do …` shorthand for? (Unit 4.1)",
       "choices": [
         {
-          "text": "The common case where one party, Alice, both acts and reads",
+          "text": "Alice acting and reading alone",
           "correct": true
         },
         {
@@ -1031,19 +1031,19 @@
           "correct": false
         },
         {
-          "text": "Reading as Alice without any authority to act",
+          "text": "Reading as Alice without authority to act",
           "correct": false
         },
         {
-          "text": "Acting as Alice and reading as every party",
+          "text": "Acting as Alice, reading as everyone",
           "correct": false
         },
         {
-          "text": "A submission with no authority, used for setup",
+          "text": "A submission with no authority",
           "correct": false
         },
         {
-          "text": "Acting on behalf of Alice's issuer",
+          "text": "Acting for Alice's issuer",
           "correct": false
         }
       ],
@@ -1069,32 +1069,32 @@
       "prompt": "How are submit options combined into one submission? (Unit 4.1)",
       "choices": [
         {
-          "text": "With `<>`, as in `actAs alice <> readAs [bob]`",
+          "text": "With `<>`",
           "correct": true
         },
         {
-          "text": "With a comma, as in `actAs alice, readAs [bob]`",
+          "text": "With a comma",
           "correct": false
         },
         {
-          "text": "With `&&`, as in `actAs alice && readAs [bob]`",
+          "text": "With `&&`",
           "correct": false
         },
         {
-          "text": "By nesting one `submit` call inside another",
+          "text": "By nesting `submit` calls",
           "correct": false
         },
         {
-          "text": "With `++`, as in `actAs alice ++ readAs [bob]`",
+          "text": "With `++`",
           "correct": false
         },
         {
-          "text": "With `.`, as in `actAs alice . readAs [bob]`",
+          "text": "With `.`",
           "correct": false
         }
       ],
       "show": 4,
-      "explanation": "The composable submit options are combined with `<>` into a single set of options for `submit`.",
+      "explanation": "`actAs alice <> readAs [bob]`: the composable submit options are combined with `<>` into a single set of options for `submit`.",
       "reference": {
         "title": "Daml.Script: data SubmitOptions",
         "url": "https://docs.canton.network/appdev/reference/daml-script/daml-script#:~:text=combined%20using%20the%20Semigroup%20concat%20%28%3C%3E%29%20operator"
@@ -1115,7 +1115,7 @@
       "prompt": "Two parties must each authorize a two-signatory result, and they submit separately. Which approach fits? (Unit 4.2)",
       "choices": [
         {
-          "text": "A propose-accept handshake across two submissions",
+          "text": "A propose-accept handshake",
           "correct": true
         },
         {
@@ -1135,7 +1135,7 @@
           "correct": false
         },
         {
-          "text": "A `queryFilter` that gathers both parties' contracts",
+          "text": "A `queryFilter` gathering both parties",
           "correct": false
         }
       ],
@@ -1207,11 +1207,11 @@
       "prompt": "A multi-party test fails with an authorization error. What does that indicate, and where do you look? (Unit 4.2)",
       "choices": [
         {
-          "text": "A step ran with one party's authority where two were needed; check the transaction view",
+          "text": "Missing authority; check the transaction view",
           "correct": true
         },
         {
-          "text": "The IDE Ledger does not support multi-party workflows; switch to the sandbox",
+          "text": "The IDE Ledger lacks multi-party support",
           "correct": false
         },
         {
@@ -1219,15 +1219,15 @@
           "correct": false
         },
         {
-          "text": "The parties were allocated in the wrong order; reorder `allocateParty`",
+          "text": "Parties allocated in the wrong order",
           "correct": false
         },
         {
-          "text": "The test lacks coverage; check the coverage report",
+          "text": "Missing coverage; check the coverage report",
           "correct": false
         },
         {
-          "text": "The DAR is stale; run `dpm clean`",
+          "text": "A stale DAR; run `dpm clean`",
           "correct": false
         }
       ],
@@ -1253,15 +1253,15 @@
       "prompt": "A model change accidentally lets Bob transfer Alice's `Asset`. What happens to `testUnauthorizedTransferFails`? (Unit 5.1)",
       "choices": [
         {
-          "text": "It starts failing, because the submission inside `submitMustFail` now succeeds",
+          "text": "It starts failing",
           "correct": true
         },
         {
-          "text": "It still passes, because the test checks only Bob's authority",
+          "text": "It still passes: it checks only Bob's authority",
           "correct": false
         },
         {
-          "text": "It is skipped, because the rule it tests no longer exists",
+          "text": "It is skipped: the rule no longer exists",
           "correct": false
         },
         {
@@ -1273,7 +1273,7 @@
           "correct": false
         },
         {
-          "text": "It passes and deletes Bob's copy of the `Asset`",
+          "text": "It passes and deletes Bob's copy",
           "correct": false
         }
       ],
@@ -1296,14 +1296,14 @@
     },
     {
       "id": "F4-U5-5.1-c02",
-      "prompt": "Why are failure tests where a model's safety is actually verified? (Unit 5.1)",
+      "prompt": "Why does a Daml test suite need tests where a submission must be rejected? (Unit 5.1)",
       "choices": [
         {
-          "text": "Daml's guarantees are about what cannot happen, and only a test that shows the disallowed case rejected proves them",
+          "text": "Only they prove forbidden actions are blocked",
           "correct": true
         },
         {
-          "text": "Failure tests run faster than happy-path tests",
+          "text": "They run faster than happy-path tests",
           "correct": false
         },
         {
@@ -1311,7 +1311,7 @@
           "correct": false
         },
         {
-          "text": "The coverage report counts only failure tests",
+          "text": "Coverage counts only failure tests",
           "correct": false
         },
         {
@@ -1319,7 +1319,7 @@
           "correct": false
         },
         {
-          "text": "Failure tests run on a real Canton ledger",
+          "text": "They run on a real Canton ledger",
           "correct": false
         }
       ],
@@ -1345,27 +1345,27 @@
       "prompt": "A test wraps a perfectly valid create in `submitMustFail alice do …`. What is the outcome? (Unit 5.1)",
       "choices": [
         {
-          "text": "The test fails, because the create is accepted",
+          "text": "The test fails",
           "correct": true
         },
         {
-          "text": "The test passes, because Alice is authorized",
+          "text": "The test passes: Alice is authorized",
           "correct": false
         },
         {
-          "text": "The create is rolled back and the test passes",
+          "text": "The create is rolled back and it passes",
           "correct": false
         },
         {
-          "text": "The line is skipped, because nothing is wrong",
+          "text": "The line is skipped",
           "correct": false
         },
         {
-          "text": "The test passes but logs a warning",
+          "text": "The test passes with a warning",
           "correct": false
         },
         {
-          "text": "It fails to compile, because the create is valid",
+          "text": "It fails to compile",
           "correct": false
         }
       ],
@@ -1437,7 +1437,7 @@
       "prompt": "A `Withdraw` choice runs this check, and a test withdraws too much inside `submitMustFail`. Which kind of failure is this?\n```\nassertMsg \"insufficient balance\" (amount <= balance)\n```\n(Unit 5.2)",
       "choices": [
         {
-          "text": "An assertion failure inside the choice body",
+          "text": "An in-choice assertion",
           "correct": true
         },
         {
@@ -1529,7 +1529,7 @@
       "prompt": "A test meant to prove that only the owner can transfer also creates an `Asset` with `amount = 0.0` inside its `submitMustFail` block, before Bob's exercise, and it passes. What has it proven? (Unit 5.3)",
       "choices": [
         {
-          "text": "Only that something was rejected; the `ensure` may have caused it, so the authorization rule is untested",
+          "text": "Only that something was rejected",
           "correct": true
         },
         {
@@ -1537,19 +1537,19 @@
           "correct": false
         },
         {
-          "text": "That both the `ensure` and the authorization rule work",
+          "text": "That both rules work",
           "correct": false
         },
         {
-          "text": "That the `ensure` rule does not work",
+          "text": "That the `ensure` rule is broken",
           "correct": false
         },
         {
-          "text": "That Bob may transfer assets with a zero amount",
+          "text": "That Bob may transfer zero-amount assets",
           "correct": false
         },
         {
-          "text": "Nothing, because the test fails when two rules are broken",
+          "text": "Nothing; it fails when two rules break",
           "correct": false
         }
       ],
@@ -1621,7 +1621,7 @@
       "prompt": "Besides using `trySubmit`, what keeps a failure test honest? (Unit 5.3)",
       "choices": [
         {
-          "text": "Set up each failure test so that the only thing that can fail is the rule under test",
+          "text": "Only the rule under test can fail",
           "correct": true
         },
         {
@@ -1641,7 +1641,7 @@
           "correct": false
         },
         {
-          "text": "Submit every step with `readAs` for all parties",
+          "text": "Submit every step with `readAs` for all",
           "correct": false
         }
       ],
@@ -1667,11 +1667,11 @@
       "prompt": "The coverage report shows `Asset:Redeem never exercised`, while every test passes. What should you do? (Unit 6.1)",
       "choices": [
         {
-          "text": "Add a new single-behavior test that exercises `Redeem` and asserts on its result",
+          "text": "Add a focused test that exercises `Redeem`",
           "correct": true
         },
         {
-          "text": "Append a `Redeem` step to an existing multi-step test",
+          "text": "Delete the coverage report",
           "correct": false
         },
         {
@@ -1687,7 +1687,7 @@
           "correct": false
         },
         {
-          "text": "Rename an existing test so that it mentions `Redeem`",
+          "text": "Rename a test to mention `Redeem`",
           "correct": false
         }
       ],
@@ -1713,11 +1713,11 @@
       "prompt": "The `Transfer` workflow has only `testTransferMovesOwnership`. What is missing? (Unit 6.1)",
       "choices": [
         {
-          "text": "A failure-path test, such as `testUnauthorizedTransferFails`",
+          "text": "A failure-path test",
           "correct": true
         },
         {
-          "text": "A second happy-path test with a different amount",
+          "text": "A second happy-path test",
           "correct": false
         },
         {
@@ -1725,15 +1725,15 @@
           "correct": false
         },
         {
-          "text": "A coverage report entry for `setup`",
+          "text": "A coverage entry for `setup`",
           "correct": false
         },
         {
-          "text": "A copy of the test that runs against the sandbox",
+          "text": "A copy that runs against the sandbox",
           "correct": false
         },
         {
-          "text": "A separate `setup` script for this one test",
+          "text": "A separate `setup` for this test",
           "correct": false
         }
       ],
@@ -1759,7 +1759,7 @@
       "prompt": "The `Asset` template gains a new field. With a shared `setup`, what must change in the suite? (Unit 6.1)",
       "choices": [
         {
-          "text": "`setup`, once",
+          "text": "Only `setup`, in one place",
           "correct": true
         },
         {
