@@ -8,7 +8,7 @@
   "cards": [
     {
       "id": "F1-U1-1.1-c01",
-      "prompt": "Your code only uses `Decimal`, yet a compile error talks about `Numeric 10`. What is the most likely reading? (Unit 1.1)",
+      "prompt": "Your code only uses `Decimal`, yet a compile error talks about `Numeric 10`. What is the most likely reading?",
       "choices": [
         {
           "text": "`Decimal` is an alias for `Numeric 10`",
@@ -54,7 +54,7 @@
     },
     {
       "id": "F1-U1-1.1-c02",
-      "prompt": "A record has this field. What does it hold?\n```\nacct : ContractId Account\n```\n(Unit 1.1)",
+      "prompt": "A record has this field. What does it hold?\n```\nacct : ContractId Account\n```",
       "choices": [
         {
           "text": "A reference to an `Account` contract",
@@ -100,7 +100,7 @@
     },
     {
       "id": "F1-U1-1.1-c03",
-      "prompt": "You need to record the day an invoice falls due; the time of day is irrelevant. Which primitive type fits best? (Unit 1.1)",
+      "prompt": "You need to record the day an invoice falls due; the time of day is irrelevant. Which primitive type fits best?",
       "choices": [
         {
           "text": "`Date`",
@@ -145,8 +145,52 @@
       "curriculum_course": "F1"
     },
     {
+      "id": "F1-U1-1.1-c04",
+      "prompt": "A colleague writes `total = total + amount` inside a function, expecting `total` to change in place. How does Daml handle a value that needs updating?",
+      "choices": [
+        {
+          "text": "A new value is built from the old one; the old one never changes",
+          "correct": true
+        },
+        {
+          "text": "The binding is overwritten in place once the types match",
+          "correct": false
+        },
+        {
+          "text": "The old value is replaced in place if it is marked mutable",
+          "correct": false
+        },
+        {
+          "text": "The update is queued and applied when the function returns",
+          "correct": false
+        },
+        {
+          "text": "The old value is discarded and `total` points at the sum",
+          "correct": false
+        },
+        {
+          "text": "It works only inside a `do` block, where `<-` performs the update",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "All data in Daml is immutable: once a value is created it never changes. An update is a new value computed from the old one, and the old one is left untouched.",
+      "reference": {
+        "title": "Language Fundamentals: Manipulate data",
+        "url": "https://docs.canton.network/appdev/modules/m3-language-fundamentals#:~:text=All%20data%20in%20Daml%20is%20immutable%2C%20meaning%20once%20a%20value%20is%20created%2C%20it%20will%20never%20change"
+      },
+      "source": {
+        "unitId": "F1-U1",
+        "lmsUnitId": "2879",
+        "topicId": "1.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "F1"
+    },
+    {
       "id": "F1-U1-1.2-c01",
-      "prompt": "How many arguments does `describeFee` take, and what does it return?\n```\ndescribeFee : Decimal -> Int -> Party -> Text\n```\n(Unit 1.2)",
+      "prompt": "How many arguments does `describeFee` take, and what does it return?\n```\ndescribeFee : Decimal -> Int -> Party -> Text\n```",
       "choices": [
         {
           "text": "Three; it returns `Text`",
@@ -192,7 +236,7 @@
     },
     {
       "id": "F1-U1-1.2-c02",
-      "prompt": "Given:\n```\nscale : Int -> Int -> Int\n```\nHow do you call `scale` with the arguments `2` and `5`? (Unit 1.2)",
+      "prompt": "Given:\n```\nscale : Int -> Int -> Int\n```\nHow do you call `scale` with the arguments `2` and `5`?",
       "choices": [
         {
           "text": "`scale 2 5`",
@@ -238,7 +282,7 @@
     },
     {
       "id": "F1-U1-1.2-c03",
-      "prompt": "Why annotate every top-level function with an explicit type signature, even though the compiler can infer its type? (Unit 1.2)",
+      "prompt": "Why annotate every top-level function with an explicit type signature, even though the compiler can infer its type?",
       "choices": [
         {
           "text": "It documents intent and pins errors to the definition",
@@ -284,7 +328,7 @@
     },
     {
       "id": "F1-U2-2.1-c01",
-      "prompt": "Given:\n```\ncredit amount acc = acc with balance = acc.balance + amount\n```\n`acc.balance` is `100.0` and you evaluate `credit 50.0 acc`. What does `acc.balance` return afterwards? (Unit 2.1)",
+      "prompt": "Given:\n```\ncredit amount acc = acc with balance = acc.balance + amount\n```\n`acc.balance` is `100.0` and you evaluate `credit 50.0 acc`. What does `acc.balance` return afterwards?",
       "choices": [
         {
           "text": "`100.0`",
@@ -330,7 +374,7 @@
     },
     {
       "id": "F1-U2-2.1-c02",
-      "prompt": "`Account` declares `owner`, `balance` and `label` in that order. What happens with this expression?\n```\nAccount with label = \"savings\", owner = p, balance = 0.0\n```\n(Unit 2.1)",
+      "prompt": "`Account` declares `owner`, `balance` and `label` in that order. What happens with this expression?\n```\nAccount with label = \"savings\", owner = p, balance = 0.0\n```",
       "choices": [
         {
           "text": "It compiles as written",
@@ -376,7 +420,7 @@
     },
     {
       "id": "F1-U2-2.1-c03",
-      "prompt": "You want `relabel` to change only the `label` field. Which definition is correct?\n```\nrelabel : Text -> Account -> Account\n```\n(Unit 2.1)",
+      "prompt": "You want `relabel` to change only the `label` field. Which definition is correct?\n```\nrelabel : Text -> Account -> Account\n```",
       "choices": [
         {
           "text": "`relabel t acc = acc with label = t`",
@@ -422,7 +466,7 @@
     },
     {
       "id": "F1-U2-2.2-c01",
-      "prompt": "Given:\n```\ndata Shape\n  = Circle Decimal\n  | Rectangle Decimal Decimal\n  | Point\n```\nWhich expression has type `Shape`? (Unit 2.2)",
+      "prompt": "Given:\n```\ndata Shape\n  = Circle Decimal\n  | Rectangle Decimal Decimal\n  | Point\n```\nWhich expression has type `Shape`?",
       "choices": [
         {
           "text": "`Rectangle 3.0 4.0`",
@@ -469,7 +513,7 @@
     },
     {
       "id": "F1-U2-2.2-c02",
-      "prompt": "What does `1 :: [2, 3]` evaluate to? (Unit 2.2)",
+      "prompt": "What does `1 :: [2, 3]` evaluate to?",
       "choices": [
         {
           "text": "`[1, 2, 3]`",
@@ -516,7 +560,7 @@
     },
     {
       "id": "F1-U2-2.2-c03",
-      "prompt": "A function looks up an account's closing date, which may not exist. Which return type fits Daml's type system? (Unit 2.2)",
+      "prompt": "A function looks up an account's closing date, which may not exist. Which return type fits Daml's type system?",
       "choices": [
         {
           "text": "`Optional Date`",
@@ -562,8 +606,140 @@
       "curriculum_course": "F1"
     },
     {
+      "id": "F1-U2-2.2-c04",
+      "prompt": "Several functions in a module hand back an account's owner, balance and label together, and callers keep confusing the positions. What do you change?",
+      "choices": [
+        {
+          "text": "Return a record, so each value has a field name",
+          "correct": true
+        },
+        {
+          "text": "Return a longer tuple that includes a `Text` describing each position",
+          "correct": false
+        },
+        {
+          "text": "Return a list `[Text]` of the values as text",
+          "correct": false
+        },
+        {
+          "text": "Return each value from its own function",
+          "correct": false
+        },
+        {
+          "text": "Keep the tuple and add a type signature; positions are then checked by name",
+          "correct": false
+        },
+        {
+          "text": "Switch to `Optional` fields so a confused position becomes `None`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A tuple groups values by position only. Once a grouping is meaningful and reused, a record names each field, so a caller reads `acc.balance` and cannot confuse it with another position.",
+      "reference": {
+        "title": "Language Fundamentals: Records",
+        "url": "https://docs.canton.network/appdev/modules/m3-language-fundamentals#:~:text=You%20can%20think%20of%20records%20as%20named%20tuples%20with%20named%20fields"
+      },
+      "source": {
+        "unitId": "F1-U2",
+        "lmsUnitId": "2880",
+        "topicId": "2.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "F1"
+    },
+    {
+      "id": "F1-U2-2.2-c05",
+      "prompt": "A helper needs to hand back a `Party` and a `Decimal` together, once, with no further use of the pair. Which type fits?",
+      "choices": [
+        {
+          "text": "`(Party, Decimal)`",
+          "correct": true
+        },
+        {
+          "text": "`[Party, Decimal]`",
+          "correct": false
+        },
+        {
+          "text": "`Party Decimal`",
+          "correct": false
+        },
+        {
+          "text": "`Either Party Decimal`",
+          "correct": false
+        },
+        {
+          "text": "`Optional (Party, Decimal)`",
+          "correct": false
+        },
+        {
+          "text": "A `data` declaration; Daml has no anonymous grouping",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A tuple groups a fixed number of values of possibly different types without naming them, which is enough for an ad-hoc pair. A list holds values of one type, and `Either` holds one of the two, not both.",
+      "reference": {
+        "title": "Language Fundamentals: Tuples",
+        "url": "https://docs.canton.network/appdev/modules/m3-language-fundamentals#:~:text=In%20Daml%2C%20you%20could%20use%20a%20two-tuple%20of%20type"
+      },
+      "source": {
+        "unitId": "F1-U2",
+        "lmsUnitId": "2880",
+        "topicId": "2.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "F1"
+    },
+    {
+      "id": "F1-U2-2.2-c06",
+      "prompt": "What happens with this expression?\n```\n[1, 2, \"three\"]\n```",
+      "choices": [
+        {
+          "text": "It does not compile; a list holds one type",
+          "correct": true
+        },
+        {
+          "text": "It compiles as `[Int]`, with `\"three\"` dropped",
+          "correct": false
+        },
+        {
+          "text": "It compiles as `[Text]`, with the numbers shown as text",
+          "correct": false
+        },
+        {
+          "text": "It compiles as a list of `Either Int Text`",
+          "correct": false
+        },
+        {
+          "text": "It compiles as a tuple `(Int, Int, Text)`",
+          "correct": false
+        },
+        {
+          "text": "It compiles; the type is checked when an element is read",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A list takes a single type parameter, so every element has that type. A list mixing `Int` and `Text` is rejected by the compiler; a tuple is the type that holds values of different types.",
+      "reference": {
+        "title": "Language Fundamentals: Lists",
+        "url": "https://docs.canton.network/appdev/modules/m3-language-fundamentals#:~:text=Lists%20in%20Daml%20take%20a%20single%20type%20parameter"
+      },
+      "source": {
+        "unitId": "F1-U2",
+        "lmsUnitId": "2880",
+        "topicId": "2.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "F1"
+    },
+    {
       "id": "F1-U3-3.1-c01",
-      "prompt": "Given:\n```\nsubOne : Int -> Int   -- subtracts 1\nsquare : Int -> Int\n```\nWhat does `(subOne . square) 4` evaluate to? (Unit 3.1)",
+      "prompt": "Given:\n```\nsubOne : Int -> Int   -- subtracts 1\nsquare : Int -> Int\n```\nWhat does `(subOne . square) 4` evaluate to?",
       "choices": [
         {
           "text": "`15`",
@@ -609,7 +785,7 @@
     },
     {
       "id": "F1-U3-3.1-c02",
-      "prompt": "What happens with this definition?\n```\nfeeFor amount =\n  if amount <= 100.0\n    then 1.0\n    else \"percentage\"\n```\n(Unit 3.1)",
+      "prompt": "What happens with this definition?\n```\nfeeFor amount =\n  if amount <= 100.0\n    then 1.0\n    else \"percentage\"\n```",
       "choices": [
         {
           "text": "A compile error",
@@ -655,7 +831,7 @@
     },
     {
       "id": "F1-U3-3.1-c03",
-      "prompt": "In the expression below, what is `\\x -> x * 3`, and what is the result?\n```\nmap (\\x -> x * 3) [1, 2]\n```\n(Unit 3.1)",
+      "prompt": "In the expression below, what is `\\x -> x * 3`, and what is the result?\n```\nmap (\\x -> x * 3) [1, 2]\n```",
       "choices": [
         {
           "text": "An anonymous function; `[3, 6]`",
@@ -701,7 +877,7 @@
     },
     {
       "id": "F1-U3-3.2-c01",
-      "prompt": "Given:\n```\nmul : Int -> Int -> Int\ntriple = mul 3\n```\nWhat is the type of `triple`, and what is `triple 7`? (Unit 3.2)",
+      "prompt": "Given:\n```\nmul : Int -> Int -> Int\ntriple = mul 3\n```\nWhat is the type of `triple`, and what is `triple 7`?",
       "choices": [
         {
           "text": "`Int -> Int`; `21`",
@@ -748,7 +924,7 @@
     },
     {
       "id": "F1-U3-3.2-c02",
-      "prompt": "Given `total : Decimal` and `count : Int`, which expression computes the average? (Unit 3.2)",
+      "prompt": "Given `total : Decimal` and `count : Int`, which expression computes the average?",
       "choices": [
         {
           "text": "`total / intToDecimal count`",
@@ -795,7 +971,7 @@
     },
     {
       "id": "F1-U4-4.1-c01",
-      "prompt": "What does this expression return for `Circle 1.0`?\n```\ncase shape of\n  _ -> 0.0\n  Circle r -> 3.14159 * r * r\n```\n(Unit 4.1)",
+      "prompt": "What does this expression return for `Circle 1.0`?\n```\ncase shape of\n  _ -> 0.0\n  Circle r -> 3.14159 * r * r\n```",
       "choices": [
         {
           "text": "`0.0`",
@@ -842,7 +1018,7 @@
     },
     {
       "id": "F1-U4-4.1-c02",
-      "prompt": "Given the guarded `grade` function (`score >= 90` → \"A\", `>= 80` → \"B\", `>= 70` → \"C\", `otherwise` → \"F\"), what is `grade 85`? (Unit 4.1)",
+      "prompt": "Given the guarded `grade` function (`score >= 90` → \"A\", `>= 80` → \"B\", `>= 70` → \"C\", `otherwise` → \"F\"), what is `grade 85`?",
       "choices": [
         {
           "text": "\"B\"",
@@ -889,7 +1065,7 @@
     },
     {
       "id": "F1-U4-4.1-c03",
-      "prompt": "What happens when you build this and call `isRound Point`?\n```\nisRound : Shape -> Bool\nisRound shape = case shape of\n  Circle _ -> True\n```\n(Unit 4.1)",
+      "prompt": "What happens when you build this and call `isRound Point`?\n```\nisRound : Shape -> Bool\nisRound shape = case shape of\n  Circle _ -> True\n```",
       "choices": [
         {
           "text": "It fails at runtime",
@@ -936,7 +1112,7 @@
     },
     {
       "id": "F1-U4-4.2-c01",
-      "prompt": "Given:\n```\nwithLet price =\n  let tax = price * 0.07\n      total = price + tax\n  in total\n```\nWhat is `withLet 100.0`? (Unit 4.2)",
+      "prompt": "Given:\n```\nwithLet price =\n  let tax = price * 0.07\n      total = price + tax\n  in total\n```\nWhat is `withLet 100.0`?",
       "choices": [
         {
           "text": "`107.0`",
@@ -982,7 +1158,7 @@
     },
     {
       "id": "F1-U4-4.2-c02",
-      "prompt": "When is it appropriate to use `where` rather than `let`? (Unit 4.2)",
+      "prompt": "When is it appropriate to use `where` rather than `let`?",
       "choices": [
         {
           "text": "When helpers read better after the body",
@@ -1028,7 +1204,7 @@
     },
     {
       "id": "F1-U4-4.2-c03",
-      "prompt": "Which definition is the `let` equivalent of this one?\n```\nwithWhere price = price + tax\n  where tax = price * 0.07\n```\n(Unit 4.2)",
+      "prompt": "Which definition is the `let` equivalent of this one?\n```\nwithWhere price = price + tax\n  where tax = price * 0.07\n```",
       "choices": [
         {
           "text": "`withLet price = let tax = price * 0.07 in price + tax`",
@@ -1074,7 +1250,7 @@
     },
     {
       "id": "F1-U5-5.1-c01",
-      "prompt": "You write `allocateParty \"Alice\"` in a Script. When is the party actually allocated? (Unit 5.1)",
+      "prompt": "You write `allocateParty \"Alice\"` in a Script. When is the party actually allocated?",
       "choices": [
         {
           "text": "When the Script runs",
@@ -1121,7 +1297,7 @@
     },
     {
       "id": "F1-U5-5.1-c02",
-      "prompt": "This block runs in Script. What is its type?\n```\ndo\n  p <- allocateParty name\n  debug \"ready\"\n  pure p\n```\n(Unit 5.1)",
+      "prompt": "This block runs in Script. What is its type?\n```\ndo\n  p <- allocateParty name\n  debug \"ready\"\n  pure p\n```",
       "choices": [
         {
           "text": "`Script Party`",
@@ -1168,7 +1344,7 @@
     },
     {
       "id": "F1-U5-5.1-c03",
-      "prompt": "What does `script` add here?\n```\nresolved = script do pure ()\n```\n(Unit 5.1)",
+      "prompt": "What does `script` add here?\n```\nresolved = script do pure ()\n```",
       "choices": [
         {
           "text": "It pins the Action type to `Script`",
@@ -1215,7 +1391,7 @@
     },
     {
       "id": "F1-U5-5.2-c01",
-      "prompt": "What is the type of this expression when it runs in Script?\n```\nforA_ names (\\n -> debug (\"hello \" <> n))\n```\n(Unit 5.2)",
+      "prompt": "What is the type of this expression when it runs in Script?\n```\nforA_ names (\\n -> debug (\"hello \" <> n))\n```",
       "choices": [
         {
           "text": "`Script ()`",
@@ -1261,7 +1437,7 @@
     },
     {
       "id": "F1-U5-5.2-c02",
-      "prompt": "Which call does the same as `mapA allocateParty names`? (Unit 5.2)",
+      "prompt": "Which call does the same as `mapA allocateParty names`?",
       "choices": [
         {
           "text": "`forA names allocateParty`",
@@ -1307,7 +1483,7 @@
     },
     {
       "id": "F1-U5-5.2-c03",
-      "prompt": "You want to print every name in `names : [Text]` with `debug` and keep no results. Which call fits best? (Unit 5.2)",
+      "prompt": "You want to print every name in `names : [Text]` with `debug` and keep no results. Which call fits best?",
       "choices": [
         {
           "text": "`mapA_ debug names`",
@@ -1353,7 +1529,7 @@
     },
     {
       "id": "F1-U6-6.1-c01",
-      "prompt": "Given:\n```\nf x = if x > 0 then Some (x * 10) else None\n```\nWhat is `mapOptional f [3, -1, 2]`? (Unit 6.1)",
+      "prompt": "Given:\n```\nf x = if x > 0 then Some (x * 10) else None\n```\nWhat is `mapOptional f [3, -1, 2]`?",
       "choices": [
         {
           "text": "`[30, 20]`",
@@ -1399,7 +1575,7 @@
     },
     {
       "id": "F1-U6-6.1-c02",
-      "prompt": "What does `isNone (Some \"\")` return? (Unit 6.1)",
+      "prompt": "What does `isNone (Some \"\")` return?",
       "choices": [
         {
           "text": "`False`",
@@ -1445,7 +1621,7 @@
     },
     {
       "id": "F1-U6-6.1-c03",
-      "prompt": "In this signature, what does `Eq a =>` mean?\n```\ncountOccurrences : Eq a => a -> [a] -> Int\n```\n(Unit 6.1)",
+      "prompt": "In this signature, what does `Eq a =>` mean?\n```\ncountOccurrences : Eq a => a -> [a] -> Int\n```",
       "choices": [
         {
           "text": "`a` must support `==`",
@@ -1491,7 +1667,7 @@
     },
     {
       "id": "F1-U6-6.2-c01",
-      "prompt": "Which function is an Action, so that its body is normally written as a `do` block? (Unit 6.2)",
+      "prompt": "Which function is an Action, so that its body is normally written as a `do` block?",
       "choices": [
         {
           "text": "`openAll : [Text] -> Script [Party]`",
@@ -1537,7 +1713,7 @@
     },
     {
       "id": "F1-U6-6.2-c02",
-      "prompt": "A teammate adds `debug \"summing\"` inside the pure function `summarize : [Int] -> Int`. What happens? (Unit 6.2)",
+      "prompt": "A teammate adds `debug \"summing\"` inside the pure function `summarize : [Int] -> Int`. What happens?",
       "choices": [
         {
           "text": "A compile error",
@@ -1583,7 +1759,7 @@
     },
     {
       "id": "F1-U6-6.2-c03",
-      "prompt": "A function reads the current time and computes a deadline from it. Is it pure or an Action? (Unit 6.2)",
+      "prompt": "A function reads the current time and computes a deadline from it. Is it pure or an Action?",
       "choices": [
         {
           "text": "An Action: reading the time is an effect",

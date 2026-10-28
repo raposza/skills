@@ -8,7 +8,7 @@
   "cards": [
     {
       "id": "F2-U1-1.1-c01",
-      "prompt": "You compile a module that declares `template Asset` and nothing else runs. How many `Asset` contracts are on the ledger? (Unit 1.1)",
+      "prompt": "You compile a module that declares `template Asset` and nothing else runs. How many `Asset` contracts are on the ledger?",
       "choices": [
         {
           "text": "None until one is created",
@@ -54,7 +54,7 @@
     },
     {
       "id": "F2-U1-1.1-c02",
-      "prompt": "Alice owns three separate `Asset` contracts. Which statement is accurate? (Unit 1.1)",
+      "prompt": "Alice owns three separate `Asset` contracts. Which statement is accurate?",
       "choices": [
         {
           "text": "Three separate contracts, three `ContractId`s",
@@ -100,7 +100,7 @@
     },
     {
       "id": "F2-U1-1.1-c03",
-      "prompt": "A function expects a `ContractId Asset`. What happens if you pass it a `ContractId` of a different template? (Unit 1.1)",
+      "prompt": "A function expects a `ContractId Asset`. What happens if you pass it a `ContractId` of a different template?",
       "choices": [
         {
           "text": "It does not compile",
@@ -146,7 +146,7 @@
     },
     {
       "id": "F2-U1-1.2-c01",
-      "prompt": "A template's `where` block declares `observer owner` but no signatory. What does the model say about it? (Unit 1.2)",
+      "prompt": "A template's `where` block declares `observer owner` but no signatory. What does the model say about it?",
       "choices": [
         {
           "text": "Not allowed: a contract needs a signatory",
@@ -192,7 +192,7 @@
     },
     {
       "id": "F2-U1-1.2-c02",
-      "prompt": "Why is a signatory guaranteed to see its contract being archived? (Unit 1.2)",
+      "prompt": "Why is a signatory guaranteed to see its contract being archived?",
       "choices": [
         {
           "text": "Archiving requires its authority",
@@ -238,7 +238,7 @@
     },
     {
       "id": "F2-U1-1.2-c03",
-      "prompt": "The issuer must stay the only signatory of an `Asset`, and the owner is an observer. What lets the owner transfer it? (Unit 1.2)",
+      "prompt": "The issuer must stay the only signatory of an `Asset`, and the owner is an observer. What lets the owner transfer it?",
       "choices": [
         {
           "text": "A choice with `controller owner`",
@@ -284,7 +284,7 @@
     },
     {
       "id": "F2-U2-2.1-c01",
-      "prompt": "In this `Transfer` choice body, what does `this` refer to?\n```\ncreate this with owner = newOwner\n```\n(Unit 2.1)",
+      "prompt": "In this `Transfer` choice body, what does `this` refer to?\n```\ncreate this with owner = newOwner\n```",
       "choices": [
         {
           "text": "The current contract's data",
@@ -330,7 +330,7 @@
     },
     {
       "id": "F2-U2-2.1-c02",
-      "prompt": "Which declaration follows the Daml 3 choice-first order? (Unit 2.1)",
+      "prompt": "Which declaration follows the Daml 3 choice-first order?",
       "choices": [
         {
           "text": "`choice Gift : ContractId Asset with recipient : Party controller owner do ...`",
@@ -376,7 +376,7 @@
     },
     {
       "id": "F2-U2-2.1-c03",
-      "prompt": "A choice body must read one contract and create another. In which context does the body run, and which actions does it use? (Unit 2.1)",
+      "prompt": "A choice body must read one contract and create another. In which context does the body run, and which actions does it use?",
       "choices": [
         {
           "text": "`Update`, with `fetch` and `create`",
@@ -422,7 +422,7 @@
     },
     {
       "id": "F2-U2-2.1-c04",
-      "prompt": "Alice exercises the consuming `Transfer` on `assetCid`, then tries another choice on the same `assetCid`. What happens? (Unit 2.1)",
+      "prompt": "Alice exercises the consuming `Transfer` on `assetCid`, then tries another choice on the same `assetCid`. What happens?",
       "choices": [
         {
           "text": "It fails: that contract is archived",
@@ -468,7 +468,7 @@
     },
     {
       "id": "F2-U2-2.1-c05",
-      "prompt": "An auditor wants to know who owned an `Asset` before a `Transfer`. Where is that information? (Unit 2.1)",
+      "prompt": "An auditor wants to know who owned an `Asset` before a `Transfer`. Where is that information?",
       "choices": [
         {
           "text": "In the archived original",
@@ -514,7 +514,7 @@
     },
     {
       "id": "F2-U2-2.1-c06",
-      "prompt": "Why does Daml represent a change of owner as archive-plus-create rather than an edit? (Unit 2.1)",
+      "prompt": "Why does Daml represent a change of owner as archive-plus-create rather than an edit?",
       "choices": [
         {
           "text": "Ledger contracts are immutable",
@@ -560,7 +560,7 @@
     },
     {
       "id": "F2-U2-2.3-c01",
-      "prompt": "A `Grant` contract offers a standing right through `choice UseGrant`, written with no keyword in front of `choice`. What happens on the first use? (Unit 2.3)",
+      "prompt": "A `Grant` contract offers a standing right through `choice UseGrant`, written with no keyword in front of `choice`. What happens on the first use?",
       "choices": [
         {
           "text": "The `Grant` is archived",
@@ -606,7 +606,7 @@
     },
     {
       "id": "F2-U2-2.3-c02",
-      "prompt": "Why is `pure balance` a valid body for this choice?\n```\nnonconsuming choice CheckBalance : Decimal\n  controller customer\n  do pure balance\n```\n(Unit 2.3)",
+      "prompt": "Why is `pure balance` a valid body for this choice?\n```\nnonconsuming choice CheckBalance : Decimal\n  controller customer\n  do pure balance\n```",
       "choices": [
         {
           "text": "`pure` returns a value without touching the ledger",
@@ -652,7 +652,7 @@
     },
     {
       "id": "F2-U2-2.3-c03",
-      "prompt": "A choice is marked `postconsuming` instead of using the consuming default. What changes for the contract's observers? (Unit 2.3)",
+      "prompt": "A choice is marked `postconsuming` instead of using the consuming default. What changes for the contract's observers?",
       "choices": [
         {
           "text": "They see only the archival",
@@ -698,7 +698,7 @@
     },
     {
       "id": "F2-U3-3.1-c01",
-      "prompt": "What is bound to `assetCid` here?\n```\nassetCid <- submit alice do createCmd Asset with ...\n```\n(Unit 3.1)",
+      "prompt": "What is bound to `assetCid` here?\n```\nassetCid <- submit alice do createCmd Asset with ...\n```",
       "choices": [
         {
           "text": "The new `Asset`'s `ContractId`",
@@ -744,7 +744,7 @@
     },
     {
       "id": "F2-U3-3.1-c02",
-      "prompt": "Inside a choice body a developer writes this line. What is wrong?\n```\nexerciseCmd assetCid Transfer with newOwner = bob\n```\n(Unit 3.1)",
+      "prompt": "Inside a choice body a developer writes this line. What is wrong?\n```\nexerciseCmd assetCid Transfer with newOwner = bob\n```",
       "choices": [
         {
           "text": "Use `exercise`; `exerciseCmd` is for scripts",
@@ -790,7 +790,7 @@
     },
     {
       "id": "F2-U3-3.1-c03",
-      "prompt": "What does `submit alice do ...` give the commands inside it? (Unit 3.1)",
+      "prompt": "What does `submit alice do ...` give the commands inside it?",
       "choices": [
         {
           "text": "Alice's authority for those commands",
@@ -836,7 +836,7 @@
     },
     {
       "id": "F2-U3-3.2-c01",
-      "prompt": "The submission inside `submitMustFail` is accepted by the ledger. What happens to the script? (Unit 3.2)",
+      "prompt": "The submission inside `submitMustFail` is accepted by the ledger. What happens to the script?",
       "choices": [
         {
           "text": "The script fails",
@@ -882,7 +882,7 @@
     },
     {
       "id": "F2-U3-3.2-c02",
-      "prompt": "You added an `assertMsg` to a choice. How do you show in a script that it blocks the case it should? (Unit 3.2)",
+      "prompt": "You added an `assertMsg` to a choice. How do you show in a script that it blocks the case it should?",
       "choices": [
         {
           "text": "Exercise the violation inside `submitMustFail`",
@@ -928,7 +928,7 @@
     },
     {
       "id": "F2-U3-3.2-c03",
-      "prompt": "After a script runs, what does the IDE's transaction view show? (Unit 3.2)",
+      "prompt": "After a script runs, what does the IDE's transaction view show?",
       "choices": [
         {
           "text": "A tree of the creates and exercises",
@@ -974,7 +974,7 @@
     },
     {
       "id": "F2-U4-4.1-c01",
-      "prompt": "`Asset` declares `ensure amount > 0.0`, and a script submits a `createCmd Asset` with `amount = 0.0`. What happens? (Unit 4.1)",
+      "prompt": "`Asset` declares `ensure amount > 0.0`, and a script submits a `createCmd Asset` with `amount = 0.0`. What happens?",
       "choices": [
         {
           "text": "The create fails",
@@ -1020,7 +1020,7 @@
     },
     {
       "id": "F2-U4-4.1-c02",
-      "prompt": "Which clause states that every `Asset` must carry a non-empty currency? (Unit 4.1)",
+      "prompt": "Which clause states that every `Asset` must carry a non-empty currency?",
       "choices": [
         {
           "text": "`ensure currency /= \"\"`",
@@ -1066,7 +1066,7 @@
     },
     {
       "id": "F2-U4-4.1-c03",
-      "prompt": "`Transfer` has no checks of its own, but `Asset` has an `ensure`. At which point in a transfer is the `ensure` evaluated? (Unit 4.1)",
+      "prompt": "`Transfer` has no checks of its own, but `Asset` has an `ensure`. At which point in a transfer is the `ensure` evaluated?",
       "choices": [
         {
           "text": "At the `create` of the successor",
@@ -1112,7 +1112,7 @@
     },
     {
       "id": "F2-U4-4.2-c01",
-      "prompt": "Assets in any currency may exist, but only `\"USD\"` assets may be transferred. Where does that rule belong? (Unit 4.2)",
+      "prompt": "Assets in any currency may exist, but only `\"USD\"` assets may be transferred. Where does that rule belong?",
       "choices": [
         {
           "text": "Inside `Transfer`, as `assertMsg`",
@@ -1158,7 +1158,7 @@
     },
     {
       "id": "F2-U4-4.2-c02",
-      "prompt": "Inside a choice, how does `assertMsg` differ from `assert`? (Unit 4.2)",
+      "prompt": "Inside a choice, how does `assertMsg` differ from `assert`?",
       "choices": [
         {
           "text": "`assertMsg` also carries a custom message",
@@ -1204,7 +1204,7 @@
     },
     {
       "id": "F2-U4-4.2-c03",
-      "prompt": "Which rule for a `Loan` template belongs in `ensure` rather than inside a choice? (Unit 4.2)",
+      "prompt": "Which rule for a `Loan` template belongs in `ensure` rather than inside a choice?",
       "choices": [
         {
           "text": "The interest rate is always between `0.0` and `1.0`",
@@ -1250,7 +1250,7 @@
     },
     {
       "id": "F2-U5-5.1-c01",
-      "prompt": "A `Loan` template declares `signatory lender, borrower`. Whose authority does creating a `Loan` require? (Unit 5.1)",
+      "prompt": "A `Loan` template declares `signatory lender, borrower`. Whose authority does creating a `Loan` require?",
       "choices": [
         {
           "text": "Both the lender's and the borrower's",
@@ -1296,7 +1296,7 @@
     },
     {
       "id": "F2-U5-5.1-c02",
-      "prompt": "Why can the parties who create a contract also archive it? (Unit 5.1)",
+      "prompt": "Why can the parties who create a contract also archive it?",
       "choices": [
         {
           "text": "Signatories control `Archive`",
@@ -1342,7 +1342,7 @@
     },
     {
       "id": "F2-U5-5.1-c03",
-      "prompt": "A contract has `signatory bank` and `observer client`, and its `Approve` choice has `controller client`. Whose authority is required to exercise `Approve`? (Unit 5.1)",
+      "prompt": "A contract has `signatory bank` and `observer client`, and its `Approve` choice has `controller client`. Whose authority is required to exercise `Approve`?",
       "choices": [
         {
           "text": "The client's, as the controller",
@@ -1388,7 +1388,7 @@
     },
     {
       "id": "F2-U5-5.2-c01",
-      "prompt": "`Asset` has `signatory issuer` and `Transfer` has `controller owner`. When the owner exercises `Transfer`, where does the issuer's authority for the inner `create` come from? (Unit 5.2)",
+      "prompt": "`Asset` has `signatory issuer` and `Transfer` has `controller owner`. When the owner exercises `Transfer`, where does the issuer's authority for the inner `create` come from?",
       "choices": [
         {
           "text": "From the signatories of the exercised contract",
@@ -1434,7 +1434,7 @@
     },
     {
       "id": "F2-U5-5.2-c02",
-      "prompt": "`Asset` has `signatory issuer, owner`, and Alice runs this line. What happens?\n```\nsubmit alice do createCmd Asset with issuer = alice, owner = bob, ...\n```\n(Unit 5.2)",
+      "prompt": "`Asset` has `signatory issuer, owner`, and Alice runs this line. What happens?\n```\nsubmit alice do createCmd Asset with issuer = alice, owner = bob, ...\n```",
       "choices": [
         {
           "text": "It is rejected",
@@ -1480,7 +1480,7 @@
     },
     {
       "id": "F2-U5-5.2-c03",
-      "prompt": "How can you predict whether a submission will pass authorization before running it? (Unit 5.2)",
+      "prompt": "How can you predict whether a submission will pass authorization before running it?",
       "choices": [
         {
           "text": "Check required authorizers against those present",
@@ -1526,7 +1526,7 @@
     },
     {
       "id": "F2-U5-5.3-c01",
-      "prompt": "When does an `exercise` inside a choice body succeed? (Unit 5.3)",
+      "prompt": "When does an `exercise` inside a choice body succeed?",
       "choices": [
         {
           "text": "When its controllers' authority is present there",
@@ -1572,7 +1572,7 @@
     },
     {
       "id": "F2-U5-5.3-c02",
-      "prompt": "In `NonTransitive`, `TryA` creates a contract with the fields swapped, so `partyB` is its signatory. Even if `partyA`'s authority were present for `TryA`, what else would be missing? (Unit 5.3)",
+      "prompt": "In `NonTransitive`, `TryA` creates a contract with the fields swapped, so `partyB` is its signatory. Even if `partyA`'s authority were present for `TryA`, what else would be missing?",
       "choices": [
         {
           "text": "`partyB`'s authority for that `create`",
@@ -1618,7 +1618,7 @@
     },
     {
       "id": "F2-U5-5.3-c03",
-      "prompt": "A teammate says: “My choice runs with Alice's and Bob's authority and exercises `Pay`, so everything inside `Pay` can use both.” What is the flaw? (Unit 5.3)",
+      "prompt": "A teammate says: “My choice runs with Alice's and Bob's authority and exercises `Pay`, so everything inside `Pay` can use both.” What is the flaw?",
       "choices": [
         {
           "text": "Outer authority does not carry into `Pay`",
@@ -1664,7 +1664,7 @@
     },
     {
       "id": "F2-U6-6.1-c01",
-      "prompt": "A proposal template has accept and reject choices for the receiver but no cancel. What risk does that create? (Unit 6.1)",
+      "prompt": "A proposal template has accept and reject choices for the receiver but no cancel. What risk does that create?",
       "choices": [
         {
           "text": "The proposer cannot retract it",
@@ -1710,7 +1710,7 @@
     },
     {
       "id": "F2-U6-6.1-c02",
-      "prompt": "Why is the accept choice named `AssetProposal_Accept` rather than just `Accept`? (Unit 6.1)",
+      "prompt": "Why is the accept choice named `AssetProposal_Accept` rather than just `Accept`?",
       "choices": [
         {
           "text": "Two `Accept` choices in one module would clash",
@@ -1756,7 +1756,7 @@
     },
     {
       "id": "F2-U6-6.1-c03",
-      "prompt": "One party will move assets on another's behalf many times over a long-running relationship. Which pattern fits best? (Unit 6.1)",
+      "prompt": "One party will move assets on another's behalf many times over a long-running relationship. Which pattern fits best?",
       "choices": [
         {
           "text": "A role contract with `nonconsuming` choices",

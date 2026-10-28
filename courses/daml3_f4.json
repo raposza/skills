@@ -8,7 +8,7 @@
   "cards": [
     {
       "id": "F4-U1-1.1-c01",
-      "prompt": "Which of these will `dpm test` run as a test? (Unit 1.1)",
+      "prompt": "Which of these will `dpm test` run as a test?",
       "choices": [
         {
           "text": "A top-level `checkTransfer : Script ()`",
@@ -54,7 +54,7 @@
     },
     {
       "id": "F4-U1-1.1-c02",
-      "prompt": "`trivialTest` allocates Alice, submits a create of an `Asset`, and ends with `pure ()`. What does it verify? (Unit 1.1)",
+      "prompt": "`trivialTest` allocates Alice, submits a create of an `Asset`, and ends with `pure ()`. What does it verify?",
       "choices": [
         {
           "text": "Only that the create is accepted",
@@ -100,7 +100,7 @@
     },
     {
       "id": "F4-U1-1.1-c03",
-      "prompt": "Why does a test body end with `pure ()`? (Unit 1.1)",
+      "prompt": "Why does a test body end with `pure ()`?",
       "choices": [
         {
           "text": "To return the `()` it promises",
@@ -146,7 +146,7 @@
     },
     {
       "id": "F4-U1-1.2-c01",
-      "prompt": "A teammate thinks test B fails because test A left a contract behind. Can that happen under `dpm test`? (Unit 1.2)",
+      "prompt": "A teammate thinks test B fails because test A left a contract behind. Can that happen under `dpm test`?",
       "choices": [
         {
           "text": "No; each test gets a fresh ledger",
@@ -192,7 +192,7 @@
     },
     {
       "id": "F4-U1-1.2-c02",
-      "prompt": "You are writing a single new test and want the tightest write-and-check loop. What should you use? (Unit 1.2)",
+      "prompt": "You are writing a single new test and want the tightest write-and-check loop. What should you use?",
       "choices": [
         {
           "text": "The Script Results panel in Daml Studio",
@@ -238,7 +238,7 @@
     },
     {
       "id": "F4-U1-1.2-c03",
-      "prompt": "What does the IDE Ledger lack compared with a Canton deployment? (Unit 1.2)",
+      "prompt": "What does the IDE Ledger lack compared with a Canton deployment?",
       "choices": [
         {
           "text": "A participant node",
@@ -284,7 +284,7 @@
     },
     {
       "id": "F4-U2-2.1-c01",
-      "prompt": "Why is a party bound with `alice <- allocateParty \"Alice\"` rather than `let alice = allocateParty \"Alice\"`? (Unit 2.1)",
+      "prompt": "Why is a party bound with `alice <- allocateParty \"Alice\"` rather than `let alice = allocateParty \"Alice\"`?",
       "choices": [
         {
           "text": "`allocateParty` is an Action",
@@ -330,7 +330,7 @@
     },
     {
       "id": "F4-U2-2.1-c02",
-      "prompt": "Test A allocates Alice and creates an `Asset`, and test B wants to transfer that same `Asset`. What must test B do? (Unit 2.1)",
+      "prompt": "Test A allocates Alice and creates an `Asset`, and test B wants to transfer that same `Asset`. What must test B do?",
       "choices": [
         {
           "text": "Create its own parties and `Asset`",
@@ -376,7 +376,7 @@
     },
     {
       "id": "F4-U2-2.1-c03",
-      "prompt": "What are the two setup steps every test needs before it can act? (Unit 2.1)",
+      "prompt": "What are the two setup steps every test needs before it can act?",
       "choices": [
         {
           "text": "Allocate parties, then create contracts",
@@ -422,7 +422,7 @@
     },
     {
       "id": "F4-U2-2.2-c01",
-      "prompt": "Why does `setup` have type `Script AssetTest` rather than `Script ()`? (Unit 2.2)",
+      "prompt": "Why does `setup` have type `Script AssetTest` rather than `Script ()`?",
       "choices": [
         {
           "text": "It returns handles the tests need",
@@ -468,7 +468,7 @@
     },
     {
       "id": "F4-U2-2.2-c02",
-      "prompt": "`setup` ends with this line. Why can the `with` clause list just the names?\n```\npure (AssetTest with alice, bob, assetCid)\n```\n(Unit 2.2)",
+      "prompt": "`setup` ends with this line. Why can the `with` clause list just the names?\n```\npure (AssetTest with alice, bob, assetCid)\n```",
       "choices": [
         {
           "text": "The variables share the fields' names",
@@ -514,7 +514,7 @@
     },
     {
       "id": "F4-U2-2.2-c03",
-      "prompt": "A test runs `submit alice do createCmd Asset with …` without binding the result, then needs to exercise `Transfer` on that `Asset`. What is the problem? (Unit 2.2)",
+      "prompt": "A test runs `submit alice do createCmd Asset with …` without binding the result, then needs to exercise `Transfer` on that `Asset`. What is the problem?",
       "choices": [
         {
           "text": "It has no `ContractId` for the contract",
@@ -560,7 +560,7 @@
     },
     {
       "id": "F4-U3-3.1-c01",
-      "prompt": "You want only the `Asset` contracts Bob can see whose currency is `\"EUR\"`. Which call? (Unit 3.1)",
+      "prompt": "You want only the `Asset` contracts Bob can see whose currency is `\"EUR\"`. Which call?",
       "choices": [
         {
           "text": "`queryFilter @Asset bob (\\a -> a.currency == \"EUR\")`",
@@ -606,7 +606,7 @@
     },
     {
       "id": "F4-U3-3.1-c02",
-      "prompt": "What does `query @Asset s.alice` return? (Unit 3.1)",
+      "prompt": "What does `query @Asset s.alice` return?",
       "choices": [
         {
           "text": "Every `Asset` Alice can see, with ids",
@@ -652,7 +652,7 @@
     },
     {
       "id": "F4-U3-3.1-c03",
-      "prompt": "In `query @Asset s.alice`, what does `@Asset` do? (Unit 3.1)",
+      "prompt": "In `query @Asset s.alice`, what does `@Asset` do?",
       "choices": [
         {
           "text": "It names the template to read",
@@ -698,7 +698,7 @@
     },
     {
       "id": "F4-U3-3.2-c01",
-      "prompt": "You want to check that Bob holds exactly two `Asset` contracts, and see both values if he doesn't. Which assertion? (Unit 3.2)",
+      "prompt": "You want to check that Bob holds exactly two `Asset` contracts, and see both values if he doesn't. Which assertion?",
       "choices": [
         {
           "text": "`assertEq 2 (length bobAssets)`",
@@ -744,7 +744,7 @@
     },
     {
       "id": "F4-U3-3.2-c02",
-      "prompt": "`Transfer` has a bug: it archives the original but never creates Bob's `Asset`. Which test catches it? (Unit 3.2)",
+      "prompt": "`Transfer` has a bug: it archives the original but never creates Bob's `Asset`. Which test catches it?",
       "choices": [
         {
           "text": "One that asserts Bob holds one `Asset`",
@@ -790,7 +790,7 @@
     },
     {
       "id": "F4-U3-3.2-c03",
-      "prompt": "What does the `assertMsg` line check?\n```\noriginal <- queryContractId s.alice s.assetCid\nassertMsg \"…\" (isNone original)\n```\n(Unit 3.2)",
+      "prompt": "What does the `assertMsg` line check?\n```\noriginal <- queryContractId s.alice s.assetCid\nassertMsg \"…\" (isNone original)\n```",
       "choices": [
         {
           "text": "That the original was archived",
@@ -836,7 +836,7 @@
     },
     {
       "id": "F4-U3-3.3-c01",
-      "prompt": "`assertEq 1 (length bobAssets)` fails reporting `0`, and the table view shows one `Asset`, owned by Alice. What is the likeliest cause? (Unit 3.3)",
+      "prompt": "`assertEq 1 (length bobAssets)` fails reporting `0`, and the table view shows one `Asset`, owned by Alice. What is the likeliest cause?",
       "choices": [
         {
           "text": "`Transfer` gave it to the wrong party",
@@ -882,7 +882,7 @@
     },
     {
       "id": "F4-U3-3.3-c02",
-      "prompt": "After `Transfer` has run, the table view at the end of the test shows no `Asset` at all, not even the original. Which step is the main suspect? (Unit 3.3)",
+      "prompt": "After `Transfer` has run, the table view at the end of the test shows no `Asset` at all, not even the original. Which step is the main suspect?",
       "choices": [
         {
           "text": "The re-create inside `Transfer`",
@@ -928,7 +928,7 @@
     },
     {
       "id": "F4-U3-3.3-c03",
-      "prompt": "Which Script Results view shows which parties saw each create and exercise? (Unit 3.3)",
+      "prompt": "Which Script Results view shows which parties saw each create and exercise?",
       "choices": [
         {
           "text": "The transaction view",
@@ -974,7 +974,7 @@
     },
     {
       "id": "F4-U4-4.1-c01",
-      "prompt": "A step must exercise a choice that Bob controls, and a teammate writes this. What happens?\n```\nsubmit (actAs alice <> readAs [bob]) do …\n```\n(Unit 4.1)",
+      "prompt": "A step must exercise a choice that Bob controls, and a teammate writes this. What happens?\n```\nsubmit (actAs alice <> readAs [bob]) do …\n```",
       "choices": [
         {
           "text": "It fails: Bob is only under `readAs`",
@@ -1020,7 +1020,7 @@
     },
     {
       "id": "F4-U4-4.1-c02",
-      "prompt": "What is `submit alice do …` shorthand for? (Unit 4.1)",
+      "prompt": "What is `submit alice do …` shorthand for?",
       "choices": [
         {
           "text": "Alice acting and reading alone",
@@ -1066,7 +1066,7 @@
     },
     {
       "id": "F4-U4-4.1-c03",
-      "prompt": "How are submit options combined into one submission? (Unit 4.1)",
+      "prompt": "How are submit options combined into one submission?",
       "choices": [
         {
           "text": "With `<>`",
@@ -1112,7 +1112,7 @@
     },
     {
       "id": "F4-U4-4.2-c01",
-      "prompt": "Two parties must each authorize a two-signatory result, and they submit separately. Which approach fits? (Unit 4.2)",
+      "prompt": "Two parties must each authorize a two-signatory result, and they submit separately. Which approach fits?",
       "choices": [
         {
           "text": "A propose-accept handshake",
@@ -1158,7 +1158,7 @@
     },
     {
       "id": "F4-U4-4.2-c02",
-      "prompt": "In the handshake test, why can Alice submit the `AssetProposal` on her own? (Unit 4.2)",
+      "prompt": "In the handshake test, why can Alice submit the `AssetProposal` on her own?",
       "choices": [
         {
           "text": "The proposal has no signatory other than her",
@@ -1204,7 +1204,7 @@
     },
     {
       "id": "F4-U4-4.2-c03",
-      "prompt": "A multi-party test fails with an authorization error. What does that indicate, and where do you look? (Unit 4.2)",
+      "prompt": "A multi-party test fails with an authorization error. What does that indicate, and where do you look?",
       "choices": [
         {
           "text": "Missing authority; check the transaction view",
@@ -1250,7 +1250,7 @@
     },
     {
       "id": "F4-U5-5.1-c01",
-      "prompt": "A model change accidentally lets Bob transfer Alice's `Asset`. What happens to `testUnauthorizedTransferFails`? (Unit 5.1)",
+      "prompt": "A model change accidentally lets Bob transfer Alice's `Asset`. What happens to `testUnauthorizedTransferFails`?",
       "choices": [
         {
           "text": "It starts failing",
@@ -1296,7 +1296,7 @@
     },
     {
       "id": "F4-U5-5.1-c02",
-      "prompt": "Why does a Daml test suite need tests where a submission must be rejected? (Unit 5.1)",
+      "prompt": "Why does a Daml test suite need tests where a submission must be rejected?",
       "choices": [
         {
           "text": "Only they prove forbidden actions are blocked",
@@ -1342,7 +1342,7 @@
     },
     {
       "id": "F4-U5-5.1-c03",
-      "prompt": "A test wraps a perfectly valid create in `submitMustFail alice do …`. What is the outcome? (Unit 5.1)",
+      "prompt": "A test wraps a perfectly valid create in `submitMustFail alice do …`. What is the outcome?",
       "choices": [
         {
           "text": "The test fails",
@@ -1388,7 +1388,7 @@
     },
     {
       "id": "F4-U5-5.2-c01",
-      "prompt": "Which kind of failure protects which contracts can exist? (Unit 5.2)",
+      "prompt": "Which kind of failure protects which contracts can exist?",
       "choices": [
         {
           "text": "An `ensure` violation",
@@ -1434,7 +1434,7 @@
     },
     {
       "id": "F4-U5-5.2-c02",
-      "prompt": "A `Withdraw` choice runs this check, and a test withdraws too much inside `submitMustFail`. Which kind of failure is this?\n```\nassertMsg \"insufficient balance\" (amount <= balance)\n```\n(Unit 5.2)",
+      "prompt": "A `Withdraw` choice runs this check, and a test withdraws too much inside `submitMustFail`. Which kind of failure is this?\n```\nassertMsg \"insufficient balance\" (amount <= balance)\n```",
       "choices": [
         {
           "text": "An in-choice assertion",
@@ -1480,7 +1480,7 @@
     },
     {
       "id": "F4-U5-5.2-c03",
-      "prompt": "Bob, who is not the owner, exercises `Transfer` inside `submitMustFail`. Which kind of failure is this, and what does it protect? (Unit 5.2)",
+      "prompt": "Bob, who is not the owner, exercises `Transfer` inside `submitMustFail`. Which kind of failure is this, and what does it protect?",
       "choices": [
         {
           "text": "An authorization failure; it protects who may act",
@@ -1526,7 +1526,7 @@
     },
     {
       "id": "F4-U5-5.3-c01",
-      "prompt": "A test meant to prove that only the owner can transfer also creates an `Asset` with `amount = 0.0` inside its `submitMustFail` block, before Bob's exercise, and it passes. What has it proven? (Unit 5.3)",
+      "prompt": "A test meant to prove that only the owner can transfer also creates an `Asset` with `amount = 0.0` inside its `submitMustFail` block, before Bob's exercise, and it passes. What has it proven?",
       "choices": [
         {
           "text": "Only that something was rejected",
@@ -1572,7 +1572,7 @@
     },
     {
       "id": "F4-U5-5.3-c02",
-      "prompt": "`trySubmit` runs a submission that succeeds. What does it return? (Unit 5.3)",
+      "prompt": "`trySubmit` runs a submission that succeeds. What does it return?",
       "choices": [
         {
           "text": "A `Right` carrying the result",
@@ -1618,7 +1618,7 @@
     },
     {
       "id": "F4-U5-5.3-c03",
-      "prompt": "Besides using `trySubmit`, what keeps a failure test honest? (Unit 5.3)",
+      "prompt": "Besides using `trySubmit`, what keeps a failure test honest?",
       "choices": [
         {
           "text": "Only the rule under test can fail",
@@ -1664,7 +1664,7 @@
     },
     {
       "id": "F4-U6-6.1-c01",
-      "prompt": "The coverage report shows `Asset:Redeem never exercised`, while every test passes. What should you do? (Unit 6.1)",
+      "prompt": "The coverage report shows `Asset:Redeem never exercised`, while every test passes. What should you do?",
       "choices": [
         {
           "text": "Add a focused test that exercises `Redeem`",
@@ -1710,7 +1710,7 @@
     },
     {
       "id": "F4-U6-6.1-c02",
-      "prompt": "The `Transfer` workflow has only `testTransferMovesOwnership`. What is missing? (Unit 6.1)",
+      "prompt": "The `Transfer` workflow has only `testTransferMovesOwnership`. What is missing?",
       "choices": [
         {
           "text": "A failure-path test",
@@ -1756,7 +1756,7 @@
     },
     {
       "id": "F4-U6-6.1-c03",
-      "prompt": "The `Asset` template gains a new field. With a shared `setup`, what must change in the suite? (Unit 6.1)",
+      "prompt": "The `Asset` template gains a new field. With a shared `setup`, what must change in the suite?",
       "choices": [
         {
           "text": "Only `setup`, in one place",

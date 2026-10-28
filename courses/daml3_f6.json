@@ -8,7 +8,7 @@
   "cards": [
     {
       "id": "F6-U2-2.1-c01",
-      "prompt": "Which of these carries over from Daml 2 to Daml 3 unchanged? (Unit 2.1)",
+      "prompt": "Which of these carries over from Daml 2 to Daml 3 unchanged?",
       "choices": [
         {
           "text": "Signatories and observers",
@@ -54,7 +54,7 @@
     },
     {
       "id": "F6-U2-2.1-c02",
-      "prompt": "Which Daml 2 construct still compiles in Daml 3, but with a deprecation warning? (Unit 2.1)",
+      "prompt": "Which Daml 2 construct still compiles in Daml 3, but with a deprecation warning?",
       "choices": [
         {
           "text": "Template-local `let` definitions",
@@ -100,7 +100,7 @@
     },
     {
       "id": "F6-U2-2.1-c03",
-      "prompt": "A developer who learned only Daml 3 reviews a Daml 2 model. Which part can they read with what they already know? (Unit 2.1)",
+      "prompt": "A developer who learned only Daml 3 reviews a Daml 2 model. Which part can they read with what they already know?",
       "choices": [
         {
           "text": "Signatories, observers and choices",
@@ -146,7 +146,7 @@
     },
     {
       "id": "F6-U2-2.2-c01",
-      "prompt": "On Canton 3.5, two creates of `Invoice` use the same key `(issuer, invoiceNumber)`. What happens? (Unit 2.2)",
+      "prompt": "On Canton 3.5, two creates of `Invoice` use the same key `(issuer, invoiceNumber)`. What happens?",
       "choices": [
         {
           "text": "Both succeed and stay active",
@@ -192,7 +192,7 @@
     },
     {
       "id": "F6-U2-2.2-c02",
-      "prompt": "Invoice numbers must stay unique after migrating to Canton 3.5. Who has to enforce that? (Unit 2.2)",
+      "prompt": "Invoice numbers must stay unique after migrating to Canton 3.5. Who has to enforce that?",
       "choices": [
         {
           "text": "The application",
@@ -238,7 +238,7 @@
     },
     {
       "id": "F6-U2-2.2-c03",
-      "prompt": "Why is the change to contract keys easy to miss during a migration? (Unit 2.2)",
+      "prompt": "Why is the change to contract keys easy to miss during a migration?",
       "choices": [
         {
           "text": "The key functions keep their signatures",
@@ -284,7 +284,7 @@
     },
     {
       "id": "F6-U2-2.3-c01",
-      "prompt": "What does `failWithStatus` give a client that a typed exception's prose message did not? (Unit 2.3)",
+      "prompt": "What does `failWithStatus` give a client that a typed exception's prose message did not?",
       "choices": [
         {
           "text": "A stable `errorId` and a retry category",
@@ -330,7 +330,7 @@
     },
     {
       "id": "F6-U2-2.3-c02",
-      "prompt": "A Daml 2 template contains an `agreement` clause. What does migrating it require? (Unit 2.3)",
+      "prompt": "A Daml 2 template contains an `agreement` clause. What does migrating it require?",
       "choices": [
         {
           "text": "Delete the block",
@@ -376,7 +376,7 @@
     },
     {
       "id": "F6-U2-2.3-c03",
-      "prompt": "A type defined in the test package is used as a template field in the model. What does migration require? (Unit 2.3)",
+      "prompt": "A type defined in the test package is used as a template field in the model. What does migration require?",
       "choices": [
         {
           "text": "Move the type into the model package",
@@ -422,7 +422,7 @@
     },
     {
       "id": "F6-U3-3.1-c01",
-      "prompt": "Which Daml 2 commands map directly onto dpm commands? (Unit 3.1)",
+      "prompt": "Which Daml 2 commands map directly onto dpm commands?",
       "choices": [
         {
           "text": "`daml build` to `dpm build`",
@@ -468,7 +468,7 @@
     },
     {
       "id": "F6-U3-3.1-c02",
-      "prompt": "`daml upload-dar` no longer exists. How do you upload a DAR? (Unit 3.1)",
+      "prompt": "`daml upload-dar` no longer exists. How do you upload a DAR?",
       "choices": [
         {
           "text": "Through the Ledger API",
@@ -514,7 +514,7 @@
     },
     {
       "id": "F6-U3-3.1-c03",
-      "prompt": "When was the `daml` CLI deprecated, and when was it removed? (Unit 3.1)",
+      "prompt": "When was the `daml` CLI deprecated, and when was it removed?",
       "choices": [
         {
           "text": "Deprecated in 3.4, removed in 3.5",
@@ -560,7 +560,7 @@
     },
     {
       "id": "F6-U3-3.2-c01",
-      "prompt": "Why is moving from JSON API v1 to the JSON Ledger API v2 more than a version bump? (Unit 3.2)",
+      "prompt": "Why is moving from JSON API v1 to the JSON Ledger API v2 more than a version bump?",
       "choices": [
         {
           "text": "It is a different API",
@@ -606,7 +606,7 @@
     },
     {
       "id": "F6-U3-3.2-c02",
-      "prompt": "A front end lists unpaid invoices through the v1 query-by-attribute endpoint. What is the v2 equivalent? (Unit 3.2)",
+      "prompt": "A front end lists unpaid invoices through the v1 query-by-attribute endpoint. What is the v2 equivalent?",
       "choices": [
         {
           "text": "None; use the Participant Query Store",
@@ -652,7 +652,7 @@
     },
     {
       "id": "F6-U3-3.2-c03",
-      "prompt": "Why do `@daml/ledger` and `@daml/react` stop working against a Canton 3 participant? (Unit 3.2)",
+      "prompt": "Why do `@daml/ledger` and `@daml/react` stop working against a Canton 3 participant?",
       "choices": [
         {
           "text": "They were written for JSON API v1",
@@ -698,7 +698,7 @@
     },
     {
       "id": "F6-U3-3.2-c04",
-      "prompt": "In Daml 3, what does an authentication token name? (Unit 3.2)",
+      "prompt": "In Daml 3, what does an authentication token name?",
       "choices": [
         {
           "text": "A user, mapped to its rights",
@@ -744,7 +744,7 @@
     },
     {
       "id": "F6-U3-3.2-c05",
-      "prompt": "A backend consumes the gRPC tree-shaped transaction services. What replaces them? (Unit 3.2)",
+      "prompt": "A backend consumes the gRPC tree-shaped transaction services. What replaces them?",
       "choices": [
         {
           "text": "A unified `GetUpdates` stream",
@@ -790,7 +790,7 @@
     },
     {
       "id": "F6-U3-3.2-c06",
-      "prompt": "Which identifier formats changed in the consolidated gRPC Ledger API? (Unit 3.2)",
+      "prompt": "Which identifier formats changed in the consolidated gRPC Ledger API?",
       "choices": [
         {
           "text": "Offsets became integers",
@@ -836,7 +836,7 @@
     },
     {
       "id": "F6-U4-4.1-c01",
-      "prompt": "Under Smart Contract Upgrades, what do the `name` and `version` fields in daml.yaml do? (Unit 4.1)",
+      "prompt": "Under Smart Contract Upgrades, what do the `name` and `version` fields in daml.yaml do?",
       "choices": [
         {
           "text": "They identify and order the lineage",
@@ -882,7 +882,7 @@
     },
     {
       "id": "F6-U4-4.1-c02",
-      "prompt": "What does Smart Contract Upgrades let you do with a deployed application? (Unit 4.1)",
+      "prompt": "What does Smart Contract Upgrades let you do with a deployed application?",
       "choices": [
         {
           "text": "Upgrade in place under the same name",
@@ -928,7 +928,7 @@
     },
     {
       "id": "F6-U4-4.1-c03",
-      "prompt": "What trade does the Participant Query Store bring? (Unit 4.1)",
+      "prompt": "What trade does the Participant Query Store bring?",
       "choices": [
         {
           "text": "SQL power for one more component",
@@ -974,7 +974,7 @@
     },
     {
       "id": "F6-U4-4.2-c01",
-      "prompt": "In Daml 3 vocabulary, what is a Daml 2 \"domain\" now called? (Unit 4.2)",
+      "prompt": "In Daml 3 vocabulary, what is a Daml 2 \"domain\" now called?",
       "choices": [
         {
           "text": "A synchronizer",
@@ -1020,7 +1020,7 @@
     },
     {
       "id": "F6-U4-4.2-c02",
-      "prompt": "Which rename lies behind the move to user-based tokens? (Unit 4.2)",
+      "prompt": "Which rename lies behind the move to user-based tokens?",
       "choices": [
         {
           "text": "`application_id` became `user_id`",
@@ -1066,7 +1066,7 @@
     },
     {
       "id": "F6-U4-4.2-c03",
-      "prompt": "Where do the Daml 3 renames have no runtime effect at all? (Unit 4.2)",
+      "prompt": "Where do the Daml 3 renames have no runtime effect at all?",
       "choices": [
         {
           "text": "In documents and team talk",
@@ -1112,7 +1112,7 @@
     },
     {
       "id": "F6-U5-5.1-c01",
-      "prompt": "Moving a Daml 2 project to Daml 3, which of these items is dealt with by editing `.daml` source? (Unit 5.1)",
+      "prompt": "Moving a Daml 2 project to Daml 3, which of these items is dealt with by editing `.daml` source?",
       "choices": [
         {
           "text": "Moving to `failWithStatus`",
@@ -1158,7 +1158,7 @@
     },
     {
       "id": "F6-U5-5.1-c02",
-      "prompt": "A Daml 2 setup issues tokens that list `actAs` parties. Which parts of the system does the move to Daml 3 touch? (Unit 5.1)",
+      "prompt": "A Daml 2 setup issues tokens that list `actAs` parties. Which parts of the system does the move to Daml 3 touch?",
       "choices": [
         {
           "text": "The token setup",
@@ -1204,7 +1204,7 @@
     },
     {
       "id": "F6-U5-5.1-c03",
-      "prompt": "A migration list includes updating every CI script that calls `daml build` and `daml test`. Who is the natural owner of that item? (Unit 5.1)",
+      "prompt": "A migration list includes updating every CI script that calls `daml build` and `daml test`. Who is the natural owner of that item?",
       "choices": [
         {
           "text": "The build pipeline's owner",
@@ -1250,7 +1250,7 @@
     },
     {
       "id": "F6-U5-5.2-c01",
-      "prompt": "A developer has installed dpm and `dpm version` runs, but the Daml Assistant is still installed. What comes next? (Unit 5.2)",
+      "prompt": "A developer has installed dpm and `dpm version` runs, but the Daml Assistant is still installed. What comes next?",
       "choices": [
         {
           "text": "Remove the Assistant",
@@ -1296,7 +1296,7 @@
     },
     {
       "id": "F6-U5-5.2-c02",
-      "prompt": "A Daml 2 client filters `GetActiveContracts` by a template ID built from the package-ID hash, `abcd1234:Iou:Iou`. What must it use against a Canton 3.5.1 or later participant? (Unit 5.2)",
+      "prompt": "A Daml 2 client filters `GetActiveContracts` by a template ID built from the package-ID hash, `abcd1234:Iou:Iou`. What must it use against a Canton 3.5.1 or later participant?",
       "choices": [
         {
           "text": "`#iou-app:Iou:Iou`",
@@ -1342,7 +1342,7 @@
     },
     {
       "id": "F6-U5-5.2-c03",
-      "prompt": "Two Daml 2 applications are sized for migration: a large one with no keys or exceptions, and a small one whose logic relies on contract keys being unique. Which needs more design work? (Unit 5.2)",
+      "prompt": "Two Daml 2 applications are sized for migration: a large one with no keys or exceptions, and a small one whose logic relies on contract keys being unique. Which needs more design work?",
       "choices": [
         {
           "text": "The small one",

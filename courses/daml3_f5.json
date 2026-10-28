@@ -7,8 +7,140 @@
   },
   "cards": [
     {
+      "id": "F5-U1-1.1-c01",
+      "prompt": "An application needs HTTP/JSON access to a Canton participant. What has to be deployed next to the participant to provide it?",
+      "choices": [
+        {
+          "text": "Nothing; the JSON API runs inside the participant node",
+          "correct": true
+        },
+        {
+          "text": "A JSON API proxy that forwards each request to the gRPC port",
+          "correct": false
+        },
+        {
+          "text": "A separate JSON API service from the SDK, one per participant",
+          "correct": false
+        },
+        {
+          "text": "A gateway that turns REST calls into Daml Script runs",
+          "correct": false
+        },
+        {
+          "text": "A client library; the JSON API is linked into the application",
+          "correct": false
+        },
+        {
+          "text": "A web server, enabled by uploading the application's DAR",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "In Canton 3.x the JSON Ledger API is integrated directly into the participant node: same process, its own HTTP port. There is no separate proxy or service to run.",
+      "reference": {
+        "title": "JSON API",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=it%20is%20integrated%20directly%20into%20the%20participant%20node"
+      },
+      "source": {
+        "unitId": "F5-U1",
+        "lmsUnitId": "2847",
+        "topicId": "1.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U1-1.1-c02",
+      "prompt": "A `CreateCommand` arrives at the participant as JSON on `POST /v2/commands/submit-and-wait`. What happens to it inside the participant?",
+      "choices": [
+        {
+          "text": "It is translated into a gRPC Ledger API call",
+          "correct": true
+        },
+        {
+          "text": "It is stored in a JSON document store the gRPC API reads later",
+          "correct": false
+        },
+        {
+          "text": "It is forwarded unchanged to the synchronizer",
+          "correct": false
+        },
+        {
+          "text": "It is applied to a separate JSON ledger kept in sync with the gRPC one",
+          "correct": false
+        },
+        {
+          "text": "It is compiled into a Daml Script and run",
+          "correct": false
+        },
+        {
+          "text": "It is queued for the Canton console",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The JSON API translates JSON HTTP requests into gRPC Ledger API calls and serialises the gRPC response back to JSON. The two APIs are two transports onto one ledger.",
+      "reference": {
+        "title": "JSON API",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=translates%20JSON%20HTTP%20requests%20into%20gRPC%20Ledger%20API%20calls"
+      },
+      "source": {
+        "unitId": "F5-U1",
+        "lmsUnitId": "2847",
+        "topicId": "1.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U1-1.2-c01",
+      "prompt": "Which two calls upload a DAR to the participant and then list the packages it knows?",
+      "choices": [
+        {
+          "text": "`POST /v2/dars`, then `GET /v2/packages`",
+          "correct": true
+        },
+        {
+          "text": "`POST /v2/packages`, then `GET /v2/dars`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/dars/upload`, then `GET /v2/dars`",
+          "correct": false
+        },
+        {
+          "text": "`PUT /v2/packages`, then `GET /v2/packages/list`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/commands/upload-dar`, then `GET /v2/state/packages`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/users/dars`, then `GET /v2/dars/packages`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Code goes in under `dars` and is read back under `packages`: `POST /v2/dars` uploads a DAR to the participant node, and `GET /v2/packages` returns the identifiers of all packages it supports.",
+      "reference": {
+        "title": "POST /v2/dars",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2dars#:~:text=Upload%20a%20DAR%20to%20the%20participant%20node"
+      },
+      "source": {
+        "unitId": "F5-U1",
+        "lmsUnitId": "2847",
+        "topicId": "1.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "F5"
+    },
+    {
       "id": "F5-U2-2.1-c01",
-      "prompt": "Which principal is on-ledger and can be a contract's signatory, observer or controller? (Unit 2.1)",
+      "prompt": "Which principal is on-ledger and can be a contract's signatory, observer or controller?",
       "choices": [
         {
           "text": "A party",
@@ -54,7 +186,7 @@
     },
     {
       "id": "F5-U2-2.1-c02",
-      "prompt": "Where do a user's rights to act as parties live? (Unit 2.1)",
+      "prompt": "Where do a user's rights to act as parties live?",
       "choices": [
         {
           "text": "On the participant",
@@ -100,7 +232,7 @@
     },
     {
       "id": "F5-U2-2.1-c03",
-      "prompt": "Which three conditions must all hold for an authenticated request to get past authorization? (Unit 2.1)",
+      "prompt": "Which three conditions must all hold for an authenticated request to get past authorization?",
       "choices": [
         {
           "text": "User exists, has the rights, `aud` matches",
@@ -146,7 +278,7 @@
     },
     {
       "id": "F5-U2-2.2-c01",
-      "prompt": "On a freshly started sandbox, which users exist for your application? (Unit 2.2)",
+      "prompt": "On a freshly started sandbox, which users exist for your application?",
       "choices": [
         {
           "text": "None until you create them",
@@ -192,7 +324,7 @@
     },
     {
       "id": "F5-U2-2.2-c02",
-      "prompt": "What does a user record's `primaryParty` do? (Unit 2.2)",
+      "prompt": "What does a user record's `primaryParty` do?",
       "choices": [
         {
           "text": "It names a default identity only",
@@ -238,7 +370,7 @@
     },
     {
       "id": "F5-U2-2.2-c03",
-      "prompt": "A request returns 403 and you want to see exactly what the user `asset-service` may do. Which call? (Unit 2.2)",
+      "prompt": "A request returns 403 and you want to see exactly what the user `asset-service` may do. Which call?",
       "choices": [
         {
           "text": "`GET /v2/users/asset-service/rights`",
@@ -284,7 +416,7 @@
     },
     {
       "id": "F5-U2-2.3-c01",
-      "prompt": "Which JWT claim links a token to a user in user management? (Unit 2.3)",
+      "prompt": "Which JWT claim links a token to a user in user management?",
       "choices": [
         {
           "text": "`sub`",
@@ -331,7 +463,7 @@
     },
     {
       "id": "F5-U2-2.3-c02",
-      "prompt": "Code copied from older examples puts an `actAs` array and an `applicationId` claim in the JWT. What happens with a Daml 3 participant? (Unit 2.3)",
+      "prompt": "Code copied from older examples puts an `actAs` array and an `applicationId` claim in the JWT. What happens with a Daml 3 participant?",
       "choices": [
         {
           "text": "Rights come from the user record, not the token",
@@ -378,7 +510,7 @@
     },
     {
       "id": "F5-U2-2.3-c03",
-      "prompt": "A sandbox returns 401 for a token that otherwise looks correct. What do you check first? (Unit 2.3)",
+      "prompt": "A sandbox returns 401 for a token that otherwise looks correct. What do you check first?",
       "choices": [
         {
           "text": "The `aud` claim",
@@ -425,7 +557,7 @@
     },
     {
       "id": "F5-U2-2.4-c01",
-      "prompt": "A user holds only `CanActAs(Alice)`, and a request sets `\"actAs\": [Alice, Bob]` (full IDs). What happens? (Unit 2.4)",
+      "prompt": "A user holds only `CanActAs(Alice)`, and a request sets `\"actAs\": [Alice, Bob]` (full IDs). What happens?",
       "choices": [
         {
           "text": "It is rejected",
@@ -471,7 +603,7 @@
     },
     {
       "id": "F5-U2-2.4-c02",
-      "prompt": "A command acts as Alice, but a choice body must fetch a contract that only Bob can see, and the user has rights for both. What should the request add? (Unit 2.4)",
+      "prompt": "A command acts as Alice, but a choice body must fetch a contract that only Bob can see, and the user has rights for both. What should the request add?",
       "choices": [
         {
           "text": "Bob in `readAs`",
@@ -517,7 +649,7 @@
     },
     {
       "id": "F5-U2-2.4-c03",
-      "prompt": "What changes for tokens when you move from the sandbox to a production participant? (Unit 2.4)",
+      "prompt": "What changes for tokens when you move from the sandbox to a production participant?",
       "choices": [
         {
           "text": "Their signatures are verified",
@@ -563,7 +695,7 @@
     },
     {
       "id": "F5-U3-3.1-c01",
-      "prompt": "Which combination is the command deduplication key? (Unit 3.1)",
+      "prompt": "Which combination is the command deduplication key?",
       "choices": [
         {
           "text": "`userId`, `commandId` and the set of `actAs` parties",
@@ -609,7 +741,7 @@
     },
     {
       "id": "F5-U3-3.1-c02",
-      "prompt": "You want every submission to be treated as new. What do you do? (Unit 3.1)",
+      "prompt": "You want every submission to be treated as new. What do you do?",
       "choices": [
         {
           "text": "A fresh UUID as each `commandId`",
@@ -655,7 +787,7 @@
     },
     {
       "id": "F5-U3-3.1-c03",
-      "prompt": "Which `templateId` lets the participant choose the package version at submission, by package name? (Unit 3.1)",
+      "prompt": "Which `templateId` lets the participant choose the package version at submission, by package name?",
       "choices": [
         {
           "text": "`#asset-app:Main:Asset`",
@@ -701,7 +833,7 @@
     },
     {
       "id": "F5-U3-3.2-c01",
-      "prompt": "An `Optional Text` field `note` holds `Some \"urgent\"`. How is it written in `createArguments`? (Unit 3.2)",
+      "prompt": "An `Optional Text` field `note` holds `Some \"urgent\"`. How is it written in `createArguments`?",
       "choices": [
         {
           "text": "`\"note\": \"urgent\"`",
@@ -748,7 +880,7 @@
     },
     {
       "id": "F5-U3-3.2-c02",
-      "prompt": "In which JSON form does a Daml `Decimal` such as `10.00` appear in `createArguments` and `createArgument`? (Unit 3.2)",
+      "prompt": "In which JSON form does a Daml `Decimal` such as `10.00` appear in `createArguments` and `createArgument`?",
       "choices": [
         {
           "text": "As a JSON string, `\"10.00\"`",
@@ -795,7 +927,7 @@
     },
     {
       "id": "F5-U3-3.2-c03",
-      "prompt": "`createArguments` lists the record's fields in a different order from the template's `with` clause. What happens? (Unit 3.2)",
+      "prompt": "`createArguments` lists the record's fields in a different order from the template's `with` clause. What happens?",
       "choices": [
         {
           "text": "It is fine; order does not matter",
@@ -842,7 +974,7 @@
     },
     {
       "id": "F5-U3-3.3-c01",
-      "prompt": "Which four fields does an `ExerciseCommand` require? (Unit 3.3)",
+      "prompt": "Which four fields does an `ExerciseCommand` require?",
       "choices": [
         {
           "text": "`templateId`, `contractId`, `choice` and `choiceArgument`",
@@ -888,7 +1020,7 @@
     },
     {
       "id": "F5-U3-3.3-c02",
-      "prompt": "`Archive_Asset` is controlled by `issuer`. On an `Asset` with issuer Alice and owner Bob, which `actAs` satisfies it? (Unit 3.3)",
+      "prompt": "`Archive_Asset` is controlled by `issuer`. On an `Asset` with issuer Alice and owner Bob, which `actAs` satisfies it?",
       "choices": [
         {
           "text": "`[\"Alice::…\"]`",
@@ -934,7 +1066,7 @@
     },
     {
       "id": "F5-U3-3.3-c03",
-      "prompt": "An `ExerciseCommand` returns 404 `NOT_FOUND`. What does that indicate? (Unit 3.3)",
+      "prompt": "An `ExerciseCommand` returns 404 `NOT_FOUND`. What does that indicate?",
       "choices": [
         {
           "text": "No active contract has that ID",
@@ -980,7 +1112,7 @@
     },
     {
       "id": "F5-U3-3.4-c01",
-      "prompt": "Which fields does a `submit-and-wait` response carry? (Unit 3.4)",
+      "prompt": "Which fields does a `submit-and-wait` response carry?",
       "choices": [
         {
           "text": "`updateId` and `completionOffset`",
@@ -1026,7 +1158,7 @@
     },
     {
       "id": "F5-U3-3.4-c02",
-      "prompt": "A client must inspect the choices that an exercised choice triggered in turn. Which `transactionShape` does it need? (Unit 3.4)",
+      "prompt": "A client must inspect the choices that an exercised choice triggered in turn. Which `transactionShape` does it need?",
       "choices": [
         {
           "text": "`TRANSACTION_SHAPE_LEDGER_EFFECTS`",
@@ -1072,7 +1204,7 @@
     },
     {
       "id": "F5-U3-3.4-c03",
-      "prompt": "In a `submit-and-wait-for-transaction` response with the ACS-delta shape, where is a new contract's ID? (Unit 3.4)",
+      "prompt": "In a `submit-and-wait-for-transaction` response with the ACS-delta shape, where is a new contract's ID?",
       "choices": [
         {
           "text": "In its `CreatedEvent`",
@@ -1118,7 +1250,7 @@
     },
     {
       "id": "F5-U4-4.1-c01",
-      "prompt": "What does offset `0` mean? (Unit 4.1)",
+      "prompt": "What does offset `0` mean?",
       "choices": [
         {
           "text": "Before any transaction",
@@ -1165,7 +1297,7 @@
     },
     {
       "id": "F5-U4-4.1-c02",
-      "prompt": "Two ACS queries for the same party and filter run a minute apart, both with `activeAtOffset: 30` (not pruned), while new transactions keep committing. How do their results compare? (Unit 4.1)",
+      "prompt": "Two ACS queries for the same party and filter run a minute apart, both with `activeAtOffset: 30` (not pruned), while new transactions keep committing. How do their results compare?",
       "choices": [
         {
           "text": "They return the same set",
@@ -1212,7 +1344,7 @@
     },
     {
       "id": "F5-U4-4.1-c03",
-      "prompt": "How do you get the offset to query the most recent state? (Unit 4.1)",
+      "prompt": "How do you get the offset to query the most recent state?",
       "choices": [
         {
           "text": "`GET /v2/state/ledger-end`",
@@ -1259,7 +1391,7 @@
     },
     {
       "id": "F5-U4-4.2-c01",
-      "prompt": "Which identifier filter matches contracts of any template that implements a given interface? (Unit 4.2)",
+      "prompt": "Which identifier filter matches contracts of any template that implements a given interface?",
       "choices": [
         {
           "text": "`InterfaceFilter`",
@@ -1305,7 +1437,7 @@
     },
     {
       "id": "F5-U4-4.2-c02",
-      "prompt": "When should `includeCreatedEventBlob` be `true`? (Unit 4.2)",
+      "prompt": "When should `includeCreatedEventBlob` be `true`?",
       "choices": [
         {
           "text": "For disclosed-contract use",
@@ -1351,7 +1483,7 @@
     },
     {
       "id": "F5-U4-4.2-c03",
-      "prompt": "In an ACS result entry, where are the contract's field values? (Unit 4.2)",
+      "prompt": "In an ACS result entry, where are the contract's field values?",
       "choices": [
         {
           "text": "In `createdEvent.createArgument`",
@@ -1397,7 +1529,7 @@
     },
     {
       "id": "F5-U4-4.3-c01",
-      "prompt": "What does the v2 ACS filter operate on? (Unit 4.3)",
+      "prompt": "What does the v2 ACS filter operate on?",
       "choices": [
         {
           "text": "Party and template IDs",
@@ -1443,7 +1575,7 @@
     },
     {
       "id": "F5-U4-4.3-c02",
-      "prompt": "When is client-side filtering of ACS results acceptable? (Unit 4.3)",
+      "prompt": "When is client-side filtering of ACS results acceptable?",
       "choices": [
         {
           "text": "For small result sets",
@@ -1489,7 +1621,7 @@
     },
     {
       "id": "F5-U4-4.3-c03",
-      "prompt": "What is the Participant Query Store (PQS)? (Unit 4.3)",
+      "prompt": "What is the Participant Query Store (PQS)?",
       "choices": [
         {
           "text": "A PostgreSQL mirror for SQL queries",
@@ -1535,7 +1667,7 @@
     },
     {
       "id": "F5-U5-5.1-c01",
-      "prompt": "Two participants, each with its own namespace, allocate a party with `partyIdHint: \"Alice\"` using default settings. How do the two returned party IDs compare? (Unit 5.1)",
+      "prompt": "Two participants, each with its own namespace, allocate a party with `partyIdHint: \"Alice\"` using default settings. How do the two returned party IDs compare?",
       "choices": [
         {
           "text": "They differ after `::`",
@@ -1581,7 +1713,7 @@
     },
     {
       "id": "F5-U5-5.1-c02",
-      "prompt": "Which value goes into `actAs` and into a `Party` field of `createArguments`? (Unit 5.1)",
+      "prompt": "Which value goes into `actAs` and into a `Party` field of `createArguments`?",
       "choices": [
         {
           "text": "The full party ID",
@@ -1627,7 +1759,7 @@
     },
     {
       "id": "F5-U5-5.1-c03",
-      "prompt": "An earlier setup step allocated a party with hint `Treasury` but did not store the returned party ID. How does your code recover the full ID? (Unit 5.1)",
+      "prompt": "An earlier setup step allocated a party with hint `Treasury` but did not store the returned party ID. How does your code recover the full ID?",
       "choices": [
         {
           "text": "Look it up with `GET /v2/parties`",
@@ -1673,7 +1805,7 @@
     },
     {
       "id": "F5-U5-5.2-c01",
-      "prompt": "What is the bootstrap order for a new application? (Unit 5.2)",
+      "prompt": "What is the bootstrap order for a new application?",
       "choices": [
         {
           "text": "Build the DAR → allocate parties → upload the DAR → provision users → submit commands",
@@ -1720,7 +1852,7 @@
     },
     {
       "id": "F5-U5-5.2-c02",
-      "prompt": "Why must parties be allocated before users are provisioned? (Unit 5.2)",
+      "prompt": "Why must parties be allocated before users are provisioned?",
       "choices": [
         {
           "text": "Rights grants name the party IDs",
@@ -1767,7 +1899,7 @@
     },
     {
       "id": "F5-U5-5.2-c03",
-      "prompt": "Your Daml package is named `billing-app` at version `2.1.0`. After a successful `dpm build`, which file do you send to `POST /v2/dars`? (Unit 5.2)",
+      "prompt": "Your Daml package is named `billing-app` at version `2.1.0`. After a successful `dpm build`, which file do you send to `POST /v2/dars`?",
       "choices": [
         {
           "text": "`.daml/dist/billing-app-2.1.0.dar`",
@@ -1814,7 +1946,7 @@
     },
     {
       "id": "F5-U6-6.1-c01",
-      "prompt": "Every call returns 401 `UNAUTHENTICATED`. What are the likely causes? (Unit 6.1)",
+      "prompt": "Every call returns 401 `UNAUTHENTICATED`. What are the likely causes?",
       "choices": [
         {
           "text": "A bad or missing token",
@@ -1860,7 +1992,7 @@
     },
     {
       "id": "F5-U6-6.1-c02",
-      "prompt": "The error's `cause` text doesn't tell you enough. What gets you the full details? (Unit 6.1)",
+      "prompt": "The error's `cause` text doesn't tell you enough. What gets you the full details?",
       "choices": [
         {
           "text": "The participant log",
@@ -1906,7 +2038,7 @@
     },
     {
       "id": "F5-U6-6.1-c03",
-      "prompt": "You suspect the request never reaches the participant as intended, for example because of a missing `Content-Type` header. Which tool shows that? (Unit 6.1)",
+      "prompt": "You suspect the request never reaches the participant as intended, for example because of a missing `Content-Type` header. Which tool shows that?",
       "choices": [
         {
           "text": "`curl -v`",
@@ -1947,6 +2079,50 @@
           "EO-1.21"
         ],
         "origin": "mcq"
+      },
+      "curriculum_course": "F5"
+    },
+    {
+      "id": "F5-U7-7.2-c01",
+      "prompt": "A test helper reuses one `commandId` for two different creates from the same user with the same `actAs`. The first succeeds. What happens to the second?",
+      "choices": [
+        {
+          "text": "It is rejected as a duplicate command",
+          "correct": true
+        },
+        {
+          "text": "It is accepted; `commandId` is only a label for the logs",
+          "correct": false
+        },
+        {
+          "text": "It is accepted; the first is rolled back",
+          "correct": false
+        },
+        {
+          "text": "It is accepted; the payloads differ",
+          "correct": false
+        },
+        {
+          "text": "It waits for the first, then runs",
+          "correct": false
+        },
+        {
+          "text": "It is rejected because a user may have one command in flight at a time",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "User ID, `commandId` and `actAs` form the change ID. A second submission with the same change ID inside the deduplication period is answered with `ALREADY_EXISTS`, error code `DUPLICATE_COMMAND`; the first one stands. Use a fresh `commandId` per intended change.",
+      "reference": {
+        "title": "Command Deduplication: How Command Deduplication Works",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=ALREADY_EXISTS%20with%20error%20code%20ID%20DUPLICATE_COMMAND"
+      },
+      "source": {
+        "unitId": "F5-U7",
+        "lmsUnitId": "2853",
+        "topicId": "7.2",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "F5"
     }

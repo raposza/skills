@@ -8,7 +8,7 @@
   "cards": [
     {
       "id": "F3-U1-1.1-c01",
-      "prompt": "A new Daml developer asks which Java setup the SDK tools need. What is the accurate answer? (Unit 1.1)",
+      "prompt": "A new Daml developer asks which Java setup the SDK tools need. What is the accurate answer?",
       "choices": [
         {
           "text": "A JDK 17 or newer, via `JAVA_HOME`",
@@ -54,7 +54,7 @@
     },
     {
       "id": "F3-U1-1.1-c02",
-      "prompt": "Right after a default dpm install on Linux, a new terminal reports `dpm: command not found`. What fixes it? (Unit 1.1)",
+      "prompt": "Right after a default dpm install on Linux, a new terminal reports `dpm: command not found`. What fixes it?",
       "choices": [
         {
           "text": "Add `$HOME/.dpm/bin` to the `PATH`",
@@ -100,7 +100,7 @@
     },
     {
       "id": "F3-U1-1.1-c03",
-      "prompt": "You need the version of the dpm executable itself, not the SDK. Which command prints it? (Unit 1.1)",
+      "prompt": "You need the version of the dpm executable itself, not the SDK. Which command prints it?",
       "choices": [
         {
           "text": "`dpm --version`",
@@ -146,7 +146,7 @@
     },
     {
       "id": "F3-U1-1.2-c01",
-      "prompt": "A project's daml.yaml declares an SDK version that is not installed yet. Which command reads that version from daml.yaml and installs it? (Unit 1.2)",
+      "prompt": "A project's daml.yaml declares an SDK version that is not installed yet. Which command reads that version from daml.yaml and installs it?",
       "choices": [
         {
           "text": "`dpm install package`",
@@ -193,7 +193,7 @@
     },
     {
       "id": "F3-U1-1.2-c02",
-      "prompt": "Project A pins SDK 3.5.0 and project B pins 3.5.1, and both are installed. What must the developer do when moving from working in A to working in B? (Unit 1.2)",
+      "prompt": "Project A pins SDK 3.5.0 and project B pins 3.5.1, and both are installed. What must the developer do when moving from working in A to working in B?",
       "choices": [
         {
           "text": "Nothing; dpm handles it",
@@ -240,7 +240,7 @@
     },
     {
       "id": "F3-U1-1.2-c03",
-      "prompt": "A CI script needs both the installed and the remotely available SDK versions, as machine-readable output. Which command fits? (Unit 1.2)",
+      "prompt": "A CI script needs both the installed and the remotely available SDK versions, as machine-readable output. Which command fits?",
       "choices": [
         {
           "text": "`dpm version --all -o json`",
@@ -287,7 +287,7 @@
     },
     {
       "id": "F3-U1-1.3-c01",
-      "prompt": "Where does dpm look for its optional global configuration file? (Unit 1.3)",
+      "prompt": "Where does dpm look for its optional global configuration file?",
       "choices": [
         {
           "text": "`$DPM_HOME/dpm-config.yaml`",
@@ -334,7 +334,7 @@
     },
     {
       "id": "F3-U1-1.3-c02",
-      "prompt": "An internal registry serves SDK downloads over plain HTTP rather than HTTPS. Which part of the global config addresses that? (Unit 1.3)",
+      "prompt": "An internal registry serves SDK downloads over plain HTTP rather than HTTPS. Which part of the global config addresses that?",
       "choices": [
         {
           "text": "The insecure-registry setting",
@@ -381,7 +381,7 @@
     },
     {
       "id": "F3-U1-1.3-c03",
-      "prompt": "On one CI runner, dpm behaves unexpectedly when downloading SDKs. What do you check first? (Unit 1.3)",
+      "prompt": "On one CI runner, dpm behaves unexpectedly when downloading SDKs. What do you check first?",
       "choices": [
         {
           "text": "`DPM_HOME` and dpm-config.yaml",
@@ -428,7 +428,7 @@
     },
     {
       "id": "F3-U2-2.1-c01",
-      "prompt": "What does `dpm new payments` create when no `--template` flag is given? (Unit 2.1)",
+      "prompt": "What does `dpm new payments` create when no `--template` flag is given?",
       "choices": [
         {
           "text": "A minimal project in `payments/`",
@@ -474,7 +474,7 @@
     },
     {
       "id": "F3-U2-2.1-c02",
-      "prompt": "Which part of a Daml project should you never edit by hand? (Unit 2.1)",
+      "prompt": "Which part of a Daml project should you never edit by hand?",
       "choices": [
         {
           "text": "The `.daml/` directory",
@@ -520,7 +520,7 @@
     },
     {
       "id": "F3-U2-2.1-c03",
-      "prompt": "Which source file path follows Daml's naming rule for directories and files? (Unit 2.1)",
+      "prompt": "Which source file path follows Daml's naming rule for directories and files?",
       "choices": [
         {
           "text": "`daml/Trading/OrderBook.daml`",
@@ -566,7 +566,7 @@
     },
     {
       "id": "F3-U2-2.2-c01",
-      "prompt": "A team keeps its Daml code in `contracts/` rather than `daml/`. Which daml.yaml setting makes dpm find it? (Unit 2.2)",
+      "prompt": "A team keeps its Daml code in `contracts/` rather than `daml/`. Which daml.yaml setting makes dpm find it?",
       "choices": [
         {
           "text": "`source: contracts`",
@@ -613,7 +613,7 @@
     },
     {
       "id": "F3-U2-2.2-c02",
-      "prompt": "Why should Daml Script tests live in a separate package from the code they test? (Unit 2.2)",
+      "prompt": "Why should Daml Script tests live in a separate package from the code they test?",
       "choices": [
         {
           "text": "To keep `daml-script` off production",
@@ -660,7 +660,7 @@
     },
     {
       "id": "F3-U2-2.2-c03",
-      "prompt": "multi-package.yaml lists `./core-models`, `./business-logic` and `./tests`, and `tests` takes the other two packages' DARs as data-dependencies. What happens when you run `dpm build` inside `./tests`? (Unit 2.2)",
+      "prompt": "multi-package.yaml lists `./core-models`, `./business-logic` and `./tests`, and `tests` takes the other two packages' DARs as data-dependencies. What happens when you run `dpm build` inside `./tests`?",
       "choices": [
         {
           "text": "It builds the upstream packages first",
@@ -707,7 +707,7 @@
     },
     {
       "id": "F3-U2-2.3-c01",
-      "prompt": "daml.yaml contains `version: 1.0.$BUILD_NUMBER` and the shell has `BUILD_NUMBER=42` exported. Which version does the build use? (Unit 2.3)",
+      "prompt": "daml.yaml contains `version: 1.0.$BUILD_NUMBER` and the shell has `BUILD_NUMBER=42` exported. Which version does the build use?",
       "choices": [
         {
           "text": "`1.0.42`",
@@ -753,7 +753,7 @@
     },
     {
       "id": "F3-U2-2.3-c02",
-      "prompt": "You need the literal text `$LITERAL` in daml.yaml, not an interpolated variable. How do you write it? (Unit 2.3)",
+      "prompt": "You need the literal text `$LITERAL` in daml.yaml, not an interpolated variable. How do you write it?",
       "choices": [
         {
           "text": "Escape it: `\\$LITERAL`",
@@ -799,7 +799,7 @@
     },
     {
       "id": "F3-U2-2.3-c03",
-      "prompt": "Which configuration files support `$VARIABLE` interpolation? (Unit 2.3)",
+      "prompt": "Which configuration files support `$VARIABLE` interpolation?",
       "choices": [
         {
           "text": "daml.yaml and dpm-config.yaml",
@@ -845,7 +845,7 @@
     },
     {
       "id": "F3-U3-3.1-c01",
-      "prompt": "In which order does `dpm build` work? (Unit 3.1)",
+      "prompt": "In which order does `dpm build` work?",
       "choices": [
         {
           "text": "Read daml.yaml → type-check → transform to Daml-LF → package into a DAR",
@@ -891,7 +891,7 @@
     },
     {
       "id": "F3-U3-3.1-c02",
-      "prompt": "What is inside a DAR file? (Unit 3.1)",
+      "prompt": "What is inside a DAR file?",
       "choices": [
         {
           "text": "A ZIP of compiled Daml-LF packages",
@@ -937,7 +937,7 @@
     },
     {
       "id": "F3-U3-3.1-c03",
-      "prompt": "You need every package in a DAR with its package ID, as machine-readable output. Which command? (Unit 3.1)",
+      "prompt": "You need every package in a DAR with its package ID, as machine-readable output. Which command?",
       "choices": [
         {
           "text": "`dpm damlc inspect-dar --json <dar>`",
@@ -983,7 +983,7 @@
     },
     {
       "id": "F3-U3-3.2-c01",
-      "prompt": "`dpm test` prints `daml/Tests.daml:testSettle: ok, 1 active contracts, 7 transactions.` What does `1 active contracts` mean? (Unit 3.2)",
+      "prompt": "`dpm test` prints `daml/Tests.daml:testSettle: ok, 1 active contracts, 7 transactions.` What does `1 active contracts` mean?",
       "choices": [
         {
           "text": "One contract was still active at the end",
@@ -1029,7 +1029,7 @@
     },
     {
       "id": "F3-U3-3.2-c02",
-      "prompt": "Which top-level declarations does `dpm test` run? (Unit 3.2)",
+      "prompt": "Which top-level declarations does `dpm test` run?",
       "choices": [
         {
           "text": "Values of type `Script ()`",
@@ -1075,7 +1075,7 @@
     },
     {
       "id": "F3-U3-3.2-c03",
-      "prompt": "Besides the result of each test, what else does `dpm test` report? (Unit 3.2)",
+      "prompt": "Besides the result of each test, what else does `dpm test` report?",
       "choices": [
         {
           "text": "Coverage of templates and choices",
@@ -1121,7 +1121,7 @@
     },
     {
       "id": "F3-U3-3.3-c01",
-      "prompt": "From the directory holding multi-package.yaml, how do you build every listed package in dependency order? (Unit 3.3)",
+      "prompt": "From the directory holding multi-package.yaml, how do you build every listed package in dependency order?",
       "choices": [
         {
           "text": "`dpm build --all`",
@@ -1169,7 +1169,7 @@
     },
     {
       "id": "F3-U3-3.3-c02",
-      "prompt": "When is running `dpm clean` the right move? (Unit 3.3)",
+      "prompt": "When is running `dpm clean` the right move?",
       "choices": [
         {
           "text": "After switching SDK versions",
@@ -1217,7 +1217,7 @@
     },
     {
       "id": "F3-U3-3.3-c03",
-      "prompt": "multi-package.yaml lists `./core-models` and `./business-logic`, where `business-logic` has a data-dependency on `../core-models/.daml/dist/core-models-1.0.0.dar` but `core-models` has never been built. What happens with `dpm build --all` from the directory holding multi-package.yaml? (Unit 3.3)",
+      "prompt": "multi-package.yaml lists `./core-models` and `./business-logic`, where `business-logic` has a data-dependency on `../core-models/.daml/dist/core-models-1.0.0.dar` but `core-models` has never been built. What happens with `dpm build --all` from the directory holding multi-package.yaml?",
       "choices": [
         {
           "text": "`core-models` is built first",
@@ -1265,7 +1265,7 @@
     },
     {
       "id": "F3-U4-4.1-c01",
-      "prompt": "Why should you start the editor with `dpm studio` rather than opening VS Code yourself? (Unit 4.1)",
+      "prompt": "Why should you start the editor with `dpm studio` rather than opening VS Code yourself?",
       "choices": [
         {
           "text": "It sets up the matching Daml extension",
@@ -1312,7 +1312,7 @@
     },
     {
       "id": "F3-U4-4.1-c02",
-      "prompt": "You introduce a type error in a `.daml` file and have not saved it yet. When does Daml Studio show the error? (Unit 4.1)",
+      "prompt": "You introduce a type error in a `.daml` file and have not saved it yet. When does Daml Studio show the error?",
       "choices": [
         {
           "text": "Right away, as you type",
@@ -1359,7 +1359,7 @@
     },
     {
       "id": "F3-U4-4.1-c03",
-      "prompt": "Daml Studio underlines a type error in a `.daml` file that has been saved, but a teammate says `dpm build` will still succeed. Who is right? (Unit 4.1)",
+      "prompt": "Daml Studio underlines a type error in a `.daml` file that has been saved, but a teammate says `dpm build` will still succeed. Who is right?",
       "choices": [
         {
           "text": "The IDE; the build fails with the same error",
@@ -1406,7 +1406,7 @@
     },
     {
       "id": "F3-U4-4.2-c01",
-      "prompt": "You want to see the order in which a script created, exercised and archived contracts. Where do you look? (Unit 4.2)",
+      "prompt": "You want to see the order in which a script created, exercised and archived contracts. Where do you look?",
       "choices": [
         {
           "text": "The transaction view",
@@ -1452,7 +1452,7 @@
     },
     {
       "id": "F3-U4-4.2-c02",
-      "prompt": "Daml Studio reports “Could not register service worker”. What fixes it? (Unit 4.2)",
+      "prompt": "Daml Studio reports “Could not register service worker”. What fixes it?",
       "choices": [
         {
           "text": "Restart VS Code via `dpm studio`",
@@ -1498,7 +1498,7 @@
     },
     {
       "id": "F3-U4-4.2-c03",
-      "prompt": "In a multi-package project, Go to Definition does not jump into another package. What is needed? (Unit 4.2)",
+      "prompt": "In a multi-package project, Go to Definition does not jump into another package. What is needed?",
       "choices": [
         {
           "text": "A configured multi-package.yaml",
@@ -1544,7 +1544,7 @@
     },
     {
       "id": "F3-U5-5.1-c01",
-      "prompt": "A TypeScript integration test suite must create contracts and query them over HTTP. What should it run against? (Unit 5.1)",
+      "prompt": "A TypeScript integration test suite must create contracts and query them over HTTP. What should it run against?",
       "choices": [
         {
           "text": "The Canton sandbox, via `dpm sandbox`",
@@ -1591,7 +1591,7 @@
     },
     {
       "id": "F3-U5-5.1-c02",
-      "prompt": "You are iterating on a Daml Script test and want the fastest feedback with no external services. Which tool? (Unit 5.1)",
+      "prompt": "You are iterating on a Daml Script test and want the fastest feedback with no external services. Which tool?",
       "choices": [
         {
           "text": "`dpm test`",
@@ -1638,7 +1638,7 @@
     },
     {
       "id": "F3-U5-5.1-c03",
-      "prompt": "Which statement about the Canton sandbox is accurate? (Unit 5.1)",
+      "prompt": "Which statement about the Canton sandbox is accurate?",
       "choices": [
         {
           "text": "Ledger rules behave as in production",
@@ -1685,7 +1685,7 @@
     },
     {
       "id": "F3-U5-5.2-c01",
-      "prompt": "How do you confirm that the sandbox's JSON API is up? (Unit 5.2)",
+      "prompt": "How do you confirm that the sandbox's JSON API is up?",
       "choices": [
         {
           "text": "`curl -i http://localhost:$PORT/livez`",
@@ -1731,7 +1731,7 @@
     },
     {
       "id": "F3-U5-5.2-c02",
-      "prompt": "A developer used to Daml 2 types `daml start`. What replaces it in Daml 3? (Unit 5.2)",
+      "prompt": "A developer used to Daml 2 types `daml start`. What replaces it in Daml 3?",
       "choices": [
         {
           "text": "`dpm build`, then `dpm sandbox`",
@@ -1777,7 +1777,7 @@
     },
     {
       "id": "F3-U5-5.2-c03",
-      "prompt": "Besides the JSON Ledger API, which tool administers a running sandbox? (Unit 5.2)",
+      "prompt": "Besides the JSON Ledger API, which tool administers a running sandbox?",
       "choices": [
         {
           "text": "The Canton Console",
@@ -1823,7 +1823,7 @@
     },
     {
       "id": "F3-U5-5.3-c01",
-      "prompt": "Which sandbox component orders transactions? (Unit 5.3)",
+      "prompt": "Which sandbox component orders transactions?",
       "choices": [
         {
           "text": "`sequencer1`",
@@ -1869,7 +1869,7 @@
     },
     {
       "id": "F3-U5-5.3-c02",
-      "prompt": "Which sandbox component stores contracts and exposes the Ledger API and JSON API v2? (Unit 5.3)",
+      "prompt": "Which sandbox component stores contracts and exposes the Ledger API and JSON API v2?",
       "choices": [
         {
           "text": "The participant `sandbox`",
@@ -1915,7 +1915,7 @@
     },
     {
       "id": "F3-U5-5.3-c03",
-      "prompt": "How does a production topology differ from the sandbox's? (Unit 5.3)",
+      "prompt": "How does a production topology differ from the sandbox's?",
       "choices": [
         {
           "text": "More participants, same protocol",
@@ -1956,6 +1956,94 @@
           "EO-1.20"
         ],
         "origin": "mcq"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U6-6.3-c01",
+      "prompt": "`dpm sandbox` stops at once with `Failed to bind to address /127.0.0.1:6865`, and does so on every retry. What is the most likely cause, and how do you find it?",
+      "choices": [
+        {
+          "text": "Another process holds the port; `lsof -n -i` shows which",
+          "correct": true
+        },
+        {
+          "text": "A stale `.daml/` build holds the port; `dpm clean` releases it",
+          "correct": false
+        },
+        {
+          "text": "The SDK in daml.yaml is not installed; `dpm install package` fixes it",
+          "correct": false
+        },
+        {
+          "text": "Ports below 10000 need root; use `sudo`",
+          "correct": false
+        },
+        {
+          "text": "The last sandbox is still stopping; retry later",
+          "correct": false
+        },
+        {
+          "text": "The JSON API and the Ledger API were given the same port in daml.yaml",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The bind fails because something is already listening on that port. `lsof -n -i` lists the listening processes; stop the one on the port, or start the sandbox on another port with `--port=`.",
+      "reference": {
+        "title": "Sandbox: Failed to bind to address",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/sandbox#:~:text=an%20existing%20process%20that%20is%20already%20listening%20on%20that%20port"
+      },
+      "source": {
+        "unitId": "F3-U6",
+        "lmsUnitId": "2846",
+        "topicId": "6.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "F3"
+    },
+    {
+      "id": "F3-U6-6.3-c02",
+      "prompt": "In a freshly created project, `dpm build` uses a different SDK version from the one in the project's own daml.yaml. Where do you look?",
+      "choices": [
+        {
+          "text": "For a stale daml.yaml in a parent directory",
+          "correct": true
+        },
+        {
+          "text": "In `.daml/dist`, the previous build's cache",
+          "correct": false
+        },
+        {
+          "text": "At `JAVA_HOME`; the JDK selects the SDK",
+          "correct": false
+        },
+        {
+          "text": "In the `dependencies` list; `daml-stdlib` pins the SDK version",
+          "correct": false
+        },
+        {
+          "text": "At `PATH`; the first `daml` found decides",
+          "correct": false
+        },
+        {
+          "text": "In the template `dpm new` used; it hard-codes its own version",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A stale daml.yaml in a parent directory can be the configuration dpm reads instead of the project's own. Audit the parent directories for such files and remove them.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): Migration steps",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=Audit%20parent%20directories%20for%20stale%20daml.yaml%20files"
+      },
+      "source": {
+        "unitId": "F3-U6",
+        "lmsUnitId": "2846",
+        "topicId": "6.3",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "F3"
     }
