@@ -1,0 +1,3190 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "group": "Daml 3 Application Developer",
+    "title": "Daml 3 Application Developer Course 3: JSON Ledger API v2 Deep Dive",
+    "trainingId": "180"
+  },
+  "cards": [
+    {
+      "id": "A3-U2-2.1-c01",
+      "prompt": "Your service stores contract IDs in its own database and later needs the create event of one of them, without following the update stream. Which endpoint do you call? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "`POST /v2/events/events-by-contract-id`",
+          "correct": true
+        },
+        {
+          "text": "`POST /v2/state/active-contracts` with a contract-ID filter",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/updates/update-by-id` with the contract ID",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/events/{contract-id}`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/commands/submit-and-wait` with a fetch command",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/state/contract/{contract-id}`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The events group mirrors the gRPC Event Query Service: `events-by-contract-id` returns the create event and, if the contract was archived, the consuming exercise event, for one contract ID. The state and updates groups serve snapshots and streams, not pointwise lookups.",
+      "reference": {
+        "title": "POST /v2/events/events-by-contract-id",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2eventsevents-by-contract-id#:~:text=the%20consuming%20exercise%20event%20for%20the%20contract%20with%20the%20provided%20ID"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.1-c02",
+      "prompt": "Before uploading a new version of a DAR to production you want the participant to check its upgrade compatibility against the vetted packages, without storing or vetting anything. Which call? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "`POST /v2/dars/validate`",
+          "correct": true
+        },
+        {
+          "text": "`POST /v2/dars`",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/packages/{package-id}/status`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/package-vetting/validate`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/dars` against a sandbox, then roll back",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/packages/validate`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`/v2/dars/validate` checks the DAR and the upgrade compatibility of its packages with the already vetted ones, and has no effect on the participant: nothing is persisted and nothing is vetted. `POST /v2/dars` always uploads.",
+      "reference": {
+        "title": "POST /v2/dars/validate",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2darsvalidate#:~:text=has%20no%20effect%20on%20the%20state%20of%20the%20participant"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.1-c03",
+      "prompt": "A monitoring script needs the participant's current ledger end offset and nothing else. Which request gives it? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "`GET /v2/state/ledger-end`",
+          "correct": true
+        },
+        {
+          "text": "`POST /v2/updates` with `endInclusive` unset and `limit=1`",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/state/active-contracts?offset=latest`",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/version`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/state/ledger-end` with an empty body",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/updates/latest`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The state group mirrors the gRPC State Service; `GET /v2/state/ledger-end` returns the latest absolute offset on the participant, and subscriptions started with it serve the events after the call.",
+      "reference": {
+        "title": "GET /v2/state/ledger-end",
+        "url": "https://docs.canton.network/reference/json-api-reference/get-v2stateledger-end#:~:text=Get%20the%20current%20ledger%20end"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.2-c01",
+      "prompt": "A command has been accepted via `POST /v2/commands/submit-and-wait`. Which two values does the response body carry? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "`updateId` and `completionOffset`",
+          "correct": true
+        },
+        {
+          "text": "`updateId` and the list of created events",
+          "correct": false
+        },
+        {
+          "text": "`transactionId` and `ledgerOffset`",
+          "correct": false
+        },
+        {
+          "text": "`commandId` and `completionOffset`",
+          "correct": false
+        },
+        {
+          "text": "The full transaction with `transactionShape` applied",
+          "correct": false
+        },
+        {
+          "text": "`contractId` and `updateId`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`submit-and-wait` waits for the result and returns only the id of the resulting transaction and the completion offset. If you need events or contract IDs, use `submit-and-wait-for-transaction`.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait#:~:text=The%20id%20of%20the%20transaction%20that%20resulted%20from%20the%20submitted%20command"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.2-c02",
+      "prompt": "You call `submit-and-wait-for-transaction` and must choose between the stakeholder view and the witness view of the result. Where in the request body does that choice go? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "In `transactionFormat.transactionShape`",
+          "correct": true
+        },
+        {
+          "text": "As a top-level `transactionShape` next to `commands`",
+          "correct": false
+        },
+        {
+          "text": "In the URL as `?shape=acs-delta`",
+          "correct": false
+        },
+        {
+          "text": "In `commands.eventFormat.shape`",
+          "correct": false
+        },
+        {
+          "text": "It is fixed per endpoint; use `/v2/updates/trees` for the witness view",
+          "correct": false
+        },
+        {
+          "text": "In the `verbose` flag of the request",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The request carries a `transactionFormat` object whose required `transactionShape` is `TRANSACTION_SHAPE_ACS_DELTA` or `TRANSACTION_SHAPE_LEDGER_EFFECTS`; it tells the participant how to interpret the event format's filters.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait-for-transaction",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait-for-transaction#:~:text=to%20use%20for%20interpreting%20the%20filters%20of%20the%20event%20format"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.2-c03",
+      "prompt": "A choice body calls `error` and the submission fails. What does `POST /v2/commands/submit-and-wait` return to the client? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "An error response carrying the interpretation error",
+          "correct": true
+        },
+        {
+          "text": "200 with the `updateId` of a rejected transaction",
+          "correct": false
+        },
+        {
+          "text": "A completion offset only; the error is on the completion stream",
+          "correct": false
+        },
+        {
+          "text": "202 Accepted; the failure is only visible in `/v2/updates`",
+          "correct": false
+        },
+        {
+          "text": "A transaction with zero events",
+          "correct": false
+        },
+        {
+          "text": "A timeout after the configured deduplication period",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`submit-and-wait` propagates the gRPC error of failed submissions, including Daml interpretation errors, so the client sees the failure in the error response rather than having to look it up elsewhere.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait#:~:text=Propagates%20the%20gRPC%20error%20of%20failed%20submissions%20including%20Daml%20interpretation%20errors"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.3-c01",
+      "prompt": "You POST to `/v2/events/events-by-contract-id`. Besides `contractId`, what does the request body carry to say which parties' view and which data you want? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "An `eventFormat` object",
+          "correct": true
+        },
+        {
+          "text": "A `requestingParties` array",
+          "correct": false
+        },
+        {
+          "text": "An `activeAtOffset`",
+          "correct": false
+        },
+        {
+          "text": "A `templateId` and an `actAs` list",
+          "correct": false
+        },
+        {
+          "text": "A `transactionShape` value",
+          "correct": false
+        },
+        {
+          "text": "A `beginExclusive` offset",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The 3.5 request is `contractId` plus an `eventFormat` with `filtersByParty`, `filtersForAnyParty` and `verbose`; the event format decides which events are included and what data is computed for them. No offset is needed.",
+      "reference": {
+        "title": "POST /v2/events/events-by-contract-id",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2eventsevents-by-contract-id#:~:text=A%20format%20for%20events%20which%20defines%20both%20which%20events%20should%20be%20included"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.3-c02",
+      "prompt": "The contract you look up by ID was archived last week. What does `events-by-contract-id` return? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "The create event and the archive event",
+          "correct": true
+        },
+        {
+          "text": "Nothing; archived contracts are no longer visible",
+          "correct": false
+        },
+        {
+          "text": "Only the archive event",
+          "correct": false
+        },
+        {
+          "text": "The create event only; archives are on the update stream",
+          "correct": false
+        },
+        {
+          "text": "A 404 with code `CONTRACT_NOT_FOUND`",
+          "correct": false
+        },
+        {
+          "text": "Every event that ever referenced the contract",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The response has a `created` entry for the create event, provided it exists, and an `archived` entry for the archive event, provided such an archive event exists; events of consumed contracts stay available until they are pruned.",
+      "reference": {
+        "title": "POST /v2/events/events-by-contract-id",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2eventsevents-by-contract-id#:~:text=provided%20such%20an%20archive%20event%20exists"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.3-c03",
+      "prompt": "Your user can read as party `auditor`, which is neither signatory nor observer on contract `c`. What does an events-by-contract-id lookup for `c` return? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "No events",
+          "correct": true
+        },
+        {
+          "text": "The create event without the payload",
+          "correct": false
+        },
+        {
+          "text": "The create event, because contract IDs are not secret",
+          "correct": false
+        },
+        {
+          "text": "Only the interface view",
+          "correct": false
+        },
+        {
+          "text": "The events, once `auditor` is added to `filtersForAnyParty`",
+          "correct": false
+        },
+        {
+          "text": "The events, since read rights bypass visibility",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The Event Query Service returns only events where at least one of the requesting parties is a stakeholder of the contract; a non-stakeholder sees nothing, whatever rights the user has.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Event Query Service",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=the%20requesting%20parties%20is%20a%20stakeholder%20of%20the%20contract"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.4-c01",
+      "prompt": "A compliance service must list every contract where `regulator` is a stakeholder but may never submit a command. Which right do you grant its user? (Unit 2.4)",
+      "choices": [
+        {
+          "text": "`CanReadAs` for `regulator`",
+          "correct": true
+        },
+        {
+          "text": "`CanActAs` for `regulator`",
+          "correct": false
+        },
+        {
+          "text": "`CanActAs` and `CanReadAs` for `regulator`",
+          "correct": false
+        },
+        {
+          "text": "`primaryParty` set to `regulator`, no rights",
+          "correct": false
+        },
+        {
+          "text": "`ParticipantAdmin`",
+          "correct": false
+        },
+        {
+          "text": "`CanReadAsAnyParty` restricted to `regulator`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`CanReadAs` is the right to read ledger data visible to the party; `CanActAs` is the right to authorize commands for it. Read-only principals get only `CanReadAs`; `primaryParty` grants nothing.",
+      "reference": {
+        "title": "POST /v2/users",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2users#:~:text=The%20right%20to%20read%20ledger%20data%20visible%20to%20this%20party"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.4",
+        "eo": [
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.4-c02",
+      "prompt": "A former employee's service account must lose all Ledger API access immediately, but its user record and rights should stay for the audit trail. Which field do you set? (Unit 2.4)",
+      "choices": [
+        {
+          "text": "`isDeactivated` on the user",
+          "correct": true
+        },
+        {
+          "text": "`identityProviderId` to an empty string",
+          "correct": false
+        },
+        {
+          "text": "`primaryParty` to an empty string",
+          "correct": false
+        },
+        {
+          "text": "`isDeactivated` on the identity provider",
+          "correct": false
+        },
+        {
+          "text": "Delete each right with `DELETE /v2/users/{id}/rights`",
+          "correct": false
+        },
+        {
+          "text": "`audience` on the user to a new value",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "When `isDeactivated` is set, the user is denied all access to the Ledger API; otherwise access is as per the user's rights. Deactivating the identity provider would cut off every user of that provider.",
+      "reference": {
+        "title": "POST /v2/users",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2users#:~:text=the%20user%20is%20denied%20all%20access%20to%20the%20Ledger%20API"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.4",
+        "eo": [
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.4-c03",
+      "prompt": "You create a user through `POST /v2/users` and leave `identityProviderId` unset. Which identity provider manages the user? (Unit 2.4)",
+      "choices": [
+        {
+          "text": "The default identity provider",
+          "correct": true
+        },
+        {
+          "text": "None; the request is rejected",
+          "correct": false
+        },
+        {
+          "text": "The first provider registered under `/v2/idps`",
+          "correct": false
+        },
+        {
+          "text": "The provider named in the caller's token",
+          "correct": false
+        },
+        {
+          "text": "The participant's admin provider",
+          "correct": false
+        },
+        {
+          "text": "A provider must be created first",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "If `identityProviderId` is not set, the participant assumes the user is managed by the default identity provider; additional providers registered through `/v2/idps` are only for users explicitly assigned to them.",
+      "reference": {
+        "title": "POST /v2/users",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2users#:~:text=assume%20the%20user%20is%20managed%20by%20the%20default%20identity%20provider"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.4",
+        "eo": [
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.5-c01",
+      "prompt": "You want the OpenAPI document that describes exactly what a given running participant serves. Where do you get it? (Unit 2.5)",
+      "choices": [
+        {
+          "text": "From that participant at `/docs/openapi`",
+          "correct": true
+        },
+        {
+          "text": "From `GET /v2/version`",
+          "correct": false
+        },
+        {
+          "text": "From the participant at `/v2/openapi.json`",
+          "correct": false
+        },
+        {
+          "text": "From the DAR; the spec is generated per package",
+          "correct": false
+        },
+        {
+          "text": "From `/docs/asyncapi` on the participant",
+          "correct": false
+        },
+        {
+          "text": "From the Canton console only",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The OpenAPI and AsyncAPI specifications are available at runtime from the participant itself, at `/docs/openapi` and `/docs/asyncapi`, so the spec you fetch describes that node.",
+      "reference": {
+        "title": "JSON API: Configuration",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=The%20OpenAPI%20and%20AsyncAPI%20specifications%20are%20available%20at%20runtime"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.5",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.5-c02",
+      "prompt": "A build pipeline fetches `/docs/openapi` and `/v2/version` from the participant during CI. Does it need a JWT for these calls? (Unit 2.5)",
+      "choices": [
+        {
+          "text": "No, neither call needs a token",
+          "correct": true
+        },
+        {
+          "text": "Yes, every JSON Ledger API request needs a token",
+          "correct": false
+        },
+        {
+          "text": "Only `/v2/version` needs one",
+          "correct": false
+        },
+        {
+          "text": "Only `/docs/openapi` needs one",
+          "correct": false
+        },
+        {
+          "text": "Yes, but any syntactically valid JWT is accepted",
+          "correct": false
+        },
+        {
+          "text": "No for GET requests in general, yes for POST",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each request must carry an access token except the `/docs` endpoints, `/v2/version` and the health endpoints `/livez` and `/readyz`, which do not require one.",
+      "reference": {
+        "title": "JSON API: Authentication",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=The%20exceptions%20are%20the%20documentation%20endpoints"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.5",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U2-2.5-c03",
+      "prompt": "The participant config sets `path-prefix = \"ledger-api\"`. Where does `submit-and-wait` now live? (Unit 2.5)",
+      "choices": [
+        {
+          "text": "`/ledger-api/v2/commands/submit-and-wait`",
+          "correct": true
+        },
+        {
+          "text": "`/v2/ledger-api/commands/submit-and-wait`",
+          "correct": false
+        },
+        {
+          "text": "`/v2/commands/submit-and-wait`; the prefix only affects `/docs`",
+          "correct": false
+        },
+        {
+          "text": "`/v2/commands/submit-and-wait?prefix=ledger-api`",
+          "correct": false
+        },
+        {
+          "text": "`/ledger-api/commands/submit-and-wait`",
+          "correct": false
+        },
+        {
+          "text": "`/v2/commands/ledger-api/submit-and-wait`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`path-prefix` is a prefix added to all JSON endpoints, so every path, including `/v2/...`, moves under it; a client generated from a spec without the prefix will get 404s.",
+      "reference": {
+        "title": "JSON API: Configuration",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=Prefix%20added%20to%20all%20JSON%20endpoints"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.5",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U3-3.1-c01",
+      "prompt": "You call `POST /v2/state/active-contracts` with `activeAtOffset` greater than the current ledger end. What happens? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "The request is rejected",
+          "correct": true
+        },
+        {
+          "text": "The snapshot is taken at ledger end instead",
+          "correct": false
+        },
+        {
+          "text": "The call blocks until the ledger reaches that offset",
+          "correct": false
+        },
+        {
+          "text": "Nothing is returned",
+          "correct": false
+        },
+        {
+          "text": "The participant returns the latest state and a warning",
+          "correct": false
+        },
+        {
+          "text": "The offset is treated as `beginExclusive` for a stream",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`activeAtOffset` must be no greater than the current ledger end offset and at least the last pruning offset; zero returns the empty set. Get the offset from `/v2/state/ledger-end` first.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=Must%20be%20no%20greater%20than%20the%20current%20ledger%20end%20offset"
+      },
+      "source": {
+        "unitId": "A3-U3",
+        "lmsUnitId": "2856",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.6"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U3-3.1-c02",
+      "prompt": "`GET /v2/state/ledger-end` returns `offset: 0` on a freshly started participant. How should your application read it? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "The participant's view of the ledger is empty",
+          "correct": true
+        },
+        {
+          "text": "The offset is unknown; retry until it is positive",
+          "correct": false
+        },
+        {
+          "text": "Offsets are 1-based, so 0 is an error",
+          "correct": false
+        },
+        {
+          "text": "The participant has been fully pruned",
+          "correct": false
+        },
+        {
+          "text": "The ledger end is at the genesis transaction",
+          "correct": false
+        },
+        {
+          "text": "The participant is not connected to a synchronizer",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The ledger-end offset is always a non-negative integer: zero means the participant's view of the ledger is empty, a positive value is the absolute offset as viewed by the participant.",
+      "reference": {
+        "title": "GET /v2/state/ledger-end",
+        "url": "https://docs.canton.network/reference/json-api-reference/get-v2stateledger-end#:~:text=the%20participant%20view%20of%20the%20ledger%20is%20empty"
+      },
+      "source": {
+        "unitId": "A3-U3",
+        "lmsUnitId": "2856",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.6"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U3-3.1-c03",
+      "prompt": "Two participants both host party `alice`. Your service, talking to participant A, stores offset 4,210 and later reconnects through participant B with the same offset. Is that safe? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "No; it only means something on participant A",
+          "correct": true
+        },
+        {
+          "text": "Yes; offsets are global across the Canton network",
+          "correct": false
+        },
+        {
+          "text": "Yes, provided both participants share a synchronizer",
+          "correct": false
+        },
+        {
+          "text": "Yes, after converting it with `/v2/state/ledger-end` on B",
+          "correct": false
+        },
+        {
+          "text": "No, but only because B may have pruned it",
+          "correct": false
+        },
+        {
+          "text": "Yes; offsets are derived from the synchronizer's record time",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An offset describes a point in the stream of updates observed by one participant node and is meaningful only in the context of its original participant; other nodes number their own streams differently.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Offset",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=meaningful%20only%20in%20the%20context%20of%20its%20original%20Participant%20Node"
+      },
+      "source": {
+        "unitId": "A3-U3",
+        "lmsUnitId": "2856",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.6"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U3-3.2-c01",
+      "prompt": "A nightly job in a locked-down environment with no WebSocket library must read the current update stream once and exit. Can it use `/v2/updates` at all? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "Yes, as an HTTP POST returning a bounded list",
+          "correct": true
+        },
+        {
+          "text": "No; `/v2/updates` is WebSocket-only",
+          "correct": false
+        },
+        {
+          "text": "Yes, as an HTTP GET with query parameters",
+          "correct": false
+        },
+        {
+          "text": "Only through the gRPC API",
+          "correct": false
+        },
+        {
+          "text": "Only via `/v2/updates/flats`, which is HTTP-only",
+          "correct": false
+        },
+        {
+          "text": "Yes, but only with `endInclusive` equal to ledger end",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The JSON API supports both HTTP POST and WebSocket connections for streaming endpoints; the POST alternative returns a bounded list, the WebSocket channels are listed in the AsyncAPI reference.",
+      "reference": {
+        "title": "JSON API: Transaction Streaming",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=The%20JSON%20API%20supports%20both%20HTTP%20POST%20and%20WebSocket%20connections%20for%20streaming"
+      },
+      "source": {
+        "unitId": "A3-U3",
+        "lmsUnitId": "2856",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.7"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U3-3.2-c02",
+      "prompt": "Which participant setting caps how many elements the HTTP POST form of `/v2/state/active-contracts` returns in one response? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "`http-list-max-elements-limit`",
+          "correct": true
+        },
+        {
+          "text": "`http-list-wait-time`",
+          "correct": false
+        },
+        {
+          "text": "`max-inbound-message-size`",
+          "correct": false
+        },
+        {
+          "text": "`stream_idle_timeout_ms`",
+          "correct": false
+        },
+        {
+          "text": "`page-size` under `http-ledger-api`",
+          "correct": false
+        },
+        {
+          "text": "`acs-chunk-size`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`http-list-max-elements-limit` in the `http-ledger-api` config is the maximum number of elements returned when using the HTTP POST alternative; `http-list-wait-time` is how long to wait for new elements.",
+      "reference": {
+        "title": "JSON API: Configuration",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=Maximum%20number%20of%20elements%20returned%20when%20using%20the%20HTTP%20POST%20alternative"
+      },
+      "source": {
+        "unitId": "A3-U3",
+        "lmsUnitId": "2856",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.7"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U3-3.2-c03",
+      "prompt": "A client passes `?limit=50000` on the POST form of `/v2/updates`, but the participant is configured with a 1024-element limit. How many elements can it get? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "At most 1024",
+          "correct": true
+        },
+        {
+          "text": "50000; the query parameter overrides the config",
+          "correct": false
+        },
+        {
+          "text": "None; the request is rejected as invalid",
+          "correct": false
+        },
+        {
+          "text": "1024 per page, with a `nextPageToken`",
+          "correct": false
+        },
+        {
+          "text": "50000, streamed as chunked transfer",
+          "correct": false
+        },
+        {
+          "text": "Unlimited; `limit` only applies to WebSockets",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The `limit` query parameter is the maximum number of elements to return and is ignored if it is bigger than the server setting; the server limit wins.",
+      "reference": {
+        "title": "POST /v2/updates",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=this%20param%20is%20ignored%20if%20is%20bigger%20than%20server%20setting"
+      },
+      "source": {
+        "unitId": "A3-U3",
+        "lmsUnitId": "2856",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.7"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U3-3.3-c01",
+      "prompt": "You want the machine-readable description of the `/v2/updates` WebSocket channel, including its message schemas, from a running participant. Which URL? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "`/docs/asyncapi`",
+          "correct": true
+        },
+        {
+          "text": "`/docs/openapi`; it covers both HTTP and WebSocket",
+          "correct": false
+        },
+        {
+          "text": "`/v2/updates/schema`",
+          "correct": false
+        },
+        {
+          "text": "`/docs/websocket`",
+          "correct": false
+        },
+        {
+          "text": "`/v2/version`",
+          "correct": false
+        },
+        {
+          "text": "It is not served; only the Canton console has it",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The participant serves both specifications at runtime: OpenAPI at `/docs/openapi` for the HTTP operations and AsyncAPI at `/docs/asyncapi` for the WebSocket channels.",
+      "reference": {
+        "title": "JSON API: Configuration",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=The%20OpenAPI%20and%20AsyncAPI%20specifications%20are%20available%20at%20runtime"
+      },
+      "source": {
+        "unitId": "A3-U3",
+        "lmsUnitId": "2856",
+        "topicId": "3.3",
+        "eo": [
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U3-3.3-c02",
+      "prompt": "An AsyncAPI document and an OpenAPI document both describe the JSON Ledger API. What is the split between them? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "WebSocket channels in AsyncAPI, HTTP operations in OpenAPI",
+          "correct": true
+        },
+        {
+          "text": "AsyncAPI: asynchronous submit; OpenAPI: submit-and-wait",
+          "correct": false
+        },
+        {
+          "text": "AsyncAPI: the streaming gRPC services; OpenAPI: the JSON endpoints",
+          "correct": false
+        },
+        {
+          "text": "AsyncAPI: error schemas; OpenAPI: success schemas",
+          "correct": false
+        },
+        {
+          "text": "They are the same document in two formats",
+          "correct": false
+        },
+        {
+          "text": "AsyncAPI: admin endpoints; OpenAPI: ledger endpoints",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The AsyncAPI reference describes the WebSocket channels such as `/v2/updates` and `/v2/state/active-contracts`; the OpenAPI document describes the HTTP operations. Together they cover the surface.",
+      "reference": {
+        "title": "JSON API AsyncAPI Reference",
+        "url": "https://docs.canton.network/reference/json-api-asyncapi-reference/operations/details#:~:text=JSON%20Ledger%20API%20WebSocket%20AsyncAPI%20reference%20and%20version%20history"
+      },
+      "source": {
+        "unitId": "A3-U3",
+        "lmsUnitId": "2856",
+        "topicId": "3.3",
+        "eo": [
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U3-3.3-c03",
+      "prompt": "Old code subscribes to `/v2/updates/flats` over WebSocket. What is the status of that channel in 3.5? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "Kept for backwards compatibility; use `/v2/updates`",
+          "correct": true
+        },
+        {
+          "text": "The only flat-transaction stream; `/v2/updates` is tree-only",
+          "correct": false
+        },
+        {
+          "text": "Renamed to `/v2/updates/acs-delta`",
+          "correct": false
+        },
+        {
+          "text": "Removed; the socket is refused",
+          "correct": false
+        },
+        {
+          "text": "Unchanged and recommended",
+          "correct": false
+        },
+        {
+          "text": "Now HTTP-only; WebSocket moved to `/v2/updates`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`/v2/updates/flats` and `/v2/updates/trees` are listed as provided for backwards compatibility and slated for removal; the unified `/v2/updates` channel with a `transactionShape` replaces both.",
+      "reference": {
+        "title": "JSON API AsyncAPI Reference: /v2/updates/flats",
+        "url": "https://docs.canton.network/reference/json-api-asyncapi-reference/operations/v2-updates-flats/details#:~:text=Provided%20for%20backwards%20compatibility"
+      },
+      "source": {
+        "unitId": "A3-U3",
+        "lmsUnitId": "2856",
+        "topicId": "3.3",
+        "eo": [
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U3-3.4-c01",
+      "prompt": "Your subscription body has `updateFormat.includeTransactions` but no `transactionShape` inside it. What does the participant do? (Unit 3.4)",
+      "choices": [
+        {
+          "text": "Rejects the request; the field is required",
+          "correct": true
+        },
+        {
+          "text": "Defaults to `TRANSACTION_SHAPE_ACS_DELTA`",
+          "correct": false
+        },
+        {
+          "text": "Defaults to `TRANSACTION_SHAPE_LEDGER_EFFECTS`",
+          "correct": false
+        },
+        {
+          "text": "Streams both shapes, tagged per event",
+          "correct": false
+        },
+        {
+          "text": "Uses the shape of the last subscription on that connection",
+          "correct": false
+        },
+        {
+          "text": "Falls back to the legacy `filter` field",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`transactionShape` is a required field of the transaction format: it tells the participant what shape to use for interpreting the filters of the event format, and there is no default.",
+      "reference": {
+        "title": "POST /v2/updates",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=to%20use%20for%20interpreting%20the%20filters%20of%20the%20event%20format"
+      },
+      "source": {
+        "unitId": "A3-U3",
+        "lmsUnitId": "2856",
+        "topicId": "3.4",
+        "eo": [
+          "EO-1.9"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U3-3.4-c02",
+      "prompt": "You put two `TemplateFilter` entries and one `InterfaceFilter` in one `cumulative` array. Which contracts pass? (Unit 3.4)",
+      "choices": [
+        {
+          "text": "Any contract matching at least one of the three",
+          "correct": true
+        },
+        {
+          "text": "Only contracts matching all three",
+          "correct": false
+        },
+        {
+          "text": "Only contracts of the two templates; interface filters need their own array",
+          "correct": false
+        },
+        {
+          "text": "Only the first filter is applied",
+          "correct": false
+        },
+        {
+          "text": "None; mixing filter kinds is invalid",
+          "correct": false
+        },
+        {
+          "text": "Contracts of the two templates that also implement the interface",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Every filter in the cumulative list expands the scope of the resulting stream: the entries are additive, and a contract matches if it satisfies any of them.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=expands%20the%20scope%20of%20the%20resulting%20stream"
+      },
+      "source": {
+        "unitId": "A3-U3",
+        "lmsUnitId": "2856",
+        "topicId": "3.4",
+        "eo": [
+          "EO-1.9"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U3-3.4-c03",
+      "prompt": "A party entry in `filtersByParty` has no `cumulative` list at all. What does that party receive? (Unit 3.4)",
+      "choices": [
+        {
+          "text": "Everything visible to it, as with a `WildcardFilter`",
+          "correct": true
+        },
+        {
+          "text": "Nothing; an empty filter matches no contract",
+          "correct": false
+        },
+        {
+          "text": "A validation error",
+          "correct": false
+        },
+        {
+          "text": "Only interface views",
+          "correct": false
+        },
+        {
+          "text": "Only contracts of packages the user vetted",
+          "correct": false
+        },
+        {
+          "text": "Only archive events",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "If no cumulative filter is defined, the default is a single `WildcardFilter`, which matches all templates; to narrow the stream you must list template or interface filters.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=This%20filter%20matches%20all%20templates"
+      },
+      "source": {
+        "unitId": "A3-U3",
+        "lmsUnitId": "2856",
+        "topicId": "3.4",
+        "eo": [
+          "EO-1.9"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.1-c01",
+      "prompt": "A browser client opens `wss://…/v2/updates`. The browser WebSocket API cannot set an `Authorization` header. How does the token reach the participant? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Via the subprotocols `daml.ws.auth` and `jwt.token.<token>`",
+          "correct": true
+        },
+        {
+          "text": "As a `?token=` query parameter",
+          "correct": false
+        },
+        {
+          "text": "As a cookie set on the participant's origin",
+          "correct": false
+        },
+        {
+          "text": "In the first JSON frame, as a `token` field next to `beginExclusive`",
+          "correct": false
+        },
+        {
+          "text": "In the `Sec-WebSocket-Key` header",
+          "correct": false
+        },
+        {
+          "text": "It cannot; browsers must go through a backend",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "For WebSocket requests the client passes two subprotocols: `daml.ws.auth` and `jwt.token.<token>`; the participant reads the JWT from the second during the upgrade handshake.",
+      "reference": {
+        "title": "JSON API: Auth via WebSockets",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=For%20WebSocket%20requests%2C%20you%20must%20pass%20two%20subprotocols"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.10"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.1-c02",
+      "prompt": "The same JWT is used for an HTTP call to `/v2/state/active-contracts`. Where does it go? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "In the `Authorization` header as a Bearer token",
+          "correct": true
+        },
+        {
+          "text": "In the `jwt.token.` subprotocol, as for WebSockets",
+          "correct": false
+        },
+        {
+          "text": "In the request body as `token`",
+          "correct": false
+        },
+        {
+          "text": "As a `?jwt=` query parameter",
+          "correct": false
+        },
+        {
+          "text": "In an `X-Daml-Token` header",
+          "correct": false
+        },
+        {
+          "text": "In a `daml.ws.auth` cookie",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "HTTP requests pass a JWT Bearer token in the `Authorization` header; the subprotocol mechanism exists only because WebSocket upgrades cannot carry that header reliably.",
+      "reference": {
+        "title": "JSON API: Auth via HTTP",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=Pass%20a%20JWT%20Bearer%20token%20in%20the"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.10"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.1-c03",
+      "prompt": "Your WebSocket subscription has been open for an hour. Does the participant keep the JWT it received at the handshake, e.g. for later re-authorization? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "No; it only serves the request it came with",
+          "correct": true
+        },
+        {
+          "text": "Yes; it is cached until `exp`",
+          "correct": false
+        },
+        {
+          "text": "Yes; it is forwarded to the synchronizer",
+          "correct": false
+        },
+        {
+          "text": "Yes, in the user record's `token` field",
+          "correct": false
+        },
+        {
+          "text": "Only when `daml.ws.auth` is passed",
+          "correct": false
+        },
+        {
+          "text": "Yes; the participant refreshes it with the IdP",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The JSON Ledger API does not hold on to the access token; it is used only to fulfil the request it came along with and to issue the corresponding Ledger API request.",
+      "reference": {
+        "title": "JSON API: Authentication",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=The%20JSON%20Ledger%20API%20does%20not%20hold%20on%20to%20the%20access%20token"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.10"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.2-c01",
+      "prompt": "A `/v2/updates` consumer receives an `OffsetCheckpoint` frame while nothing matching its filter has happened. What is the frame for? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "An offset to restart consumption from",
+          "correct": true
+        },
+        {
+          "text": "It signals that the stream is about to close",
+          "correct": false
+        },
+        {
+          "text": "It asks the client to acknowledge received frames",
+          "correct": false
+        },
+        {
+          "text": "It marks the end of a transaction batch",
+          "correct": false
+        },
+        {
+          "text": "It carries the archived events the filter excluded",
+          "correct": false
+        },
+        {
+          "text": "It is a keep-alive with no usable content",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Offset checkpoints carry no events; they provide an offset which can be used to restart consumption and help detect time-outs of commands, so a consumer should persist them like data frames.",
+      "reference": {
+        "title": "POST /v2/updates",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=provide%20an%20offset%20which%20can%20be%20used%20to%20restart%20consumption"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.2",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.2-c02",
+      "prompt": "A transaction frame arrives on `/v2/updates` for a transaction submitted by another participant's user. What is in its `commandId` field? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "Nothing; it is only set for the submitting party",
+          "correct": true
+        },
+        {
+          "text": "The submitter's `commandId`, for correlation",
+          "correct": false
+        },
+        {
+          "text": "The `updateId`, repeated",
+          "correct": false
+        },
+        {
+          "text": "A participant-generated UUID",
+          "correct": false
+        },
+        {
+          "text": "The `workflowId`",
+          "correct": false
+        },
+        {
+          "text": "An empty string that must be treated as a command ID",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`commandId` on a transaction is missing for everyone except the submitting party; other stakeholders see the events but not the submitter's identifier.",
+      "reference": {
+        "title": "POST /v2/updates",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=Missing%20for%20everyone%20except%20the%20submitting%20party"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.2",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.2-c03",
+      "prompt": "Besides `Transaction`, `Reassignment` and `OffsetCheckpoint`, which fourth kind of update can a 3.5 `/v2/updates` frame carry? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "`TopologyTransaction`",
+          "correct": true
+        },
+        {
+          "text": "`Completion`",
+          "correct": false
+        },
+        {
+          "text": "`PruningEvent`",
+          "correct": false
+        },
+        {
+          "text": "`ParticipantAuthorization`",
+          "correct": false
+        },
+        {
+          "text": "`Heartbeat`",
+          "correct": false
+        },
+        {
+          "text": "`InterfaceView`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The `update` field is one of `Transaction`, `Reassignment`, `OffsetCheckpoint` or `TopologyTransaction`; topology events arrive only when `updateFormat.includeTopologyEvents` asks for them.",
+      "reference": {
+        "title": "POST /v2/updates",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=which%20topology%20transactions%20to%20include%20and%20how%20to%20render%20them"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.2",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.3-c01",
+      "prompt": "Your consumer persisted offset 9,870 from the last processed frame. After a reconnect it sends `beginExclusive: 9870`. Which is the first update it can receive? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "The one at offset 9,871 or later",
+          "correct": true
+        },
+        {
+          "text": "The one at offset 9,870 again",
+          "correct": false
+        },
+        {
+          "text": "The one at offset 9,869",
+          "correct": false
+        },
+        {
+          "text": "Whatever the current ledger end is",
+          "correct": false
+        },
+        {
+          "text": "The full history from offset 0",
+          "correct": false
+        },
+        {
+          "text": "None until a new checkpoint is emitted",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`beginExclusive` is an exclusive lower bound: the response contains only updates whose offset is strictly greater than the value, so the last processed offset is passed as is, with no off-by-one adjustment.",
+      "reference": {
+        "title": "POST /v2/updates",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=transactions%20whose%20offset%20is%20strictly%20greater%20than%20this"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.3",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.3-c02",
+      "prompt": "A brand-new consumer has no stored offset and must process the ledger from the start. What does it send as `beginExclusive`? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "`0`",
+          "correct": true
+        },
+        {
+          "text": "`1`",
+          "correct": false
+        },
+        {
+          "text": "The value from `/v2/state/ledger-end`",
+          "correct": false
+        },
+        {
+          "text": "`-1`",
+          "correct": false
+        },
+        {
+          "text": "It omits the field",
+          "correct": false
+        },
+        {
+          "text": "The participant's pruning offset plus one",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "If `beginExclusive` is set to zero, the lower bound is set to the beginning of the ledger; the field is required, and ledger end would skip all history.",
+      "reference": {
+        "title": "POST /v2/updates",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=the%20lower%20bound%20is%20set%20to%20the%20beginning%20of%20the%20ledger"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.3",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.3-c03",
+      "prompt": "You read the ACS with `activeAtOffset` from `/v2/state/ledger-end`, then open `/v2/updates` with that same offset as `beginExclusive`. Why is that the right pairing? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "Snapshot and stream join at one offset: no gap, no overlap",
+          "correct": true
+        },
+        {
+          "text": "Because `/v2/updates` refuses offsets below ledger end",
+          "correct": false
+        },
+        {
+          "text": "Because the ACS response already contains the updates after that offset",
+          "correct": false
+        },
+        {
+          "text": "It is not; the stream must start at ledger end plus one",
+          "correct": false
+        },
+        {
+          "text": "Because ledger end is the only offset that is never pruned",
+          "correct": false
+        },
+        {
+          "text": "It is not; the ACS should be read after the stream is open",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The state is always requested as of a certain offset, and that offset can be used to subscribe to the updates stream to keep a consistent view; that is most important at application start.",
+      "reference": {
+        "title": "gRPC Ledger API Services: State Service",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=The%20state%20is%20always%20requested%20as%20of%20a%20certain%20offset"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.3",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.3-c04",
+      "prompt": "A consumer was down for a month. Its stored offset is below the participant's pruning offset. What happens to its `beginExclusive` subscription? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "Rejected; it is below the pruning offset",
+          "correct": true
+        },
+        {
+          "text": "It starts at the pruning offset automatically",
+          "correct": false
+        },
+        {
+          "text": "It replays from 0 instead",
+          "correct": false
+        },
+        {
+          "text": "It succeeds; pruning only affects the ACS",
+          "correct": false
+        },
+        {
+          "text": "It succeeds but the pruned updates arrive as checkpoints",
+          "correct": false
+        },
+        {
+          "text": "It waits until the operator restores the pruned data",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "If the participant has been pruned, `beginExclusive` must be greater or equal than the pruning offset; `GET /v2/state/latest-pruned-offsets` tells you where that boundary is.",
+      "reference": {
+        "title": "POST /v2/updates",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=this%20parameter%20must%20be%20greater%20or%20equal%20than%20the%20pruning%20offset"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.3",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.3-c05",
+      "prompt": "Your retry logic needs to resume reading `/v2/commands/completions` after a restart. Which value from the last completion do you store? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "Its `offset`",
+          "correct": true
+        },
+        {
+          "text": "Its `commandId`",
+          "correct": false
+        },
+        {
+          "text": "Its `submissionId`",
+          "correct": false
+        },
+        {
+          "text": "Its `updateId`",
+          "correct": false
+        },
+        {
+          "text": "Its `synchronizerTime`",
+          "correct": false
+        },
+        {
+          "text": "Its `deduplicationPeriod`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A completion's `offset` may be used in a subsequent completion stream request to resume consumption at a later time; the other identifiers name the command, not a position in the stream.",
+      "reference": {
+        "title": "POST /v2/commands/completions",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandscompletions#:~:text=to%20resume%20the%20consumption%20of%20this%20stream%20at%20a%20later%20time"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.3",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.3-c06",
+      "prompt": "A service that only needs updates from now on wants an offset to start its `/v2/updates` subscription with. Which call, and what does it guarantee? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "`GET /v2/state/ledger-end`; events after that call will be served",
+          "correct": true
+        },
+        {
+          "text": "`GET /v2/state/latest-pruned-offsets`; everything after pruning is served",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/updates` with `beginExclusive` omitted; it defaults to now",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/version`; the response includes the ledger end",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/state/active-contracts` with `activeAtOffset: 0`",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/state/connected-synchronizers`; it carries the offset",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`GET /v2/state/ledger-end` returns the current ledger end, and subscriptions started with the returned offset serve the events after the call was made.",
+      "reference": {
+        "title": "GET /v2/state/ledger-end",
+        "url": "https://docs.canton.network/reference/json-api-reference/get-v2stateledger-end#:~:text=will%20serve%20events%20after%20this%20RPC%20was%20called"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.3",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.4-c01",
+      "prompt": "A script uses the HTTP POST form of `/v2/updates` with no `endInclusive`. What does `stream_idle_timeout_ms` control? (Unit 4.4)",
+      "choices": [
+        {
+          "text": "The idle wait before the server returns the list",
+          "correct": true
+        },
+        {
+          "text": "How long the WebSocket may sit idle before the participant closes it",
+          "correct": false
+        },
+        {
+          "text": "The TCP keep-alive interval of the connection",
+          "correct": false
+        },
+        {
+          "text": "The maximum age of the JWT during the call",
+          "correct": false
+        },
+        {
+          "text": "How long each element is buffered before delivery",
+          "correct": false
+        },
+        {
+          "text": "The interval between `OffsetCheckpoint` frames",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "For open-ended streams read via HTTP POST, `stream_idle_timeout_ms` is the timeout to complete and send the result if no new elements are received; the WebSocket flavour has no such cut-off.",
+      "reference": {
+        "title": "POST /v2/updates",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=timeout%20to%20complete%20and%20send%20result%20if%20no%20new%20elements%20are%20received"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.4",
+        "eo": [
+          "EO-1.13"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.4-c02",
+      "prompt": "A WebSocket consumer that ran fine for hours is suddenly closed with code `ACCESS_TOKEN_EXPIRED`, category 2. What is the intended response? (Unit 4.4)",
+      "choices": [
+        {
+          "text": "Obtain a fresh token and reconnect",
+          "correct": true
+        },
+        {
+          "text": "Reconnect with the same token after backoff",
+          "correct": false
+        },
+        {
+          "text": "Wait; category 2 means the participant is overloaded",
+          "correct": false
+        },
+        {
+          "text": "Re-send the subscription frame on the same socket",
+          "correct": false
+        },
+        {
+          "text": "Treat it as fatal; expired tokens cannot be replaced mid-run",
+          "correct": false
+        },
+        {
+          "text": "Open a second socket and keep the first for replay",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`ACCESS_TOKEN_EXPIRED` (category 2) means the JWT has expired and a fresh token must be obtained; the consumer then reconnects from its persisted offset. Related: `STALE_STREAM_AUTHORIZATION` means the user's rights changed and the stream must be reconnected.",
+      "reference": {
+        "title": "Error Codes: Common error codes",
+        "url": "https://docs.canton.network/appdev/reference/error-codes#:~:text=JWT%20token%20has%20expired%3B%20obtain%20a%20fresh%20token"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.4",
+        "eo": [
+          "EO-1.13"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U4-4.4-c03",
+      "prompt": "Your consumer's user had a right revoked while its `/v2/updates` socket was open and the stream ended with `STALE_STREAM_AUTHORIZATION`. What now? (Unit 4.4)",
+      "choices": [
+        {
+          "text": "Reconnect from the persisted offset",
+          "correct": true
+        },
+        {
+          "text": "Nothing; the stream continues with the old rights",
+          "correct": false
+        },
+        {
+          "text": "Re-grant the right; the stream resumes by itself",
+          "correct": false
+        },
+        {
+          "text": "Switch to the HTTP POST form, which is not affected",
+          "correct": false
+        },
+        {
+          "text": "Replay from offset 0 to rebuild the view",
+          "correct": false
+        },
+        {
+          "text": "Wait for the deduplication period to pass",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`STALE_STREAM_AUTHORIZATION` (category 2) reports that the user's rights changed during an active stream; the instruction is to reconnect, which re-evaluates the rights for the new subscription.",
+      "reference": {
+        "title": "Error Codes: Common error codes",
+        "url": "https://docs.canton.network/appdev/reference/error-codes#:~:text=User%20rights%20changed%20during%20an%20active%20stream%3B%20reconnect"
+      },
+      "source": {
+        "unitId": "A3-U4",
+        "lmsUnitId": "2857",
+        "topicId": "4.4",
+        "eo": [
+          "EO-1.13"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.1-c01",
+      "prompt": "A JSON Ledger API error body contains `\"code\": \"CONTRACT_NOT_FOUND\"` and `\"grpcCodeValue\": 5`. Which field holds the Ledger API error code your handler should switch on? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "`code`",
+          "correct": true
+        },
+        {
+          "text": "`grpcCodeValue`",
+          "correct": false
+        },
+        {
+          "text": "`errorCategory`",
+          "correct": false
+        },
+        {
+          "text": "`cause`",
+          "correct": false
+        },
+        {
+          "text": "`context.category`",
+          "correct": false
+        },
+        {
+          "text": "`traceId`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`code` is the Ledger API error code as a string; `grpcCodeValue` is the numeric gRPC status, `errorCategory` the category number, and `cause` a readable reason that may change between releases.",
+      "reference": {
+        "title": "JSON API: Errors",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=a%20Ledger%20API%20error%20code"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.1",
+        "eo": [
+          "EO-1.14",
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.1-c02",
+      "prompt": "A client sends a body that is not valid JSON to `POST /v2/commands/submit-and-wait`. Which HTTP status comes back? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "400 Bad Request",
+          "correct": true
+        },
+        {
+          "text": "422 Unprocessable Entity",
+          "correct": false
+        },
+        {
+          "text": "500 Internal Server Error",
+          "correct": false
+        },
+        {
+          "text": "415 Unsupported Media Type",
+          "correct": false
+        },
+        {
+          "text": "409 Conflict",
+          "correct": false
+        },
+        {
+          "text": "200 with an error object in the body",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A request body that cannot be decoded is answered with 400 Bad Request; for errors raised by the gRPC Ledger API the JSON API maps the gRPC code to an HTTP status and returns the error object.",
+      "reference": {
+        "title": "JSON API: Errors",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=cannot%20be%20decoded%20is%20answered%20with%20400%20Bad%20Request"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.1",
+        "eo": [
+          "EO-1.14",
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.1-c03",
+      "prompt": "An error arrives with `errorCategory: 8` (`INVALID_ARGUMENT`). Your handler treats everything above category 3 as permanently non-retryable and drops the request. What does the category actually tell you? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "The request is malformed; fix it, then retry",
+          "correct": true
+        },
+        {
+          "text": "A transient failure; retry with backoff",
+          "correct": false
+        },
+        {
+          "text": "An internal error; escalate to the operator",
+          "correct": false
+        },
+        {
+          "text": "A state-dependent error; check the ledger first",
+          "correct": false
+        },
+        {
+          "text": "The command was processed; do not resubmit",
+          "correct": false
+        },
+        {
+          "text": "The token lacks rights; re-authenticate",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Categories 6 to 8 indicate a problem with the request itself: category 8 means the request is malformed regardless of system state. Fix the issue in your application or configuration before retrying; only categories 4, 5 and 14 are do-not-retry.",
+      "reference": {
+        "title": "Error Codes: Retry strategy by category",
+        "url": "https://docs.canton.network/appdev/reference/error-codes#:~:text=Fix%20the%20issue%20in%20your%20application%20or%20configuration%20before%20retrying"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.1",
+        "eo": [
+          "EO-1.14",
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.2-c01",
+      "prompt": "A `submit-and-wait` call fails with `DEADLINE_EXCEEDED` (category 3). What does that tell you about the command's outcome? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Nothing; it may have succeeded",
+          "correct": true
+        },
+        {
+          "text": "The command was rejected",
+          "correct": false
+        },
+        {
+          "text": "The command is still queued and will complete",
+          "correct": false
+        },
+        {
+          "text": "The command was deduplicated",
+          "correct": false
+        },
+        {
+          "text": "The command succeeded but the transaction is empty",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer rejected the request",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A timeout does not mean the command failed: it may have succeeded while the response did not arrive in time. Before retrying, check the completion stream or PQS to see whether it was applied.",
+      "reference": {
+        "title": "Error Handling: Timeout",
+        "url": "https://docs.canton.network/appdev/modules/m7-error-handling#:~:text=A%20timeout%20does%20not%20mean%20the%20command%20failed"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.2-c02",
+      "prompt": "A submission timed out with an unknown outcome. What should happen before the same change is resubmitted? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Check the completion stream for the command",
+          "correct": true
+        },
+        {
+          "text": "Generate a new `commandId` so the retry is distinct",
+          "correct": false
+        },
+        {
+          "text": "Query `/v2/state/ledger-end` to see if it moved",
+          "correct": false
+        },
+        {
+          "text": "Wait for the deduplication period to expire",
+          "correct": false
+        },
+        {
+          "text": "Nothing; the participant rejects any duplicate anyway",
+          "correct": false
+        },
+        {
+          "text": "Re-upload the DAR to clear the cache",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Before retrying, check the completion stream or query PQS to determine whether the command was applied; a resubmission with the same command ID is then safe because the participant deduplicates it.",
+      "reference": {
+        "title": "Error Handling: Timeout",
+        "url": "https://docs.canton.network/appdev/modules/m7-error-handling#:~:text=check%20the%20completion%20stream%20or%20query%20PQS"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.2-c03",
+      "prompt": "An error response includes a `retryInfo` with a retry delay. How does the error-code model define that field? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "The recommended retry interval for a retryable error",
+          "correct": true
+        },
+        {
+          "text": "The remaining deduplication period",
+          "correct": false
+        },
+        {
+          "text": "The time until the token expires",
+          "correct": false
+        },
+        {
+          "text": "The participant's current command timeout",
+          "correct": false
+        },
+        {
+          "text": "The ledger time at which the command was rejected",
+          "correct": false
+        },
+        {
+          "text": "The maximum number of retries allowed",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`RetryInfo` is an optional detail that contains the recommended retry interval when the error is retryable; a client should wait at least that long before the next attempt.",
+      "reference": {
+        "title": "Error Codes: Machine-readable error details",
+        "url": "https://docs.canton.network/appdev/reference/error-codes#:~:text=contains%20the%20recommended%20retry%20interval%20when%20the%20error%20is%20retryable"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.2-c04",
+      "prompt": "A `SERVER_OVERLOADED` error (category 2, `ABORTED`) comes back from a submission. What retry pattern do the error categories prescribe? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Retry automatically with exponential backoff",
+          "correct": true
+        },
+        {
+          "text": "Retry at once; a load balancer absorbs it",
+          "correct": false
+        },
+        {
+          "text": "Do not retry; escalate to the operator",
+          "correct": false
+        },
+        {
+          "text": "Fix the request, then retry",
+          "correct": false
+        },
+        {
+          "text": "Retry once with a new `commandId`",
+          "correct": false
+        },
+        {
+          "text": "Retry only after a successful `/livez`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Categories 1, 2 and 3 are transient and should be retried automatically; for category 2 (`ABORTED`) the guidance is exponential backoff because the cause is resource contention, whereas category 1 can be retried quickly.",
+      "reference": {
+        "title": "Error Codes: Retry strategy by category",
+        "url": "https://docs.canton.network/appdev/reference/error-codes#:~:text=use%20exponential%20backoff%20since%20the%20issue%20is%20resource%20contention"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.15",
+          "EO-1.16"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.2-c05",
+      "prompt": "You resubmit the same ledger change after a transient failure. Which identifier stays the same and which must be fresh? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Same `commandId`, fresh `submissionId`",
+          "correct": true
+        },
+        {
+          "text": "Fresh `commandId`, same `submissionId`",
+          "correct": false
+        },
+        {
+          "text": "Both fresh",
+          "correct": false
+        },
+        {
+          "text": "Both the same",
+          "correct": false
+        },
+        {
+          "text": "Same `commandId`, fresh `workflowId`",
+          "correct": false
+        },
+        {
+          "text": "Fresh `commandId`, same `actAs`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Command deduplication works on the change ID, so every resubmission of the same change must reuse the command ID; applications are expected to use a different UUID for each retry as the submission ID.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait#:~:text=use%20a%20different%20UUID%20for%20each%20retry%20of%20a%20submission"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.15",
+          "EO-1.16"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.2-c06",
+      "prompt": "A submission fails with `ABORTED_DUE_TO_SHUTDOWN` (category 1). What is the prescribed handling? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Retry quickly, ideally against another node",
+          "correct": true
+        },
+        {
+          "text": "Wait for the node to come back; never fail over",
+          "correct": false
+        },
+        {
+          "text": "Treat as non-retryable; the node is gone",
+          "correct": false
+        },
+        {
+          "text": "Retry with exponential backoff starting at one minute",
+          "correct": false
+        },
+        {
+          "text": "Resubmit with a fresh `commandId`",
+          "correct": false
+        },
+        {
+          "text": "Escalate; category 1 is a security alert",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Category 1 (`UNAVAILABLE`) is transient: retry quickly, a load balancer can handle it; `ABORTED_DUE_TO_SHUTDOWN` specifically says to retry against an available node.",
+      "reference": {
+        "title": "Error Codes: Common error codes",
+        "url": "https://docs.canton.network/appdev/reference/error-codes#:~:text=retry%20against%20an%20available%20node"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.15",
+          "EO-1.16"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.3-c01",
+      "prompt": "Your retry generates a new UUID for `commandId` each attempt. In terms of the participant's deduplication key, what have you done? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "Made each attempt a different change ID",
+          "correct": true
+        },
+        {
+          "text": "Nothing; deduplication keys on the payload hash",
+          "correct": false
+        },
+        {
+          "text": "Extended the deduplication period per attempt",
+          "correct": false
+        },
+        {
+          "text": "Made retries safe; new IDs cannot collide",
+          "correct": false
+        },
+        {
+          "text": "Triggered `DUPLICATE_COMMAND` on the second attempt",
+          "correct": false
+        },
+        {
+          "text": "Keyed deduplication on `submissionId` instead",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The change ID is the triple of user ID, acting parties and command ID; a fresh command ID is a different change, so an in-flight original and its retry can both be applied.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait#:~:text=constitutes%20the%20change%20ID%20for%20the%20intended%20ledger%20change"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.3",
+        "eo": [
+          "EO-1.16"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.3-c02",
+      "prompt": "You omit `deduplicationPeriod` from a `JsCommands` payload. What period applies? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "The configured maximum deduplication time",
+          "correct": true
+        },
+        {
+          "text": "None; the command is never deduplicated",
+          "correct": false
+        },
+        {
+          "text": "The participant's minimum, typically a few seconds",
+          "correct": false
+        },
+        {
+          "text": "The command's `ledgerEffectiveTime` window",
+          "correct": false
+        },
+        {
+          "text": "Until the next `OffsetCheckpoint`",
+          "correct": false
+        },
+        {
+          "text": "Exactly the submission's `timeout`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "If `deduplicationPeriod` is omitted, the participant assumes the configured maximum deduplication time; set it explicitly only when you need a specific shorter or offset-based window.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait#:~:text=the%20participant%20will%20assume%20the%20configured%20maximum%20deduplication%20time"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.3",
+        "eo": [
+          "EO-1.16"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.3-c03",
+      "prompt": "After a timeout you resend the submission unchanged and the participant answers `DUPLICATE_COMMAND`. Did the first attempt go through? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "The change already completed within the period",
+          "correct": true
+        },
+        {
+          "text": "The command ID has been seen before anywhere, ever",
+          "correct": false
+        },
+        {
+          "text": "The payload equals an earlier command's payload",
+          "correct": false
+        },
+        {
+          "text": "Two submissions share a `submissionId`",
+          "correct": false
+        },
+        {
+          "text": "The deduplication period has expired",
+          "correct": false
+        },
+        {
+          "text": "The command was rejected on the first attempt too",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`DUPLICATE_COMMAND` indicates that there is an earlier command completion for the same change ID within the effective deduplication period; the earlier completion is the outcome to use.",
+      "reference": {
+        "title": "Command Deduplication: Error Handling",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=there%20is%20an%20earlier%20command%20completion%20for%20the%20same%20change%20ID"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.3",
+        "eo": [
+          "EO-1.16"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.4-c01",
+      "prompt": "Your `/v2/updates` WebSocket is open and a text frame arrives whose JSON has `code`, `cause` and `errorCategory` instead of `update`. What is it? (Unit 5.4)",
+      "choices": [
+        {
+          "text": "An error delivered as a frame",
+          "correct": true
+        },
+        {
+          "text": "A malformed data frame; skip it",
+          "correct": false
+        },
+        {
+          "text": "A heartbeat with diagnostic fields",
+          "correct": false
+        },
+        {
+          "text": "A close handshake payload",
+          "correct": false
+        },
+        {
+          "text": "The server echoing your subscription",
+          "correct": false
+        },
+        {
+          "text": "A checkpoint in verbose mode",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Over WebSockets an error might be delivered as a frame: each incoming frame is either a correct response for the endpoint or an error frame in the same format as HTTP error objects.",
+      "reference": {
+        "title": "JSON API: WebSockets Errors",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=an%20error%20might%20be%20delivered%20as%20a%20frame"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.4",
+        "eo": [
+          "EO-1.17"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.4-c02",
+      "prompt": "An error frame on the stream carries `code: UNAVAILABLE`, `errorCategory: 1`. Per the category guidance, how is that class of error handled? (Unit 5.4)",
+      "choices": [
+        {
+          "text": "Retry quickly",
+          "correct": true
+        },
+        {
+          "text": "Fix the subscription request first",
+          "correct": false
+        },
+        {
+          "text": "Escalate; do not retry",
+          "correct": false
+        },
+        {
+          "text": "Retry after the deduplication period",
+          "correct": false
+        },
+        {
+          "text": "Treat as state-dependent; check the ledger",
+          "correct": false
+        },
+        {
+          "text": "Retry with exponential backoff only",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Category 1 (`UNAVAILABLE`) is a transient condition: retry quickly, a load balancer can handle it. For a stream that means reconnecting from the persisted offset rather than waiting.",
+      "reference": {
+        "title": "Error Codes: Retry strategy by category",
+        "url": "https://docs.canton.network/appdev/reference/error-codes#:~:text=Your%20application%20should%20retry%20these%20automatically"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.4",
+        "eo": [
+          "EO-1.17"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U5-5.4-c03",
+      "prompt": "An error frame carries `code: INVALID_ARGUMENT`, `errorCategory: 8` right after you sent the subscription. Should the reconnect loop re-send the same subscription? (Unit 5.4)",
+      "choices": [
+        {
+          "text": "No; fix the request first",
+          "correct": true
+        },
+        {
+          "text": "Yes; category 8 is transient",
+          "correct": false
+        },
+        {
+          "text": "Yes, after obtaining a fresh token",
+          "correct": false
+        },
+        {
+          "text": "Yes, with `beginExclusive: 0`",
+          "correct": false
+        },
+        {
+          "text": "No; category 8 means the participant is shutting down",
+          "correct": false
+        },
+        {
+          "text": "No; the user has been deactivated",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Category 8 (`INVALID_ARGUMENT`) means the request is malformed regardless of system state, so reconnecting with the same body fails again; fix the subscription before retrying.",
+      "reference": {
+        "title": "Error Codes: Retry strategy by category",
+        "url": "https://docs.canton.network/appdev/reference/error-codes#:~:text=means%20the%20request%20is%20malformed%20regardless%20of%20system%20state"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.4",
+        "eo": [
+          "EO-1.17"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U6-6.1-c01",
+      "prompt": "A TypeScript team wants compile-time errors when a request body does not match the JSON Ledger API schema. What do they generate the types from? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "The OpenAPI specification",
+          "correct": true
+        },
+        {
+          "text": "The DAR, with `dpm codegen-js`",
+          "correct": false
+        },
+        {
+          "text": "The gRPC `.proto` files",
+          "correct": false
+        },
+        {
+          "text": "The AsyncAPI specification",
+          "correct": false
+        },
+        {
+          "text": "The participant's `/v2/version` response",
+          "correct": false
+        },
+        {
+          "text": "The Daml Script output",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The JSON Ledger API provides an OpenAPI specification that can be used to generate TypeScript client classes; `openapi-fetch` then uses TypeScript's indexed access types to provide type safety per endpoint.",
+      "reference": {
+        "title": "Canton and the JSON Ledger API",
+        "url": "https://docs.canton.network/appdev/modules/m4-json-api-tutorial#:~:text=You%20can%20use%20this%20to%20generate%20TypeScript%20client%20classes"
+      },
+      "source": {
+        "unitId": "A3-U6",
+        "lmsUnitId": "2859",
+        "topicId": "6.1",
+        "eo": [
+          "EO-1.18"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U6-6.1-c02",
+      "prompt": "With `openapi-fetch` and generated types, you call `client.POST(\"/v2/commands/submit-and-wait\", { body })`. Where does the body's type come from? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "From the spec's request schema for that path",
+          "correct": true
+        },
+        {
+          "text": "From a runtime JSON Schema check",
+          "correct": false
+        },
+        {
+          "text": "From the `JsCommands` class in the Java bindings",
+          "correct": false
+        },
+        {
+          "text": "It is `unknown`; a cast is needed",
+          "correct": false
+        },
+        {
+          "text": "From the first response the client receives",
+          "correct": false
+        },
+        {
+          "text": "From the DAR's template definitions",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`openapi-fetch` uses the indexed access types TypeScript feature: the path string indexes into the generated `paths` type, so the body is typed against the request schema of that operation.",
+      "reference": {
+        "title": "Canton and the JSON Ledger API",
+        "url": "https://docs.canton.network/appdev/modules/m4-json-api-tutorial#:~:text=uses%20the%20Indexed%20Access%20Types%20TypeScript%20feature%20to%20provide%20type%20safety"
+      },
+      "source": {
+        "unitId": "A3-U6",
+        "lmsUnitId": "2859",
+        "topicId": "6.1",
+        "eo": [
+          "EO-1.18"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U6-6.1-c03",
+      "prompt": "A Java team wants a client for the HTTP endpoints without writing the request classes by hand. What does the OpenAPI document give them? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "Generated client stubs for Java",
+          "correct": true
+        },
+        {
+          "text": "Nothing; Java must use the gRPC bindings",
+          "correct": false
+        },
+        {
+          "text": "A `.proto` file to compile",
+          "correct": false
+        },
+        {
+          "text": "Only human-readable pages; stubs are TypeScript-only",
+          "correct": false
+        },
+        {
+          "text": "A DAR with Java classes",
+          "correct": false
+        },
+        {
+          "text": "A Maven artifact published per participant",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The `openapi.yaml` document gives an overview of the endpoints and can also be used to generate client stubs in languages like Java or TypeScript.",
+      "reference": {
+        "title": "Canton and the JSON Ledger API",
+        "url": "https://docs.canton.network/appdev/modules/m4-json-api-tutorial#:~:text=It%20can%20also%20be%20used%20to%20generate%20client%20stubs%20in%20languages%20like"
+      },
+      "source": {
+        "unitId": "A3-U6",
+        "lmsUnitId": "2859",
+        "topicId": "6.1",
+        "eo": [
+          "EO-1.18"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U6-6.3-c01",
+      "prompt": "A JVM backend must push very high command throughput to the ledger. Which transport is the better choice? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "The gRPC Ledger API with the Java bindings",
+          "correct": true
+        },
+        {
+          "text": "The JSON Ledger API with a generated client",
+          "correct": false
+        },
+        {
+          "text": "The JSON Ledger API with hand-written HTTP",
+          "correct": false
+        },
+        {
+          "text": "PQS, since it is PostgreSQL-backed",
+          "correct": false
+        },
+        {
+          "text": "Daml Script over the JSON API",
+          "correct": false
+        },
+        {
+          "text": "The Canton console remote API",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The JSON API translates every call into the gRPC Ledger API, so for production backends that need very high throughput the gRPC Ledger API is the better choice; the generated Java classes integrate with its client.",
+      "reference": {
+        "title": "SDKs and APIs",
+        "url": "https://docs.canton.network/appdev/modules/m4-sdks-apis#:~:text=For%20production%20backends%20that%20need%20very%20high%20throughput"
+      },
+      "source": {
+        "unitId": "A3-U6",
+        "lmsUnitId": "2859",
+        "topicId": "6.3",
+        "eo": [
+          "EO-1.20"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U6-6.3-c02",
+      "prompt": "A team works in a language with poor gRPC support and prototypes with `curl`. Which transport do those two facts point to? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "The JSON API",
+          "correct": true
+        },
+        {
+          "text": "The gRPC API via a community binding",
+          "correct": false
+        },
+        {
+          "text": "PQS",
+          "correct": false
+        },
+        {
+          "text": "The Daml Script runner",
+          "correct": false
+        },
+        {
+          "text": "The Java bindings through JNI",
+          "correct": false
+        },
+        {
+          "text": "The Canton console",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The JSON API is recommended when you want simpler HTTP integration without a gRPC client, when prototyping with `curl`, or when your language or platform has limited gRPC support.",
+      "reference": {
+        "title": "SDKs and APIs",
+        "url": "https://docs.canton.network/appdev/modules/m4-sdks-apis#:~:text=You%20want%20simpler%20HTTP%20integration%20without%20a%20gRPC%20client"
+      },
+      "source": {
+        "unitId": "A3-U6",
+        "lmsUnitId": "2859",
+        "topicId": "6.3",
+        "eo": [
+          "EO-1.20"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U6-6.3-c03",
+      "prompt": "A Java service wants to create contracts and exercise choices through classes named after its own Daml templates. Where do those classes come from? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "Code generation from the DAR",
+          "correct": true
+        },
+        {
+          "text": "Code generation from the OpenAPI spec",
+          "correct": false
+        },
+        {
+          "text": "The participant's `/v2/packages` endpoint",
+          "correct": false
+        },
+        {
+          "text": "The `daml-stdlib` jar",
+          "correct": false
+        },
+        {
+          "text": "Reflection over the DAR at runtime",
+          "correct": false
+        },
+        {
+          "text": "The AsyncAPI document",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Code generation produces type-safe client bindings from your Daml model: each template becomes a Java class with methods for creating contracts and exercising choices, integrating with the gRPC client.",
+      "reference": {
+        "title": "SDKs and APIs: Java Bindings",
+        "url": "https://docs.canton.network/appdev/modules/m4-sdks-apis#:~:text=Each%20Daml%20template%20becomes%20a%20Java%20class%20with%20methods%20for%20creating%20contracts"
+      },
+      "source": {
+        "unitId": "A3-U6",
+        "lmsUnitId": "2859",
+        "topicId": "6.3",
+        "eo": [
+          "EO-1.20"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U7-7.1-c01",
+      "prompt": "An operator proposes binding the JSON Ledger API to a public IP with TLS and JWT auth and no proxy, to save a hop. What do the deployment rules say? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "Not allowed; it belongs behind a reverse proxy",
+          "correct": true
+        },
+        {
+          "text": "Fine, as long as TLS is enabled",
+          "correct": false
+        },
+        {
+          "text": "Fine, since JWT validation happens at the participant",
+          "correct": false
+        },
+        {
+          "text": "Fine for the HTTP endpoints, not for WebSockets",
+          "correct": false
+        },
+        {
+          "text": "Only allowed with `path-prefix` set",
+          "correct": false
+        },
+        {
+          "text": "Fine if `address` is set to `0.0.0.0`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The JSON API should never be exposed to the Internet; in production it runs behind a reverse proxy such as NGINX, which is also where TLS termination and rate limiting live.",
+      "reference": {
+        "title": "JSON API: Configuration",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=Never%20expose%20the%20JSON%20API%20to%20the%20Internet"
+      },
+      "source": {
+        "unitId": "A3-U7",
+        "lmsUnitId": "2860",
+        "topicId": "7.1",
+        "eo": [
+          "EO-1.21"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U7-7.1-c02",
+      "prompt": "The participant's `http-ledger-api` block sets a `port` but no `address`. Which interface does the JSON Ledger API listen on? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "`127.0.0.1` only",
+          "correct": true
+        },
+        {
+          "text": "All interfaces (`0.0.0.0`)",
+          "correct": false
+        },
+        {
+          "text": "The same address as the gRPC Ledger API",
+          "correct": false
+        },
+        {
+          "text": "The host's primary network interface",
+          "correct": false
+        },
+        {
+          "text": "None; `address` is required",
+          "correct": false
+        },
+        {
+          "text": "`::1` and `127.0.0.1`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`address` is the IP address the JSON Ledger API service listens on and defaults to `127.0.0.1`; a reverse proxy on the same host forwards to it, which is why it stays off the public interface.",
+      "reference": {
+        "title": "JSON API: Configuration",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=IP%20address%20that%20JSON%20Ledger%20API%20service%20listens%20on"
+      },
+      "source": {
+        "unitId": "A3-U7",
+        "lmsUnitId": "2860",
+        "topicId": "7.1",
+        "eo": [
+          "EO-1.21"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U7-7.1-c03",
+      "prompt": "Which two protections does the Ledger API rely on in a production environment, independent of what the proxy adds? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "TLS and token-based authentication",
+          "correct": true
+        },
+        {
+          "text": "IP allowlists and mTLS",
+          "correct": false
+        },
+        {
+          "text": "Basic authentication and rate limiting",
+          "correct": false
+        },
+        {
+          "text": "VPN and API keys",
+          "correct": false
+        },
+        {
+          "text": "Party-level passwords and TLS",
+          "correct": false
+        },
+        {
+          "text": "Signed DARs and JWT",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The Ledger API uses TLS and token-based authentication in production environments; on LocalNet authentication can be routed through Keycloak or disabled for experimentation.",
+      "reference": {
+        "title": "SDKs and APIs: Ledger API (gRPC)",
+        "url": "https://docs.canton.network/appdev/modules/m4-sdks-apis#:~:text=The%20Ledger%20API%20uses%20TLS%20and%20token"
+      },
+      "source": {
+        "unitId": "A3-U7",
+        "lmsUnitId": "2860",
+        "topicId": "7.1",
+        "eo": [
+          "EO-1.21"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U7-7.3-c01",
+      "prompt": "You configure the IdP that issues Ledger API tokens for a long-running service. What token lifetime is recommended? (Unit 7.3)",
+      "choices": [
+        {
+          "text": "Short-lived, about 5 to 15 minutes",
+          "correct": true
+        },
+        {
+          "text": "24 hours, refreshed nightly",
+          "correct": false
+        },
+        {
+          "text": "As long as the service's expected uptime",
+          "correct": false
+        },
+        {
+          "text": "One hour, the OIDC default",
+          "correct": false
+        },
+        {
+          "text": "Unlimited; the participant revokes on demand",
+          "correct": false
+        },
+        {
+          "text": "30 days, rotated with the signing key",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The recommendation is to configure the IAM system to issue short-lived tokens, ideally lasting between 5 and 15 minutes, which limits the window during which a leaked token can be used.",
+      "reference": {
+        "title": "Authorization: Token expiration",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=ideally%20lasting%20between%205%20and%2015%20minutes"
+      },
+      "source": {
+        "unitId": "A3-U7",
+        "lmsUnitId": "2860",
+        "topicId": "7.3",
+        "eo": [
+          "EO-1.23"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U7-7.3-c02",
+      "prompt": "A token has leaked and you want it invalidated now, well before its `exp`. What does the JWT model allow? (Unit 7.3)",
+      "choices": [
+        {
+          "text": "Rotate the IdP signing key",
+          "correct": true
+        },
+        {
+          "text": "Call `DELETE /v2/tokens/{jti}` on the participant",
+          "correct": false
+        },
+        {
+          "text": "Deactivate the token via `/v2/idps`",
+          "correct": false
+        },
+        {
+          "text": "Set `isDeactivated` on the token",
+          "correct": false
+        },
+        {
+          "text": "Shorten `exp` in the user record",
+          "correct": false
+        },
+        {
+          "text": "Nothing until it expires",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "JWT tokens are stateless and cannot be revoked individually; a token loss may necessitate rotating the signing key, which invalidates all outstanding tokens through the JWKS mechanism.",
+      "reference": {
+        "title": "Authorization: Token expiration",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=this%20stateless%20nature%20means%20JWT%20tokens%20cannot%20be%20revoked"
+      },
+      "source": {
+        "unitId": "A3-U7",
+        "lmsUnitId": "2860",
+        "topicId": "7.3",
+        "eo": [
+          "EO-1.23"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U7-7.3-c03",
+      "prompt": "A service still mints tokens with a `scope` claim to target the Ledger API. What is the 3.5.1 position on that token format? (Unit 7.3)",
+      "choices": [
+        {
+          "text": "Deprecated; move to audience-based tokens",
+          "correct": true
+        },
+        {
+          "text": "Required; `aud` alone is rejected",
+          "correct": false
+        },
+        {
+          "text": "Supported and recommended",
+          "correct": false
+        },
+        {
+          "text": "Removed; such tokens fail validation",
+          "correct": false
+        },
+        {
+          "text": "Deprecated in favour of party JWTs",
+          "correct": false
+        },
+        {
+          "text": "Only valid for the default identity provider",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Scope-based tokens are deprecated since Canton 3.5.1 because using only `scope` to target an API with an optional `aud` does not conform to JWT best practices; audience-based tokens with a required `aud` and `sub` replace them.",
+      "reference": {
+        "title": "Authorization: Scope-Based Tokens (deprecated)",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=does%20not%20conform%20to%20JWT%20best%20practices"
+      },
+      "source": {
+        "unitId": "A3-U7",
+        "lmsUnitId": "2860",
+        "topicId": "7.3",
+        "eo": [
+          "EO-1.23"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    }
+  ]
+}

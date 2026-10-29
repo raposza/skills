@@ -1,0 +1,2356 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "group": "Daml 3 Application Developer",
+    "title": "Daml 3 Application Developer Course 5: Daml Triggers & Automation",
+    "trainingId": "189"
+  },
+  "cards": [
+    {
+      "id": "A5-U2-2.1-c01",
+      "prompt": "Your settlement service must handle thousands of pending proposals a day and survive a crash halfway through. How should its work be organised? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "As independent, retriable tasks, one per pending proposal",
+          "correct": true
+        },
+        {
+          "text": "As one long-running transaction that settles everything at once",
+          "correct": false
+        },
+        {
+          "text": "As a single in-memory backlog replayed from the start after a failure",
+          "correct": false
+        },
+        {
+          "text": "As a Daml choice that the ledger re-runs on a schedule",
+          "correct": false
+        },
+        {
+          "text": "As one task per day that processes the whole batch",
+          "correct": false
+        },
+        {
+          "text": "As a chain where each task starts only after the previous one succeeds",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Automation code is modularised into retriable tasks: well-defined, independent pieces of work the automation is guaranteed to complete. Independence lets them run side by side and be retried one at a time.",
+      "reference": {
+        "title": "Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=independent%20units%20of%20work%20that%20the%20automation%20is%20guaranteed%20to%20complete"
+      },
+      "source": {
+        "unitId": "A5-U2",
+        "lmsUnitId": "2940",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U2-2.1-c02",
+      "prompt": "A settlement service finds 5,000 pending proposals in one pass. How should it run the resulting tasks? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "With bounded parallelism, up to a fixed concurrency limit",
+          "correct": true
+        },
+        {
+          "text": "Strictly one after the other, so no two tasks ever overlap",
+          "correct": false
+        },
+        {
+          "text": "All at once, one thread per task, since tasks are independent",
+          "correct": false
+        },
+        {
+          "text": "In a single command that settles all 5,000 together",
+          "correct": false
+        },
+        {
+          "text": "Serially in a Daml Script run by the participant",
+          "correct": false
+        },
+        {
+          "text": "Only after the pending count drops below the limit",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Tasks are independent, so they can be processed with bounded parallelism: several at a time, up to a limit the automation controls, rather than one unbounded job per item.",
+      "reference": {
+        "title": "Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=processed%20with%20bounded%20parallelism"
+      },
+      "source": {
+        "unitId": "A5-U2",
+        "lmsUnitId": "2940",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U2-2.1-c03",
+      "prompt": "A proposal should be settled once an off-ledger limit check passes. Who or what notices the proposal and performs the settlement? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "An off-ledger backend that submits a command",
+          "correct": true
+        },
+        {
+          "text": "The contract itself, once its condition becomes true",
+          "correct": false
+        },
+        {
+          "text": "The participant node, which evaluates choice bodies on a timer",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer, when it sequences the next transaction",
+          "correct": false
+        },
+        {
+          "text": "A Daml Trigger deployed to the participant",
+          "correct": false
+        },
+        {
+          "text": "The signatory's validator, as part of confirmation",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Daml code has no independent thread of execution: contracts are passive records, so background processing off the ledger must detect the work and submit the command that advances it.",
+      "reference": {
+        "title": "Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=Daml%20code%20has%20no%20independent%20thread%20of%20execution"
+      },
+      "source": {
+        "unitId": "A5-U2",
+        "lmsUnitId": "2940",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U2-2.2-c01",
+      "prompt": "A compliance bot should act the moment a `KycRequest` contract is created. What kind of trigger is that? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "A state trigger: the creation of a Daml contract",
+          "correct": true
+        },
+        {
+          "text": "An external event, because the bot runs off-ledger",
+          "correct": false
+        },
+        {
+          "text": "A time trigger, because the bot runs on an interval",
+          "correct": false
+        },
+        {
+          "text": "A command trigger, fired by the submitter's completion",
+          "correct": false
+        },
+        {
+          "text": "A clock tick, since bots poll",
+          "correct": false
+        },
+        {
+          "text": "An external event, because KYC data lives off-ledger",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A task kicked off by the existence of a contract is state-triggered: the creation of the Daml contract is the signal that a workflow step is ready to run.",
+      "reference": {
+        "title": "Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=these%20tasks%20are%20triggered%20by%20the%20creation%20of%20Daml%20contracts"
+      },
+      "source": {
+        "unitId": "A5-U2",
+        "lmsUnitId": "2940",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U2-2.2-c02",
+      "prompt": "A routine withdraws every quote older than 24 hours. Where does its trigger come from? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "An external event: the clock",
+          "correct": true
+        },
+        {
+          "text": "The quote contract's creation",
+          "correct": false
+        },
+        {
+          "text": "The archival of the quote",
+          "correct": false
+        },
+        {
+          "text": "The ledger end advancing",
+          "correct": false
+        },
+        {
+          "text": "A PQS checkpoint advancing",
+          "correct": false
+        },
+        {
+          "text": "The quote's observer list",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Automation tasks can be triggered by external events: a message on a queue, an off-ledger system's result, or a scheduled time. An age-based expiry is driven by the clock, not by ledger state.",
+      "reference": {
+        "title": "Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=Automation%20tasks%20can%20be%20triggered%20by%20external%20events"
+      },
+      "source": {
+        "unitId": "A5-U2",
+        "lmsUnitId": "2940",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U2-2.2-c03",
+      "prompt": "You want to react to new `TransferProposal` contracts but have no stream consumer. How is state-triggered automation typically implemented? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "By periodically querying PQS for new tasks",
+          "correct": true
+        },
+        {
+          "text": "By registering a callback on the participant",
+          "correct": false
+        },
+        {
+          "text": "By exercising a non-consuming choice on a heartbeat",
+          "correct": false
+        },
+        {
+          "text": "By subscribing to PQS change notifications",
+          "correct": false
+        },
+        {
+          "text": "By reading the ACS once at startup",
+          "correct": false
+        },
+        {
+          "text": "By polling the ledger end for a higher offset",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "State-triggered automation is typically implemented by periodically querying PQS for new tasks in a polling fashion: time-driven in mechanics, state-driven in intent.",
+      "reference": {
+        "title": "Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=periodically%20querying%20the%20PQS%20for%20new%20tasks%20in%20a%20polling%20fashion"
+      },
+      "source": {
+        "unitId": "A5-U2",
+        "lmsUnitId": "2940",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U2-2.3-c01",
+      "prompt": "A bot settles each `TransferProposal` it sees, yet the same proposal is settled on every pass. What should the settlement command do with the proposal? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "Consume it, so it is archived",
+          "correct": true
+        },
+        {
+          "text": "Fetch it",
+          "correct": false
+        },
+        {
+          "text": "Mark it in a local table",
+          "correct": false
+        },
+        {
+          "text": "Re-create it with a settled flag",
+          "correct": false
+        },
+        {
+          "text": "Disclose it to the receiver",
+          "correct": false
+        },
+        {
+          "text": "Key it by proposal id",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The triggering contract should be consumed in the triggered command processing; once the first settlement archives it, it no longer looks like pending work and the automation stops looping.",
+      "reference": {
+        "title": "Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=to%20avoid%20the%20automation%20looping"
+      },
+      "source": {
+        "unitId": "A5-U2",
+        "lmsUnitId": "2940",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U2-2.3-c02",
+      "prompt": "You write `choice Settle : ContractId Cash` with `controller issuer` and no qualifier. What happens to the proposal when `Settle` is exercised? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "It is archived, as choices are consuming by default",
+          "correct": true
+        },
+        {
+          "text": "It stays active until `Archive` is exercised",
+          "correct": false
+        },
+        {
+          "text": "It stays active while the result exists",
+          "correct": false
+        },
+        {
+          "text": "It is archived only if the body calls `archive self`",
+          "correct": false
+        },
+        {
+          "text": "It is re-created with the new owner",
+          "correct": false
+        },
+        {
+          "text": "It is locked until the transaction is sequenced",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "By default, choices are consuming: exercising the choice archives the contract. That default is what closes the re-trigger loop for a settlement.",
+      "reference": {
+        "title": "Daml Language Reference: Choices",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=exercising%20the%20choice%20archives%20the%20contract"
+      },
+      "source": {
+        "unitId": "A5-U2",
+        "lmsUnitId": "2940",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U2-2.3-c03",
+      "prompt": "To keep a proposal visible for auditing, a developer marks `Settle` as `nonconsuming`. What does the polling bot do on its next pass? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "Finds the proposal again and settles it twice",
+          "correct": true
+        },
+        {
+          "text": "Skips it, since PQS records the earlier choice",
+          "correct": false
+        },
+        {
+          "text": "Fails with `CONTRACT_NOT_ACTIVE`",
+          "correct": false
+        },
+        {
+          "text": "Finds it but the second `Settle` is rejected as a duplicate",
+          "correct": false
+        },
+        {
+          "text": "Sees only the new `Cash`, not the proposal",
+          "correct": false
+        },
+        {
+          "text": "Finds it archived, as nonconsuming choices archive after the body runs",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A non-consuming choice does not archive the contract, so the proposal remains active, still matches the pending-work query and is settled again on every pass.",
+      "reference": {
+        "title": "Daml Language Reference: Non-consuming Choices",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=exercising%20the%20choice%20does%20not%20archive%20the%20contract"
+      },
+      "source": {
+        "unitId": "A5-U2",
+        "lmsUnitId": "2940",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U3-3.1-c01",
+      "prompt": "A polling bot's submit fails with a retryable error. On the retry, which read should it reuse from the first attempt? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "None; it reruns the whole query against PQS",
+          "correct": true
+        },
+        {
+          "text": "The proposal row, as contract IDs are stable",
+          "correct": false
+        },
+        {
+          "text": "Both reads, pinned to the first attempt's offset",
+          "correct": false
+        },
+        {
+          "text": "The balance only, since balances change rarely",
+          "correct": false
+        },
+        {
+          "text": "The cached list, until it is exhausted",
+          "correct": false
+        },
+        {
+          "text": "The proposal row, refetched by contract ID only",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The ledger state may be changing due to concurrent actions, so each attempt reruns the whole query against PQS and acts on the most recent ledger state available there.",
+      "reference": {
+        "title": "Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=rerun%20the%20whole%20query%20against%20PQS"
+      },
+      "source": {
+        "unitId": "A5-U3",
+        "lmsUnitId": "2941",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U3-3.1-c02",
+      "prompt": "One task run reads a party's `Cash` holdings and then its pending proposals in two separate SQL statements. How should the two reads relate? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "Both pinned to one ledger offset",
+          "correct": true
+        },
+        {
+          "text": "Each uses the latest offset at its moment",
+          "correct": false
+        },
+        {
+          "text": "The second waits for the first to commit",
+          "correct": false
+        },
+        {
+          "text": "Both run in autocommit mode",
+          "correct": false
+        },
+        {
+          "text": "The proposals are read first, then the holdings",
+          "correct": false
+        },
+        {
+          "text": "Each is read at the ledger end",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "When a task makes several PQS queries, a consistent ledger offset should be used in all of them, so the balance and the proposal come from the same ledger snapshot.",
+      "reference": {
+        "title": "Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=a%20consistent%20ledger%20offset%20is%20utilized%20in%20all%20queries"
+      },
+      "source": {
+        "unitId": "A5-U3",
+        "lmsUnitId": "2941",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U3-3.1-c03",
+      "prompt": "A task must evaluate three PQS queries at the same point in ledger history without passing an offset argument to each. Which function sets that context for the session? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "`set_latest(offset)`",
+          "correct": true
+        },
+        {
+          "text": "`active(offset)`",
+          "correct": false
+        },
+        {
+          "text": "`pin(offset)`",
+          "correct": false
+        },
+        {
+          "text": "`latest()`",
+          "correct": false
+        },
+        {
+          "text": "`pin_offset(offset)`",
+          "correct": false
+        },
+        {
+          "text": "`set_snapshot_at(offset)`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`set_latest(offset)` nominates the offset of the latest data to include when observing the ledger; subsequent queries in the session run in that context, or you pass offset arguments per call.",
+      "reference": {
+        "title": "PQS SQL: Offset management",
+        "url": "https://docs.canton.network/appdev/reference/pqs-sql-reference#:~:text=the%20offset%20of%20the%20latest%20data%20to%20include%20in%20observing%20the%20ledger"
+      },
+      "source": {
+        "unitId": "A5-U3",
+        "lmsUnitId": "2941",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U3-3.2-c01",
+      "prompt": "A stream-driven bot restarts after an outage. What must it have saved to resume the `UpdateService` subscription at the right place? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "The offset of the last transaction it processed",
+          "correct": true
+        },
+        {
+          "text": "The update ID of the last transaction it processed",
+          "correct": false
+        },
+        {
+          "text": "The contract IDs of every proposal it has seen",
+          "correct": false
+        },
+        {
+          "text": "Its last command ID and submission ID",
+          "correct": false
+        },
+        {
+          "text": "The ledger end at the time of the crash",
+          "correct": false
+        },
+        {
+          "text": "Nothing; the participant resumes each subscriber automatically",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A subscription to the Update Service reads events from an arbitrary point on the ledger specified by an offset, which is what lets a restarting application continue where it stopped.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Update Service",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=read%20events%20from%20an%20arbitrary%20point%20on%20the%20ledger"
+      },
+      "source": {
+        "unitId": "A5-U3",
+        "lmsUnitId": "2941",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U3-3.2-c02",
+      "prompt": "A bot subscribes to the transaction stream as the issuer. For each transaction, which contract events does it receive? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "Creates and archives visible to the issuer",
+          "correct": true
+        },
+        {
+          "text": "Every event on the ledger, regardless of party",
+          "correct": false
+        },
+        {
+          "text": "Only contracts the issuer created itself",
+          "correct": false
+        },
+        {
+          "text": "Only contract IDs; payloads need a separate lookup",
+          "correct": false
+        },
+        {
+          "text": "Only exercised events, as creates are in the ACS",
+          "correct": false
+        },
+        {
+          "text": "All contracts on the issuer's participant",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each transaction on the stream includes the created and archived contracts visible to your party; stakeholder visibility applies to the stream just as it does to PQS.",
+      "reference": {
+        "title": "Backend Development: Reading Transactions",
+        "url": "https://docs.canton.network/appdev/modules/m4-backend-dev#:~:text=Each%20transaction%20includes%20the%20created%20and%20archived%20contracts%20visible%20to%20your%20party"
+      },
+      "source": {
+        "unitId": "A5-U3",
+        "lmsUnitId": "2941",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U3-3.2-c03",
+      "prompt": "A JSON Ledger API client resumes reading updates after processing offset 9343. Which request field on `POST /v2/updates` carries that offset? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "`beginExclusive`",
+          "correct": true
+        },
+        {
+          "text": "`beginInclusive`",
+          "correct": false
+        },
+        {
+          "text": "`endInclusive`",
+          "correct": false
+        },
+        {
+          "text": "`fromOffset`",
+          "correct": false
+        },
+        {
+          "text": "`activeAtOffset`",
+          "correct": false
+        },
+        {
+          "text": "`resumeFromOffset`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`beginExclusive` is the exclusive lower bound offset of the requested ledger section, so the client passes the last offset it processed and receives everything after it.",
+      "reference": {
+        "title": "POST /v2/updates",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=Exclusive%20lower%20bound%20offset%20of%20the%20requested%20ledger%20section"
+      },
+      "source": {
+        "unitId": "A5-U3",
+        "lmsUnitId": "2941",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U3-3.3-c01",
+      "prompt": "A matching engine must react to new orders in well under a second. Which detection path meets that, and at what cost? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "The transaction stream; it owns a resumable subscription",
+          "correct": true
+        },
+        {
+          "text": "PQS polling; it needs a faster timer",
+          "correct": false
+        },
+        {
+          "text": "PQS polling; it needs an index on the payload",
+          "correct": false
+        },
+        {
+          "text": "The transaction stream; it needs no PQS at all",
+          "correct": false
+        },
+        {
+          "text": "The ACS snapshot; it must be refetched for every order",
+          "correct": false
+        },
+        {
+          "text": "Daml Script; it must be redeployed per order",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The transaction stream is useful when you need real-time event processing rather than polling PQS; in exchange, the consumer must manage the subscription and its offset.",
+      "reference": {
+        "title": "Backend Development: Reading Transactions",
+        "url": "https://docs.canton.network/appdev/modules/m4-backend-dev#:~:text=real-time%20event%20processing%20rather%20than%20polling%20PQS"
+      },
+      "source": {
+        "unitId": "A5-U3",
+        "lmsUnitId": "2941",
+        "topicId": "3.3",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U3-3.3-c02",
+      "prompt": "A team decides not to deploy PQS at all. How does its backend then keep the view of state its automation decides on? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "By streaming updates into its own projections",
+          "correct": true
+        },
+        {
+          "text": "By querying the participant's PostgreSQL directly",
+          "correct": false
+        },
+        {
+          "text": "By calling `GET /v2/state/ledger-end` on each pass",
+          "correct": false
+        },
+        {
+          "text": "By keeping the ACS in the Daml contracts themselves",
+          "correct": false
+        },
+        {
+          "text": "By rerunning Daml Script queries on a timer",
+          "correct": false
+        },
+        {
+          "text": "By reading the participant's indexer tables",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "In cn-quickstart PQS handles the read-side projection; without PQS, streaming transactions and maintaining your own projections is the alternative.",
+      "reference": {
+        "title": "Backend Development: Reading Transactions",
+        "url": "https://docs.canton.network/appdev/modules/m4-backend-dev#:~:text=streaming%20transactions%20and%20maintaining%20your%20own%20projections%20is%20the%20alternative"
+      },
+      "source": {
+        "unitId": "A5-U3",
+        "lmsUnitId": "2941",
+        "topicId": "3.3",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U3-3.3-c03",
+      "prompt": "A dashboard needs filtered, aggregated views of thousands of contracts, refreshed every few seconds. Which read path fits that workload? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "A PQS SQL query",
+          "correct": true
+        },
+        {
+          "text": "Daml Script",
+          "correct": false
+        },
+        {
+          "text": "The Update Service",
+          "correct": false
+        },
+        {
+          "text": "The State Service",
+          "correct": false
+        },
+        {
+          "text": "The Event Query Service",
+          "correct": false
+        },
+        {
+          "text": "The Interactive Submission Service",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The Ledger API is optimised for command submission and streaming transaction updates; for read-heavy workloads such as dashboards, reports and aggregations, PQS is a better fit.",
+      "reference": {
+        "title": "Application Architecture: Where PQS Fits In",
+        "url": "https://docs.canton.network/appdev/modules/m4-app-architecture#:~:text=PQS%20is%20a%20better%20fit"
+      },
+      "source": {
+        "unitId": "A5-U3",
+        "lmsUnitId": "2941",
+        "topicId": "3.3",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U4-4.1-c01",
+      "prompt": "An automation reads as party `Ops`. A `TransferProposal` names `issuer`, `owner` and `newOwner` but not `Ops`. Will `Ops` receive its creation on the update stream? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "No; `Ops` is not a stakeholder of the proposal",
+          "correct": true
+        },
+        {
+          "text": "Yes; every party on a participant sees its contracts",
+          "correct": false
+        },
+        {
+          "text": "Yes, if `Ops` is hosted on the issuer's participant",
+          "correct": false
+        },
+        {
+          "text": "Yes, because `Ops` submitted the subscription",
+          "correct": false
+        },
+        {
+          "text": "Only the archived event, not the created one",
+          "correct": false
+        },
+        {
+          "text": "Only if the template declares `Ops` as controller",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The API returns only events where at least one requesting party is a stakeholder of the contract; a party outside the signatories and observers never sees it.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Read From the Ledger",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=one%20of%20the%20requesting%20parties%20is%20a%20stakeholder%20of%20the%20contract"
+      },
+      "source": {
+        "unitId": "A5-U4",
+        "lmsUnitId": "2942",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U4-4.1-c02",
+      "prompt": "A bot acting as `owner` submits `Settle`, whose declaration reads `controller issuer`. What happens? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "The submission is rejected for missing authorization",
+          "correct": true
+        },
+        {
+          "text": "It succeeds, because `owner` is an observer",
+          "correct": false
+        },
+        {
+          "text": "It succeeds, because `owner` is a stakeholder",
+          "correct": false
+        },
+        {
+          "text": "It succeeds if `owner` passes `issuer` in `readAs`",
+          "correct": false
+        },
+        {
+          "text": "It is accepted and waits for the issuer's confirmation",
+          "correct": false
+        },
+        {
+          "text": "It is sequenced but the issuer's validator vetoes it",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Exercising a choice requires authorization from its controllers; a submission whose `actAs` parties do not include the controller fails authorization.",
+      "reference": {
+        "title": "Daml Language Reference: exercise",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=Requires%20authorization%20from%20the%20controller"
+      },
+      "source": {
+        "unitId": "A5-U4",
+        "lmsUnitId": "2942",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U4-4.1-c03",
+      "prompt": "`TransferProposal` is `signatory issuer` with `observer owner, newOwner`. Can `newOwner`'s own PQS show the proposal? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Yes; observers are additional stakeholders",
+          "correct": true
+        },
+        {
+          "text": "No; only signatories are stakeholders",
+          "correct": false
+        },
+        {
+          "text": "No; observers see only archive events",
+          "correct": false
+        },
+        {
+          "text": "Only after `newOwner` fetches it in a choice",
+          "correct": false
+        },
+        {
+          "text": "Only if `newOwner` is also a controller",
+          "correct": false
+        },
+        {
+          "text": "Only if `issuer` discloses it explicitly",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Observers are additional stakeholders, so the contract is visible to them; the proposal reaches the receiver's participant and PQS as well as the issuer's.",
+      "reference": {
+        "title": "Daml Language Reference: Observers",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=so%20the%20contract%20is%20visible%20to%20these%20parties"
+      },
+      "source": {
+        "unitId": "A5-U4",
+        "lmsUnitId": "2942",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U4-4.2-c01",
+      "prompt": "`Settle` is consuming and its body runs `fetch cashCid` then `archive cashCid`. At what point is the `TransferProposal` itself archived? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "Before the body is evaluated, as it is consuming",
+          "correct": true
+        },
+        {
+          "text": "After the body returns successfully",
+          "correct": false
+        },
+        {
+          "text": "When the transaction is sequenced",
+          "correct": false
+        },
+        {
+          "text": "Only when the body calls `archive self`",
+          "correct": false
+        },
+        {
+          "text": "When the resulting `Cash` is created",
+          "correct": false
+        },
+        {
+          "text": "Never; `Settle` returns a `ContractId`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "If no qualifier is present, a choice is consuming: the contract is archived before the evaluation of the choice body, so the proposal is gone whatever the body then does.",
+      "reference": {
+        "title": "Daml Language Reference: Contract Consumption",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=the%20contract%20is%20archived%20before%20the%20evaluation%20of%20the%20choice%20body"
+      },
+      "source": {
+        "unitId": "A5-U4",
+        "lmsUnitId": "2942",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U4-4.2-c02",
+      "prompt": "A bot's first `Settle` succeeded but the response was lost; it resubmits the same `Settle` with a fresh command ID. Which error does the second submission get? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "`CONTRACT_NOT_ACTIVE`",
+          "correct": true
+        },
+        {
+          "text": "`DUPLICATE_COMMAND`",
+          "correct": false
+        },
+        {
+          "text": "`CONTRACT_NOT_FOUND`",
+          "correct": false
+        },
+        {
+          "text": "`SUBMISSION_ALREADY_IN_FLIGHT`",
+          "correct": false
+        },
+        {
+          "text": "`LOCAL_VERDICT_LOCKED_CONTRACTS`",
+          "correct": false
+        },
+        {
+          "text": "`INVALID_DEDUPLICATION_PERIOD`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A consuming choice can be accepted at most once because a contract can be archived at most once; all duplicate submissions of such a change are rejected with `CONTRACT_NOT_ACTIVE`.",
+      "reference": {
+        "title": "Command Deduplication: How Command Deduplication Works",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=All%20duplicate%20submissions%20of%20such%20a%20change%20will%20be%20rejected"
+      },
+      "source": {
+        "unitId": "A5-U4",
+        "lmsUnitId": "2942",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U4-4.2-c03",
+      "prompt": "Why can a consuming `Settle` be accepted at most once, however many times it is submitted? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "A contract can be archived at most once",
+          "correct": true
+        },
+        {
+          "text": "The participant deduplicates by contract ID",
+          "correct": false
+        },
+        {
+          "text": "Choice bodies are cached after the first run",
+          "correct": false
+        },
+        {
+          "text": "The controller's authority is spent on first use",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer rejects repeated transaction hashes",
+          "correct": false
+        },
+        {
+          "text": "PQS marks the row consumed",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Exercising a consuming choice archives the contract, and every contract can be archived at most once, so only the first accepted submission can take effect.",
+      "reference": {
+        "title": "Command Deduplication: How Command Deduplication Works",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=because%20every%20contract%20can%20be%20archived%20at%20most%20once"
+      },
+      "source": {
+        "unitId": "A5-U4",
+        "lmsUnitId": "2942",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U4-4.3-c01",
+      "prompt": "A design records each completed settlement as a new active `SettlementRecord` contract that is never archived. What is the long-term effect? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "Unbounded growth of the Active Contract Set",
+          "correct": true
+        },
+        {
+          "text": "Duplicate settlements on every pass",
+          "correct": false
+        },
+        {
+          "text": "Loss of history once PQS prunes",
+          "correct": false
+        },
+        {
+          "text": "Contention on the record template",
+          "correct": false
+        },
+        {
+          "text": "No effect on reads",
+          "correct": false
+        },
+        {
+          "text": "Faster PQS queries, as records are indexed",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Storing completed workflow steps as active contracts leads to unbounded growth of the ACS, which slows the read path the automation itself depends on.",
+      "reference": {
+        "title": "Application Architecture Design: Read",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=this%20leads%20to%20unbounded%20growth%20of%20the%20ACS"
+      },
+      "source": {
+        "unitId": "A5-U4",
+        "lmsUnitId": "2942",
+        "topicId": "4.3",
+        "eo": [
+          "EO-4.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U4-4.3-c02",
+      "prompt": "You need an audit trail of every settled proposal without keeping extra active contracts. Where should the trail come from? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "The historic events already in PQS",
+          "correct": true
+        },
+        {
+          "text": "A `SettlementRecord` per settlement",
+          "correct": false
+        },
+        {
+          "text": "The participant's completion log",
+          "correct": false
+        },
+        {
+          "text": "An `Audit` contract per proposal",
+          "correct": false
+        },
+        {
+          "text": "The bot's own in-memory ledger",
+          "correct": false
+        },
+        {
+          "text": "The ACS, filtered",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Historic events in PQS should be used as the golden source for completed workflow steps: PQS stores both contracts and the exercised-choice events that justify their creation and archival.",
+      "reference": {
+        "title": "Application Architecture Design: Read",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=historic%20events%20in%20PQS%20should%20be%20used%20as%20the%20golden%20source"
+      },
+      "source": {
+        "unitId": "A5-U4",
+        "lmsUnitId": "2942",
+        "topicId": "4.3",
+        "eo": [
+          "EO-4.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U4-4.3-c03",
+      "prompt": "You want an on-ledger event marking each milestone of a workflow, without adding to the active set. What do you add to the template? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "A non-consuming milestone choice",
+          "correct": true
+        },
+        {
+          "text": "A consuming choice that re-creates the contract",
+          "correct": false
+        },
+        {
+          "text": "A new observer per milestone",
+          "correct": false
+        },
+        {
+          "text": "A `Milestone` template created per step",
+          "correct": false
+        },
+        {
+          "text": "A contract key holding the milestone count",
+          "correct": false
+        },
+        {
+          "text": "A `ledgerTime` field updated on each step",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "It is useful to include additional non-consuming choice events to represent specific workflow events; PQS captures the exercised event while no new active contract is left behind.",
+      "reference": {
+        "title": "Application Architecture Design: Read",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=include%20additional%20non-consuming%20exercise%20events"
+      },
+      "source": {
+        "unitId": "A5-U4",
+        "lmsUnitId": "2942",
+        "topicId": "4.3",
+        "eo": [
+          "EO-4.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.1-c01",
+      "prompt": "Under a retryable failure, a bot's retry wrapper may wrap either the whole task block or only the submit call. Which should it wrap? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "The whole task block",
+          "correct": true
+        },
+        {
+          "text": "Only the submit call",
+          "correct": false
+        },
+        {
+          "text": "Only the PQS read",
+          "correct": false
+        },
+        {
+          "text": "The batch of tasks",
+          "correct": false
+        },
+        {
+          "text": "The decision step",
+          "correct": false
+        },
+        {
+          "text": "The completion wait only",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The entire code block that processes the task should be retried, not just the ledger command submission within it, so every attempt re-reads current state and recomputes.",
+      "reference": {
+        "title": "Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=The%20entire%20code%20block%20that%20processes%20the%20task%20should%20be%20retried"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.1-c02",
+      "prompt": "On a retry, the bot re-reads PQS and finds the proposal was already settled by someone else. What should the retry loop do? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "Exit; the task is no longer valid",
+          "correct": true
+        },
+        {
+          "text": "Submit anyway; dedup will reject it",
+          "correct": false
+        },
+        {
+          "text": "Retry until the limit is reached",
+          "correct": false
+        },
+        {
+          "text": "Wait for the proposal to reappear",
+          "correct": false
+        },
+        {
+          "text": "Raise an alert for an operator",
+          "correct": false
+        },
+        {
+          "text": "Roll back the winner's settlement",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A re-read may reveal that, due to concurrent actions on the ledger, the task has already been completed or is otherwise no longer valid; in such cases the retrying loop should exit.",
+      "reference": {
+        "title": "Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=the%20retrying%20loop%20should%20exit"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.1-c03",
+      "prompt": "How many times should a task be retried on retryable errors? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "Automatically, up to a limit",
+          "correct": true
+        },
+        {
+          "text": "Once, then escalate",
+          "correct": false
+        },
+        {
+          "text": "Indefinitely, until it succeeds",
+          "correct": false
+        },
+        {
+          "text": "Never; retries risk double execution",
+          "correct": false
+        },
+        {
+          "text": "Until the deduplication period ends",
+          "correct": false
+        },
+        {
+          "text": "Once per polling pass only",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each task should be automatically retried on retryable errors up to a limit; the retry is safe because the resubmission is made idempotent by a consuming input or by command deduplication.",
+      "reference": {
+        "title": "Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=automatically%20retried%20on%20retryable%20errors%20up%20to%20a%20limit"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.2-c01",
+      "prompt": "A settlement bot's retry of a consuming `Settle` comes back `CONTRACT_NOT_ACTIVE`, and a re-read shows a new `Cash` for the receiver. What should the bot report? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Success for the ledger change",
+          "correct": true
+        },
+        {
+          "text": "A failed settlement",
+          "correct": false
+        },
+        {
+          "text": "A transient error to retry",
+          "correct": false
+        },
+        {
+          "text": "Contention requiring resubmission",
+          "correct": false
+        },
+        {
+          "text": "A stale PQS read",
+          "correct": false
+        },
+        {
+          "text": "A lost proposal needing re-creation",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "For a command that consumes its input, a duplicate submission is rejected with `CONTRACT_NOT_ACTIVE` precisely because an earlier submission already archived the contract; the intended change has happened.",
+      "reference": {
+        "title": "Command Deduplication: How Command Deduplication Works",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=All%20duplicate%20submissions%20of%20such%20a%20change%20will%20be%20rejected"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.2-c02",
+      "prompt": "You want a settlement command to be safe to resubmit without any deduplication bookkeeping. What is the simplest way to achieve that? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Have the command consume one of its inputs",
+          "correct": true
+        },
+        {
+          "text": "Set a long deduplication duration",
+          "correct": false
+        },
+        {
+          "text": "Submit it through `submit-and-wait` only",
+          "correct": false
+        },
+        {
+          "text": "Give every retry a fresh command ID",
+          "correct": false
+        },
+        {
+          "text": "Make the choice non-consuming",
+          "correct": false
+        },
+        {
+          "text": "Persist the completion offset first",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A simple way of making writes idempotent is to make the command sent to the ledger consume some of its input; the consumption itself rejects every duplicate.",
+      "reference": {
+        "title": "Application Architecture Design: Write",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=make%20the%20command%20sent%20to%20the%20ledger%20consume%20some%20of%20its%20input"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.2-c03",
+      "prompt": "A bot's write is a plain `create` of a `Notification` contract. The response is lost and the bot resubmits with a new command ID. What is on the ledger afterwards? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Two `Notification` contracts",
+          "correct": true
+        },
+        {
+          "text": "One; creates are deduplicated by payload",
+          "correct": false
+        },
+        {
+          "text": "One; the second create fails as a duplicate",
+          "correct": false
+        },
+        {
+          "text": "One; the participant merges identical creates",
+          "correct": false
+        },
+        {
+          "text": "None; both are rolled back",
+          "correct": false
+        },
+        {
+          "text": "One; the first is archived by the second",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A Create command creates a fresh contract instance of the given template for each submission that is accepted, so a create is not idempotent on its own; it needs command deduplication.",
+      "reference": {
+        "title": "Command Deduplication: How Command Deduplication Works",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=create%20a%20fresh%20contract%20instance%20of%20the%20given%20template%20for%20each%20submission"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.3-c01",
+      "prompt": "A bot resubmits a create after a crash. Which three values must match the original for the participant to recognise the same intended change? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "`actAs` parties, the user ID and the command ID",
+          "correct": true
+        },
+        {
+          "text": "`actAs` parties, submission ID and command ID",
+          "correct": false
+        },
+        {
+          "text": "Command ID, workflow ID, template ID",
+          "correct": false
+        },
+        {
+          "text": "User ID, submission ID and ledger offset",
+          "correct": false
+        },
+        {
+          "text": "`actAs` parties, `readAs` parties and command ID",
+          "correct": false
+        },
+        {
+          "text": "Command ID, update ID and participant ID",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The `actAs` parties, the user ID and the command ID together form the change ID that identifies the intended ledger change; the submission ID only distinguishes individual submissions.",
+      "reference": {
+        "title": "Command Deduplication: How Command Deduplication Works",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=form%20the%20change%20ID%20that%20identifies%20the%20intended%20ledger%20change"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.3-c02",
+      "prompt": "Each proposal payload carries a globally unique `requestId`. How should the bot choose the command ID for settling it so a post-crash resubmission matches? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "Derive it from `requestId`",
+          "correct": true
+        },
+        {
+          "text": "Generate a UUID per attempt",
+          "correct": false
+        },
+        {
+          "text": "Use the participant's ledger end offset at submit time",
+          "correct": false
+        },
+        {
+          "text": "Use the current timestamp",
+          "correct": false
+        },
+        {
+          "text": "Reuse the previous task's command ID",
+          "correct": false
+        },
+        {
+          "text": "Let the participant assign one",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Either determine the command ID deterministically, for instance from a globally unique identifier in the contract payload, or choose it randomly and persist it with the ledger change before submitting.",
+      "reference": {
+        "title": "Command Deduplication: How to Use Command Deduplication",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=determine%20the%20command%20ID%20deterministically"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.3-c03",
+      "prompt": "A bot's resubmission with the same change ID returns `DUPLICATE_COMMAND`. What does that tell the bot? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "An earlier completion for this change ID exists",
+          "correct": true
+        },
+        {
+          "text": "The command ID was reused for a different change",
+          "correct": false
+        },
+        {
+          "text": "The submission is still in flight",
+          "correct": false
+        },
+        {
+          "text": "The deduplication period was too short",
+          "correct": false
+        },
+        {
+          "text": "The contract was already archived",
+          "correct": false
+        },
+        {
+          "text": "The user lacks `actAs` for a party",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`DUPLICATE_COMMAND` indicates that there is an earlier command completion for the same change ID within the effective deduplication period, so the bot reports success for the ledger change.",
+      "reference": {
+        "title": "Command Deduplication: Error Handling",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=there%20is%20an%20earlier%20command%20completion%20for%20the%20same%20change%20ID"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.3-c04",
+      "prompt": "A bot's host clock drifts several minutes from the participant's. Which deduplication period form keeps working regardless of that drift? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "A deduplication offset",
+          "correct": true
+        },
+        {
+          "text": "A deduplication duration",
+          "correct": false
+        },
+        {
+          "text": "A submission ID",
+          "correct": false
+        },
+        {
+          "text": "A ledger-time deadline",
+          "correct": false
+        },
+        {
+          "text": "A maximum record time",
+          "correct": false
+        },
+        {
+          "text": "A longer `DEADLINE_EXCEEDED` timeout",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An offset defines a point in the history of the ledger and is thus not affected by clock skews and network delays, unlike a duration, which relies on a processing-time bound and clock behaviour.",
+      "reference": {
+        "title": "Command Deduplication: Unknown Processing Time Bounds",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=not%20affected%20by%20clock%20skews%20and%20network%20delays"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.3-c05",
+      "prompt": "A bot submits without setting any deduplication period. What period does the participant apply? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "The max deduplication duration",
+          "correct": true
+        },
+        {
+          "text": "No deduplication at all",
+          "correct": false
+        },
+        {
+          "text": "The time since the last completion",
+          "correct": false
+        },
+        {
+          "text": "One second",
+          "correct": false
+        },
+        {
+          "text": "The ledger begin as an offset",
+          "correct": false
+        },
+        {
+          "text": "The command's submission deadline",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "If the deduplication period is omitted, the currently valid maximum deduplication duration is used; a duration you set yourself should be at most that configured maximum.",
+      "reference": {
+        "title": "Command Deduplication: Known Processing Time Bounds",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=the%20currently%20valid%20maximum%20deduplication%20duration%20would%20be%20used"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.3-c06",
+      "prompt": "A bot asks for a 48-hour deduplication duration and gets `INVALID_DEDUPLICATION_PERIOD`. Where does it learn what the participant supports? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "In the error's metadata fields",
+          "correct": true
+        },
+        {
+          "text": "In the completion stream",
+          "correct": false
+        },
+        {
+          "text": "From `GET /v2/state/ledger-end`",
+          "correct": false
+        },
+        {
+          "text": "From the participant's config file",
+          "correct": false
+        },
+        {
+          "text": "In the next `DUPLICATE_COMMAND`",
+          "correct": false
+        },
+        {
+          "text": "From PQS's `pruned_offset()`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`INVALID_DEDUPLICATION_PERIOD` means the specified period is not supported; the `longest_duration` or `earliest_offset` field in the metadata states what the Ledger API endpoint currently supports.",
+      "reference": {
+        "title": "Command Deduplication: Error Handling",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=the%20specified%20deduplication%20period%20is%20not%20supported"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.4-c01",
+      "prompt": "Two bots race for one proposal; the loser's `Settle` fails with `FAILED_PRECONDITION`. What should the loser do next? (Unit 5.4)",
+      "choices": [
+        {
+          "text": "Re-read from PQS, then retry the task",
+          "correct": true
+        },
+        {
+          "text": "Resubmit the same command immediately",
+          "correct": false
+        },
+        {
+          "text": "Widen its deduplication period",
+          "correct": false
+        },
+        {
+          "text": "Alert an operator about an inconsistent ledger",
+          "correct": false
+        },
+        {
+          "text": "Resubmit with a new command ID",
+          "correct": false
+        },
+        {
+          "text": "Wait for `CONTRACT_NOT_ACTIVE` before retrying",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`FAILED_PRECONDITION` here means the contract was archived between the read and the exercising of the choice (contention); the retry strategy is to re-read current state from PQS and resubmit, which often shows the work already done.",
+      "reference": {
+        "title": "Backend Development: Error Handling",
+        "url": "https://docs.canton.network/appdev/modules/m4-backend-dev#:~:text=re-read%20the%20current%20contract%20ID%20from%20PQS"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.4",
+        "eo": [
+          "EO-5.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.4-c02",
+      "prompt": "A bot crashes right after submitting a create and cannot tell on restart whether it landed. What should it do? (Unit 5.4)",
+      "choices": [
+        {
+          "text": "Resubmit with the same command ID",
+          "correct": true
+        },
+        {
+          "text": "Resubmit with a fresh command ID",
+          "correct": false
+        },
+        {
+          "text": "Query PQS and skip if unsure",
+          "correct": false
+        },
+        {
+          "text": "Wait out the deduplication period, then resubmit",
+          "correct": false
+        },
+        {
+          "text": "Never resubmit; log it for an operator",
+          "correct": false
+        },
+        {
+          "text": "Resubmit via a different participant",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "If in doubt, resubmit the commands using the same command ID: if the earlier submission landed, deduplication rejects the duplicate and the bot reports success; otherwise the resubmission goes through.",
+      "reference": {
+        "title": "Command Deduplication: How to Use Command Deduplication",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=If%20in%20doubt%2C%20resubmit%20the%20commands%20using%20the%20same%20command%20ID"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.4",
+        "eo": [
+          "EO-5.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U5-5.4-c03",
+      "prompt": "A bot runs two replicas behind two different participants hosting the same party. Why does that undermine command deduplication? (Unit 5.4)",
+      "choices": [
+        {
+          "text": "Submissions must go via one participant",
+          "correct": true
+        },
+        {
+          "text": "Each participant assigns its own command IDs",
+          "correct": false
+        },
+        {
+          "text": "Change IDs include the participant ID",
+          "correct": false
+        },
+        {
+          "text": "Offsets are the same on both participants",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer deduplicates by submission ID",
+          "correct": false
+        },
+        {
+          "text": "Deduplication periods must be identical",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "For deduplication to work as intended, all submissions for the same ledger change must be submitted via the same participant; the deduplication state lives on that participant.",
+      "reference": {
+        "title": "Command Deduplication: How Command Deduplication Works",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=must%20be%20submitted%20via%20the%20same%20participant"
+      },
+      "source": {
+        "unitId": "A5-U5",
+        "lmsUnitId": "2943",
+        "topicId": "5.4",
+        "eo": [
+          "EO-5.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U6-6.1-c01",
+      "prompt": "In the simplest deployment, the app provider runs the only backend and app users run frontends. For whose parties can that backend submit commands? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "Only the app provider's own Daml parties",
+          "correct": true
+        },
+        {
+          "text": "Any party in the application",
+          "correct": false
+        },
+        {
+          "text": "Any party whose contracts it can see",
+          "correct": false
+        },
+        {
+          "text": "Any party hosted on the provider's validator",
+          "correct": false
+        },
+        {
+          "text": "Any party logged in via the frontend",
+          "correct": false
+        },
+        {
+          "text": "Any party whose contract IDs the user shares",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "In this architecture the backend can only submit commands to the ledger on behalf of the app provider's Daml parties, which limits the possibilities for automating on-ledger workflows.",
+      "reference": {
+        "title": "Application Architecture Design: App Provider Operates the Backend",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=can%20only%20submit%20commands%20to%20the%20ledger%20on%20behalf%20of"
+      },
+      "source": {
+        "unitId": "A5-U6",
+        "lmsUnitId": "2944",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U6-6.1-c02",
+      "prompt": "A team cannot decide between three deployment architectures of rising operational weight. What does the architecture guidance recommend as a starting point? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "The simplest one meeting the requirements",
+          "correct": true
+        },
+        {
+          "text": "The most flexible one, to avoid a later migration",
+          "correct": false
+        },
+        {
+          "text": "Each organisation operating its own backend",
+          "correct": false
+        },
+        {
+          "text": "Whichever the app users already run",
+          "correct": false
+        },
+        {
+          "text": "The one with the fewest parties",
+          "correct": false
+        },
+        {
+          "text": "All three at once, per app user",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Starting with a simpler architecture that provides the minimum required set of properties is recommended; complexity is added only as app users' requirements grow.",
+      "reference": {
+        "title": "Application Architecture Design: Properties of the Architectures",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=a%20simpler%20architecture%20that%20provides%20the%20minimum%20required%20set%20of%20properties"
+      },
+      "source": {
+        "unitId": "A5-U6",
+        "lmsUnitId": "2944",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U6-6.1-c03",
+      "prompt": "A user-operated backend must settle proposals as the user's party `Acme`. Which right must the backend's Ledger API user hold? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "`CanActAs` for `Acme`",
+          "correct": true
+        },
+        {
+          "text": "`CanReadAs` for `Acme`",
+          "correct": false
+        },
+        {
+          "text": "`ParticipantAdmin`",
+          "correct": false
+        },
+        {
+          "text": "`IdentityProviderAdmin`",
+          "correct": false
+        },
+        {
+          "text": "`CanExecuteAsAnyParty`",
+          "correct": false
+        },
+        {
+          "text": "`primaryParty` set to `Acme`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`canActAs(p)` adds to `canReadAs(p)` the right of issuing commands on behalf of party `p`; an automation can act only for parties its user may act as.",
+      "reference": {
+        "title": "Authorization: Access Tokens and Rights",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=the%20added%20right%20of%20issuing%20commands%20on%20behalf%20of%20the%20party"
+      },
+      "source": {
+        "unitId": "A5-U6",
+        "lmsUnitId": "2944",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U6-6.2-c01",
+      "prompt": "A bot fans out one synchronous submission per pending proposal with no concurrency cap. During a backlog of 10,000, what does the participant do? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "Rejects some with `PARTICIPANT_BACKPRESSURE`",
+          "correct": true
+        },
+        {
+          "text": "Queues them all and processes them in order",
+          "correct": false
+        },
+        {
+          "text": "Deduplicates them down to one per proposal",
+          "correct": false
+        },
+        {
+          "text": "Spreads them across the other participants",
+          "correct": false
+        },
+        {
+          "text": "Raises its in-flight limit to fit the backlog",
+          "correct": false
+        },
+        {
+          "text": "Rejects them all with `CONTRACT_NOT_ACTIVE`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Synchronous command submission has a default upper limit of 256 in-flight commands; beyond it commands are rejected with `PARTICIPANT_BACKPRESSURE`, which is why tasks run with bounded parallelism.",
+      "reference": {
+        "title": "Performance Optimization: Asynchronous Submissions",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=default%20upper%20limit%20of%20256%20in%20flight%20commands"
+      },
+      "source": {
+        "unitId": "A5-U6",
+        "lmsUnitId": "2944",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U6-6.2-c02",
+      "prompt": "Settlements keep arriving but the bot acts on them late, and its decisions use stale balances. Which alert condition is meant to catch that? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "PQS indexing lag above a few seconds",
+          "correct": true
+        },
+        {
+          "text": "Command error rate above 5%",
+          "correct": false
+        },
+        {
+          "text": "JVM heap above 80% on the validator",
+          "correct": false
+        },
+        {
+          "text": "Traffic budget below the top-up threshold",
+          "correct": false
+        },
+        {
+          "text": "Ledger end not advancing",
+          "correct": false
+        },
+        {
+          "text": "Completion stream idle for a minute",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The recommended alerts include PQS indexing lag above a few seconds, because then queries return stale data; a polling bot's decisions are only as fresh as the PQS it reads.",
+      "reference": {
+        "title": "Observability: Alerting",
+        "url": "https://docs.canton.network/appdev/modules/m4-observability#:~:text=PQS%20indexing%20lag%20above%20a%20few%20seconds"
+      },
+      "source": {
+        "unitId": "A5-U6",
+        "lmsUnitId": "2944",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U6-6.2-c03",
+      "prompt": "A settlement went wrong and you must follow one submission from the bot's logs into the Canton node's logs. What should the bot have logged on every submission? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "The command ID it chose",
+          "correct": true
+        },
+        {
+          "text": "The contract payload",
+          "correct": false
+        },
+        {
+          "text": "The JWT it used",
+          "correct": false
+        },
+        {
+          "text": "The PQS offset it read at",
+          "correct": false
+        },
+        {
+          "text": "The transaction's update ID",
+          "correct": false
+        },
+        {
+          "text": "The thread name",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Log the command ID, template or choice name and submitting party before each Ledger API call; keeping the command ID in the MDC lets you correlate a command across the backend and Canton node logs.",
+      "reference": {
+        "title": "Observability: What to Log",
+        "url": "https://docs.canton.network/appdev/modules/m4-observability#:~:text=Log%20the%20command%20ID%2C%20template%20or%20choice%20name"
+      },
+      "source": {
+        "unitId": "A5-U6",
+        "lmsUnitId": "2944",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U6-6.3-c01",
+      "prompt": "A proposal is created at offset 9343 and a polling bot queries PQS a moment later but does not see it. What explains the miss? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "PQS is eventually consistent and had not ingested it",
+          "correct": true
+        },
+        {
+          "text": "PQS shows a contract only after its first choice",
+          "correct": false
+        },
+        {
+          "text": "The proposal was created on another synchronizer",
+          "correct": false
+        },
+        {
+          "text": "The ACS is not in PQS",
+          "correct": false
+        },
+        {
+          "text": "The participant had not yet pruned to 9343",
+          "correct": false
+        },
+        {
+          "text": "`active()` returns only contracts older than one pass",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS exposes an eventually consistent perspective of the ledger: it ingests the participant's stream and can be a little behind the ledger head, so a poll can precede the row's arrival.",
+      "reference": {
+        "title": "PQS SQL: Offset management",
+        "url": "https://docs.canton.network/appdev/reference/pqs-sql-reference#:~:text=eventually%20consistent%20perspective%20of%20the%20ledger"
+      },
+      "source": {
+        "unitId": "A5-U6",
+        "lmsUnitId": "2944",
+        "topicId": "6.3",
+        "eo": [
+          "EO-6.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U6-6.3-c02",
+      "prompt": "An operator prunes the participant up to an offset that a polling bot's PQS has not yet ingested. What can the participant no longer do for PQS? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "Serve the events before the pruning point",
+          "correct": true
+        },
+        {
+          "text": "Confirm transactions for the bot's party",
+          "correct": false
+        },
+        {
+          "text": "Accept the bot's deduplicated submissions",
+          "correct": false
+        },
+        {
+          "text": "Return the active contracts at the ledger end",
+          "correct": false
+        },
+        {
+          "text": "Hold the contracts still active at that offset",
+          "correct": false
+        },
+        {
+          "text": "Authenticate PQS's Ledger API user",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Once a node has been pruned up to a point, it will not be able to serve events that precede it; PQS, which reads the participant's stream, then fails to start from an offset that has been pruned away.",
+      "reference": {
+        "title": "Pruning: History vs. State Snapshot",
+        "url": "https://docs.canton.network/overview/reference/pruning#:~:text=it%20will%20not%20be%20able%20to%20serve%20events%20that%20precede"
+      },
+      "source": {
+        "unitId": "A5-U6",
+        "lmsUnitId": "2944",
+        "topicId": "6.3",
+        "eo": [
+          "EO-6.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U6-6.3-c03",
+      "prompt": "You set the participant's pruning retention. A bot relies on a deduplication duration of D. What is the lower bound on the retention? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "The configured maximum deduplication period",
+          "correct": true
+        },
+        {
+          "text": "One polling interval",
+          "correct": false
+        },
+        {
+          "text": "The PQS ingestion lag",
+          "correct": false
+        },
+        {
+          "text": "Twice D, for clock skew",
+          "correct": false
+        },
+        {
+          "text": "There is none; pruning never affects deduplication",
+          "correct": false
+        },
+        {
+          "text": "The oldest active contract's age",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A participant never deletes its most recently observed transaction in the deduplication window, so the minimal retention period for pruning is at least the configured maximum deduplication period.",
+      "reference": {
+        "title": "Pruning: Crash recovery data",
+        "url": "https://docs.canton.network/overview/reference/pruning#:~:text=at%20least%20the%20configured%20maximum%20deduplication%20period"
+      },
+      "source": {
+        "unitId": "A5-U6",
+        "lmsUnitId": "2944",
+        "topicId": "6.3",
+        "eo": [
+          "EO-6.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    }
+  ]
+}

@@ -64,6 +64,30 @@ else
   fail=1
 fi
 
+# The course list follows flashcards.group-order: each group's rank, its position
+# in the property, never falls; a group the property does not name ranks last.
+if python3 - "$work/courses.json" src/main/resources/application.properties <<'PY'
+import json, sys
+lst = json.load(open(sys.argv[1], encoding='utf-8'))
+order = []
+for line in open(sys.argv[2], encoding='utf-8'):
+    if line.startswith('flashcards.group-order='):
+        order = [g.strip() for g in line.split('=', 1)[1].split(',') if g.strip()]
+seen = []
+for c in lst:
+    if not seen or seen[-1] != c.get('group'):
+        seen.append(c.get('group'))
+rank = [order.index(g) if g in order else len(order) for g in seen]
+ok = rank == sorted(rank)
+print(('ok    ' if ok else 'FAIL  ') + 'group order: ' + ' | '.join(str(g) for g in seen))
+sys.exit(0 if ok else 1)
+PY
+then
+  :
+else
+  fail=1
+fi
+
 # The page carries the visitor counting tag. The deployment serves what it
 # loads, from the page's own origin; the jar serves neither path.
 page=$(curl -s "$base/" || true)

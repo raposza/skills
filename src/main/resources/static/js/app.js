@@ -8,6 +8,10 @@
  *   #/t/<id>           run course
  *   #/t/<id>/end       summary of the current run
  *
+ * Home: from a course, the courses of its group; from a group, the main page.
+ * The echelon bar names the echelon from the first label of the host name: dev, stg or rc; Local on a loopback host;
+ * none for anything else.
+ *
  * Author Claude/bentzn
  * Copyright 2026 bentzn
  * SPDX-License-Identifier: Apache-2.0
@@ -35,11 +39,20 @@
   const TXT_LOADING = 'Loading\u2026';
   const TXT_DASH = '\u2013';
   const TXT_DOT = ' \u00b7 ';
+  const HASH_MAIN = '#/';
+
+  /** first label of the host name -> echelon shown in the bar */
+  const MAP_ECHELON = { dev: 'DEV', stg: 'STG', rc: 'RC' };
+  const TXT_LOCAL = 'Local';
 
   const elApp = document.getElementById('app');
   const elTitle = document.getElementById('hdrTitle');
   const elBar = document.getElementById('bar');
   const btnHome = document.getElementById('btnHome');
+  const elEchelon = document.getElementById('echelon');
+
+  /** where the home button goes, null when it is hidden */
+  let hashHome = null;
 
   /** current run */
   const run = {
@@ -140,9 +153,11 @@
   }
 
 
-  function header(title, showHome) {
+  /** @param hashHomeNew where the home button goes; null hides it */
+  function header(title, hashHomeNew) {
     elTitle.textContent = title;
-    btnHome.hidden = !showHome;
+    hashHome = hashHomeNew;
+    btnHome.hidden = hashHome == null;
   }
 
 
@@ -156,6 +171,12 @@
     return '#/t/' + encodeURIComponent(topic.id);
   }
 
+
+  /** @return the courses of the topic's group, or the main page when it has none */
+  function topicHomeHash(topic) {
+    return topic.group ? groupHash(topic.group) : HASH_MAIN;
+  }
+
   // ---------------------------------------------------------------- data
 
   async function fetchJson(url) {
@@ -166,17 +187,17 @@
   }
 
 
-  /** @return { id, title, cards } or null if unknown */
+  /** @return { id, title, group, cards } or null if unknown; group is null when the course has none */
   async function loadTopic(id) {
     const course = await fetchJson(API_COURSES + '/' + encodeURIComponent(id));
     if (!course) return null;
-    return { id, title: course.course.title, cards: course.cards };
+    return { id, title: course.course.title, group: course.course.group || null, cards: course.cards };
   }
 
   // ---------------------------------------------------------------- screens
 
   function renderError(err) {
-    header('Flashcards', true);
+    header('Flashcards', HASH_MAIN);
     bar();
     show(el('div', { class: 'card error' }, String(err.message || err)));
   }
@@ -212,9 +233,12 @@
   }
 
 
-  /** main page: one entry per group, in order of first appearance; a course without a group is its own entry */
+  /**
+   * main page: one entry per group, in order of first appearance in the course list, which the service orders;
+   * a course without a group is its own entry
+   */
   async function renderHome() {
-    header('Flashcards', false);
+    header('Flashcards', null);
     bar();
     const lst = await loadList();
     if (!lst) return;
@@ -247,7 +271,7 @@
 
 
   async function renderGroup(group) {
-    header(group, true);
+    header(group, HASH_MAIN);
     bar();
     const lst = await loadList();
     if (!lst) return;
@@ -289,7 +313,7 @@
     let state = run.state[qi];
     const isLast = run.single || run.pos + 1 >= run.order.length;
 
-    header(topic.title, true);
+    header(topic.title, topicHomeHash(topic));
 
     const elChoices = el('div', { class: 'choices' });
     const elFeedback = el('div', { class: 'card feedback', hidden: true });
@@ -360,7 +384,7 @@
   function renderSummary() {
     const topic = run.topic;
     run.done = true;
-    header(topic.title, true);
+    header(topic.title, topicHomeHash(topic));
 
     const lstMissed = run.lstAll.filter(i => run.results[i] && !run.results[i].correct);
 
@@ -457,8 +481,25 @@
   }
 
 
+  /** @return true for localhost, a name under .localhost, 127.x.x.x and ::1 */
+  function isLoopback(host) {
+    return host === 'localhost' || host.endsWith('.localhost') || /^127\./.test(host) || host === '[::1]' || host === '::1';
+  }
+
+
+  function showEchelon() {
+    const host = location.hostname;
+    const echelon = MAP_ECHELON[host.split('.')[0]] || (isLoopback(host) ? TXT_LOCAL : null);
+    if (!echelon) return;
+    elEchelon.textContent = echelon;
+    elEchelon.hidden = false;
+    document.body.classList.add('has-echelon');
+  }
+
+
   btnHome.append(icon('home'));
-  btnHome.addEventListener('click', () => nav('#/'));
+  btnHome.addEventListener('click', () => nav(hashHome || HASH_MAIN));
+  showEchelon();
   window.addEventListener('hashchange', route);
   route();
 })();

@@ -1,0 +1,2494 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "group": "Daml 3 Application Developer",
+    "title": "Daml 3 Application Developer Course 2: Smart Contract Upgrades",
+    "trainingId": "187"
+  },
+  "cards": [
+    {
+      "id": "A2-U2-2.1-c01",
+      "prompt": "Thousands of contracts were created under v1 of a template. v2, which adds an `Optional` field, is uploaded and vetted. What happens to the stored v1 payloads? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "Nothing is rewritten; v2 code reads the new field as `None`",
+          "correct": true
+        },
+        {
+          "text": "The participant rewrites each payload when v2 is vetted",
+          "correct": false
+        },
+        {
+          "text": "Each holder has to run an upgrade choice to convert them",
+          "correct": false
+        },
+        {
+          "text": "They are archived and recreated under v2 by the participant",
+          "correct": false
+        },
+        {
+          "text": "They stay unreadable by v2 code until a migration script runs",
+          "correct": false
+        },
+        {
+          "text": "A background job migrates them in batches after vetting",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "SCU rewrites no state: when v2 code fetches or exercises a v1 contract, the runtime interprets the payload under v2 and fills the added `Optional` fields with `None`.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Smart Contract Upgrade Basics",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=automatically%20upgraded%20by%20setting%20new%20fields%20to"
+      },
+      "source": {
+        "unitId": "A2-U2",
+        "lmsUnitId": "2924",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U2-2.1-c02",
+      "prompt": "A compatible v2 of a package is published. What must the holders of existing v1 contracts do so that their contracts work with v2? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "Nothing; the contracts stay as they are",
+          "correct": true
+        },
+        {
+          "text": "Exercising a consuming upgrade choice per contract",
+          "correct": false
+        },
+        {
+          "text": "Re-sign each contract under v2",
+          "correct": false
+        },
+        {
+          "text": "Archive and recreate them during a maintenance window",
+          "correct": false
+        },
+        {
+          "text": "Accept a proposal from the package publisher per contract",
+          "correct": false
+        },
+        {
+          "text": "Wait for the participant to migrate them overnight",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A compatible upgrade needs no downtime and no conversion transactions: existing contracts keep working, and the contract-by-contract migration workflow is only needed for incompatible changes.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Smart Contract Upgrade Basics",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=without%20any%20downtime%20for%20package%20users%20and%20existing%20contracts"
+      },
+      "source": {
+        "unitId": "A2-U2",
+        "lmsUnitId": "2924",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U2-2.1-c03",
+      "prompt": "You upload v2 of `com-acme-cash` (same name, higher version) to a participant that already holds v1. What becomes of v1 on the ledger? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "It remains; both versions coexist",
+          "correct": true
+        },
+        {
+          "text": "It is replaced by v2",
+          "correct": false
+        },
+        {
+          "text": "It is removed once its last contract is archived",
+          "correct": false
+        },
+        {
+          "text": "It is unvetted automatically",
+          "correct": false
+        },
+        {
+          "text": "It is kept only until v2 is vetted",
+          "correct": false
+        },
+        {
+          "text": "It is merged into v2 as a single package",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Uploading a newer version adds a package; it never replaces one. Both versions exist on the ledger simultaneously, and contracts created under either can be used.",
+      "reference": {
+        "title": "Smart Contract Upgrades Overview: The Upgrade Model",
+        "url": "https://docs.canton.network/appdev/modules/m6-overview#:~:text=both%20versions%20exist%20on%20the%20ledger%20simultaneously"
+      },
+      "source": {
+        "unitId": "A2-U2",
+        "lmsUnitId": "2924",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U2-2.2-c01",
+      "prompt": "A participant already holds `com-acme-cash` 1.0.0 when a DAR with the same `name` and `version: 1.1.0` is uploaded. What is the newcomer, to the ledger? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "As two versions of one package",
+          "correct": true
+        },
+        {
+          "text": "As two unrelated packages",
+          "correct": false
+        },
+        {
+          "text": "As one package; the second upload is a no-op",
+          "correct": false
+        },
+        {
+          "text": "As a package and its test package",
+          "correct": false
+        },
+        {
+          "text": "As a package and a dependency of it",
+          "correct": false
+        },
+        {
+          "text": "As a conflict; the second upload is rejected",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The `name` field identifies the package and groups its versions; the `version` field orders them, so same name plus a higher version is an upgrade of the same package.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Smart Contract Upgrade Basics",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=Package%20names%20are%20used%20to%20group%20versions%20of%20a%20package"
+      },
+      "source": {
+        "unitId": "A2-U2",
+        "lmsUnitId": "2924",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U2-2.2-c02",
+      "prompt": "You are building `com-acme-cash` 1.1.0 and want `dpm build` to check it for compatibility with the deployed 1.0.0. What goes into `daml.yaml`? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "`upgrades:` with the path to the 1.0.0 DAR",
+          "correct": true
+        },
+        {
+          "text": "`data-dependencies:` with the path to the 1.0.0 DAR",
+          "correct": false
+        },
+        {
+          "text": "`previous-version: 1.0.0`",
+          "correct": false
+        },
+        {
+          "text": "`dependencies:` listing `com-acme-cash-1.0.0`",
+          "correct": false
+        },
+        {
+          "text": "`build-options: [--check-upgrades]`",
+          "correct": false
+        },
+        {
+          "text": "Nothing; the compiler finds the earlier DAR by name",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The `upgrades` field points to the previous version's DAR; with it, the compiler validates the new package for upgrade compatibility against that DAR at build time.",
+      "reference": {
+        "title": "Writing Your First Upgrade: Create the v2 Package",
+        "url": "https://docs.canton.network/appdev/modules/m6-writing-first-upgrade#:~:text=field%20points%20to%20the%20v1%20DAR"
+      },
+      "source": {
+        "unitId": "A2-U2",
+        "lmsUnitId": "2924",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U2-2.2-c03",
+      "prompt": "A fix is rebuilt into `com-acme-cash` with `version: 1.0.0` left unchanged, and the new DAR differs from the one already uploaded. Can both be on the participant? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "No; same name requires distinct versions",
+          "correct": true
+        },
+        {
+          "text": "Yes; the package id tells them apart",
+          "correct": false
+        },
+        {
+          "text": "Yes, if the second is uploaded unvetted",
+          "correct": false
+        },
+        {
+          "text": "Yes; the later upload shadows the earlier one",
+          "correct": false
+        },
+        {
+          "text": "No; a package can never be rebuilt after upload",
+          "correct": false
+        },
+        {
+          "text": "Yes, if the fix only changes choice bodies",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Any two packages with the same package name must have distinct package versions; a rebuilt 1.0.0 needs a new version number such as 1.0.1.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Smart Contract Upgrade Basics",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=with%20the%20same%20package%20name%20must%20have%20distinct%20package%20versions"
+      },
+      "source": {
+        "unitId": "A2-U2",
+        "lmsUnitId": "2924",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U2-2.2-c04",
+      "prompt": "Both `asset-model` 1.0.0 and `asset-model-v2` 1.0.0 are vetted on your participant. Code built against the second fetches a contract created under the first. Is the payload converted? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "No; the names differ",
+          "correct": true
+        },
+        {
+          "text": "Yes, to `asset-model-v2`, automatically",
+          "correct": false
+        },
+        {
+          "text": "Yes, because both are version 1.0.0",
+          "correct": false
+        },
+        {
+          "text": "Yes, if the template names match",
+          "correct": false
+        },
+        {
+          "text": "Yes, and the old contract is archived",
+          "correct": false
+        },
+        {
+          "text": "Only if `asset-model-v2` lists `upgrades:`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A package with a different name is not typechecked against the other and its datatypes are not automatically converted; only versions sharing a name take part in SCU.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Breaking Changes via Explicit Package Version",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=its%20datatypes%20are%20not%20automatically%20converted"
+      },
+      "source": {
+        "unitId": "A2-U2",
+        "lmsUnitId": "2924",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U2-2.2-c05",
+      "prompt": "A team expects a breaking change within a year and wants that visible in the package identity from day one. Where does the marker `v1` belong? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "In the package name",
+          "correct": true
+        },
+        {
+          "text": "In `version`",
+          "correct": false
+        },
+        {
+          "text": "In every template name",
+          "correct": false
+        },
+        {
+          "text": "In the source directory name",
+          "correct": false
+        },
+        {
+          "text": "In a `lineage:` field of `daml.yaml`",
+          "correct": false
+        },
+        {
+          "text": "In the DAR file name only",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The recommendation is a version marker inside the package name, such as `main-v1`; changing the name to `main-v2` signals a breaking version bump, while `version` keeps counting compatible releases.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Breaking Changes via Explicit Package Version",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=change%20the%20name%20of%20your%20package%20to%20indicate%20a%20breaking%20version%20bump"
+      },
+      "source": {
+        "unitId": "A2-U2",
+        "lmsUnitId": "2924",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U2-2.2-c06",
+      "prompt": "Contracts exist under `main-v1`. The team publishes `main-v2`, a package with a different name. How do existing values get into `main-v2` types? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "By migration code the team writes",
+          "correct": true
+        },
+        {
+          "text": "By the compiler, through the `upgrades:` field",
+          "correct": false
+        },
+        {
+          "text": "By the participant on next use",
+          "correct": false
+        },
+        {
+          "text": "By vetting `main-v2` on every participant",
+          "correct": false
+        },
+        {
+          "text": "By uploading `main-v1` again with the new name",
+          "correct": false
+        },
+        {
+          "text": "They cannot; `main-v1` contracts are frozen",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Because `main-v2` has a different package name, nothing is converted for you; values have to be migrated manually from `main-v1` to `main-v2`.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Breaking Changes via Explicit Package Version",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=You%20would%20need%20to%20manually%20migrate%20values%20from"
+      },
+      "source": {
+        "unitId": "A2-U2",
+        "lmsUnitId": "2924",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U3-3.1-c01",
+      "prompt": "The next version of a record type places a new `Optional` field between two existing fields. What does the upgrade check report? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "A validation error",
+          "correct": true
+        },
+        {
+          "text": "Nothing; `Optional` fields may go anywhere",
+          "correct": false
+        },
+        {
+          "text": "A warning only",
+          "correct": false
+        },
+        {
+          "text": "An error only if the record is a template payload",
+          "correct": false
+        },
+        {
+          "text": "Nothing at build time, an error at runtime",
+          "correct": false
+        },
+        {
+          "text": "An error only if the field has no default",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Fields keep their positions: adding a field in the middle of the field sequence is rejected, so new `Optional` fields go at the end.",
+      "reference": {
+        "title": "Smart Contract Upgrading Reference: Data Types - Records",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrading-reference#:~:text=Adding%20a%20field%20in%20the%20middle%20of%20the%20field%20sequence"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U3-3.1-c02",
+      "prompt": "v2 appends `settledOn : Date` (not `Optional`) as the last field of a template. Outcome of the compatibility check? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "Rejected; a new field must be `Optional`",
+          "correct": true
+        },
+        {
+          "text": "Accepted; appended fields are additive",
+          "correct": false
+        },
+        {
+          "text": "Accepted if `Date` has a default value",
+          "correct": false
+        },
+        {
+          "text": "Accepted with a warning",
+          "correct": false
+        },
+        {
+          "text": "Rejected because new fields must come first",
+          "correct": false
+        },
+        {
+          "text": "Accepted; only type changes are rejected",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An old contract has no value for the new field, so only an `Optional` field (read as `None`) can be added; a non-optional field at the end of the field sequence is a validation error.",
+      "reference": {
+        "title": "Smart Contract Upgrading Reference: Template Parameters",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrading-reference#:~:text=at%20the%20end%20of%20the%20field%20sequence%20leads%20to%20a%20validation%20error"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U3-3.1-c03",
+      "prompt": "No active contract makes use of the field `legacyRef`, so v2 drops it. Does the compiler accept the change? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "No; removing a field is breaking",
+          "correct": true
+        },
+        {
+          "text": "Yes; unused fields may be dropped",
+          "correct": false
+        },
+        {
+          "text": "Yes, if `legacyRef` was `Optional`",
+          "correct": false
+        },
+        {
+          "text": "Yes, if all active contracts hold `None` in it",
+          "correct": false
+        },
+        {
+          "text": "Yes, but v2 must be vetted after the contracts are archived",
+          "correct": false
+        },
+        {
+          "text": "No, unless the field is moved into a choice",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The check reads the definitions, not the data: removing fields from templates or choices is a breaking change and will be rejected by the compiler.",
+      "reference": {
+        "title": "Upgrade Compatibility: Breaking Changes",
+        "url": "https://docs.canton.network/appdev/modules/m6-upgrade-compatibility#:~:text=will%20be%20rejected%20by%20the%20compiler"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U3-3.1-c04",
+      "prompt": "v2 turns `amount : Decimal` into `amount : Optional Decimal` on a template. How does the compatibility check classify it? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "A change of an existing field's type",
+          "correct": true
+        },
+        {
+          "text": "An additive `Optional` field",
+          "correct": false
+        },
+        {
+          "text": "A field reorder",
+          "correct": false
+        },
+        {
+          "text": "A deprecation of the field",
+          "correct": false
+        },
+        {
+          "text": "A metadata change",
+          "correct": false
+        },
+        {
+          "text": "A permitted widening of the type",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Wrapping an existing field in `Optional` is changing the type of an existing field, which is breaking; only adding a new `Optional` field is additive.",
+      "reference": {
+        "title": "Upgrade Compatibility: Breaking Changes",
+        "url": "https://docs.canton.network/appdev/modules/m6-upgrade-compatibility#:~:text=Changing%20the%20type%20of%20an%20existing%20field"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U3-3.1-c05",
+      "prompt": "v2 appends a required parameter `reason : Text` at the end of an existing choice's `with` block. What does the check say? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "Error; added parameters must be `Optional`",
+          "correct": true
+        },
+        {
+          "text": "Accepted; appended parameters are additive",
+          "correct": false
+        },
+        {
+          "text": "Accepted if the choice body ignores it",
+          "correct": false
+        },
+        {
+          "text": "Error; choice parameters can never be added",
+          "correct": false
+        },
+        {
+          "text": "Accepted if the choice is nonconsuming",
+          "correct": false
+        },
+        {
+          "text": "Error; parameters must be added first",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Choice parameters follow the record rules: a non-optional parameter at the end of the parameter sequence leads to a validation error, while an `Optional` one is fine.",
+      "reference": {
+        "title": "Smart Contract Upgrading Reference: Template Choices - Parameters",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrading-reference#:~:text=at%20the%20end%20of%20the%20parameter%20sequence%20leads%20to%20a%20validation%20error"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U3-3.1-c06",
+      "prompt": "An enum `Status` used in a template payload gains a constructor `Frozen` in v2. Where may it be placed? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "Only after the existing constructors",
+          "correct": true
+        },
+        {
+          "text": "Anywhere; constructor order is not checked",
+          "correct": false
+        },
+        {
+          "text": "Only first",
+          "correct": false
+        },
+        {
+          "text": "Nowhere; enums cannot change",
+          "correct": false
+        },
+        {
+          "text": "Anywhere, if `Status` is not used in a key",
+          "correct": false
+        },
+        {
+          "text": "Only in a new enum type",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "New constructors may be added to variants and enums, but adding one in the middle of the constructor sequence leads to a validation error.",
+      "reference": {
+        "title": "Smart Contract Upgrading Reference: Data Types - Variants",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrading-reference#:~:text=Adding%20a%20constructor%20in%20the%20middle%20of%20the%20constructor%20sequence"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U3-3.2-c01",
+      "prompt": "A v2 DAR built without an `upgrades:` field is uploaded to a participant that already holds v1 of the same package name. Is compatibility checked anywhere? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "Yes; the participant checks it on upload",
+          "correct": true
+        },
+        {
+          "text": "No; only the compiler checks compatibility",
+          "correct": false
+        },
+        {
+          "text": "Only when the first v1 contract is fetched with v2",
+          "correct": false
+        },
+        {
+          "text": "Only if `vetAllPackages` is set",
+          "correct": false
+        },
+        {
+          "text": "No; the upload fails for lack of the field",
+          "correct": false
+        },
+        {
+          "text": "Only by `dpm validate-dar` run by hand",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A DAR is checked against previously uploaded DARs for upgrade validity on upload to a participant, independently of what the compiler did.",
+      "reference": {
+        "title": "Smart Contract Upgrading Reference: Static Checks",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrading-reference#:~:text=checked%20against%20previously%20uploaded%20DARs%20for%20upgrade%20validity"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U3-3.2-c02",
+      "prompt": "v2 deletes a choice from a template, yet `dpm build` succeeds. What is the most likely reason? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "`daml.yaml` lacks an `upgrades:` field",
+          "correct": true
+        },
+        {
+          "text": "Deleting a choice is allowed",
+          "correct": false
+        },
+        {
+          "text": "The choice was nonconsuming",
+          "correct": false
+        },
+        {
+          "text": "The v1 DAR was built with an older compiler",
+          "correct": false
+        },
+        {
+          "text": "The deletion is only checked at runtime",
+          "correct": false
+        },
+        {
+          "text": "The choice had no parameters",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Without the `upgrades` field the compiler compiles v2 in isolation and performs no cross-version validation; the deletion would then surface at upload.",
+      "reference": {
+        "title": "Writing Your First Upgrade: Verify Compatibility",
+        "url": "https://docs.canton.network/appdev/modules/m6-writing-first-upgrade#:~:text=compiles%20v2%20in%20isolation"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U3-3.2-c03",
+      "prompt": "v2 tightens a template's `ensure` clause. When is the new predicate applied to a contract created under v1? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "When that contract is fetched or exercised",
+          "correct": true
+        },
+        {
+          "text": "Never; `ensure` is fixed at creation",
+          "correct": false
+        },
+        {
+          "text": "When v2 is vetted",
+          "correct": false
+        },
+        {
+          "text": "When v2 is uploaded",
+          "correct": false
+        },
+        {
+          "text": "Only when a new contract is created",
+          "correct": false
+        },
+        {
+          "text": "When the contract is first queried over the Ledger API",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The `ensure` clause is recomputed and re-evaluated for existing contracts when they are fetched or exercised with the new code; a contract that fails it cannot be used.",
+      "reference": {
+        "title": "Upgrade Compatibility: Updating signatories, observers, and ensure clauses",
+        "url": "https://docs.canton.network/appdev/modules/m6-upgrade-compatibility#:~:text=for%20existing%20contracts%20when%20they%20are%20fetched%20or%20exercised"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U3-3.3-c01",
+      "prompt": "A keyed template must change its key type from `Text` to `(Party, Text)`. What do the SCU guidelines recommend? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "Avoid it; if unavoidable, migrate off-ledger",
+          "correct": true
+        },
+        {
+          "text": "Do it as a compatible upgrade; keys are not checked",
+          "correct": false
+        },
+        {
+          "text": "Do it; key types may change if the maintainers stay",
+          "correct": false
+        },
+        {
+          "text": "Add the new key beside the old one",
+          "correct": false
+        },
+        {
+          "text": "Change it in a patch version",
+          "correct": false
+        },
+        {
+          "text": "Remove the key first, then add the new one",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Altering the type of a key is strongly discouraged; if it cannot be avoided, an off-ledger migration rather than SCU is the recommended route.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Avoid Contract Metadata Changes",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=We%20strongly%20recommend%20against%20altering%20the%20type%20of%20a%20key"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.3",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U3-3.3-c02",
+      "prompt": "v2 changes the signatory expression so that an existing contract would compute a different signatory set. What happens when v2 code exercises that contract? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "The transaction aborts",
+          "correct": true
+        },
+        {
+          "text": "The stored signatories are replaced",
+          "correct": false
+        },
+        {
+          "text": "The old signatories are kept and v2 proceeds",
+          "correct": false
+        },
+        {
+          "text": "The contract is upgraded with a warning",
+          "correct": false
+        },
+        {
+          "text": "The change is rejected at upload instead",
+          "correct": false
+        },
+        {
+          "text": "The contract is archived",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "When a contract is fetched or exercised, the runtime recomputes signatories and observers using the latest code and compares them with the original values; a mismatch aborts the transaction.",
+      "reference": {
+        "title": "Upgrade Compatibility: Updating signatories, observers, and ensure clauses",
+        "url": "https://docs.canton.network/appdev/modules/m6-upgrade-compatibility#:~:text=recomputes%20these%20values%20using%20the%20latest%20code"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.3",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U3-3.3-c03",
+      "prompt": "v2 rewrites the `signatory`, `observer` or key definition of a template. What does the SCU typechecker do at build time? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "It only warns",
+          "correct": true
+        },
+        {
+          "text": "It aborts the build",
+          "correct": false
+        },
+        {
+          "text": "Nothing; metadata is not checked",
+          "correct": false
+        },
+        {
+          "text": "It requires an `upgrades:` override",
+          "correct": false
+        },
+        {
+          "text": "It rejects only key changes",
+          "correct": false
+        },
+        {
+          "text": "It rewrites the definition to match v1",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Signatories, stakeholders, contract key and `ensure` clauses should be fixed for a contract, so changing their definitions is discouraged and triggers a warning from the SCU typechecker.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Avoid Contract Metadata Changes",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=triggers%20a%20warning%20from%20the%20SCU%20typechecker"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.3",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U4-4.1-c01",
+      "prompt": "Where should an interface definition live so that the templates implementing it can go on being upgraded? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "In its own package with no templates",
+          "correct": true
+        },
+        {
+          "text": "In the same package as the templates",
+          "correct": false
+        },
+        {
+          "text": "In the test package",
+          "correct": false
+        },
+        {
+          "text": "In `daml-stdlib`",
+          "correct": false
+        },
+        {
+          "text": "In the newest version of the template package",
+          "correct": false
+        },
+        {
+          "text": "In any package, as long as it is vetted first",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Interface and exception definitions cannot be upgraded, and templates sharing a package with them become non-upgradeable; the recommendation is a package of their own that defines no template.",
+      "reference": {
+        "title": "Smart Contract Upgrading Reference: Interface and Exception Definitions",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrading-reference#:~:text=we%20recommend%20declaring%20interfaces%20and%20exceptions%20in%20a%20package%20of%20their%20own"
+      },
+      "source": {
+        "unitId": "A2-U4",
+        "lmsUnitId": "2926",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U4-4.1-c02",
+      "prompt": "v2 of a package re-declares, unchanged, the custom exception that v1 declared next to its templates. What does the typechecker do? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Rejects the package",
+          "correct": true
+        },
+        {
+          "text": "Accepts it; nothing changed",
+          "correct": false
+        },
+        {
+          "text": "Accepts it with a warning",
+          "correct": false
+        },
+        {
+          "text": "Accepts it if the exception has no fields",
+          "correct": false
+        },
+        {
+          "text": "Rejects only if a choice throws the exception",
+          "correct": false
+        },
+        {
+          "text": "Accepts it if the exception is also in the v1 DAR",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Interface and exception definitions are not upgradable: redefining one in version 2, even unchanged, means the package does not type check.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Separate Interfaces/Exceptions from Templates",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=the%20package%20does%20not%20type%20check"
+      },
+      "source": {
+        "unitId": "A2-U4",
+        "lmsUnitId": "2926",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U4-4.1-c03",
+      "prompt": "A template package lists `daml-script` in `dependencies` so that its test scripts sit beside the templates. Why is this discouraged for an upgradable package? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Daml Script packages may not upgrade across SDK versions",
+          "correct": true
+        },
+        {
+          "text": "Scripts make the DAR too large to upload",
+          "correct": false
+        },
+        {
+          "text": "Scripts cannot be compiled with `upgrades:` set",
+          "correct": false
+        },
+        {
+          "text": "Test scripts must be uploaded before the templates",
+          "correct": false
+        },
+        {
+          "text": "The script runner refuses packages with templates",
+          "correct": false
+        },
+        {
+          "text": "Scripts change the package name",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Only test packages should depend on Daml Script and those are not uploaded; Daml Script packages are not guaranteed to be upgradeable across SDK versions, which could pin the package.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Do not depend on Daml Script Packages",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=Daml%20Script%20packages%20are%20not%20guaranteed%20to%20be%20upgradeable%20across%20SDK%20versions"
+      },
+      "source": {
+        "unitId": "A2-U4",
+        "lmsUnitId": "2926",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U4-4.2-c01",
+      "prompt": "v2 of a template package adds `interface instance IDisclosable for Cash`, with `IDisclosable` from a separate package. Does the upgrade check accept it? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "Yes; instances may be added",
+          "correct": true
+        },
+        {
+          "text": "No; instances are fixed at v1",
+          "correct": false
+        },
+        {
+          "text": "Only if `Cash` had no instance before",
+          "correct": false
+        },
+        {
+          "text": "Only in a package with a new name",
+          "correct": false
+        },
+        {
+          "text": "No; instances belong in the interface package",
+          "correct": false
+        },
+        {
+          "text": "Only if `IDisclosable` is in the same package",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Interface instances may be added to a template in a later version; the new implementation reaches existing contracts through the ordinary upgrade.",
+      "reference": {
+        "title": "Smart Contract Upgrading Reference: Interface Instances",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrading-reference#:~:text=Interface%20instances%20may%20be%20added%20to%20a%20template"
+      },
+      "source": {
+        "unitId": "A2-U4",
+        "lmsUnitId": "2926",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U4-4.2-c02",
+      "prompt": "v3 of a template package drops an `interface instance` that v2 had. Outcome? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "Validation error",
+          "correct": true
+        },
+        {
+          "text": "Accepted",
+          "correct": false
+        },
+        {
+          "text": "Accepted if no contract used the interface",
+          "correct": false
+        },
+        {
+          "text": "Accepted with a deprecation warning",
+          "correct": false
+        },
+        {
+          "text": "Accepted if the interface package is unvetted",
+          "correct": false
+        },
+        {
+          "text": "Accepted once v2 is unvetted",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Deleting an interface instance from a template leads to a validation error; once added, an instance must stay in all later versions.",
+      "reference": {
+        "title": "Smart Contract Upgrading Reference: Interface Instances",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrading-reference#:~:text=Deleting%20an%20interface%20instance%20from%20a%20template%20leads%20to%20a%20validation%20error"
+      },
+      "source": {
+        "unitId": "A2-U4",
+        "lmsUnitId": "2926",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U4-4.2-c03",
+      "prompt": "Between v2 and v3 of a template package, what may change inside an existing `interface instance`? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "The bodies of its methods and view",
+          "correct": true
+        },
+        {
+          "text": "The method signatures and return types",
+          "correct": false
+        },
+        {
+          "text": "The interface it implements, by name",
+          "correct": false
+        },
+        {
+          "text": "The view type",
+          "correct": false
+        },
+        {
+          "text": "Nothing at all",
+          "correct": false
+        },
+        {
+          "text": "Its name",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An instance's type signature is fixed; the only thing that can change between two versions of an instance is the bodies of its methods and view.",
+      "reference": {
+        "title": "Smart Contract Upgrading Reference: Interface Instances",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrading-reference#:~:text=the%20bodies%20of%20its%20methods%20and%20view"
+      },
+      "source": {
+        "unitId": "A2-U4",
+        "lmsUnitId": "2926",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U4-4.3-c01",
+      "prompt": "In `daml.yaml`, what does the `data-dependencies:` list hold? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "Paths to `.dar` files",
+          "correct": true
+        },
+        {
+          "text": "SDK library names such as `daml-stdlib`",
+          "correct": false
+        },
+        {
+          "text": "Package names resolved from the registry",
+          "correct": false
+        },
+        {
+          "text": "Source directories of sibling packages",
+          "correct": false
+        },
+        {
+          "text": "Import prefixes for clashing names",
+          "correct": false
+        },
+        {
+          "text": "SDK version pins",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`data-dependencies` lists dependencies of this project as .dar file paths, such as your own built interfaces DAR; `dependencies` holds the SDK libraries.",
+      "reference": {
+        "title": "Daml assistant config files: daml.yaml",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/daml-assistant-config-files#:~:text=as%20a%20list%20of%20.dar%20file%20paths"
+      },
+      "source": {
+        "unitId": "A2-U4",
+        "lmsUnitId": "2926",
+        "topicId": "4.3",
+        "eo": [
+          "EO-4.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U4-4.3-c02",
+      "prompt": "A root `multi-package.yaml` names the tests package before the model and the interfaces it depends on. Does `dpm build --all` honour that listing order? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "Dependency order, whatever the list order",
+          "correct": true
+        },
+        {
+          "text": "The listed order",
+          "correct": false
+        },
+        {
+          "text": "Alphabetical order",
+          "correct": false
+        },
+        {
+          "text": "Reverse listed order",
+          "correct": false
+        },
+        {
+          "text": "All three in parallel",
+          "correct": false
+        },
+        {
+          "text": "The order of their `version` fields",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Running `dpm build --all` from the root builds all listed packages in dependency order: interfaces, then model, then tests.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): multi-package.yaml",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=builds%20all%20listed%20packages%20in%20dependency%20order"
+      },
+      "source": {
+        "unitId": "A2-U4",
+        "lmsUnitId": "2926",
+        "topicId": "4.3",
+        "eo": [
+          "EO-4.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U4-4.3-c03",
+      "prompt": "A migration package depends on `asset-model-1.2.0.dar` and `asset-model-v2-1.0.0.dar`, which both export `Asset`. Which `daml.yaml` field lets it import both? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "`module-prefixes`",
+          "correct": true
+        },
+        {
+          "text": "`data-dependencies` with aliases",
+          "correct": false
+        },
+        {
+          "text": "`build-options`",
+          "correct": false
+        },
+        {
+          "text": "`dependencies`",
+          "correct": false
+        },
+        {
+          "text": "`import-aliases`",
+          "correct": false
+        },
+        {
+          "text": "`source`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`module-prefixes` maps `<package-name>-<package-version>` to a prefix, so `import V1.Asset` and `import V2.Asset` name the two packages without a clash.",
+      "reference": {
+        "title": "Daml assistant config files: daml.yaml",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/daml-assistant-config-files#:~:text=would%20allow%20you%20to%20import%20modules%20from"
+      },
+      "source": {
+        "unitId": "A2-U4",
+        "lmsUnitId": "2926",
+        "topicId": "4.3",
+        "eo": [
+          "EO-4.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U5-5.1-c01",
+      "prompt": "SCU rejects a change the team must ship to `main-v1`. What do they publish? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "A package named `main-v2`",
+          "correct": true
+        },
+        {
+          "text": "`main-v1` at version 2.0.0",
+          "correct": false
+        },
+        {
+          "text": "`main-v1` with the change behind a flag",
+          "correct": false
+        },
+        {
+          "text": "`main-v1` at a patch version",
+          "correct": false
+        },
+        {
+          "text": "A new template inside `main-v1`",
+          "correct": false
+        },
+        {
+          "text": "`main-v1` rebuilt without the `upgrades:` field",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A breaking change is published as a new package name such as `main-v2`; a version bump under `main-v1` would still fail the compatibility check.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Breaking Changes via Explicit Package Version",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=publish%20a%20new%20package%20version%20with%20package%20name"
+      },
+      "source": {
+        "unitId": "A2-U5",
+        "lmsUnitId": "2927",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U5-5.1-c02",
+      "prompt": "Under the recommended naming convention, `main-v1` goes from `version: 1.0.0` to `version: 2.0.0` with the name unchanged. What does that signal? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "A compatible release of the same package",
+          "correct": true
+        },
+        {
+          "text": "A breaking change",
+          "correct": false
+        },
+        {
+          "text": "A new, unrelated package",
+          "correct": false
+        },
+        {
+          "text": "A change of contract model",
+          "correct": false
+        },
+        {
+          "text": "A rollback of 1.0.0",
+          "correct": false
+        },
+        {
+          "text": "A re-upload of the same code",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Non-breaking upgrades happen within the same package name; every `version` under `main-v1` is upgrade-compatible with the others, unlike plain semantic versioning where a major bump means a break.",
+      "reference": {
+        "title": "Package Naming: Version Markers in Package Names",
+        "url": "https://docs.canton.network/appdev/modules/m6-package-naming#:~:text=happen%20within%20the%20same%20package%20name"
+      },
+      "source": {
+        "unitId": "A2-U5",
+        "lmsUnitId": "2927",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U5-5.1-c03",
+      "prompt": "`com-acme-loans-v1` is deployed and a compatible change adds an `Optional` field. Does the marker become `v2`? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "No; the marker moves only on a breaking change",
+          "correct": true
+        },
+        {
+          "text": "Yes; every release moves the marker",
+          "correct": false
+        },
+        {
+          "text": "Yes; new fields always need a new name",
+          "correct": false
+        },
+        {
+          "text": "Only if the field is used in a choice controller",
+          "correct": false
+        },
+        {
+          "text": "No; markers never change after the first release",
+          "correct": false
+        },
+        {
+          "text": "Yes, if the version also reaches 2.0.0",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The marker tracks the contract model version, not the build: increment it only when a breaking change requires a new package.",
+      "reference": {
+        "title": "Package Naming: Version Markers in Package Names",
+        "url": "https://docs.canton.network/appdev/modules/m6-package-naming#:~:text=Increment%20it%20only%20when%20you%20make%20breaking%20changes"
+      },
+      "source": {
+        "unitId": "A2-U5",
+        "lmsUnitId": "2927",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U5-5.1-c04",
+      "prompt": "A roadmap for one package: first a new consuming choice, then a new `Optional` field appended, then removal of an obsolete choice. Which step needs a new package name? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "The choice removal",
+          "correct": true
+        },
+        {
+          "text": "The new choice",
+          "correct": false
+        },
+        {
+          "text": "The new field",
+          "correct": false
+        },
+        {
+          "text": "None; all three are compatible",
+          "correct": false
+        },
+        {
+          "text": "The new choice and the new field",
+          "correct": false
+        },
+        {
+          "text": "All three",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Adding choices and appending `Optional` fields are compatible; deleting a choice leads to a validation error, so that step can only ship under a new package name.",
+      "reference": {
+        "title": "Smart Contract Upgrading Reference: Template Choices",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrading-reference#:~:text=deleting%20a%20choice%20leads%20to%20a%20validation%20error"
+      },
+      "source": {
+        "unitId": "A2-U5",
+        "lmsUnitId": "2927",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U5-5.1-c05",
+      "prompt": "When starting the `-v2` package a team names its template `CashV2`. What does the naming guidance say? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "Keep version numbers out of template names",
+          "correct": true
+        },
+        {
+          "text": "Template names must carry the marker",
+          "correct": false
+        },
+        {
+          "text": "Use `Cash_v2` instead",
+          "correct": false
+        },
+        {
+          "text": "Version the template, not the package",
+          "correct": false
+        },
+        {
+          "text": "Name it `Cash2` to avoid clashes",
+          "correct": false
+        },
+        {
+          "text": "Either is fine",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The version marker belongs in the package name; do not include version numbers in template names, so `Cash` stays `Cash` across packages.",
+      "reference": {
+        "title": "Package Naming: Version Markers in Package Names",
+        "url": "https://docs.canton.network/appdev/modules/m6-package-naming#:~:text=Do%20not%20include%20version%20numbers%20in%20template%20names"
+      },
+      "source": {
+        "unitId": "A2-U5",
+        "lmsUnitId": "2927",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U5-5.1-c06",
+      "prompt": "The next version turns an enum `Status` into a variant whose constructors carry data. Can it stay under the same package name? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "No; an enum cannot become a variant",
+          "correct": true
+        },
+        {
+          "text": "Yes; variants are a superset of enums",
+          "correct": false
+        },
+        {
+          "text": "Yes, if the old constructors come first",
+          "correct": false
+        },
+        {
+          "text": "Yes, if the payloads are `Optional`",
+          "correct": false
+        },
+        {
+          "text": "Yes, with a compiler warning",
+          "correct": false
+        },
+        {
+          "text": "No, unless `Status` is not in a template",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Changing the variety of a serializable data type is a validation error: enums cannot get upgraded to variants, so this is a breaking change and a new package.",
+      "reference": {
+        "title": "Smart Contract Upgrading Reference: Data Types - Enums",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrading-reference#:~:text=Enums%20cannot%20get%20upgraded%20to%20variants"
+      },
+      "source": {
+        "unitId": "A2-U5",
+        "lmsUnitId": "2927",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U6-6.1-c01",
+      "prompt": "A record in a template payload is to be redesigned as a variant in the next version. Can SCU carry existing contracts across? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "No; record to variant conversion is unsupported",
+          "correct": true
+        },
+        {
+          "text": "Yes, if the variant's first constructor holds the old record",
+          "correct": false
+        },
+        {
+          "text": "Yes; the runtime wraps old values",
+          "correct": false
+        },
+        {
+          "text": "Yes, if the record is `Optional`",
+          "correct": false
+        },
+        {
+          "text": "Only for records with one field",
+          "correct": false
+        },
+        {
+          "text": "Yes, with a `Downgrade` choice",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Conversion of records to variants and vice versa is among SCU's listed limitations; such a change needs a new package name and application-level migration.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Limitations",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=Conversion%20of%20records%20to%20variants%20and%20vice%20versa"
+      },
+      "source": {
+        "unitId": "A2-U6",
+        "lmsUnitId": "2928",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U6-6.1-c02",
+      "prompt": "v2 renames a template field `owner` to `holder`, keeping the type. What does the check conclude? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "Validation error: a delete plus an add",
+          "correct": true
+        },
+        {
+          "text": "Accepted; names are not part of the payload",
+          "correct": false
+        },
+        {
+          "text": "Accepted if `holder` is `Optional`",
+          "correct": false
+        },
+        {
+          "text": "Accepted with a warning",
+          "correct": false
+        },
+        {
+          "text": "Accepted if no choice uses `owner`",
+          "correct": false
+        },
+        {
+          "text": "Error only at runtime",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A rename is a deleted field and an added one; renaming a parameter leads to a validation error, so it cannot ride an upgrade.",
+      "reference": {
+        "title": "Smart Contract Upgrading Reference: Template Parameters",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrading-reference#:~:text=renaming%20a%20parameter%20leads%20to%20a%20validation%20error"
+      },
+      "source": {
+        "unitId": "A2-U6",
+        "lmsUnitId": "2928",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U6-6.1-c03",
+      "prompt": "`loans-v2` is published beside `loans-v1`, whose active contracts stay untouched. What is their status now? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "Live under `loans-v1`, as before",
+          "correct": true
+        },
+        {
+          "text": "Archived automatically",
+          "correct": false
+        },
+        {
+          "text": "Frozen until migrated",
+          "correct": false
+        },
+        {
+          "text": "Read-only under `loans-v1`",
+          "correct": false
+        },
+        {
+          "text": "Upgraded to `loans-v2`",
+          "correct": false
+        },
+        {
+          "text": "Invalid until `loans-v1` is unvetted",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Both packages coexist on the validator; a new package name creates no link, so the old contracts keep running under the old package until archived or migrated.",
+      "reference": {
+        "title": "Package Naming: Breaking Changes via New Package Names",
+        "url": "https://docs.canton.network/appdev/modules/m6-package-naming#:~:text=Both%20packages%20coexist%20on%20the%20validator"
+      },
+      "source": {
+        "unitId": "A2-U6",
+        "lmsUnitId": "2928",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U6-6.2-c01",
+      "prompt": "Loans under the old package will be repaid and archived within weeks. The new package has a different name. Do these loans need an explicit migration? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "No; let them end their lifecycle",
+          "correct": true
+        },
+        {
+          "text": "Yes; every old contract must be migrated",
+          "correct": false
+        },
+        {
+          "text": "Yes; otherwise the old package cannot be unvetted later",
+          "correct": false
+        },
+        {
+          "text": "Yes; always",
+          "correct": false
+        },
+        {
+          "text": "No; they are migrated by the participant",
+          "correct": false
+        },
+        {
+          "text": "No; unvetting the old package moves them",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Not all contracts need explicit migration: a contract whose lifecycle ends naturally, like a repaid loan, is archived anyway and never has to move.",
+      "reference": {
+        "title": "Upgrade Deployment: Contract Migration Strategies",
+        "url": "https://docs.canton.network/appdev/modules/m6-deployment#:~:text=Not%20all%20contracts%20need%20explicit%20migration"
+      },
+      "source": {
+        "unitId": "A2-U6",
+        "lmsUnitId": "2928",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U6-6.2-c02",
+      "prompt": "Every update to a business entity archives its contract and creates a replacement. If replacements are now created with v2, what kind of migration results? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "An organic, incremental one",
+          "correct": true
+        },
+        {
+          "text": "No migration; updates keep the old version",
+          "correct": false
+        },
+        {
+          "text": "A bulk migration",
+          "correct": false
+        },
+        {
+          "text": "A rollback",
+          "correct": false
+        },
+        {
+          "text": "A downgrade",
+          "correct": false
+        },
+        {
+          "text": "A forced one, driven by the participant",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Because contracts are immutable, each modification already archives and recreates; creating the replacement with v2 results in organic, incremental migration away from v1.",
+      "reference": {
+        "title": "Upgrade Deployment: Contract Migration Strategies",
+        "url": "https://docs.canton.network/appdev/modules/m6-deployment#:~:text=incremental%20migration%20away%20from%20v1"
+      },
+      "source": {
+        "unitId": "A2-U6",
+        "lmsUnitId": "2928",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U6-6.2-c03",
+      "prompt": "A breaking change is rolled out by converting every active contract through an upgrade choice. When should that automation run? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "During a maintenance window",
+          "correct": true
+        },
+        {
+          "text": "Whenever, since the conversion is free",
+          "correct": false
+        },
+        {
+          "text": "Before the new package is uploaded",
+          "correct": false
+        },
+        {
+          "text": "After the old package is unvetted",
+          "correct": false
+        },
+        {
+          "text": "Only at night, once per contract type",
+          "correct": false
+        },
+        {
+          "text": "Before counterparties get the new DAR",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Such a rollout incurs downtime on affected workflows until their contracts are converted and costs a transaction per active contract, so it should be executed during maintenance windows.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Rolling out backwards-incompatible changes",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=such%20rollouts%20should%20be%20executed%20during%20maintenance%20windows"
+      },
+      "source": {
+        "unitId": "A2-U6",
+        "lmsUnitId": "2928",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U6-6.2-c04",
+      "prompt": "An explicit migration from `loans-v1` to `loans-v2` uses an `Upgrade` choice on the old template. What does exercising it do? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "Archives the old contract and creates the new one",
+          "correct": true
+        },
+        {
+          "text": "Rewrites the old contract's payload in place",
+          "correct": false
+        },
+        {
+          "text": "Marks the old contract as migrated",
+          "correct": false
+        },
+        {
+          "text": "Creates the new contract and leaves the old one active",
+          "correct": false
+        },
+        {
+          "text": "Changes the old contract's package id",
+          "correct": false
+        },
+        {
+          "text": "Vets `loans-v2` for the contract's stakeholders",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The pattern is a consuming `Upgrade` choice on the v1 template that archives the old contract and creates an instance of the new template, run over the ACS by automation.",
+      "reference": {
+        "title": "Upgrade Deployment: Contract Migration Strategies",
+        "url": "https://docs.canton.network/appdev/modules/m6-deployment#:~:text=archives%20the%20old%20contract%20and%20creates%20an%20instance%20of%20the%20new%20template"
+      },
+      "source": {
+        "unitId": "A2-U6",
+        "lmsUnitId": "2928",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U6-6.2-c05",
+      "prompt": "`loans-v1` 1.0.0 was deployed long before `loans-v2` existed. How does an `Upgrade` choice that creates `loans-v2` contracts get onto `loans-v1` contracts? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "Through a new compatible version of `loans-v1`",
+          "correct": true
+        },
+        {
+          "text": "By patching the deployed 1.0.0 DAR",
+          "correct": false
+        },
+        {
+          "text": "By adding the choice to `loans-v2`",
+          "correct": false
+        },
+        {
+          "text": "By an interface choice in a third package",
+          "correct": false
+        },
+        {
+          "text": "It cannot; old contracts must be archived by hand",
+          "correct": false
+        },
+        {
+          "text": "By re-uploading `loans-v1` with `upgrades:` set",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The choice is added to the existing template by rolling out a new, compatible version of the old package, which can depend on `loans-v2` because it is built after it.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Rolling out backwards-incompatible changes",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=choice%20to%20the%20existing%20template%20by%20rolling%20out%20a%20new%20version"
+      },
+      "source": {
+        "unitId": "A2-U6",
+        "lmsUnitId": "2928",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U6-6.2-c06",
+      "prompt": "Who must authorize the `Upgrade` choice that moves a contract from `loans-v1` to `loans-v2`? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "The contract's signatories",
+          "correct": true
+        },
+        {
+          "text": "The participant operator",
+          "correct": false
+        },
+        {
+          "text": "The package publisher only",
+          "correct": false
+        },
+        {
+          "text": "Any observer",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer",
+          "correct": false
+        },
+        {
+          "text": "Nobody; the runtime does it",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Stakeholders must consent to the migration because exercising the choice requires their authorization as signatories; the archive and the create both need their authority.",
+      "reference": {
+        "title": "Package Naming: Breaking Changes via New Package Names",
+        "url": "https://docs.canton.network/appdev/modules/m6-package-naming#:~:text=exercising%20the%20choice%20requires%20their%20authorization%20as%20signatories"
+      },
+      "source": {
+        "unitId": "A2-U6",
+        "lmsUnitId": "2928",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U7-7.1-c01",
+      "prompt": "v2 was vetted an hour ago, a bug surfaced, and no contract has been created with v2 yet. What is the simplest rollback? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "Unvet the v2 package",
+          "correct": true
+        },
+        {
+          "text": "Delete the v2 DAR",
+          "correct": false
+        },
+        {
+          "text": "Re-upload v1 with a higher version",
+          "correct": false
+        },
+        {
+          "text": "Vet v1 again",
+          "correct": false
+        },
+        {
+          "text": "Run a `Downgrade` choice over the ACS",
+          "correct": false
+        },
+        {
+          "text": "Restore the participant database",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "For an upgrade that has created no contracts, unvetting the v2 DAR package rolls it back; v1 remains vetted and in use, and v2 stays uploaded.",
+      "reference": {
+        "title": "Upgrade Deployment: Rollback by unvetting",
+        "url": "https://docs.canton.network/appdev/modules/m6-deployment#:~:text=Use%20this%20approach%20if%20no%20contracts%20have%20been%20created%20with%20v2"
+      },
+      "source": {
+        "unitId": "A2-U7",
+        "lmsUnitId": "2929",
+        "topicId": "7.1",
+        "eo": [
+          "EO-7.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U7-7.1-c02",
+      "prompt": "Contracts have already been created with v2. The operator runs `dars.vetting.disable` on v2's main package. Result? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "Refused; active contracts reference it",
+          "correct": true
+        },
+        {
+          "text": "v2 is unvetted and those contracts become v1",
+          "correct": false
+        },
+        {
+          "text": "v2 is unvetted and those contracts are archived",
+          "correct": false
+        },
+        {
+          "text": "v2 is removed from the participant",
+          "correct": false
+        },
+        {
+          "text": "Accepted; the contracts are migrated to v1",
+          "correct": false
+        },
+        {
+          "text": "Accepted with a warning",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "It is not possible to unvet a package referenced by active contracts; the command fails with `TOPOLOGY_PACKAGE_ID_IN_USE`, so the way back is a roll-forward instead.",
+      "reference": {
+        "title": "Manage Daml Packages and Archives: Unvet the main DAR package",
+        "url": "https://docs.canton.network/global-synchronizer/production-operations/manage-packages#:~:text=to%20unvet%20a%20package%20referenced%20by%20active%20contracts"
+      },
+      "source": {
+        "unitId": "A2-U7",
+        "lmsUnitId": "2929",
+        "topicId": "7.1",
+        "eo": [
+          "EO-7.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U7-7.1-c03",
+      "prompt": "Some contracts hold `Some` values in the fields v2 added, and v2 must be retired. What is the way back? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "A further version with a `Downgrade` choice",
+          "correct": true
+        },
+        {
+          "text": "Unvet v2; v1 reads the extra fields as `None`",
+          "correct": false
+        },
+        {
+          "text": "Delete v2 and re-vet v1",
+          "correct": false
+        },
+        {
+          "text": "Archive those contracts by hand",
+          "correct": false
+        },
+        {
+          "text": "Unvet v1 as well",
+          "correct": false
+        },
+        {
+          "text": "Nothing; v2 is permanent",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Contracts using the new fields cannot be read with the previous version; publish a version with a `Downgrade` choice that resets them to `None`, run it across the ACS, then unvet.",
+      "reference": {
+        "title": "Upgrade Deployment: Rollback by roll-forward",
+        "url": "https://docs.canton.network/appdev/modules/m6-deployment#:~:text=those%20contracts%20cannot%20be%20read%20with%20the%20previous%20version"
+      },
+      "source": {
+        "unitId": "A2-U7",
+        "lmsUnitId": "2929",
+        "topicId": "7.1",
+        "eo": [
+          "EO-7.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U7-7.2-c01",
+      "prompt": "A pipeline must put a new DAR onto a participant over the JSON Ledger API. Which request? (Unit 7.2)",
+      "choices": [
+        {
+          "text": "`POST /v2/dars`",
+          "correct": true
+        },
+        {
+          "text": "`POST /v2/packages/upload`",
+          "correct": false
+        },
+        {
+          "text": "`PUT /v2/dars`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/dars/vet`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/commands/upload-dar`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/state/dars`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`POST /v2/dars` uploads a DAR to the participant node, with the file as `application/octet-stream`; the Canton console's `dars.upload` does the same job interactively.",
+      "reference": {
+        "title": "POST /v2/dars",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2dars#:~:text=Upload%20a%20DAR%20to%20the%20participant%20node"
+      },
+      "source": {
+        "unitId": "A2-U7",
+        "lmsUnitId": "2929",
+        "topicId": "7.2",
+        "eo": [
+          "EO-7.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U7-7.2-c02",
+      "prompt": "After `participant.dars.upload(\"cash-1.1.0.dar\")` with default options, what else is needed before the package can be used in transactions on that participant? (Unit 7.2)",
+      "choices": [
+        {
+          "text": "Nothing; upload vets by default",
+          "correct": true
+        },
+        {
+          "text": "A separate `dars.vetting.enable` call",
+          "correct": false
+        },
+        {
+          "text": "A restart of the participant",
+          "correct": false
+        },
+        {
+          "text": "A `POST /v2/dars/vet` call",
+          "correct": false
+        },
+        {
+          "text": "Approval from the synchronizer operator",
+          "correct": false
+        },
+        {
+          "text": "A `dpm deploy` step",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Package vetting is enabled by default on DAR upload operations; uploading publishes the vetting information to connected synchronizers unless `vetAllPackages = false` is passed.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Upgrading and Package Vetting",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=Package%20vetting%20is%20enabled%20by%20default%20on%20DAR%20upload%20operations"
+      },
+      "source": {
+        "unitId": "A2-U7",
+        "lmsUnitId": "2929",
+        "topicId": "7.2",
+        "eo": [
+          "EO-7.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U7-7.2-c03",
+      "prompt": "A runbook written for Daml 2 says `daml ledger upload-dar app.dar`. What is the `dpm` equivalent? (Unit 7.2)",
+      "choices": [
+        {
+          "text": "None; use an API or the console",
+          "correct": true
+        },
+        {
+          "text": "`dpm ledger upload-dar app.dar`",
+          "correct": false
+        },
+        {
+          "text": "`dpm upload-dar app.dar`",
+          "correct": false
+        },
+        {
+          "text": "`dpm publish dar app.dar`",
+          "correct": false
+        },
+        {
+          "text": "`dpm add dar app.dar`",
+          "correct": false
+        },
+        {
+          "text": "`dpm install app.dar`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`daml ledger upload-dar` has no direct `dpm` equivalent; the replacements are the Declarative API, the Canton Console, the JSON API or the gRPC API.",
+      "reference": {
+        "title": "dpm (Daml Package Manager): Removed command replacements",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/dpm#:~:text=Canton%20Console%2C%20JSON%20API%2C%20or%20gRPC%20API%20instead"
+      },
+      "source": {
+        "unitId": "A2-U7",
+        "lmsUnitId": "2929",
+        "topicId": "7.2",
+        "eo": [
+          "EO-7.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U7-7.3-c01",
+      "prompt": "A command names v2's package id explicitly and exercises a choice on a contract whose observer is hosted on a participant that has not vetted v2. Result? (Unit 7.3)",
+      "choices": [
+        {
+          "text": "Rejected by the ledger",
+          "correct": true
+        },
+        {
+          "text": "Accepted; only the submitter's participant needs v2",
+          "correct": false
+        },
+        {
+          "text": "Accepted",
+          "correct": false
+        },
+        {
+          "text": "Accepted; the observer's participant fetches v2 on demand",
+          "correct": false
+        },
+        {
+          "text": "Accepted under v1 automatically",
+          "correct": false
+        },
+        {
+          "text": "Queued until the observer's participant vets v2",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A package used in a transaction must be vetted by all participants informed about the transaction; if any of them has not, the transaction is rejected.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Upgrading and Package Vetting",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=it%20must%20be%20vetted%20by%20all%20participants%20informed%20about%20the%20transaction"
+      },
+      "source": {
+        "unitId": "A2-U7",
+        "lmsUnitId": "2929",
+        "topicId": "7.3",
+        "eo": [
+          "EO-7.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U7-7.3-c02",
+      "prompt": "A compatible v2 goes live on a ledger with a million active contracts. How does the rollout cost grow with the number of contracts? (Unit 7.3)",
+      "choices": [
+        {
+          "text": "It does not; the cost is constant",
+          "correct": true
+        },
+        {
+          "text": "Linearly, one transaction per contract",
+          "correct": false
+        },
+        {
+          "text": "Linearly, one fetch per contract",
+          "correct": false
+        },
+        {
+          "text": "With the number of stakeholders per contract",
+          "correct": false
+        },
+        {
+          "text": "Quadratically with contracts times participants",
+          "correct": false
+        },
+        {
+          "text": "With the total size of the payloads",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Backwards-compatible upgrades roll out with constant cost, independent of the size of the ACS; only incompatible changes need a transaction per active contract.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Rolling out backwards-incompatible changes",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=independent%20of%20the%20size%20of%20your%20ACS"
+      },
+      "source": {
+        "unitId": "A2-U7",
+        "lmsUnitId": "2929",
+        "topicId": "7.3",
+        "eo": [
+          "EO-7.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U7-7.3-c03",
+      "prompt": "A command uses the by-package-name id `#com-acme-cash:Cash:Cash`. One stakeholder's participant has only v1 vetted; yours has v1 and v2. Which version does the default package preference pick? (Unit 7.3)",
+      "choices": [
+        {
+          "text": "v1, the one known by all involved",
+          "correct": true
+        },
+        {
+          "text": "v2, the newest uploaded",
+          "correct": false
+        },
+        {
+          "text": "v2, the newest vetted on your participant",
+          "correct": false
+        },
+        {
+          "text": "Neither; the command is rejected",
+          "correct": false
+        },
+        {
+          "text": "Whichever created the contract",
+          "correct": false
+        },
+        {
+          "text": "v1 and v2 in the same transaction",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "By default the Ledger API picks, per package name, a version known by all participants involved in the transaction; there is no automatic preference for the newest.",
+      "reference": {
+        "title": "Smart Contract Upgrade (SCU): Package Preference",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=picks%20a%20package%20version%20known%20by%20all%20participants%20involved%20in%20the%20transaction"
+      },
+      "source": {
+        "unitId": "A2-U7",
+        "lmsUnitId": "2929",
+        "topicId": "7.3",
+        "eo": [
+          "EO-7.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    }
+  ]
+}

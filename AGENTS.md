@@ -31,10 +31,18 @@ src/main/resources/static/  the player: index.html, css/style.css, js/app.js
 
 | Route | Shows |
 | --- | --- |
-| `#/` | The main page: one entry per `course.group`. A course file without a group is its own entry |
+| `#/` | The main page: one entry per `course.group`, in the order of the course list. A course file without a group is its own entry |
 | `#/g/<group>` | The course files of one group, ordered by id |
 | `#/t/<id>` | One course file, played |
 | `#/t/<id>/end` | The summary of the current run |
+
+The home button goes from a course to the courses of its group, and from a
+group to the main page; a course without a group goes to the main page.
+
+Every page carries a small "Public beta" line at the top and, at the bottom, a
+cyan bar naming the echelon, read from the host name: a first label `dev`,
+`stg` or `rc` shows DEV, STG or RC; a loopback host (`localhost`, a name under
+`.localhost`, `127.x.x.x`, `::1`) shows Local; any other host shows no bar.
 
 ## Configuration
 
@@ -43,6 +51,7 @@ src/main/resources/static/  the player: index.html, css/style.css, js/app.js
 | `server.address` | `127.0.0.1` | Bind address |
 | `server.port` | `8080` | Port |
 | `flashcards.courses-dir` | `courses` | Course directory; a relative path resolves against the working directory |
+| `flashcards.group-order` | `Daml 3 Foundations,Daml 3 Application Developer` | Order of the groups in the course list, comma separated. Groups not named, and courses without a group, follow |
 
 Set on the command line (`--server.port=9090`) or in `application.properties`
 or `config/application.properties` in the working directory.
@@ -56,7 +65,7 @@ once per change and left out of the list. `test.sh` fails when any file in
 
 | Request | Response |
 | --- | --- |
-| `GET /api/courses` | `[{ "id", "title", "group", "trainingId", "cntCards" }]`, valid courses ordered by id |
+| `GET /api/courses` | `[{ "id", "title", "group", "trainingId", "cntCards" }]`, valid courses ordered by `flashcards.group-order`, then by id |
 | `GET /api/courses/{id}` | The course file as stored; 404 if unknown or invalid |
 
 ## Rules

@@ -1,0 +1,2218 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "group": "Daml 3 Application Developer",
+    "title": "Daml 3 Application Developer Course 6: Application Testing & Quality",
+    "trainingId": "190"
+  },
+  "cards": [
+    {
+      "id": "A6-U2-2.1-c01",
+      "prompt": "An API handler in your backend sometimes submits a command with the wrong `actAs` party. Which test layer is built to catch that? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "Integration, against a running sandbox",
+          "correct": true
+        },
+        {
+          "text": "Unit tests, with `dpm test` on the in-memory ledger",
+          "correct": false
+        },
+        {
+          "text": "End-to-end tests across several validators",
+          "correct": false
+        },
+        {
+          "text": "The compiler, at `dpm build`",
+          "correct": false
+        },
+        {
+          "text": "A Daml Script run inside the handler",
+          "correct": false
+        },
+        {
+          "text": "Performance tests under synthetic load",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Integration tests exercise the backend and its APIs against a running Canton sandbox or LocalNet, so a command the backend builds wrongly surfaces at the seam between the application code and the ledger.",
+      "reference": {
+        "title": "Testing Strategies: The Testing Pyramid",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=exercise%20your%20backend%20and%20APIs%20against%20a%20running%20Canton%20sandbox%20or%20LocalNet"
+      },
+      "source": {
+        "unitId": "A6-U2",
+        "lmsUnitId": "2947",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U2-2.1-c02",
+      "prompt": "Which three kinds of off-ledger code are integration tests meant to verify against a live ledger? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "Backend services, API handlers and database queries",
+          "correct": true
+        },
+        {
+          "text": "Templates, choices and interfaces",
+          "correct": false
+        },
+        {
+          "text": "Frontends, wallets and validators",
+          "correct": false
+        },
+        {
+          "text": "Sequencers, mediators and participants",
+          "correct": false
+        },
+        {
+          "text": "DARs, packages and party allocations",
+          "correct": false
+        },
+        {
+          "text": "Triggers, scripts and codegen bindings",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Integration tests verify that the off-ledger code, meaning backend services, API handlers and database queries, works correctly with a live ledger; the model itself is unit-tested and whole workflows are end-to-end.",
+      "reference": {
+        "title": "Testing Strategies: Integration Testing",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=backend%20services%2C%20API%20handlers%2C%20database%20queries"
+      },
+      "source": {
+        "unitId": "A6-U2",
+        "lmsUnitId": "2947",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U2-2.1-c03",
+      "prompt": "A test drives a whole workflow from the browser, through two validators and both backends, as a real user would. Which layer is that? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "End-to-end",
+          "correct": true
+        },
+        {
+          "text": "Integration",
+          "correct": false
+        },
+        {
+          "text": "Unit-level",
+          "correct": false
+        },
+        {
+          "text": "Smoke",
+          "correct": false
+        },
+        {
+          "text": "Performance",
+          "correct": false
+        },
+        {
+          "text": "Type-level compatibility",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "End-to-end tests exercise workflows between end users and systems across multiple validators, backends and frontends; they sit at the top of the pyramid and are the most expensive to run.",
+      "reference": {
+        "title": "Testing Strategies: End-to-End Testing",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=across%20multiple%20validators%2C%20backends%2C%20and%20frontends"
+      },
+      "source": {
+        "unitId": "A6-U2",
+        "lmsUnitId": "2947",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U2-2.1-c04",
+      "prompt": "Two short rules govern how the tests of a Canton application are organised. Which pair is it? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "Automate everything; test at the lowest level that catches the bug",
+          "correct": true
+        },
+        {
+          "text": "Test everything end-to-end first; automate only what has proved stable",
+          "correct": false
+        },
+        {
+          "text": "Mock the ledger; keep tests independent of Canton",
+          "correct": false
+        },
+        {
+          "text": "Test only in production-like topologies; never in-memory",
+          "correct": false
+        },
+        {
+          "text": "Write one test per choice; run them by hand before release",
+          "correct": false
+        },
+        {
+          "text": "Prefer integration tests; unit tests cannot see authorization",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Testing a Canton application follows the general rule for distributed systems: automate as much as possible and test at the lowest level that catches the bug, which keeps most tests fast unit tests.",
+      "reference": {
+        "title": "Testing Strategies",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=test%20at%20the%20lowest%20level%20that%20catches%20the%20bug"
+      },
+      "source": {
+        "unitId": "A6-U2",
+        "lmsUnitId": "2947",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U2-2.1-c05",
+      "prompt": "Daml Script unit tests run against which ledger, and with how much network overhead? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "An in-memory ledger, with no network overhead",
+          "correct": true
+        },
+        {
+          "text": "A local sandbox over gRPC on port 6865",
+          "correct": false
+        },
+        {
+          "text": "LocalNet, over the JSON API",
+          "correct": false
+        },
+        {
+          "text": "A DevNet validator, over an authenticated Ledger API",
+          "correct": false
+        },
+        {
+          "text": "A mocked Ledger API with no ledger at all",
+          "correct": false
+        },
+        {
+          "text": "The participant named in `daml.yaml`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Unit tests are Daml Script tests that run against an in-memory ledger (the Sandbox) without any network overhead, which is why they complete in seconds and sit at the base of the pyramid.",
+      "reference": {
+        "title": "Testing Strategies: The Testing Pyramid",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=without%20any%20network%20overhead"
+      },
+      "source": {
+        "unitId": "A6-U2",
+        "lmsUnitId": "2947",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U2-2.1-c06",
+      "prompt": "Which concern is on the list of what to test at the unit level of a Daml model? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "Template creation with invalid parameters",
+          "correct": true
+        },
+        {
+          "text": "Backend command construction",
+          "correct": false
+        },
+        {
+          "text": "PQS query results",
+          "correct": false
+        },
+        {
+          "text": "Browser rendering of contract data",
+          "correct": false
+        },
+        {
+          "text": "Serialisation of codegen types in the backend",
+          "correct": false
+        },
+        {
+          "text": "Party allocation on every validator",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The unit level covers what is unique to the model: template creation with valid and invalid parameters, choice authorization, business logic within choices, edge cases and multi-party patterns such as propose-accept.",
+      "reference": {
+        "title": "Testing Strategies: What to test at the unit level",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=Template%20creation%20with%20valid%20and%20invalid%20parameters"
+      },
+      "source": {
+        "unitId": "A6-U2",
+        "lmsUnitId": "2947",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U3-3.1-c01",
+      "prompt": "A test wraps the owner's `exerciseCmd propCid Settle` in `submitMustFail`. Under what condition does that line pass? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "Only when the submission is rejected",
+          "correct": true
+        },
+        {
+          "text": "Only when the submission succeeds",
+          "correct": false
+        },
+        {
+          "text": "Whenever the choice is consuming",
+          "correct": false
+        },
+        {
+          "text": "Always; it merely logs the attempt",
+          "correct": false
+        },
+        {
+          "text": "When the controller later submits successfully",
+          "correct": false
+        },
+        {
+          "text": "When `Settle` returns a contract id",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`submitMustFail` submits the commands as one transaction and succeeds only if submitting that transaction fails, so it is the assertion that a party without authority cannot exercise the choice.",
+      "reference": {
+        "title": "Daml.Script: submitMustFail",
+        "url": "https://docs.canton.network/appdev/reference/daml-script/daml-script#:~:text=It%20only%20succeeds%20if%20the%20submitting%20the%20transaction%20fails"
+      },
+      "source": {
+        "unitId": "A6-U3",
+        "lmsUnitId": "2948",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U3-3.1-c02",
+      "prompt": "A script runs `submitMustFail alice` and then queries the ledger. What trace of the rejected submission does the query see? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "None at all",
+          "correct": true
+        },
+        {
+          "text": "An archived `TransferProposal`",
+          "correct": false
+        },
+        {
+          "text": "A failed transaction in the history",
+          "correct": false
+        },
+        {
+          "text": "A contract marked as rejected",
+          "correct": false
+        },
+        {
+          "text": "A rolled-back exercise node",
+          "correct": false
+        },
+        {
+          "text": "A new `Cash` for the owner",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A rejected submission leaves nothing behind: `submitMustFail` never has an impact on the ledger, so the script view shows only the contracts from successful submits.",
+      "reference": {
+        "title": "Daml Script: Test for failure",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/daml-script#:~:text=never%20has%20an%20impact%20on%20the%20ledger"
+      },
+      "source": {
+        "unitId": "A6-U3",
+        "lmsUnitId": "2948",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U3-3.1-c03",
+      "prompt": "The negative test must assert which error rejected the owner's `Settle`, not only that it was rejected. Which function returns the thrown error itself? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "`submitWithError`",
+          "correct": true
+        },
+        {
+          "text": "`submitMustFailWith`",
+          "correct": false
+        },
+        {
+          "text": "`submitMustFail`",
+          "correct": false
+        },
+        {
+          "text": "`assertFails`",
+          "correct": false
+        },
+        {
+          "text": "`expectError`",
+          "correct": false
+        },
+        {
+          "text": "`submitMulti`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`submitWithError` is equivalent to `submitMustFail` but returns the error thrown, as a `SubmitError`; `trySubmit` is the alternative that returns `Either SubmitError a` without failing.",
+      "reference": {
+        "title": "Daml.Script: submitWithError",
+        "url": "https://docs.canton.network/appdev/reference/daml-script/daml-script#:~:text=but%20returns%20the%20error%20thrown"
+      },
+      "source": {
+        "unitId": "A6-U3",
+        "lmsUnitId": "2948",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U3-3.1-c04",
+      "prompt": "`dpm build` has produced `asset-tests.dar` next to `asset-model.dar`. Which of the two may be uploaded to a validator? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "Only `asset-model.dar`",
+          "correct": true
+        },
+        {
+          "text": "Only `asset-tests.dar`",
+          "correct": false
+        },
+        {
+          "text": "Both, in dependency order",
+          "correct": false
+        },
+        {
+          "text": "Both, tests first",
+          "correct": false
+        },
+        {
+          "text": "Neither; validators take source, not DARs",
+          "correct": false
+        },
+        {
+          "text": "Whichever `multi-package.yaml` lists first",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Test code lives in its own package so that its DAR can be left out: those DAR files are for testing only and should not be deployed to validators.",
+      "reference": {
+        "title": "Testing Strategies: Separating test code from production code",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=for%20testing%20only%20and%20should%20not%20be%20deployed%20to%20validators"
+      },
+      "source": {
+        "unitId": "A6-U3",
+        "lmsUnitId": "2948",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U3-3.1-c05",
+      "prompt": "Where should the Daml Script tests for the templates in package `asset` be placed? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "In a separate package that depends on `asset`",
+          "correct": true
+        },
+        {
+          "text": "In `asset` itself, next to the templates",
+          "correct": false
+        },
+        {
+          "text": "In a package that `asset` depends on",
+          "correct": false
+        },
+        {
+          "text": "In the backend's test directory, as Java",
+          "correct": false
+        },
+        {
+          "text": "In `daml.yaml`, under `scripts`",
+          "correct": false
+        },
+        {
+          "text": "In `multi-package.yaml`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Scripts go in a test package that depends on the contract package; keeping templates and tests in separate packages means a clean deployment where only the contract package is uploaded.",
+      "reference": {
+        "title": "Daml Script: Writing a Test Script",
+        "url": "https://docs.canton.network/sdks-tools/cli-tools/daml-script#:~:text=in%20a%20test%20package%20that%20depends%20on%20your%20contract%20package"
+      },
+      "source": {
+        "unitId": "A6-U3",
+        "lmsUnitId": "2948",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U3-3.1-c06",
+      "prompt": "In a multi-package project you run `dpm build` inside the tests package only. What is built? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "The tests package and its dependencies, in order",
+          "correct": true
+        },
+        {
+          "text": "The tests package only",
+          "correct": false
+        },
+        {
+          "text": "Every package listed in `multi-package.yaml`, in list order",
+          "correct": false
+        },
+        {
+          "text": "Nothing; `dpm build` must run at the root",
+          "correct": false
+        },
+        {
+          "text": "The dependencies only, not the tests package",
+          "correct": false
+        },
+        {
+          "text": "The tests package, then its dependencies",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`dpm build` in a sub-package detects the dependencies and builds them in the correct order before the package itself; `dpm build --all` at the root builds every sub-package.",
+      "reference": {
+        "title": "Testing Daml Contracts: Multi-package project structure",
+        "url": "https://docs.canton.network/appdev/modules/m3-testing#:~:text=It%20detects%20the%20dependencies%2C%20and%20build%20them%20in%20the%20correct%20order"
+      },
+      "source": {
+        "unitId": "A6-U3",
+        "lmsUnitId": "2948",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U4-4.1-c01",
+      "prompt": "The sandbox is up. Before the harness drives the backend's API, which two things does the loop put in place? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Test parties and the DARs",
+          "correct": true
+        },
+        {
+          "text": "A PQS instance and its database",
+          "correct": false
+        },
+        {
+          "text": "Access tokens and TLS certificates",
+          "correct": false
+        },
+        {
+          "text": "A mocked Ledger API and fixtures",
+          "correct": false
+        },
+        {
+          "text": "The frontend and a browser driver",
+          "correct": false
+        },
+        {
+          "text": "A snapshot of the previous run's contracts",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The loop is: start a sandbox or connect to LocalNet, create test parties and upload the DARs, submit commands through the backend's API layer, then assert on the resulting ledger state or API responses.",
+      "reference": {
+        "title": "Testing Strategies: Backend integration tests",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=Create%20test%20parties%20and%20upload%20your%20DARs"
+      },
+      "source": {
+        "unitId": "A6-U4",
+        "lmsUnitId": "2949",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U4-4.1-c02",
+      "prompt": "What does the final step of a backend integration test assert on? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "The resulting ledger state or API responses",
+          "correct": true
+        },
+        {
+          "text": "A success line in the backend's log",
+          "correct": false
+        },
+        {
+          "text": "The backend's exit code",
+          "correct": false
+        },
+        {
+          "text": "The calls recorded by a mock ledger",
+          "correct": false
+        },
+        {
+          "text": "The transaction count that `dpm test` prints out",
+          "correct": false
+        },
+        {
+          "text": "The PQS lag metric",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An integration test ends by asserting on observed ledger state or on the API responses, which is what separates it from a smoke test that only checks that a code path ran.",
+      "reference": {
+        "title": "Testing Strategies: Backend integration tests",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=Assert%20on%20the%20resulting%20ledger%20state%20or%20API%20responses"
+      },
+      "source": {
+        "unitId": "A6-U4",
+        "lmsUnitId": "2949",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U4-4.1-c03",
+      "prompt": "Your suite restarts `dpm sandbox` before every run. What becomes of the contracts the previous run created? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "They are gone; the store is in-memory",
+          "correct": true
+        },
+        {
+          "text": "They persist in the sandbox's database",
+          "correct": false
+        },
+        {
+          "text": "They are archived but still queryable",
+          "correct": false
+        },
+        {
+          "text": "They are kept until the DAR is re-uploaded",
+          "correct": false
+        },
+        {
+          "text": "They survive unless `--reset` is passed",
+          "correct": false
+        },
+        {
+          "text": "They are exported to `.daml/dist/`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The sandbox uses in-memory storage, so all data is lost on shutdown; by design each test run starts with a clean ledger.",
+      "reference": {
+        "title": "Sandbox: Stopping the Sandbox",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/sandbox#:~:text=all%20data%20is%20lost%20on%20shutdown"
+      },
+      "source": {
+        "unitId": "A6-U4",
+        "lmsUnitId": "2949",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U4-4.1-c04",
+      "prompt": "A harness appends a run ID to every party and user name it allocates. What does that buy on a shared Canton instance? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Parallel runs without interference",
+          "correct": true
+        },
+        {
+          "text": "Faster party allocation",
+          "correct": false
+        },
+        {
+          "text": "Automatic cleanup of the run's contracts",
+          "correct": false
+        },
+        {
+          "text": "Visibility of other runs' contracts for debugging",
+          "correct": false
+        },
+        {
+          "text": "A rollback of the run at the end",
+          "correct": false
+        },
+        {
+          "text": "Stable party IDs across runs",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Because each run acts as its own parties it never sees another run's contracts, which lets tests run in parallel against the same Canton instance without interference between test cases.",
+      "reference": {
+        "title": "Testing Strategies: Test isolation",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=run%20tests%20in%20parallel%20against%20the%20same%20Canton%20instance%20without%20interference"
+      },
+      "source": {
+        "unitId": "A6-U4",
+        "lmsUnitId": "2949",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U4-4.1-c05",
+      "prompt": "Why keep one Canton instance running across many integration test runs rather than starting a fresh one each time? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "To avoid repeatedly initialising and starting Canton",
+          "correct": true
+        },
+        {
+          "text": "Because a sandbox cannot be restarted once stopped",
+          "correct": false
+        },
+        {
+          "text": "To let later runs reuse earlier runs' contracts",
+          "correct": false
+        },
+        {
+          "text": "Because DARs can be uploaded only once per instance",
+          "correct": false
+        },
+        {
+          "text": "To keep party IDs identical between runs",
+          "correct": false
+        },
+        {
+          "text": "Because the JSON API caches the DAR",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Repeatedly initialising and starting Canton is slow, so a long-running instance is a testing optimisation; per-run party and user names then provide the isolation a fresh instance would have given.",
+      "reference": {
+        "title": "Testing Strategies: Test isolation",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=to%20avoid%20repeatedly%20initializing%20and%20starting%20Canton"
+      },
+      "source": {
+        "unitId": "A6-U4",
+        "lmsUnitId": "2949",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U4-4.1-c06",
+      "prompt": "Your harness sends commands to a default `dpm sandbox` with no `Authorization` header at all. What happens? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "They are accepted",
+          "correct": true
+        },
+        {
+          "text": "They are rejected with `UNAUTHENTICATED`",
+          "correct": false
+        },
+        {
+          "text": "They are accepted only for read requests",
+          "correct": false
+        },
+        {
+          "text": "They are queued until a token arrives",
+          "correct": false
+        },
+        {
+          "text": "They are accepted only for the admin party",
+          "correct": false
+        },
+        {
+          "text": "They fail with HTTP 403",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "By default the sandbox accepts all valid Ledger API requests without performing any request authorization; tokens matter only when it is started with authorization configured.",
+      "reference": {
+        "title": "Sandbox: Run with authorization",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/sandbox#:~:text=accepts%20all%20valid%20Ledger%20API%20requests%20without%20performing%20any%20request%20authorization"
+      },
+      "source": {
+        "unitId": "A6-U4",
+        "lmsUnitId": "2949",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U4-4.2-c01",
+      "prompt": "Which requirement moves an integration test from `dpm sandbox` to LocalNet? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "Parties on different validators",
+          "correct": true
+        },
+        {
+          "text": "More than one DAR to upload",
+          "correct": false
+        },
+        {
+          "text": "Using the JSON API rather than gRPC",
+          "correct": false
+        },
+        {
+          "text": "Allocating more than ten parties",
+          "correct": false
+        },
+        {
+          "text": "Running a Daml Script against the ledger",
+          "correct": false
+        },
+        {
+          "text": "Needing an authenticated Ledger API",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "LocalNet is required when tests need multiple parties on different validators, wallet integration or PQS; everything single-participant stays on the faster sandbox.",
+      "reference": {
+        "title": "Testing Strategies: Integration Testing",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=multiple%20parties%20on%20different%20validators%2C%20wallet%20integration%2C%20or%20PQS"
+      },
+      "source": {
+        "unitId": "A6-U4",
+        "lmsUnitId": "2949",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U4-4.2-c02",
+      "prompt": "A CI job needs a full multi-validator setup for one group of tests. How is that environment started? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "LocalNet, with Docker Compose",
+          "correct": true
+        },
+        {
+          "text": "`dpm sandbox --validators 3`",
+          "correct": false
+        },
+        {
+          "text": "Three sandboxes on different ports",
+          "correct": false
+        },
+        {
+          "text": "`dpm localnet start`",
+          "correct": false
+        },
+        {
+          "text": "A DevNet validator reserved for CI",
+          "correct": false
+        },
+        {
+          "text": "`dpm sandbox --static-time`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "For tests that need a full multi-validator setup, CI starts LocalNet with Docker Compose instead of the sandbox; the sandbox stays the choice for single-participant work.",
+      "reference": {
+        "title": "CI/CD Integration: Backend integration tests",
+        "url": "https://docs.canton.network/appdev/modules/m5-ci-cd-integration#:~:text=with%20Docker%20Compose%20instead%20of%20the%20sandbox"
+      },
+      "source": {
+        "unitId": "A6-U4",
+        "lmsUnitId": "2949",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U4-4.2-c03",
+      "prompt": "A test needs one backend talking to one participant and nothing more. Which environment is the default choice? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "The sandbox",
+          "correct": true
+        },
+        {
+          "text": "LocalNet",
+          "correct": false
+        },
+        {
+          "text": "DevNet",
+          "correct": false
+        },
+        {
+          "text": "`dpm test`",
+          "correct": false
+        },
+        {
+          "text": "A Canton console session",
+          "correct": false
+        },
+        {
+          "text": "TestNet",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The sandbox is for fast feedback during contract development and single-participant integration testing; LocalNet is reserved for multiple validators, payments or Splice services.",
+      "reference": {
+        "title": "Sandbox: When to Use Sandbox vs LocalNet",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/sandbox#:~:text=Use%20the%20Sandbox%20for%20fast%20feedback%20during%20contract%20development"
+      },
+      "source": {
+        "unitId": "A6-U4",
+        "lmsUnitId": "2949",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U5-5.1-c01",
+      "prompt": "An automation resubmits a command that exercises a consuming choice on a proposal it already settled. What does the second submission get? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "`CONTRACT_NOT_ACTIVE`",
+          "correct": true
+        },
+        {
+          "text": "`DUPLICATE_COMMAND`",
+          "correct": false
+        },
+        {
+          "text": "A second settlement",
+          "correct": false
+        },
+        {
+          "text": "`DAML_AUTHORIZATION_ERROR`",
+          "correct": false
+        },
+        {
+          "text": "`CONTRACT_NOT_FOUND`",
+          "correct": false
+        },
+        {
+          "text": "Success, with the same transaction id",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A consuming choice can be accepted at most once because every contract can be archived at most once, so duplicate submissions of such a change are rejected with `CONTRACT_NOT_ACTIVE` without any deduplication.",
+      "reference": {
+        "title": "Command Deduplication: How to Use Command Deduplication",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=every%20contract%20can%20be%20archived%20at%20most%20once"
+      },
+      "source": {
+        "unitId": "A6-U5",
+        "lmsUnitId": "2950",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U5-5.1-c02",
+      "prompt": "A resubmitted command that is not consuming comes back with `DUPLICATE_COMMAND`. How should the automation treat it? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "As success for the ledger change",
+          "correct": true
+        },
+        {
+          "text": "As a failure to retry with a new command ID",
+          "correct": false
+        },
+        {
+          "text": "As a signal to archive the contract",
+          "correct": false
+        },
+        {
+          "text": "As a timeout",
+          "correct": false
+        },
+        {
+          "text": "As an authorization error",
+          "correct": false
+        },
+        {
+          "text": "As proof the first submission was lost",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`DUPLICATE_COMMAND` means the change ID was already accepted within the deduplication period, so the application reports success for the ledger change rather than retrying.",
+      "reference": {
+        "title": "Command Deduplication: Error Handling",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=Report%20success%20for%20the%20ledger%20change"
+      },
+      "source": {
+        "unitId": "A6-U5",
+        "lmsUnitId": "2950",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U5-5.1-c03",
+      "prompt": "An automation task's command submission fails after the task read its work from PQS. What should be retried? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "The whole task, from the query onwards",
+          "correct": true
+        },
+        {
+          "text": "Only the command submission",
+          "correct": false
+        },
+        {
+          "text": "Only the PQS query",
+          "correct": false
+        },
+        {
+          "text": "Nothing; the next task will pick it up",
+          "correct": false
+        },
+        {
+          "text": "The submission, with the same command ID, forever",
+          "correct": false
+        },
+        {
+          "text": "The task, skipping the query to save time",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The entire code block that processes the task is retried, not just the ledger command submission, because the re-run query may reveal that concurrent actions already completed the work.",
+      "reference": {
+        "title": "Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=not%20just%20the%20ledger%20command%20submission%20within%20the%20block"
+      },
+      "source": {
+        "unitId": "A6-U5",
+        "lmsUnitId": "2950",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U5-5.1-c04",
+      "prompt": "A script needs the ledger clock set to an exact instant rather than moved forward by an interval. Which function? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "`setTime`",
+          "correct": true
+        },
+        {
+          "text": "`passTime`",
+          "correct": false
+        },
+        {
+          "text": "`sleep`",
+          "correct": false
+        },
+        {
+          "text": "`getTime`",
+          "correct": false
+        },
+        {
+          "text": "`setLedgerTime`",
+          "correct": false
+        },
+        {
+          "text": "`advanceTime`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`setTime` sets the time via the time service to the given `Time`; `passTime` advances ledger time by a `RelTime` interval and `sleep` only waits.",
+      "reference": {
+        "title": "Daml.Script: setTime",
+        "url": "https://docs.canton.network/appdev/reference/daml-script/daml-script#:~:text=Set%20the%20time%20via%20the%20time%20service"
+      },
+      "source": {
+        "unitId": "A6-U5",
+        "lmsUnitId": "2950",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U5-5.1-c05",
+      "prompt": "A `passTime` script passes under `dpm test` but fails when run against a sandbox over gRPC. What is the likeliest cause? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "The sandbox runs in wall-clock time mode",
+          "correct": true
+        },
+        {
+          "text": "`passTime` needs `--upload-dar`",
+          "correct": false
+        },
+        {
+          "text": "The script's party was not allocated",
+          "correct": false
+        },
+        {
+          "text": "`passTime` works only in Daml Studio",
+          "correct": false
+        },
+        {
+          "text": "The sandbox has no time service at all",
+          "correct": false
+        },
+        {
+          "text": "The interval exceeded the ledger's max skew",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`passTime` is supported in Daml Studio and `dpm test`, and over the gRPC API only against a ledger in static time mode; a sandbox started with `--wall-clock-time` cannot have its time advanced.",
+      "reference": {
+        "title": "Daml.Script: passTime",
+        "url": "https://docs.canton.network/appdev/reference/daml-script/daml-script#:~:text=against%20a%20ledger%20in%20static%20time%20mode"
+      },
+      "source": {
+        "unitId": "A6-U5",
+        "lmsUnitId": "2950",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U5-5.1-c06",
+      "prompt": "Over gRPC in static time mode, a script sets time to March, asserts, then calls `setTime` for January to test the earlier branch. What happens? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "It fails; the time service does not go backwards",
+          "correct": true
+        },
+        {
+          "text": "It succeeds, as in Daml Studio",
+          "correct": false
+        },
+        {
+          "text": "It succeeds but archives contracts created in between",
+          "correct": false
+        },
+        {
+          "text": "It is ignored and time stays at March",
+          "correct": false
+        },
+        {
+          "text": "It succeeds only if no contract was created",
+          "correct": false
+        },
+        {
+          "text": "It rolls the ledger back to January",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The ledger time service does not support going backwards in time; only Daml Studio allows it, so order the assertions chronologically or split them into separate scripts.",
+      "reference": {
+        "title": "Daml.Script: setTime",
+        "url": "https://docs.canton.network/appdev/reference/daml-script/daml-script#:~:text=the%20ledger%20time%20service%20does%20not%20support%20going%20backwards%20in%20time"
+      },
+      "source": {
+        "unitId": "A6-U5",
+        "lmsUnitId": "2950",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U5-5.2-c01",
+      "prompt": "A test's query on the reading party's validator runs before the accepted transaction has arrived there. What is this cause of flakiness called? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Propagation delay",
+          "correct": true
+        },
+        {
+          "text": "Party visibility",
+          "correct": false
+        },
+        {
+          "text": "Concurrent exercise",
+          "correct": false
+        },
+        {
+          "text": "Command deduplication",
+          "correct": false
+        },
+        {
+          "text": "Ledger time skew",
+          "correct": false
+        },
+        {
+          "text": "Contention",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Distributed systems introduce data propagation delays: a command succeeds but the transaction has not yet appeared on the reading party's validator, so a query that runs at once may find nothing.",
+      "reference": {
+        "title": "Testing Strategies: Dealing with Flaky Tests",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=Distributed%20systems%20introduce%20data%20propagation%20delays%20and%20concurrent%20execution"
+      },
+      "source": {
+        "unitId": "A6-U5",
+        "lmsUnitId": "2950",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U5-5.2-c02",
+      "prompt": "A test waits with `sleep 2` for a contract to appear and still fails now and then. What replaces the sleep? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Polling with a timeout",
+          "correct": true
+        },
+        {
+          "text": "A longer fixed sleep",
+          "correct": false
+        },
+        {
+          "text": "Retrying the whole test three times",
+          "correct": false
+        },
+        {
+          "text": "Querying as the submitter instead",
+          "correct": false
+        },
+        {
+          "text": "A `sleep 10`",
+          "correct": false
+        },
+        {
+          "text": "Disabling parallel test runs",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Use polling with timeouts rather than fixed sleeps: the test proceeds as soon as the state appears and fails only when the timeout elapses, which is correct on fast and slow machines alike.",
+      "reference": {
+        "title": "Testing Strategies: Dealing with Flaky Tests",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=Use%20polling%20with%20timeouts%20rather%20than%20fixed%20sleeps"
+      },
+      "source": {
+        "unitId": "A6-U5",
+        "lmsUnitId": "2950",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U5-5.2-c03",
+      "prompt": "In a Daml Script running against a live ledger, what is `sleep` meant for? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Pausing between repeated `query` calls",
+          "correct": true
+        },
+        {
+          "text": "Advancing ledger time by the given interval",
+          "correct": false
+        },
+        {
+          "text": "Letting the automation finish before the script exits",
+          "correct": false
+        },
+        {
+          "text": "Simulating network latency in `dpm test`",
+          "correct": false
+        },
+        {
+          "text": "Waiting for the DAR upload to complete",
+          "correct": false
+        },
+        {
+          "text": "Delaying a submission until a deadline passes",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`sleep` is primarily useful in tests where you repeatedly call `query` until a certain state is reached; it sleeps for the same duration in wall-clock and static time mode and never moves ledger time.",
+      "reference": {
+        "title": "Daml.Script: sleep",
+        "url": "https://docs.canton.network/appdev/reference/daml-script/daml-script#:~:text=until%20a%20certain%20state%20is%20reached"
+      },
+      "source": {
+        "unitId": "A6-U5",
+        "lmsUnitId": "2950",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U5-5.2-c04",
+      "prompt": "Of the three recognised causes of flaky tests on Canton, which does per-run party isolation remove? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Concurrent exercises of one contract",
+          "correct": true
+        },
+        {
+          "text": "Propagation delay",
+          "correct": false
+        },
+        {
+          "text": "Party visibility",
+          "correct": false
+        },
+        {
+          "text": "Clock skew between validators",
+          "correct": false
+        },
+        {
+          "text": "Sequencer backpressure",
+          "correct": false
+        },
+        {
+          "text": "DAR vetting lag",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Two tests exercising the same contract simultaneously means one finds it archived; when every run acts as its own parties, no two tests share a contract, so the race cannot occur.",
+      "reference": {
+        "title": "Testing Strategies: Dealing with Flaky Tests",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=Two%20tests%20exercising%20the%20same%20contract%20simultaneously"
+      },
+      "source": {
+        "unitId": "A6-U5",
+        "lmsUnitId": "2950",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U5-5.2-c05",
+      "prompt": "A multi-validator test allocates a party and at once queries as it on another validator, failing now and then. Which cause is this? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Party visibility",
+          "correct": true
+        },
+        {
+          "text": "Propagation delay",
+          "correct": false
+        },
+        {
+          "text": "Concurrent exercises",
+          "correct": false
+        },
+        {
+          "text": "Missing `readAs` rights",
+          "correct": false
+        },
+        {
+          "text": "Command deduplication",
+          "correct": false
+        },
+        {
+          "text": "Stale package vetting",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Party visibility flakes come from querying for contracts before the party has been allocated on all relevant validators; confirm the allocation everywhere before acting as the party.",
+      "reference": {
+        "title": "Testing Strategies: Dealing with Flaky Tests",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=before%20the%20party%20has%20been%20allocated%20on%20all%20relevant%20validators"
+      },
+      "source": {
+        "unitId": "A6-U5",
+        "lmsUnitId": "2950",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U5-5.2-c06",
+      "prompt": "You wrap two conflicting submissions in `concurrently` to reproduce contention in a Daml Script. Will it? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "No; the submission order is deterministic",
+          "correct": true
+        },
+        {
+          "text": "Yes; the two race for the contract on the ledger",
+          "correct": false
+        },
+        {
+          "text": "Yes, but only under `dpm test`",
+          "correct": false
+        },
+        {
+          "text": "Yes, if both use `trySubmit`",
+          "correct": false
+        },
+        {
+          "text": "Only against a static-time ledger",
+          "correct": false
+        },
+        {
+          "text": "Only when the parties differ",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`concurrently` exists to submit many unrelated transactions faster without waiting for each completion; its submission order is deterministic and it is not intended to test contention.",
+      "reference": {
+        "title": "Daml.Script: concurrently",
+        "url": "https://docs.canton.network/appdev/reference/daml-script/daml-script#:~:text=this%20function%20is%20not%20intended%20to%20test%20contention"
+      },
+      "source": {
+        "unitId": "A6-U5",
+        "lmsUnitId": "2950",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U6-6.1-c01",
+      "prompt": "What single question does a type-level compatibility test answer about v1 and v2 of a package? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "Whether both can coexist under one name",
+          "correct": true
+        },
+        {
+          "text": "Whether every v1 workflow still completes",
+          "correct": false
+        },
+        {
+          "text": "Whether v2 contracts downgrade to v1",
+          "correct": false
+        },
+        {
+          "text": "Whether the backend bindings still compile",
+          "correct": false
+        },
+        {
+          "text": "Whether v2 is faster than v1",
+          "correct": false
+        },
+        {
+          "text": "Whether the DAR size stayed under 1 MB",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A type-level compatibility test checks whether the old and new versions of a package with the same name can coexist without breaking; it says nothing about running workflows.",
+      "reference": {
+        "title": "Testing Upgrades: Type-Level Compatibility Tests",
+        "url": "https://docs.canton.network/appdev/modules/m6-testing-upgrades#:~:text=with%20the%20same%20name%20can%20coexist%20without%20breaking"
+      },
+      "source": {
+        "unitId": "A6-U6",
+        "lmsUnitId": "2951",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U6-6.1-c02",
+      "prompt": "During development, before any sandbox is started, which command tells you whether v2 is upgrade-compatible with v1? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "`dpm upgrade-check`",
+          "correct": true
+        },
+        {
+          "text": "`dpm test --upgrades`",
+          "correct": false
+        },
+        {
+          "text": "`dpm build --check`",
+          "correct": false
+        },
+        {
+          "text": "`dpm validate-dar`",
+          "correct": false
+        },
+        {
+          "text": "`dpm sandbox --dar v2.dar`",
+          "correct": false
+        },
+        {
+          "text": "`dpm script --upgrade`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The easiest way to test type-level compatibility during development is `dpm upgrade-check`; CI reproduces it by uploading the production v1 DAR and then v2 to a fresh participant.",
+      "reference": {
+        "title": "Testing Upgrades: Type-Level Compatibility Tests",
+        "url": "https://docs.canton.network/appdev/modules/m6-testing-upgrades#:~:text=The%20easiest%20way%20to%20test%20this%20during%20development%20is%20to%20use%20the"
+      },
+      "source": {
+        "unitId": "A6-U6",
+        "lmsUnitId": "2951",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U6-6.1-c03",
+      "prompt": "A workflow-level upgrade test starts the application. Which software version and which DAR does it begin with? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "v2 software, only the v1 DAR uploaded",
+          "correct": true
+        },
+        {
+          "text": "v1 software, with only the v1 DAR uploaded",
+          "correct": false
+        },
+        {
+          "text": "v2 software, only the v2 DAR uploaded",
+          "correct": false
+        },
+        {
+          "text": "v1 software, both DARs uploaded",
+          "correct": false
+        },
+        {
+          "text": "v2 software, both DARs uploaded",
+          "correct": false
+        },
+        {
+          "text": "v1 software, only the v2 DAR uploaded",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The test starts the application with v2 software but uploads only the v1 DAR to test backward compatibility, starts every core workflow, then uploads v2 and switches the backends to it.",
+      "reference": {
+        "title": "Testing Upgrades: Workflow-Level Compatibility Tests",
+        "url": "https://docs.canton.network/appdev/modules/m6-testing-upgrades#:~:text=but%20upload%20only%20the%20v1%20DAR%20file%20to%20test%20backward%20compatibility"
+      },
+      "source": {
+        "unitId": "A6-U6",
+        "lmsUnitId": "2951",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U6-6.1-c04",
+      "prompt": "Both DARs are on a sandbox and you want to prove an incompatible downgrade is refused. What do you create, and what do you check? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "v2 contracts with non-`None` new fields; v1 cannot fetch them",
+          "correct": true
+        },
+        {
+          "text": "v1 contracts; v2 code fails to fetch them",
+          "correct": false
+        },
+        {
+          "text": "v2 contracts with `None` new fields; v1 code fetches them unchanged",
+          "correct": false
+        },
+        {
+          "text": "v1 contracts; `dpm upgrade-check` rejects v2",
+          "correct": false
+        },
+        {
+          "text": "v2 contracts; the v1 DAR upload is rejected",
+          "correct": false
+        },
+        {
+          "text": "v1 contracts; v2 choices are unavailable on them",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "True cross-version downgrade testing uploads both DARs, creates contracts with v2 data (non-`None` optional fields) and verifies that v1 code fails to fetch them, as expected.",
+      "reference": {
+        "title": "Testing Upgrades: Testing incompatible downgrades",
+        "url": "https://docs.canton.network/appdev/modules/m6-testing-upgrades#:~:text=then%20verify%20that%20v1%20code%20fails%20to%20fetch%20them%20as%20expected"
+      },
+      "source": {
+        "unitId": "A6-U6",
+        "lmsUnitId": "2951",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U6-6.1-c05",
+      "prompt": "The unchanged v1 test suite is run against the v2 package and three scripts fail. What does that tell you? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "v2 has a backward-compatibility issue",
+          "correct": true
+        },
+        {
+          "text": "The tests need rewriting for v2",
+          "correct": false
+        },
+        {
+          "text": "The v1 DAR was not uploaded first",
+          "correct": false
+        },
+        {
+          "text": "The scripts ran in the wrong package version",
+          "correct": false
+        },
+        {
+          "text": "Nothing; v1 tests are expected to fail on v2",
+          "correct": false
+        },
+        {
+          "text": "The `upgrades:` field is missing",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Every upgrade runs the full existing suite against the new version; v1 tests should pass unchanged when run against v2, and when they do not there is a backward-compatibility issue.",
+      "reference": {
+        "title": "Testing Upgrades: Regression Testing",
+        "url": "https://docs.canton.network/appdev/modules/m6-testing-upgrades#:~:text=Your%20v1%20tests%20should%20pass%20unchanged%20when%20run%20against%20v2"
+      },
+      "source": {
+        "unitId": "A6-U6",
+        "lmsUnitId": "2951",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U6-6.1-c06",
+      "prompt": "A component on v2 fetches a contract created under v1, before the optional `expiryDate` field existed. What does `expiryDate` hold? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "`None`",
+          "correct": true
+        },
+        {
+          "text": "The v2 default from the template",
+          "correct": false
+        },
+        {
+          "text": "An empty `Text`",
+          "correct": false
+        },
+        {
+          "text": "The fetch fails with an upgrade error",
+          "correct": false
+        },
+        {
+          "text": "The ledger time of the create",
+          "correct": false
+        },
+        {
+          "text": "`Some` of a zero value",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "When a component fetches a contract created from an older version, the newly introduced `Optional` fields default to `None`; that is the guarantee a cross-version script asserts.",
+      "reference": {
+        "title": "Upgrade Compatibility: Adding Optional fields",
+        "url": "https://docs.canton.network/appdev/modules/m6-upgrade-compatibility#:~:text=When%20a%20component%20fetches%20a%20contract%20created%20from%20an%20older%20version"
+      },
+      "source": {
+        "unitId": "A6-U6",
+        "lmsUnitId": "2951",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U7-7.1-c01",
+      "prompt": "A Daml Script assertion fails in the CI test stage. How does the pipeline find out? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "`dpm test` exits with a non-zero code",
+          "correct": true
+        },
+        {
+          "text": "`dpm test` writes a failure file",
+          "correct": false
+        },
+        {
+          "text": "The coverage report drops below the gate",
+          "correct": false
+        },
+        {
+          "text": "The sandbox stops",
+          "correct": false
+        },
+        {
+          "text": "A `FAILED` line must be grepped from the log",
+          "correct": false
+        },
+        {
+          "text": "The next stage's DAR upload is rejected",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "If any assertion fails, `dpm test` exits with a non-zero code and the pipeline fails, so no parsing of the output is needed.",
+      "reference": {
+        "title": "CI/CD Integration: Test Stage",
+        "url": "https://docs.canton.network/appdev/modules/m5-ci-cd-integration#:~:text=exits%20with%20a%20non-zero%20code%20and%20the%20pipeline%20fails"
+      },
+      "source": {
+        "unitId": "A6-U7",
+        "lmsUnitId": "2952",
+        "topicId": "7.1",
+        "eo": [
+          "EO-7.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U7-7.1-c02",
+      "prompt": "What property of DAR compilation makes it safe to cache `.daml/dist/` between CI runs? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "It is deterministic for the same source and SDK",
+          "correct": true
+        },
+        {
+          "text": "DARs are content-addressed by the registry",
+          "correct": false
+        },
+        {
+          "text": "The sandbox re-validates cached DARs",
+          "correct": false
+        },
+        {
+          "text": "`dpm build` skips unchanged files on its own",
+          "correct": false
+        },
+        {
+          "text": "DARs carry no version metadata",
+          "correct": false
+        },
+        {
+          "text": "The cache is keyed on the git commit",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "DAR compilation is deterministic: the same source code and SDK version produces the same DAR, so caching `.daml/dist/` lets CI skip recompilation when the Daml source has not changed.",
+      "reference": {
+        "title": "CI/CD Integration: Build caching",
+        "url": "https://docs.canton.network/appdev/modules/m5-ci-cd-integration#:~:text=the%20same%20source%20code%20and%20SDK%20version%20produces%20the%20same%20DAR"
+      },
+      "source": {
+        "unitId": "A6-U7",
+        "lmsUnitId": "2952",
+        "topicId": "7.1",
+        "eo": [
+          "EO-7.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U7-7.1-c03",
+      "prompt": "In the CI test stage, when do the backend's integration tests run, and against what? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "After the Daml tests pass, against a sandbox",
+          "correct": true
+        },
+        {
+          "text": "Before the Daml tests, against a sandbox",
+          "correct": false
+        },
+        {
+          "text": "In parallel with `dpm test`, against LocalNet",
+          "correct": false
+        },
+        {
+          "text": "After deployment, against DevNet",
+          "correct": false
+        },
+        {
+          "text": "Only on `main`, against TestNet",
+          "correct": false
+        },
+        {
+          "text": "Inside `dpm test`, against the in-memory ledger",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "After the Daml tests pass, the backend's integration tests run against a sandbox started for the job; a full multi-validator setup uses LocalNet with Docker Compose instead.",
+      "reference": {
+        "title": "CI/CD Integration: Backend integration tests",
+        "url": "https://docs.canton.network/appdev/modules/m5-ci-cd-integration#:~:text=integration%20tests%20against%20a%20sandbox"
+      },
+      "source": {
+        "unitId": "A6-U7",
+        "lmsUnitId": "2952",
+        "topicId": "7.1",
+        "eo": [
+          "EO-7.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U7-7.2-c01",
+      "prompt": "A push to `main` has passed every stage. Which environment receives the deployment with no one approving it? (Unit 7.2)",
+      "choices": [
+        {
+          "text": "DevNet",
+          "correct": true
+        },
+        {
+          "text": "TestNet",
+          "correct": false
+        },
+        {
+          "text": "MainNet",
+          "correct": false
+        },
+        {
+          "text": "LocalNet",
+          "correct": false
+        },
+        {
+          "text": "All three at once",
+          "correct": false
+        },
+        {
+          "text": "None; every deploy is manual",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Pushes to `main` deploy to DevNet automatically; a manual approval gate promotes from DevNet to TestNet and another from TestNet to MainNet.",
+      "reference": {
+        "title": "CI/CD Integration: Environment promotion",
+        "url": "https://docs.canton.network/appdev/modules/m5-ci-cd-integration#:~:text=deploy%20to%20DevNet%20automatically"
+      },
+      "source": {
+        "unitId": "A6-U7",
+        "lmsUnitId": "2952",
+        "topicId": "7.2",
+        "eo": [
+          "EO-7.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U7-7.2-c02",
+      "prompt": "Promotion from TestNet to MainNet is approved. What does the pipeline run? (Unit 7.2)",
+      "choices": [
+        {
+          "text": "The same steps with MainNet's configuration",
+          "correct": true
+        },
+        {
+          "text": "A full rebuild from source for MainNet",
+          "correct": false
+        },
+        {
+          "text": "Only the DAR upload; services are untouched",
+          "correct": false
+        },
+        {
+          "text": "The upgrade stage again, then a manual upload",
+          "correct": false
+        },
+        {
+          "text": "A copy of the TestNet containers, byte for byte",
+          "correct": false
+        },
+        {
+          "text": "`dpm test` against MainNet",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each promotion runs the same deployment steps with different environment configuration; what changes between DevNet, TestNet and MainNet is the configuration, not the steps.",
+      "reference": {
+        "title": "CI/CD Integration: Environment promotion",
+        "url": "https://docs.canton.network/appdev/modules/m5-ci-cd-integration#:~:text=runs%20the%20same%20deployment%20steps%20with%20different%20environment%20configuration"
+      },
+      "source": {
+        "unitId": "A6-U7",
+        "lmsUnitId": "2952",
+        "topicId": "7.2",
+        "eo": [
+          "EO-7.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U7-7.2-c03",
+      "prompt": "Where does upgrade-compatibility testing sit in the pipeline relative to the ordinary build and test? (Unit 7.2)",
+      "choices": [
+        {
+          "text": "A separate stage, after them",
+          "correct": true
+        },
+        {
+          "text": "Inside the build stage, before `dpm test`",
+          "correct": false
+        },
+        {
+          "text": "Inside the test stage, before `dpm test`",
+          "correct": false
+        },
+        {
+          "text": "In the deploy stage, after the DAR upload",
+          "correct": false
+        },
+        {
+          "text": "In a nightly pipeline, not per change",
+          "correct": false
+        },
+        {
+          "text": "Before the build, on the previous DAR",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Upgrade testing is added to the CI pipeline as a separate stage that runs after the standard build and test, so an incompatible upgrade is stopped before anything is deployed.",
+      "reference": {
+        "title": "Testing Upgrades: CI Integration",
+        "url": "https://docs.canton.network/appdev/modules/m6-testing-upgrades#:~:text=as%20a%20separate%20stage%20that%20runs%20after%20the%20standard%20build%20and%20test"
+      },
+      "source": {
+        "unitId": "A6-U7",
+        "lmsUnitId": "2952",
+        "topicId": "7.2",
+        "eo": [
+          "EO-7.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U7-7.2-c04",
+      "prompt": "Alerts tuned on health metrics during development have done their job once the pipeline is green. What becomes of them? (Unit 7.2)",
+      "choices": [
+        {
+          "text": "They are reused in operations",
+          "correct": true
+        },
+        {
+          "text": "They are deleted to cut noise",
+          "correct": false
+        },
+        {
+          "text": "They stay in CI only",
+          "correct": false
+        },
+        {
+          "text": "They are replaced by a single uptime check",
+          "correct": false
+        },
+        {
+          "text": "They are rewritten by the operations team from scratch",
+          "correct": false
+        },
+        {
+          "text": "They are disabled until the first incident",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Well-tuned alerts established during development can be reused in operations to detect system health issues, which closes the loop between testing and running the system.",
+      "reference": {
+        "title": "CI/CD Integration: Monitoring CI Health",
+        "url": "https://docs.canton.network/appdev/modules/m5-ci-cd-integration#:~:text=can%20be%20reused%20in%20operations%20to%20detect%20system%20health%20issues"
+      },
+      "source": {
+        "unitId": "A6-U7",
+        "lmsUnitId": "2952",
+        "topicId": "7.2",
+        "eo": [
+          "EO-7.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U7-7.2-c05",
+      "prompt": "An integration job fails in CI and afterwards nobody can tell why. Which practice provides the evidence next time? (Unit 7.2)",
+      "choices": [
+        {
+          "text": "Capturing logs in CI runs",
+          "correct": true
+        },
+        {
+          "text": "Re-running the job until it passes",
+          "correct": false
+        },
+        {
+          "text": "Raising the job timeout",
+          "correct": false
+        },
+        {
+          "text": "Running the suite locally instead",
+          "correct": false
+        },
+        {
+          "text": "Adding a fixed sleep before each assertion",
+          "correct": false
+        },
+        {
+          "text": "Switching the job to LocalNet",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Logs captured in CI runs are reviewed and used for debugging CI failures; together with alerts on health metrics they are the monitoring built during development.",
+      "reference": {
+        "title": "CI/CD Integration: Monitoring CI Health",
+        "url": "https://docs.canton.network/appdev/modules/m5-ci-cd-integration#:~:text=capturing%20logs%20in%20CI%20runs"
+      },
+      "source": {
+        "unitId": "A6-U7",
+        "lmsUnitId": "2952",
+        "topicId": "7.2",
+        "eo": [
+          "EO-7.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U7-7.2-c06",
+      "prompt": "Which check is the regression guard that every upgrade must pass before it ships? (Unit 7.2)",
+      "choices": [
+        {
+          "text": "The existing suite, run against the new version",
+          "correct": true
+        },
+        {
+          "text": "A second `dpm upgrade-check` on the deployed DAR",
+          "correct": false
+        },
+        {
+          "text": "A manual review of the diff between v1 and v2",
+          "correct": false
+        },
+        {
+          "text": "The cross-version scripts only",
+          "correct": false
+        },
+        {
+          "text": "A DevNet soak run of one hour",
+          "correct": false
+        },
+        {
+          "text": "Uploading v2 before v1 on a sandbox",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Every upgrade should run the full existing test suite against the new package version; the v1 tests passing unchanged on v2 is the guard against a backward-compatibility regression.",
+      "reference": {
+        "title": "Testing Upgrades: Regression Testing",
+        "url": "https://docs.canton.network/appdev/modules/m6-testing-upgrades#:~:text=run%20your%20full%20existing%20test%20suite%20against%20the%20new%20package%20version"
+      },
+      "source": {
+        "unitId": "A6-U7",
+        "lmsUnitId": "2952",
+        "topicId": "7.2",
+        "eo": [
+          "EO-7.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    }
+  ]
+}

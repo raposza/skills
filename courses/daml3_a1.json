@@ -1,0 +1,2221 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "group": "Daml 3 Application Developer",
+    "title": "Daml 3 Application Developer Course 1: Advanced Daml Patterns",
+    "trainingId": "186"
+  },
+  "cards": [
+    {
+      "id": "A1-U2-2.1-c01",
+      "prompt": "A settlement service must move `Cash`, `Bond` and `LoyaltyPoint` contracts with one code path, and more asset templates will arrive later. What do you write the service against? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "An interface the templates implement",
+          "correct": true
+        },
+        {
+          "text": "A parent template the three extend",
+          "correct": false
+        },
+        {
+          "text": "A sum type with one constructor per template",
+          "correct": false
+        },
+        {
+          "text": "A type class with one instance per template",
+          "correct": false
+        },
+        {
+          "text": "A `TemplateTypeRep` switch over the three templates",
+          "correct": false
+        },
+        {
+          "text": "A shared record type the three templates embed",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Code written in terms of an interface instead of a concrete template works for every template that implements it, so a new asset template joins without the service changing.",
+      "reference": {
+        "title": "Interfaces",
+        "url": "https://docs.canton.network/appdev/modules/m3-interfaces#:~:text=write%20applications%20in%20terms%20of%20the%20interface"
+      },
+      "source": {
+        "unitId": "A1-U2",
+        "lmsUnitId": "2917",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U2-2.1-c02",
+      "prompt": "You are asked what an `interface` declaration actually fixes for its implementers. Which three things? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "A view type, method signatures and choices",
+          "correct": true
+        },
+        {
+          "text": "Signatories, observers and choices",
+          "correct": false
+        },
+        {
+          "text": "Fields, a key and choices",
+          "correct": false
+        },
+        {
+          "text": "A view type, signatories and a key",
+          "correct": false
+        },
+        {
+          "text": "Method bodies, a view type and observers",
+          "correct": false
+        },
+        {
+          "text": "Choices, preconditions and a view type",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An interface is an abstract type whose behaviour is specified by its view type, its method signatures and its choices; who signs a contract stays with the implementing template.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=an%20abstract%20type%20together%20with%20a%20behavior%20specified%20by%20its%20view%20type"
+      },
+      "source": {
+        "unitId": "A1-U2",
+        "lmsUnitId": "2917",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U2-2.1-c03",
+      "prompt": "You write `IAsset with issuer = bank, owner = alice, amount = 1.0` to build an interface value directly. What happens? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "It does not compile; use `toInterface` instead",
+          "correct": true
+        },
+        {
+          "text": "It compiles and creates an abstract contract",
+          "correct": false
+        },
+        {
+          "text": "It compiles once `IAsset` has a `viewtype`",
+          "correct": false
+        },
+        {
+          "text": "It compiles but the value has no template behind it",
+          "correct": false
+        },
+        {
+          "text": "It compiles if the fields match the view record",
+          "correct": false
+        },
+        {
+          "text": "It fails at runtime with a type mismatch",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The abstract type an interface introduces has no data constructor; a value of it is only obtained by applying `toInterface` to a template value.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=Values%20of%20this%20type%20cannot%20be%20created%20using%20a%20data%20constructor"
+      },
+      "source": {
+        "unitId": "A1-U2",
+        "lmsUnitId": "2917",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U2-2.2-c01",
+      "prompt": "You declare `viewtype Decimal` on an interface so that each implementer just exposes its amount. Will that compile? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "No, a view type has to be a record",
+          "correct": true
+        },
+        {
+          "text": "Yes, any serializable type is allowed",
+          "correct": false
+        },
+        {
+          "text": "Yes, but only if every implementer stores a `Decimal`",
+          "correct": false
+        },
+        {
+          "text": "No, a view type has to be a template",
+          "correct": false
+        },
+        {
+          "text": "No, a view type has to be a tuple of fields",
+          "correct": false
+        },
+        {
+          "text": "Yes, provided the type derives `Show`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The type named by `viewtype` must be a record; the uniform projection of an implementer is a record value, not a bare primitive.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=The%20type%20must%20be%20a%20record"
+      },
+      "source": {
+        "unitId": "A1-U2",
+        "lmsUnitId": "2917",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U2-2.2-c02",
+      "prompt": "An interface declares no methods at all, only `viewtype AssetView` and one choice. What must every `interface instance` for it still define? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "The `view` method",
+          "correct": true
+        },
+        {
+          "text": "Nothing; an empty instance block",
+          "correct": false
+        },
+        {
+          "text": "The choice body",
+          "correct": false
+        },
+        {
+          "text": "The `viewtype` again",
+          "correct": false
+        },
+        {
+          "text": "A `signatory` clause",
+          "correct": false
+        },
+        {
+          "text": "A `toInterface` function",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Every interface instance must implement the special `view` method, returning a value of the declared view type, whatever other methods the interface has.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=All%20interface%20instances%20must%20implement%20a%20special"
+      },
+      "source": {
+        "unitId": "A1-U2",
+        "lmsUnitId": "2917",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U2-2.2-c03",
+      "prompt": "`Transfer` is declared on `IAsset` with `controller (view this).owner`. `Bond` later adds an `IAsset` instance. Can a bond's owner exercise `Transfer` on it? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "Yes, as the controlling party of any implementer",
+          "correct": true
+        },
+        {
+          "text": "Only if `Bond` re-declares `Transfer`",
+          "correct": false
+        },
+        {
+          "text": "Only if `Bond` lists `owner` as a signatory",
+          "correct": false
+        },
+        {
+          "text": "No, interface choices work only on the first implementer",
+          "correct": false
+        },
+        {
+          "text": "Only if `Transfer` is declared `nonconsuming`",
+          "correct": false
+        },
+        {
+          "text": "No, `Bond` must define its own `Transfer` choice",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Any contract of a template type for which an interface instance exists grants the interface choice to its controlling party; the choice is declared once, on the interface.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=will%20grant%20the%20choice%20to%20the%20controlling%20party"
+      },
+      "source": {
+        "unitId": "A1-U2",
+        "lmsUnitId": "2917",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U2-2.3-c01",
+      "prompt": "An `interface instance IAsset for Cash` block defines `view` but omits the interface's `setOwner` method. What happens at build time? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "A compile error; every method must be implemented",
+          "correct": true
+        },
+        {
+          "text": "A warning; the method falls back to a default",
+          "correct": false
+        },
+        {
+          "text": "It builds; `setOwner` is resolved at runtime",
+          "correct": false
+        },
+        {
+          "text": "It builds; only `view` is mandatory",
+          "correct": false
+        },
+        {
+          "text": "A compile error, because `view` may not come first",
+          "correct": false
+        },
+        {
+          "text": "It builds, but `Transfer` fails on `Cash` contracts",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The `where` block of an interface instance must implement all the methods of the interface; a missing method is rejected by the compiler.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=all%20the%20methods%20of%20the%20interface%20must%20be%20implemented"
+      },
+      "source": {
+        "unitId": "A1-U2",
+        "lmsUnitId": "2917",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U2-2.3-c02",
+      "prompt": "Inside `template Cash` you write `interface instance IAsset for Bond where …`. What does the compiler say? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "Rejected: the template after `for` must be `Cash`",
+          "correct": true
+        },
+        {
+          "text": "Accepted: any template may host another's instance",
+          "correct": false
+        },
+        {
+          "text": "Accepted, if `Bond` is in the same package",
+          "correct": false
+        },
+        {
+          "text": "Rejected: instances belong in the interface body",
+          "correct": false
+        },
+        {
+          "text": "Accepted, but `Bond` gets a warning",
+          "correct": false
+        },
+        {
+          "text": "Rejected: `Bond` needs a `viewtype`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A template declaration may only contain `interface instance` clauses for that same template; the template named after `for` must match the enclosing declaration.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=The%20template%20of%20the%20clause%20must%20match%20the%20enclosing%20declaration"
+      },
+      "source": {
+        "unitId": "A1-U2",
+        "lmsUnitId": "2917",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U2-2.3-c03",
+      "prompt": "`c : Cash` and `Cash` has an `IAsset` instance with method `setOwner`. You call `setOwner c bob`. What happens? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "Type error; convert with `toInterface` first",
+          "correct": true
+        },
+        {
+          "text": "It returns a new `Cash` value",
+          "correct": false
+        },
+        {
+          "text": "It returns an `IAsset` value wrapping a new `Cash`",
+          "correct": false
+        },
+        {
+          "text": "It compiles and fails at runtime",
+          "correct": false
+        },
+        {
+          "text": "It works because `c` implements `IAsset`",
+          "correct": false
+        },
+        {
+          "text": "It returns `Optional IAsset`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An interface method is a function whose first argument is the interface type, so it cannot be applied to a template value even when an instance exists; `toInterface c` comes first.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=Methods%20cannot%20be%20applied%20to%20template%20values"
+      },
+      "source": {
+        "unitId": "A1-U2",
+        "lmsUnitId": "2917",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U3-3.1-c01",
+      "prompt": "A backend subscribes to the Ledger API with a filter on the `IAsset` interface rather than on templates. What does it receive for each matching contract? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "The interface's view record",
+          "correct": true
+        },
+        {
+          "text": "The full template payload",
+          "correct": false
+        },
+        {
+          "text": "Only the contract ID",
+          "correct": false
+        },
+        {
+          "text": "The template payload plus the view",
+          "correct": false
+        },
+        {
+          "text": "The view plus the template's signatories",
+          "correct": false
+        },
+        {
+          "text": "A `TemplateTypeRep` to look the payload up",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The type declared by `viewtype` is what subscriptions on an interface return, which is why the view is the uniform data every implementer must expose.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=This%20type%20is%20returned%20by%20subscriptions%20on%20interfaces"
+      },
+      "source": {
+        "unitId": "A1-U3",
+        "lmsUnitId": "2918",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U3-3.1-c02",
+      "prompt": "You hold `cid : ContractId Cash` and want to exercise the interface choice `Transfer` declared on `IAsset`. What do you exercise it on? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "`toInterfaceContractId @IAsset cid`",
+          "correct": true
+        },
+        {
+          "text": "`cid` directly; the instance makes the choice available",
+          "correct": false
+        },
+        {
+          "text": "`fromInterfaceContractId @Cash cid`",
+          "correct": false
+        },
+        {
+          "text": "`coerceInterfaceContractId @IAsset cid`",
+          "correct": false
+        },
+        {
+          "text": "`cid` after fetching it with `fetch`",
+          "correct": false
+        },
+        {
+          "text": "`toInterface @IAsset cid`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Interface choices are exercised only on values of the interface type, so a template contract ID is first converted to an interface contract ID.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=can%20only%20be%20exercised%20on%20values%20of%20the%20corresponding%20interface%20type"
+      },
+      "source": {
+        "unitId": "A1-U3",
+        "lmsUnitId": "2918",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U3-3.1-c03",
+      "prompt": "`Transfer` on `IAsset` runs `create (setOwner this newOwner)` and is exercised on a `Cash` contract. What ends up on the ledger? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "A new `Cash` contract",
+          "correct": true
+        },
+        {
+          "text": "A new `IAsset` contract",
+          "correct": false
+        },
+        {
+          "text": "A new contract of the interface's view type",
+          "correct": false
+        },
+        {
+          "text": "A new `AssetView` contract",
+          "correct": false
+        },
+        {
+          "text": "A new contract of whichever template is listed first",
+          "correct": false
+        },
+        {
+          "text": "Nothing new; the existing `Cash` is updated in place",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An interface value carries the type and parameters of the template value it was built from, so creating it creates a contract of that same template.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=carries%20inside%20it%20the%20type%20and%20parameters%20of%20the%20template%20value"
+      },
+      "source": {
+        "unitId": "A1-U3",
+        "lmsUnitId": "2918",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U3-3.2-c01",
+      "prompt": "`fromInterfaceContractId @Cash iCid` is applied to an `IAsset` contract ID that actually points to a `Bond`. When does anything go wrong? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "At the later `fetch` or `exercise`",
+          "correct": true
+        },
+        {
+          "text": "Immediately; the call returns `None`",
+          "correct": false
+        },
+        {
+          "text": "At compile time",
+          "correct": false
+        },
+        {
+          "text": "Never; the ID is re-typed safely",
+          "correct": false
+        },
+        {
+          "text": "Immediately; the call aborts the transaction",
+          "correct": false
+        },
+        {
+          "text": "At the next `toInterfaceContractId`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The function does not verify that the contract ID points to a contract of the resulting type; a mismatch only surfaces when the ID is later fetched, exercised or archived.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=does%20not%20verify%20that%20the%20given%20contract%20id%20actually%20points"
+      },
+      "source": {
+        "unitId": "A1-U3",
+        "lmsUnitId": "2918",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U3-3.2-c02",
+      "prompt": "A choice body needs both the `ContractId Cash` and the `Cash` behind an `IAsset` contract ID, and `None` if it is some other implementer. Which single function? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "`fetchFromInterface @Cash`",
+          "correct": true
+        },
+        {
+          "text": "`fromInterfaceContractId @Cash` then `fetch`",
+          "correct": false
+        },
+        {
+          "text": "`fetchByInterface @Cash`",
+          "correct": false
+        },
+        {
+          "text": "`coerceInterfaceContractId @Cash` then `fetch`",
+          "correct": false
+        },
+        {
+          "text": "`fetchByKey @Cash`",
+          "correct": false
+        },
+        {
+          "text": "`fromInterface @Cash` on the ID",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`fetchFromInterface` fetches by interface and converts, returning both the converted contract and its ID when the template matches, or `None` otherwise.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=the%20converted%20contract%20and%20its%20contract%20id%20if%20the%20conversion%20is%20successful"
+      },
+      "source": {
+        "unitId": "A1-U3",
+        "lmsUnitId": "2918",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U3-3.2-c03",
+      "prompt": "You need to turn `ContractId Bond` into `ContractId IAsset` before handing it to interface code. Which conversion applies? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "`toInterfaceContractId`",
+          "correct": true
+        },
+        {
+          "text": "`toInterface`",
+          "correct": false
+        },
+        {
+          "text": "`coerceInterfaceContractId`",
+          "correct": false
+        },
+        {
+          "text": "`fromInterfaceContractId`",
+          "correct": false
+        },
+        {
+          "text": "`fetchFromInterface`",
+          "correct": false
+        },
+        {
+          "text": "`interfaceTypeRep`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`toInterfaceContractId` converts a template contract ID into an interface contract ID; `toInterface` works on values, not IDs, and the coerce variant is for interface to interface.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=Converts%20a%20template%20Contract%20ID%20into%20an%20Interface%20Contract%20ID"
+      },
+      "source": {
+        "unitId": "A1-U3",
+        "lmsUnitId": "2918",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U3-3.3-c01",
+      "prompt": "Two organisations run different asset templates, and a third wants one integration that works with both. What does it need from the two templates? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "Both implement the same interface",
+          "correct": true
+        },
+        {
+          "text": "Both share one package",
+          "correct": false
+        },
+        {
+          "text": "Both share the same field names",
+          "correct": false
+        },
+        {
+          "text": "Both are signed by the same party",
+          "correct": false
+        },
+        {
+          "text": "Both derive from one base template",
+          "correct": false
+        },
+        {
+          "text": "Both expose a contract key",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Contracts built on different templates interoperate as long as they implement the same interface, so the integration is written against that interface.",
+      "reference": {
+        "title": "Interfaces",
+        "url": "https://docs.canton.network/appdev/modules/m3-interfaces#:~:text=contracts%20built%20on%20different%20templates%20can%20interoperate"
+      },
+      "source": {
+        "unitId": "A1-U3",
+        "lmsUnitId": "2918",
+        "topicId": "3.3",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U3-3.3-c02",
+      "prompt": "You issue a fungible token and want wallets across the Canton Network to handle it without custom integration. Which interfaces do you implement? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "The Token Standard (CIP-0056) interfaces",
+          "correct": true
+        },
+        {
+          "text": "The dApp Standard (CIP-0103) interfaces",
+          "correct": false
+        },
+        {
+          "text": "The Splice validator interfaces",
+          "correct": false
+        },
+        {
+          "text": "The wallet's own template interfaces",
+          "correct": false
+        },
+        {
+          "text": "The Amulet template directly",
+          "correct": false
+        },
+        {
+          "text": "The `DA.Token` library interfaces",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "CIP-0056 defines a standard interface for fungible tokens on the Canton Network; implementing it is what gives compatibility with wallets and other applications.",
+      "reference": {
+        "title": "Interfaces: Interfaces on Canton Network",
+        "url": "https://docs.canton.network/appdev/modules/m3-interfaces#:~:text=Defines%20a%20standard%20interface%20for%20fungible%20tokens%20on%20Canton%20Network"
+      },
+      "source": {
+        "unitId": "A1-U3",
+        "lmsUnitId": "2918",
+        "topicId": "3.3",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U3-3.3-c03",
+      "prompt": "You plan one package holding `IAsset` together with the `Cash` and `Bond` templates that implement it. Why is that layout discouraged? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "Interface definitions cannot be upgraded",
+          "correct": true
+        },
+        {
+          "text": "Interface instances cannot be upgraded",
+          "correct": false
+        },
+        {
+          "text": "A package may hold at most one interface",
+          "correct": false
+        },
+        {
+          "text": "Templates in an interface package get no views",
+          "correct": false
+        },
+        {
+          "text": "The templates could not be exercised by interface",
+          "correct": false
+        },
+        {
+          "text": "Interfaces require their own Daml-LF version",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Interface definitions cannot be upgraded, so they are declared in a package of their own that defines no template, leaving the template package free to be upgraded.",
+      "reference": {
+        "title": "Smart Contract Upgrading Reference: Interface and Exception Definitions",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrading-reference#:~:text=we%20recommend%20declaring%20interfaces%20and%20exceptions%20in%20a%20package%20of%20their%20own"
+      },
+      "source": {
+        "unitId": "A1-U3",
+        "lmsUnitId": "2918",
+        "topicId": "3.3",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U4-4.1-c01",
+      "prompt": "A choice body creates a contract whose signatories are the issuer and a regulator. Whose authority must the body have at that point? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "The issuer's and the regulator's",
+          "correct": true
+        },
+        {
+          "text": "The exercising controller's only",
+          "correct": false
+        },
+        {
+          "text": "The submitting party's only",
+          "correct": false
+        },
+        {
+          "text": "The issuer's only",
+          "correct": false
+        },
+        {
+          "text": "The regulator's only",
+          "correct": false
+        },
+        {
+          "text": "The contract's observers'",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The required authorizers of a create action are the signatories of the contract, so every signatory's authority must be present where the create happens.",
+      "reference": {
+        "title": "Authorization Model",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=required%20authorizers%20of%20a%20create%20action%20are%20the%20signatories%20of%20the%20contract"
+      },
+      "source": {
+        "unitId": "A1-U4",
+        "lmsUnitId": "2919",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1",
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U4-4.1-c02",
+      "prompt": "A choice is declared `controller owner, newOwner`. The owner alone submits an exercise. What happens? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Rejected; all controllers must authorize",
+          "correct": true
+        },
+        {
+          "text": "Accepted; one controller is enough",
+          "correct": false
+        },
+        {
+          "text": "Accepted; the owner is also a stakeholder",
+          "correct": false
+        },
+        {
+          "text": "Accepted, but the new owner must confirm",
+          "correct": false
+        },
+        {
+          "text": "Rejected; a choice may have one controller only",
+          "correct": false
+        },
+        {
+          "text": "Accepted if the new owner is an observer",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "With several controllers the authority of all of them is needed to exercise the choice; the required authorizers of an exercise are the controllers.",
+      "reference": {
+        "title": "Authorization Model",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=the%20authority%20of%20all%20the%20controllers%20is%20needed"
+      },
+      "source": {
+        "unitId": "A1-U4",
+        "lmsUnitId": "2919",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1",
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U4-4.1-c03",
+      "prompt": "Alice is the only signatory of a contract; Bob controls its `Accept` choice. Bob exercises it and the body creates a contract signed by Alice and Bob. Why does this succeed? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "The actors' plus the signatories' authority",
+          "correct": true
+        },
+        {
+          "text": "Bob's submission acts for Alice as well",
+          "correct": false
+        },
+        {
+          "text": "Alice pre-authorised Bob when she created the contract",
+          "correct": false
+        },
+        {
+          "text": "The body runs with the controller's authority only",
+          "correct": false
+        },
+        {
+          "text": "A create inside a choice needs no authorization",
+          "correct": false
+        },
+        {
+          "text": "Observers of the contract authorise its consequences",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The consequences of an exercise are authorized by the actors of that action plus the signatories of the contract exercised, so Alice and Bob together cover the new contract.",
+      "reference": {
+        "title": "Authorization Model",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=authorized%20by%20the%20actors%20of%20that%20action%20plus%20the%20signatories"
+      },
+      "source": {
+        "unitId": "A1-U4",
+        "lmsUnitId": "2919",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1",
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U4-4.2-c01",
+      "prompt": "An IOU is signed only by its issuer, with the owner as observer. After receiving goods, the issuer wants to make the debt vanish. What can the issuer do? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "Archive it alone",
+          "correct": true
+        },
+        {
+          "text": "Nothing; the owner must consent",
+          "correct": false
+        },
+        {
+          "text": "Only exercise choices the owner controls",
+          "correct": false
+        },
+        {
+          "text": "Only transfer it to another owner",
+          "correct": false
+        },
+        {
+          "text": "Only set its amount to zero",
+          "correct": false
+        },
+        {
+          "text": "Nothing; observers block archiving",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Signatories are the parties with the power to create and archive contracts; with a single signatory, that party can archive the IOU unilaterally.",
+      "reference": {
+        "title": "Authorization Model: Prevent IOU revocation",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=the%20parties%20with%20the%20power%20to%20create%20and%20archive%20contracts"
+      },
+      "source": {
+        "unitId": "A1-U4",
+        "lmsUnitId": "2919",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U4-4.2-c02",
+      "prompt": "You add the owner as a second signatory of an IOU so the issuer cannot revoke it. What new problem appears? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "The issuer can no longer create one alone",
+          "correct": true
+        },
+        {
+          "text": "The owner can now archive it alone",
+          "correct": false
+        },
+        {
+          "text": "The owner can now change the amount",
+          "correct": false
+        },
+        {
+          "text": "The issuer loses visibility of the contract",
+          "correct": false
+        },
+        {
+          "text": "Two signatories need a contract key",
+          "correct": false
+        },
+        {
+          "text": "The issuer cannot be a controller any more",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Once the owner signs too, the owner's authority is needed to put the IOU on the ledger, so the issuer cannot issue it in a single submission.",
+      "reference": {
+        "title": "Authorization Model: Prevent IOU revocation",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=There%20is%20no%20way%20for%20Alice%20to%20issue%20or%20transfer%20this"
+      },
+      "source": {
+        "unitId": "A1-U4",
+        "lmsUnitId": "2919",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U4-4.2-c03",
+      "prompt": "Bob exercises a choice on Alice's contract; the body exercises a choice on another contract whose controller is Charlie, who is involved nowhere else. Outcome? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "Rejected: Charlie's authority is missing",
+          "correct": true
+        },
+        {
+          "text": "Accepted: the inner choice inherits Bob's authority",
+          "correct": false
+        },
+        {
+          "text": "Accepted: Alice's signature covers the inner exercise",
+          "correct": false
+        },
+        {
+          "text": "Rejected: nested exercises are not allowed",
+          "correct": false
+        },
+        {
+          "text": "Accepted if Charlie is an observer of Alice's contract",
+          "correct": false
+        },
+        {
+          "text": "Rejected: a body may create but not exercise",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The required authorizers of every action must be a subset of the authorizers of the parent, which here are Bob and Alice; Charlie's authority never enters.",
+      "reference": {
+        "title": "Authorization Model: Daml's authorization model",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=the%20required%20authorizers%20of%20every%20action%20are%20a%20subset%20of%20the%20authorizers"
+      },
+      "source": {
+        "unitId": "A1-U4",
+        "lmsUnitId": "2919",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U4-4.3-c01",
+      "prompt": "An `IouProposal` is signed by Alice and has an accept choice controlled by Bob. Whose authority is present inside the body of that choice? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "Alice's and Bob's",
+          "correct": true
+        },
+        {
+          "text": "Bob's only",
+          "correct": false
+        },
+        {
+          "text": "Alice's only",
+          "correct": false
+        },
+        {
+          "text": "Bob's, plus Alice's observers'",
+          "correct": false
+        },
+        {
+          "text": "The participant operator's",
+          "correct": false
+        },
+        {
+          "text": "Whoever is listed as observer",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The proposal carries Alice's authority as its signatory; by exercising the accept choice Bob adds his, so the body can create an IOU signed by both.",
+      "reference": {
+        "title": "Authorization Model: Propose-Accept",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=Bob%20adds%20his%20authority%20to%20that%20of%20Alice"
+      },
+      "source": {
+        "unitId": "A1-U4",
+        "lmsUnitId": "2919",
+        "topicId": "4.3",
+        "eo": [
+          "EO-4.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U4-4.3-c02",
+      "prompt": "A transfer proposal carries two signatories, the issuer and the current owner, and offers the new owner only an `Accept` choice. Which risk does a missing `Cancel` choice create? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "The new owner holds a free option",
+          "correct": true
+        },
+        {
+          "text": "The proposal can never be archived",
+          "correct": false
+        },
+        {
+          "text": "The proposal is invisible to the counterparty",
+          "correct": false
+        },
+        {
+          "text": "The accept choice cannot create the outcome",
+          "correct": false
+        },
+        {
+          "text": "The proposer loses its signatory role",
+          "correct": false
+        },
+        {
+          "text": "The proposal is rejected at submission",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "With two signatories the owner cannot archive the proposal alone, so without a `Cancel` choice the new owner could keep an open proposal as an option; `Accept`, `Reject`, `Cancel` is the usual triple.",
+      "reference": {
+        "title": "Authorization Model: Propose-Accept",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=could%20abuse%20an%20open%20TransferProposal%20as%20an%20option"
+      },
+      "source": {
+        "unitId": "A1-U4",
+        "lmsUnitId": "2919",
+        "topicId": "4.3",
+        "eo": [
+          "EO-4.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U4-4.3-c03",
+      "prompt": "A bank sends IOUs to the same customer many times a day and finds a proposal round trip for each one too slow. What pattern replaces it? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "A role contract both sign, with a `nonconsuming` send choice",
+          "correct": true
+        },
+        {
+          "text": "A proposal contract per day with a `nonconsuming` accept choice",
+          "correct": false
+        },
+        {
+          "text": "An IOU template with the customer as observer only",
+          "correct": false
+        },
+        {
+          "text": "A single IOU with a list of amounts",
+          "correct": false
+        },
+        {
+          "text": "Making the bank a signatory of the customer's party",
+          "correct": false
+        },
+        {
+          "text": "A contract key shared by bank and customer",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Pre-agreed, recurring actions are represented through relationship or role contracts: both parties sign once, and a `nonconsuming` choice lets the sender act repeatedly.",
+      "reference": {
+        "title": "Authorization Model: Role contracts",
+        "url": "https://docs.canton.network/appdev/modules/m3-authorization#:~:text=You%20can%20represent%20this%20succinctly%20in%20Daml%20through%20relationship%20or%20role%20contracts"
+      },
+      "source": {
+        "unitId": "A1-U4",
+        "lmsUnitId": "2919",
+        "topicId": "4.3",
+        "eo": [
+          "EO-4.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U4-4.4-c01",
+      "prompt": "A choice is declared with plain `choice`, no qualifier. When is the contract archived relative to the choice body? (Unit 4.4)",
+      "choices": [
+        {
+          "text": "Before the body is evaluated",
+          "correct": true
+        },
+        {
+          "text": "After the body is evaluated",
+          "correct": false
+        },
+        {
+          "text": "Never; the contract stays active",
+          "correct": false
+        },
+        {
+          "text": "Only if the body calls `archive self`",
+          "correct": false
+        },
+        {
+          "text": "When the body returns a value",
+          "correct": false
+        },
+        {
+          "text": "At the end of the transaction",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Without a qualifier a choice is consuming: the contract is archived before the evaluation of the choice body.",
+      "reference": {
+        "title": "Daml Language Reference: Choices",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=the%20contract%20is%20archived%20before%20the%20evaluation%20of%20the%20choice%20body"
+      },
+      "source": {
+        "unitId": "A1-U4",
+        "lmsUnitId": "2919",
+        "topicId": "4.4",
+        "eo": [
+          "EO-4.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U4-4.4-c02",
+      "prompt": "A choice body must `fetch self` to pass the contract on, and the contract must still be gone when the choice finishes. Which qualifier? (Unit 4.4)",
+      "choices": [
+        {
+          "text": "`postconsuming`",
+          "correct": true
+        },
+        {
+          "text": "`preconsuming`",
+          "correct": false
+        },
+        {
+          "text": "`nonconsuming`",
+          "correct": false
+        },
+        {
+          "text": "`consuming`",
+          "correct": false
+        },
+        {
+          "text": "No qualifier; `fetch self` still works in the body",
+          "correct": false
+        },
+        {
+          "text": "`consuming`, fetching `self` before the archive",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A postconsuming choice archives the contract after the body runs, so the body may still use the create arguments and the contract ID for fetching it.",
+      "reference": {
+        "title": "Daml Language Reference: Choices",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=as%20well%20as%20the%20contract%20id%20for%20fetching%20it"
+      },
+      "source": {
+        "unitId": "A1-U4",
+        "lmsUnitId": "2919",
+        "topicId": "4.4",
+        "eo": [
+          "EO-4.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U4-4.4-c03",
+      "prompt": "You want an interface choice whose body can still fetch the contract before it is archived, so you write `postconsuming choice` on the interface. Result? (Unit 4.4)",
+      "choices": [
+        {
+          "text": "Not supported on interface choices",
+          "correct": true
+        },
+        {
+          "text": "Allowed; it behaves as on a template",
+          "correct": false
+        },
+        {
+          "text": "Allowed only with `nonconsuming` as well",
+          "correct": false
+        },
+        {
+          "text": "Allowed if every implementer agrees",
+          "correct": false
+        },
+        {
+          "text": "Allowed; `preconsuming` is the one that is not",
+          "correct": false
+        },
+        {
+          "text": "Not supported unless the view holds `self`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Interface choices may be consuming (the default) or `nonconsuming`; the `preconsuming` and `postconsuming` qualifiers are not supported on them.",
+      "reference": {
+        "title": "Daml Language Reference: Interfaces",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=qualifiers%20are%20not%20supported%20on%20interface%20choices"
+      },
+      "source": {
+        "unitId": "A1-U4",
+        "lmsUnitId": "2919",
+        "topicId": "4.4",
+        "eo": [
+          "EO-4.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U5-5.1-c01",
+      "prompt": "An auditor is listed only in a template's `observer` clause. Which of these can the auditor do with such a contract? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "Read it",
+          "correct": true
+        },
+        {
+          "text": "Archive it",
+          "correct": false
+        },
+        {
+          "text": "Exercise any of its choices",
+          "correct": false
+        },
+        {
+          "text": "Change its observers",
+          "correct": false
+        },
+        {
+          "text": "Create another one",
+          "correct": false
+        },
+        {
+          "text": "Exercise choices it is not a controller of",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Observers see the contract but cannot exercise choices on it unless they are separately declared as controllers.",
+      "reference": {
+        "title": "Privacy Model for App Developers: Observer Disclosure",
+        "url": "https://docs.canton.network/appdev/deep-dives/privacy-model#:~:text=Observers%20see%20the%20contract%20but%20cannot%20exercise%20choices%20on%20it"
+      },
+      "source": {
+        "unitId": "A1-U5",
+        "lmsUnitId": "2920",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U5-5.1-c02",
+      "prompt": "A transaction between Alice and Bob archives a contract Charlie is neither signatory nor observer of. What does Charlie learn? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "Nothing at all",
+          "correct": true
+        },
+        {
+          "text": "That a transaction happened, without its content",
+          "correct": false
+        },
+        {
+          "text": "The contract ID and template, not the payload",
+          "correct": false
+        },
+        {
+          "text": "The archive event only",
+          "correct": false
+        },
+        {
+          "text": "The parties involved, not the data",
+          "correct": false
+        },
+        {
+          "text": "A hash of the transaction",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Non-stakeholders receive no information about the transaction payload or metadata; they do not even learn that the transaction happened.",
+      "reference": {
+        "title": "Privacy Model for App Developers",
+        "url": "https://docs.canton.network/appdev/deep-dives/privacy-model#:~:text=receive%20no%20information%20about%20the%20transaction%20payload%20or%20metadata"
+      },
+      "source": {
+        "unitId": "A1-U5",
+        "lmsUnitId": "2920",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U5-5.1-c03",
+      "prompt": "A participant hosts only Dana. Alice and Bob, hosted elsewhere, complete a transaction. What does Dana's participant receive about it? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "Nothing",
+          "correct": true
+        },
+        {
+          "text": "The encrypted views, which it cannot decrypt",
+          "correct": false
+        },
+        {
+          "text": "Routing metadata only",
+          "correct": false
+        },
+        {
+          "text": "The full transaction, for consensus",
+          "correct": false
+        },
+        {
+          "text": "A confirmation request it must answer",
+          "correct": false
+        },
+        {
+          "text": "The contract IDs involved",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A validator hosting no parties involved in a transaction receives nothing about it; views are only delivered to the validators hosting their stakeholders.",
+      "reference": {
+        "title": "Privacy Model for App Developers",
+        "url": "https://docs.canton.network/appdev/deep-dives/privacy-model#:~:text=hosting%20no%20parties%20involved%20in%20a%20transaction%20receives%20nothing%20about%20it"
+      },
+      "source": {
+        "unitId": "A1-U5",
+        "lmsUnitId": "2920",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U5-5.2-c01",
+      "prompt": "A transaction touches contracts with several different stakeholder sets. How is it delivered to the validators? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Split into views, one per stakeholder group",
+          "correct": true
+        },
+        {
+          "text": "Whole, to every validator on the synchronizer",
+          "correct": false
+        },
+        {
+          "text": "Whole, to the submitter's validator only",
+          "correct": false
+        },
+        {
+          "text": "Split into one view per contract",
+          "correct": false
+        },
+        {
+          "text": "Split into one view per party",
+          "correct": false
+        },
+        {
+          "text": "Whole, encrypted with the submitter's key",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The transaction tree is decomposed into views, one per stakeholder group, each encrypted so only the validators hosting those stakeholders can decrypt it.",
+      "reference": {
+        "title": "Privacy Model for App Developers: Transaction Tree Decomposition",
+        "url": "https://docs.canton.network/appdev/deep-dives/privacy-model#:~:text=the%20transaction%20tree%20is%20decomposed%20into%20views%2C%20one%20per%20stakeholder%20group"
+      },
+      "source": {
+        "unitId": "A1-U5",
+        "lmsUnitId": "2920",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U5-5.2-c02",
+      "prompt": "Alice's transfer to Bob also pays a fee to Charlie in a nested step. Bob and Charlie are stakeholders of different parts. What does each of them see? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Only the actions he has a stake in",
+          "correct": true
+        },
+        {
+          "text": "The whole transaction, since both took part",
+          "correct": false
+        },
+        {
+          "text": "The root action only",
+          "correct": false
+        },
+        {
+          "text": "Everything Alice sees",
+          "correct": false
+        },
+        {
+          "text": "Each other's part, but not Alice's",
+          "correct": false
+        },
+        {
+          "text": "The fee only, for both",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each view contains only the actions where that stakeholder group has a stake, so Bob does not learn about the fee and Charlie does not learn about the asset.",
+      "reference": {
+        "title": "Privacy Model for App Developers: Transaction Tree Decomposition",
+        "url": "https://docs.canton.network/appdev/deep-dives/privacy-model#:~:text=where%20that%20stakeholder%20group%20has%20a%20stake"
+      },
+      "source": {
+        "unitId": "A1-U5",
+        "lmsUnitId": "2920",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U5-5.2-c03",
+      "prompt": "What can the synchronizer read of a transaction it sequences? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Only encrypted blobs and routing metadata",
+          "correct": true
+        },
+        {
+          "text": "The full payload, to validate it",
+          "correct": false
+        },
+        {
+          "text": "Contract data but not party identities",
+          "correct": false
+        },
+        {
+          "text": "Amounts and terms but not contract IDs",
+          "correct": false
+        },
+        {
+          "text": "The views of the submitting party only",
+          "correct": false
+        },
+        {
+          "text": "The payload, after confirmation",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The synchronizer sees encrypted blobs, routing metadata and confirmation results; it cannot read any transaction payload.",
+      "reference": {
+        "title": "Privacy Model for App Developers: Privacy Guarantees",
+        "url": "https://docs.canton.network/appdev/deep-dives/privacy-model#:~:text=The%20synchronizer%20cannot%20read%20any%20transaction%20payload"
+      },
+      "source": {
+        "unitId": "A1-U5",
+        "lmsUnitId": "2920",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U5-5.3-c01",
+      "prompt": "A regulator is an observer of a loan contract. The borrower later exercises a consuming repayment choice on it. Does the regulator see that exercise? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "Yes, as one of its lifecycle events",
+          "correct": true
+        },
+        {
+          "text": "No, observers see only the create",
+          "correct": false
+        },
+        {
+          "text": "Only if the regulator is also a controller",
+          "correct": false
+        },
+        {
+          "text": "Only if the choice is `nonconsuming`",
+          "correct": false
+        },
+        {
+          "text": "No, observers see only the archive",
+          "correct": false
+        },
+        {
+          "text": "Only if the borrower discloses it",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An observer is a stakeholder, and stakeholders see a consuming exercise on their contract: the regulator sees the loan and its lifecycle events while being unable to modify it.",
+      "reference": {
+        "title": "Privacy Model for App Developers: Observer Disclosure",
+        "url": "https://docs.canton.network/appdev/deep-dives/privacy-model#:~:text=sees%20the%20loan%20and%20its%20lifecycle%20events%20but%20cannot%20modify%20it"
+      },
+      "source": {
+        "unitId": "A1-U5",
+        "lmsUnitId": "2920",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U5-5.3-c02",
+      "prompt": "A choice controlled by a buyer fetches the seller's `Asset` contract, of which the buyer is no stakeholder. What is the privacy effect? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "The buyer gains visibility of the asset",
+          "correct": true
+        },
+        {
+          "text": "None; a fetch reveals nothing",
+          "correct": false
+        },
+        {
+          "text": "The fetch fails for lack of visibility",
+          "correct": false
+        },
+        {
+          "text": "The buyer becomes an observer of the asset",
+          "correct": false
+        },
+        {
+          "text": "The seller loses visibility of the asset",
+          "correct": false
+        },
+        {
+          "text": "The asset is re-created with the buyer as observer",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "When a contract is fetched or exercised within another party's transaction, that party automatically gains visibility of it; this is divulgence.",
+      "reference": {
+        "title": "Privacy Model for App Developers: Divulgence",
+        "url": "https://docs.canton.network/appdev/deep-dives/privacy-model#:~:text=that%20party%20automatically%20gains%20visibility%20of%20the%20fetched%20contract"
+      },
+      "source": {
+        "unitId": "A1-U5",
+        "lmsUnitId": "2920",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U5-5.3-c03",
+      "prompt": "A template declares `observer allUsers`, a list of every party in the application, so that nobody is ever missing. What is wrong with that? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "Every listed party sees the contract, needed or not",
+          "correct": true
+        },
+        {
+          "text": "Observer lists may hold at most one party",
+          "correct": false
+        },
+        {
+          "text": "Observers in a list cannot be controllers",
+          "correct": false
+        },
+        {
+          "text": "A list observer makes every party a signatory",
+          "correct": false
+        },
+        {
+          "text": "Nothing; broad observer lists are the recommended default",
+          "correct": false
+        },
+        {
+          "text": "The contract becomes visible to the synchronizer",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Every party in the list sees the contract even if it does not need to; only parties who genuinely need visibility should be observers.",
+      "reference": {
+        "title": "Privacy Model Explained: Common Privacy Mistakes",
+        "url": "https://docs.canton.network/overview/learn/privacy-model#:~:text=Only%20add%20observers%20who%20genuinely%20need%20visibility"
+      },
+      "source": {
+        "unitId": "A1-U5",
+        "lmsUnitId": "2920",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U6-6.1-c01",
+      "prompt": "A buyer submits `exerciseCmd offerCid Offer_Accept` on an offer it is neither stakeholder nor prior informee of, attaching nothing else. Result? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "Rejected for missing visibility rights",
+          "correct": true
+        },
+        {
+          "text": "Accepted; the controller check is all that matters",
+          "correct": false
+        },
+        {
+          "text": "Rejected for missing authorization",
+          "correct": false
+        },
+        {
+          "text": "Accepted once the seller confirms",
+          "correct": false
+        },
+        {
+          "text": "Rejected because the contract ID is unknown to the ledger",
+          "correct": false
+        },
+        {
+          "text": "Accepted, but the buyer sees no result",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Plainly exercising a choice on a contract the submitter cannot see fails with an error citing missing visibility rights over the involved contracts.",
+      "reference": {
+        "title": "Explicit Contract Disclosure: Contract Read Delegation",
+        "url": "https://docs.canton.network/appdev/deep-dives/explicit-contract-disclosure#:~:text=fail%20with%20an%20error%20citing%20missing%20visibility%20rights%20over%20the%20involved%20contracts"
+      },
+      "source": {
+        "unitId": "A1-U6",
+        "lmsUnitId": "2921",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U6-6.1-c02",
+      "prompt": "What exactly does explicit disclosure give a submitting party over a contract it is neither stakeholder nor informee of? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "Read rights for that command submission",
+          "correct": true
+        },
+        {
+          "text": "Observer status on the contract",
+          "correct": false
+        },
+        {
+          "text": "Controller rights on its choices",
+          "correct": false
+        },
+        {
+          "text": "A standing subscription to its events",
+          "correct": false
+        },
+        {
+          "text": "Signatory authority for its archive",
+          "correct": false
+        },
+        {
+          "text": "A copy of the contract under its own party",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Contract read delegation lets a party acquire read rights during command submission over a contract of which it is neither a stakeholder nor an informee.",
+      "reference": {
+        "title": "Explicit Contract Disclosure: Contract Read Delegation",
+        "url": "https://docs.canton.network/appdev/deep-dives/explicit-contract-disclosure#:~:text=acquire%20read%20rights%20during%20command%20submission%20over%20a%20contract"
+      },
+      "source": {
+        "unitId": "A1-U6",
+        "lmsUnitId": "2921",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U6-6.1-c03",
+      "prompt": "A venue receives a disclosed `Cash` contract whose only choice is controlled by the owner. Can the venue now exercise that choice? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "No; disclosure does not change who is authorized",
+          "correct": true
+        },
+        {
+          "text": "Yes; disclosure grants the submitter the controllers' rights",
+          "correct": false
+        },
+        {
+          "text": "Yes, within the submission that carries the disclosure",
+          "correct": false
+        },
+        {
+          "text": "No; disclosed contracts can only be fetched, never exercised",
+          "correct": false
+        },
+        {
+          "text": "Yes, if the owner signed the disclosed payload",
+          "correct": false
+        },
+        {
+          "text": "No; disclosed contracts are read in a separate transaction",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Disclosure bypasses the visibility restriction only; the authorization restrictions of the Daml model still apply and the actors must be properly authorized.",
+      "reference": {
+        "title": "Explicit Contract Disclosure: Contract Read Delegation",
+        "url": "https://docs.canton.network/appdev/deep-dives/explicit-contract-disclosure#:~:text=the%20authorization%20restrictions%20of%20the%20Daml%20model%20still%20apply"
+      },
+      "source": {
+        "unitId": "A1-U6",
+        "lmsUnitId": "2921",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U6-6.2-c01",
+      "prompt": "Who obtains the disclosed-contract details for an `Offer`, and how do they reach the buyer that will use them? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "A stakeholder reads them from the ledger and sends them off-ledger",
+          "correct": true
+        },
+        {
+          "text": "The buyer reads them from the ledger with a disclosure query",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer sends them to the buyer on request",
+          "correct": false
+        },
+        {
+          "text": "The seller's participant pushes them to the buyer's participant",
+          "correct": false
+        },
+        {
+          "text": "The buyer's participant fetches them by contract ID",
+          "correct": false
+        },
+        {
+          "text": "A stakeholder writes them into a new contract the buyer observes",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The contract's stakeholder fetches the details from the ledger and shares them with the submitter off-ledger, by conventional means outside Daml.",
+      "reference": {
+        "title": "Explicit Contract Disclosure: How do stakeholders disclose contracts",
+        "url": "https://docs.canton.network/appdev/deep-dives/explicit-contract-disclosure#:~:text=share%20the%20disclosed%20contract%20details%20to%20the%20submitter"
+      },
+      "source": {
+        "unitId": "A1-U6",
+        "lmsUnitId": "2921",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U6-6.2-c02",
+      "prompt": "You build a `DisclosedContract` for a command submission. Which fields does it require? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "Template ID, contract ID and `created_event_blob`",
+          "correct": true
+        },
+        {
+          "text": "Contract ID and the create arguments",
+          "correct": false
+        },
+        {
+          "text": "Template ID, contract ID and the signatories",
+          "correct": false
+        },
+        {
+          "text": "Contract ID and the stakeholder's signature",
+          "correct": false
+        },
+        {
+          "text": "The full `CreatedEvent` and the offset",
+          "correct": false
+        },
+        {
+          "text": "Template ID, contract key and `created_event_blob`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A disclosed contract attached to a command carries the template ID, the contract ID and the contract's opaque `created_event_blob`, all taken from its `CreatedEvent`.",
+      "reference": {
+        "title": "Explicit Contract Disclosure: Attaching a disclosed contract",
+        "url": "https://docs.canton.network/appdev/deep-dives/explicit-contract-disclosure#:~:text=A%20disclosed%20contract%20can%20be%20attached%20as%20part%20of%20the"
+      },
+      "source": {
+        "unitId": "A1-U6",
+        "lmsUnitId": "2921",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U6-6.2-c03",
+      "prompt": "A stakeholder's `CreatedEvent` arrives with an empty `created_event_blob`, so it cannot be disclosed. Why is it empty? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "It is populated only on demand",
+          "correct": true
+        },
+        {
+          "text": "Blobs exist only for contracts with a key",
+          "correct": false
+        },
+        {
+          "text": "Blobs are issued only by the synchronizer",
+          "correct": false
+        },
+        {
+          "text": "Only signatories receive the blob",
+          "correct": false
+        },
+        {
+          "text": "The event was read over the JSON API",
+          "correct": false
+        },
+        {
+          "text": "The template has no interface instance",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The `created_event_blob` field is populated only on demand for the `GetUpdates`, `GetUpdateTrees` and `GetActiveContracts` streams, so the event format must request it.",
+      "reference": {
+        "title": "Explicit Contract Disclosure: How do stakeholders disclose contracts",
+        "url": "https://docs.canton.network/appdev/deep-dives/explicit-contract-disclosure#:~:text=is%20populated%20only%20on%20demand%20for"
+      },
+      "source": {
+        "unitId": "A1-U6",
+        "lmsUnitId": "2921",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U6-6.3-c01",
+      "prompt": "A venue must use a contract in one transaction, and the contract's observer list must not change. Which mechanism? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "Explicit disclosure",
+          "correct": true
+        },
+        {
+          "text": "Adding the venue as observer",
+          "correct": false
+        },
+        {
+          "text": "Divulgence through a prior fetch",
+          "correct": false
+        },
+        {
+          "text": "A `readAs` right for the venue",
+          "correct": false
+        },
+        {
+          "text": "Re-creating the contract with the venue as signatory",
+          "correct": false
+        },
+        {
+          "text": "A choice observer on the contract",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Explicit disclosure lets the receiving party use the contract in its own transactions without modifying the contract's observer list.",
+      "reference": {
+        "title": "Privacy Model for App Developers: Explicit Contract Disclosure",
+        "url": "https://docs.canton.network/appdev/deep-dives/privacy-model#:~:text=The%20receiving%20party%20can%20then%20use%20that%20contract%20in%20their%20own%20transactions"
+      },
+      "source": {
+        "unitId": "A1-U6",
+        "lmsUnitId": "2921",
+        "topicId": "6.3",
+        "eo": [
+          "EO-6.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U6-6.3-c02",
+      "prompt": "A buyer edits the price inside a disclosed `PriceQuotation` payload before attaching it to its submission. What happens on an honest participant? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "Rejected: the payload fails contract authentication",
+          "correct": true
+        },
+        {
+          "text": "Accepted: disclosed payloads are taken as given",
+          "correct": false
+        },
+        {
+          "text": "Accepted, but the seller may dispute it later",
+          "correct": false
+        },
+        {
+          "text": "Rejected: disclosed contracts may not be price quotations",
+          "correct": false
+        },
+        {
+          "text": "Accepted if the buyer is a stakeholder of the offer",
+          "correct": false
+        },
+        {
+          "text": "Rejected: a disclosed payload may not be attached twice",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A contract's arguments, template ID, signatories and keys are bound into its contract ID, so a tampered payload is caught and the submission is rejected with `DISCLOSED_CONTRACT_AUTHENTICATION_FAILED`.",
+      "reference": {
+        "title": "Explicit Contract Disclosure: Contract authentication",
+        "url": "https://docs.canton.network/appdev/deep-dives/explicit-contract-disclosure#:~:text=it%20cannot%20be%20tricked%20and%20would%20reject%20the%20submission%20with%20a"
+      },
+      "source": {
+        "unitId": "A1-U6",
+        "lmsUnitId": "2921",
+        "topicId": "6.3",
+        "eo": [
+          "EO-6.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U6-6.3-c03",
+      "prompt": "A submission carries disclosed contracts. What does the Ledger API use them for while interpreting the command? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "Resolving contract and key activeness lookups",
+          "correct": true
+        },
+        {
+          "text": "Adding the submitter to the contracts' observers",
+          "correct": false
+        },
+        {
+          "text": "Authorizing the choices exercised on them",
+          "correct": false
+        },
+        {
+          "text": "Replacing the contracts on the ledger",
+          "correct": false
+        },
+        {
+          "text": "Notifying the contracts' stakeholders",
+          "correct": false
+        },
+        {
+          "text": "Caching the contracts for later submissions",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The disclosed contracts attached to a submission are used for resolving contract and key activeness lookups during command interpretation; nothing is recorded on the contracts themselves.",
+      "reference": {
+        "title": "Explicit Contract Disclosure: Contract Read Delegation",
+        "url": "https://docs.canton.network/appdev/deep-dives/explicit-contract-disclosure#:~:text=for%20resolving%20contract%20and%20key%20activeness%20lookups%20during%20command%20interpretation"
+      },
+      "source": {
+        "unitId": "A1-U6",
+        "lmsUnitId": "2921",
+        "topicId": "6.3",
+        "eo": [
+          "EO-6.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    }
+  ]
+}

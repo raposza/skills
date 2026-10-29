@@ -1,0 +1,2356 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "group": "Daml 3 Application Developer",
+    "title": "Daml 3 Application Developer Course 4: Participant Query Store",
+    "trainingId": "188"
+  },
+  "cards": [
+    {
+      "id": "A4-U2-2.1-c01",
+      "prompt": "Your backend must list every `Cash` contract whose `currency` is USD and sum the amounts, many times a minute. Which component is built to take that read off the Ledger API? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "PQS: a projection of the ledger into PostgreSQL, queried with SQL",
+          "correct": true
+        },
+        {
+          "text": "The Ledger API's active contract set stream, filtered server-side by payload",
+          "correct": false
+        },
+        {
+          "text": "A Daml Script run on the participant that returns the matching contracts",
+          "correct": false
+        },
+        {
+          "text": "The participant's own ledger database, queried directly",
+          "correct": false
+        },
+        {
+          "text": "The JSON Ledger API active-contracts endpoint with a payload filter",
+          "correct": false
+        },
+        {
+          "text": "A Daml trigger that keeps the totals in a summary contract",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS subscribes to the validator's transaction stream and projects contract data into PostgreSQL, so filtered queries, aggregations and joins run as SQL against the database rather than against the participant.",
+      "reference": {
+        "title": "PQS (Participant Query Store): How PQS Works",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs#:~:text=projects%20contract%20data%20into%20a%20PostgreSQL%20database"
+      },
+      "source": {
+        "unitId": "A4-U2",
+        "lmsUnitId": "2932",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U2-2.1-c02",
+      "prompt": "A nightly reporting job fires thousands of heavy SQL queries at a PQS deployment. Which system absorbs that load? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "The PostgreSQL database",
+          "correct": true
+        },
+        {
+          "text": "The participant node's Ledger API",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer, which serialises the reads",
+          "correct": false
+        },
+        {
+          "text": "The PQS process, which executes the SQL itself",
+          "correct": false
+        },
+        {
+          "text": "The participant's own ledger database",
+          "correct": false
+        },
+        {
+          "text": "The participant and PostgreSQL, each taking half of every query",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS queries hit PostgreSQL, not the participant: the read path is the database, while the PQS process only writes into it, so reporting load never reaches the Ledger API.",
+      "reference": {
+        "title": "PQS (Participant Query Store): When to Use PQS",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs#:~:text=PQS%20queries%20hit%20PostgreSQL%2C%20not%20the%20participant"
+      },
+      "source": {
+        "unitId": "A4-U2",
+        "lmsUnitId": "2932",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U2-2.1-c03",
+      "prompt": "A developer finds the internal `__contracts_14` table behind `active('Asset:Cash')` and queries it directly because the SQL is shorter. What is the problem? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "The SQL API functions, not the schema, are the stable interface",
+          "correct": true
+        },
+        {
+          "text": "Nothing; the tables are the supported interface and the functions are wrappers",
+          "correct": false
+        },
+        {
+          "text": "Internal tables omit archived rows, so results are incomplete",
+          "correct": false
+        },
+        {
+          "text": "Internal tables are read-locked whenever PQS is writing, so the query blocks",
+          "correct": false
+        },
+        {
+          "text": "Internal table reads bypass the party filter and expose other parties' data",
+          "correct": false
+        },
+        {
+          "text": "The query is rejected because the tables are owned by the PQS role",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The SQL API, not the database schema, is the interface for downstream consumers; the schema is an implementation detail that will evolve, so a query on an internal table can break on the next PQS release.",
+      "reference": {
+        "title": "PQS: Operate: Upgrade",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/operate#:~:text=The%20schema%20is%20an%20implementation%20detail%20that%20will%20evolve"
+      },
+      "source": {
+        "unitId": "A4-U2",
+        "lmsUnitId": "2932",
+        "topicId": "2.1",
+        "eo": [
+          "EO-2.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U2-2.2-c01",
+      "prompt": "An audit query must list which choices were exercised on each `Bond` contract and by whom. Which `--pipeline-datasource` does PQS need? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "`TransactionTreeStream`",
+          "correct": true
+        },
+        {
+          "text": "`TransactionStream`",
+          "correct": false
+        },
+        {
+          "text": "`ExerciseStream`",
+          "correct": false
+        },
+        {
+          "text": "`UpdateStream`",
+          "correct": false
+        },
+        {
+          "text": "`TreeStream`",
+          "correct": false
+        },
+        {
+          "text": "`ActiveContractsStream`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`exercises()` on contracts and interfaces, choice controllers, divulged creates and transient contracts are available only from `TransactionTreeStream`; `TransactionStream` carries creates and archives but no exercises.",
+      "reference": {
+        "title": "PQS: Configure: Transactions data source",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/configure#:~:text=PQS%20can%20run%20in%20two%20modes%20as%20specified%20by%20the"
+      },
+      "source": {
+        "unitId": "A4-U2",
+        "lmsUnitId": "2932",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U2-2.2-c02",
+      "prompt": "You start PQS without any `--pipeline-datasource` flag. What does it ingest? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "Creates and archives; the default is `TransactionStream`",
+          "correct": true
+        },
+        {
+          "text": "Everything including exercises: the default is `TransactionTreeStream`",
+          "correct": false
+        },
+        {
+          "text": "Nothing at all; the flag is mandatory and startup fails without it",
+          "correct": false
+        },
+        {
+          "text": "Only the active contract set at startup, then it stops",
+          "correct": false
+        },
+        {
+          "text": "Creates only; archives need the tree stream",
+          "correct": false
+        },
+        {
+          "text": "Exercises only; contract state needs the tree stream",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`TransactionStream` is the default data source. It carries creates and archives of contracts and interface views plus stakeholders and witnesses; exercises, choice controllers and transient contracts need `TransactionTreeStream`.",
+      "reference": {
+        "title": "PQS: Configure: Transactions data source",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/configure#:~:text=differences%20between%20the%20two%20modes%2C%20in%20terms%20of%20data%20availability"
+      },
+      "source": {
+        "unitId": "A4-U2",
+        "lmsUnitId": "2932",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U2-2.2-c03",
+      "prompt": "A reporting store only needs current and past contract state, and storage is tight. Which data source is right, and why? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "`TransactionStream`; it stores a smaller data size",
+          "correct": true
+        },
+        {
+          "text": "`TransactionTreeStream`; it is the only source that keeps archived contracts",
+          "correct": false
+        },
+        {
+          "text": "`TransactionTreeStream`; it compresses payloads",
+          "correct": false
+        },
+        {
+          "text": "Either; the data source changes which SQL functions exist, not what is stored",
+          "correct": false
+        },
+        {
+          "text": "`TransactionStream`; it skips archives, halving the row count",
+          "correct": false
+        },
+        {
+          "text": "`TransactionTreeStream`; the tree stream is needed for `active()`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Both sources feed `creates()`, `archives()` and `active()`; the tree stream adds exercises, divulgences, transients and choice controllers at a larger data size, so choose it only when a query needs choice history.",
+      "reference": {
+        "title": "PQS: Configure: Transactions data source",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/configure#:~:text=it%20is%20important%20to%20understand%20the%20implications%20of%20the%20data"
+      },
+      "source": {
+        "unitId": "A4-U2",
+        "lmsUnitId": "2932",
+        "topicId": "2.2",
+        "eo": [
+          "EO-2.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U2-2.3-c01",
+      "prompt": "A test submits a command, receives the completion, and at once queries PQS for the new contract, which is sometimes missing. What explains it? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "PQS reflects the ledger after a small propagation delay",
+          "correct": true
+        },
+        {
+          "text": "The command was accepted but not yet committed by the synchronizer",
+          "correct": false
+        },
+        {
+          "text": "`active()` only returns contracts older than one offset",
+          "correct": false
+        },
+        {
+          "text": "The contract is divulged, not disclosed, so PQS never stores it",
+          "correct": false
+        },
+        {
+          "text": "The connection pool handed the query to a stale read replica",
+          "correct": false
+        },
+        {
+          "text": "PQS commits in batches of 128 transactions and the batch was not full",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS inserts entries as the validator emits update events, so SQL queries reflect ledger state with a small propagation delay (typically milliseconds); a read fired straight after completion can land before the insert.",
+      "reference": {
+        "title": "PQS (Participant Query Store): How PQS Works",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs#:~:text=with%20a%20small%20propagation%20delay"
+      },
+      "source": {
+        "unitId": "A4-U2",
+        "lmsUnitId": "2932",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U2-2.3-c02",
+      "prompt": "After a crash, how does PQS know where in the ledger to continue? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "From the last checkpoint it saved in the datastore",
+          "correct": true
+        },
+        {
+          "text": "From the participant's ledger begin, replaying everything",
+          "correct": false
+        },
+        {
+          "text": "From the offset in `--pipeline-ledger-start`, every time",
+          "correct": false
+        },
+        {
+          "text": "From a cursor the participant keeps per Ledger API user",
+          "correct": false
+        },
+        {
+          "text": "From the newest offset on the ledger, skipping the gap",
+          "correct": false
+        },
+        {
+          "text": "From a file in its working directory written at shutdown",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "On (re-)start, PQS determines the last saved checkpoint and continues incremental processing from that point onward; the checkpoint lives in the datastore, so no graceful shutdown is needed.",
+      "reference": {
+        "title": "PQS: Operate: Ledger streaming & recovery",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/operate#:~:text=PQS%20determines%20last%20saved%20checkpoint%20and%20continues%20incremental%20processing"
+      },
+      "source": {
+        "unitId": "A4-U2",
+        "lmsUnitId": "2932",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U2-2.3-c03",
+      "prompt": "A service must react within milliseconds whenever a `Transfer` contract is created. Should it poll `creates()` on PQS? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "No; use the Ledger API update stream",
+          "correct": true
+        },
+        {
+          "text": "Yes; `creates()` is the intended event stream",
+          "correct": false
+        },
+        {
+          "text": "Yes, provided it calls `set_latest(NULL)` first",
+          "correct": false
+        },
+        {
+          "text": "No; loop over `active()` instead",
+          "correct": false
+        },
+        {
+          "text": "Yes; PQS has lower latency than the Ledger API",
+          "correct": false
+        },
+        {
+          "text": "No; call `lookup_contract` on each expected id",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Polling PQS can emulate a stream, but with a hard requirement on latency and scalability the best approach is to source ledger events directly from the Ledger API; PQS complements the stream by querying states at offsets.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: Emulate a stream of events",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=the%20best%20approach%20is%20to%20source%20ledger%20events%20directly"
+      },
+      "source": {
+        "unitId": "A4-U2",
+        "lmsUnitId": "2932",
+        "topicId": "2.3",
+        "eo": [
+          "EO-2.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U3-3.1-c01",
+      "prompt": "You are wiring PQS up to a participant that requires authentication. How does PQS get its credentials? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "`--source-ledger-auth OAuth` and client credentials",
+          "correct": true
+        },
+        {
+          "text": "It reads the participant's admin token from the Canton config file",
+          "correct": false
+        },
+        {
+          "text": "It reuses the PostgreSQL password for the Ledger API",
+          "correct": false
+        },
+        {
+          "text": "It needs none: PQS reads the ledger through the Admin API",
+          "correct": false
+        },
+        {
+          "text": "A party's signing key passed via `--source-ledger-key`",
+          "correct": false
+        },
+        {
+          "text": "`--source-ledger-auth Basic` with a user name and password",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "To run PQS with authentication you turn it on via `--source-ledger-auth OAuth`; PQS then uses the supplied client credentials to obtain a token from the endpoint and requests a new one before the old expires.",
+      "reference": {
+        "title": "PQS: Operate: Ledger authentication",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/operate#:~:text=To%20run%20PQS%20with%20authentication%20you%20need%20to%20turn%20it%20on%20via"
+      },
+      "source": {
+        "unitId": "A4-U3",
+        "lmsUnitId": "2933",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U3-3.1-c02",
+      "prompt": "Which parties' contracts land in PQS when no party filter is given? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "All parties available to the authenticated Ledger API user",
+          "correct": true
+        },
+        {
+          "text": "All parties hosted on the participant, whatever the user's rights",
+          "correct": false
+        },
+        {
+          "text": "None, until `--pipeline-filter-parties` names them",
+          "correct": false
+        },
+        {
+          "text": "Only the user's primary party",
+          "correct": false
+        },
+        {
+          "text": "Every party known on the synchronizer",
+          "correct": false
+        },
+        {
+          "text": "Only parties the user holds `actAs` rights for",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "By default, PQS subscribes to data for all parties available to its authenticated user; the party filter can only narrow that scope, never reach parties the user is not authorised to read.",
+      "reference": {
+        "title": "PQS: Operate: Ledger API users and Daml parties",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/operate#:~:text=PQS%20will%20subscribe%20to%20data%20for%20all%20parties%20available%20to"
+      },
+      "source": {
+        "unitId": "A4-U3",
+        "lmsUnitId": "2933",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U3-3.1-c03",
+      "prompt": "What has to exist before a standalone PQS can be started? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "PostgreSQL plus a participant's Ledger API and its credentials",
+          "correct": true
+        },
+        {
+          "text": "PostgreSQL and the participant's Admin API port, opened for PQS",
+          "correct": false
+        },
+        {
+          "text": "A PostgreSQL server with the PQS schema created by hand beforehand",
+          "correct": false
+        },
+        {
+          "text": "The participant only; PQS embeds an in-process database of its own",
+          "correct": false
+        },
+        {
+          "text": "A Kafka topic carrying the participant's transaction stream",
+          "correct": false
+        },
+        {
+          "text": "A Daml Script that feeds PQS with the contracts to index",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "To run PQS you need a PostgreSQL database server, a Canton participant node (or sandbox) as the source of ledger data, any access tokens or TLS certificates they require, and the `pqs.jar` or Docker image.",
+      "reference": {
+        "title": "PQS: Operate: Run and prune",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/operate#:~:text=To%20run%20PQS%20you%20need%20the%20following"
+      },
+      "source": {
+        "unitId": "A4-U3",
+        "lmsUnitId": "2933",
+        "topicId": "3.1",
+        "eo": [
+          "EO-3.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U3-3.2-c01",
+      "prompt": "PQS should ingest only the `Cash` and `Bond` templates of package `asset-model`, out of the many templates the participant hosts. Which setting does that? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "`--pipeline-filter-contracts` with an expression naming the two templates",
+          "correct": true
+        },
+        {
+          "text": "`--pipeline-filter-parties` naming the templates' signatories",
+          "correct": false
+        },
+        {
+          "text": "A `WHERE template_fqn IN (...)` clause; ingestion itself cannot be filtered",
+          "correct": false
+        },
+        {
+          "text": "`--pipeline-datasource` set to the two template names",
+          "correct": false
+        },
+        {
+          "text": "`--pipeline-filter-templates Cash,Bond`",
+          "correct": false
+        },
+        {
+          "text": "Two PQS instances, one per template, since a filter takes one name",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`--pipeline-filter-contracts` specifies a filter expression deciding which Daml templates, interface views and choices to include; it is a wildcard inclusion with boolean operators, for example `(a.b.c.Foo | a.b.c.Bar)`.",
+      "reference": {
+        "title": "PQS: Configure: Contract filtering",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/configure#:~:text=specifies%20a%20filter%20expression%20to%20determine%20which%20the%20Daml%20templates"
+      },
+      "source": {
+        "unitId": "A4-U3",
+        "lmsUnitId": "2933",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U3-3.2-c02",
+      "prompt": "Both filters are left at their defaults. What does PQS ingest? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "Everything the authenticated user can see",
+          "correct": true
+        },
+        {
+          "text": "Nothing, until at least one filter is set",
+          "correct": false
+        },
+        {
+          "text": "Only templates from DARs uploaded by the PQS user",
+          "correct": false
+        },
+        {
+          "text": "Only the parties named in the token's `actAs` claim",
+          "correct": false
+        },
+        {
+          "text": "Everything on the participant, including parties the user cannot read",
+          "correct": false
+        },
+        {
+          "text": "Only interface views, not templates",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Both `--pipeline-filter-parties` and `--pipeline-filter-contracts` default to `*`, everything; the party filter applies within the scope of parties the PQS Ledger API user is authorised for.",
+      "reference": {
+        "title": "PQS: Configure: Party filtering",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/configure#:~:text=this%20filter%20applies%20within%20the%20scope%20of%20parties%20for%20which"
+      },
+      "source": {
+        "unitId": "A4-U3",
+        "lmsUnitId": "2933",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U3-3.2-c03",
+      "prompt": "An operator adds a party to `--pipeline-filter-parties` in the environment and expects the running PQS to pick it up. What happens? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "Nothing until PQS is restarted",
+          "correct": true
+        },
+        {
+          "text": "PQS reloads the filter within seconds",
+          "correct": false
+        },
+        {
+          "text": "PQS applies it at its next checkpoint",
+          "correct": false
+        },
+        {
+          "text": "PQS rejects the change and exits with code 1",
+          "correct": false
+        },
+        {
+          "text": "The new party is ingested, but only from `Genesis`",
+          "correct": false
+        },
+        {
+          "text": "The party is added when its first transaction arrives",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS sets its configuration at startup and does not perform dynamic configuration updates, so a configuration change such as adding a party or an interface to a filter requires a restart.",
+      "reference": {
+        "title": "PQS: Configure: Configure",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/configure#:~:text=It%20does%20not%20perform%20dynamic%20configuration%20updates"
+      },
+      "source": {
+        "unitId": "A4-U3",
+        "lmsUnitId": "2933",
+        "topicId": "3.2",
+        "eo": [
+          "EO-3.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U3-3.3-c01",
+      "prompt": "A new PQS must hold all the history the participant still has, then keep streaming. Which start and stop settings? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "`--pipeline-ledger-start Oldest --pipeline-ledger-stop Never`",
+          "correct": true
+        },
+        {
+          "text": "`--pipeline-ledger-start Latest --pipeline-ledger-stop Never`",
+          "correct": false
+        },
+        {
+          "text": "`--pipeline-ledger-start Genesis --pipeline-ledger-stop Latest`",
+          "correct": false
+        },
+        {
+          "text": "`--pipeline-ledger-start Oldest --pipeline-ledger-stop Latest`",
+          "correct": false
+        },
+        {
+          "text": "`--pipeline-ledger-start Latest --pipeline-ledger-stop Latest`",
+          "correct": false
+        },
+        {
+          "text": "`--pipeline-ledger-start 0 --pipeline-ledger-stop Never`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`Oldest` resumes, or starts from the oldest available offset on an empty datastore, and `Never` keeps processing; in many scenarios this pair is the most appropriate configuration for initial population and for resumption.",
+      "reference": {
+        "title": "PQS: Operate: Ledger streaming & recovery",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/operate#:~:text=the%20most%20appropriate%20configuration%2C%20for%20both%20initial%20population"
+      },
+      "source": {
+        "unitId": "A4-U3",
+        "lmsUnitId": "2933",
+        "topicId": "3.3",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U3-3.3-c02",
+      "prompt": "`--pipeline-ledger-start Genesis` is used against a participant whose early history has been pruned. What happens? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "PQS fails to start",
+          "correct": true
+        },
+        {
+          "text": "PQS silently starts from the oldest available offset",
+          "correct": false
+        },
+        {
+          "text": "PQS starts from `Latest` and logs a warning",
+          "correct": false
+        },
+        {
+          "text": "PQS backfills what it can and records the gap in `pruned_offset()`",
+          "correct": false
+        },
+        {
+          "text": "PQS asks the participant to restore the pruned range",
+          "correct": false
+        },
+        {
+          "text": "PQS starts, but `active()` returns nothing until the gap closes",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`Genesis` means commence from the first offset of the ledger, failing if not available; if the ledger has been pruned beyond the offset given in `--pipeline-ledger-start`, PQS fails to start. `Oldest` is the tolerant choice.",
+      "reference": {
+        "title": "PQS: Operate: Ledger streaming & recovery",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/operate#:~:text=If%20the%20ledger%20has%20been%20pruned%20beyond%20the%20offset%20specified%20in"
+      },
+      "source": {
+        "unitId": "A4-U3",
+        "lmsUnitId": "2933",
+        "topicId": "3.3",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U3-3.3-c03",
+      "prompt": "To raise throughput, a team runs two PQS processes against the same PostgreSQL datastore. What is the result? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "They compete to be the exclusive writer, which can hurt throughput",
+          "correct": true
+        },
+        {
+          "text": "Ingestion throughput roughly doubles",
+          "correct": false
+        },
+        {
+          "text": "The datastore is corrupted by interleaved writes",
+          "correct": false
+        },
+        {
+          "text": "The second process refuses to start with a lock error",
+          "correct": false
+        },
+        {
+          "text": "Each writes its own partition and queries union them",
+          "correct": false
+        },
+        {
+          "text": "Checkpoints alternate between them, so restarts replay history",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Multiple PQS instances against one data store cause no corruption, but they compete among themselves to become the exclusive writer, which can affect the throughput of ledger stream consumption; it is unadvisable.",
+      "reference": {
+        "title": "PQS: Troubleshoot: Multiple PQS instances",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/troubleshoot#:~:text=competing%20among%20themselves%20to%20become%20the%20exclusive%20writer"
+      },
+      "source": {
+        "unitId": "A4-U3",
+        "lmsUnitId": "2933",
+        "topicId": "3.3",
+        "eo": [
+          "EO-3.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.1-c01",
+      "prompt": "In PQS a `Cash` payload shows `\"amount\": \"100.0\"`, a JSON string, although the Daml field is `Decimal`. Why? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Numeric types are stored as strings by default",
+          "correct": true
+        },
+        {
+          "text": "The template declared `amount : Text`",
+          "correct": false
+        },
+        {
+          "text": "JSONB has no numeric type at all, so PQS has to write every number as text",
+          "correct": false
+        },
+        {
+          "text": "PQS quotes numbers only when they carry a fractional part",
+          "correct": false
+        },
+        {
+          "text": "The `->>` operator rewrote the stored value as text",
+          "correct": false
+        },
+        {
+          "text": "The DAR was compiled without `--target=2.1`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "By default PQS stores payloads using strings for numeric types, because JSON numbers are backed by double-precision floats and large values would lose precision; `--target-encoding-numericasstring` and `--target-encoding-int64asstring` change that.",
+      "reference": {
+        "title": "PQS: Configure: JSON encoding configuration",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/configure#:~:text=stores%20the%20payloads%20in%20JSON%20format%20using%20strings%20for%20numeric%20types"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.1-c02",
+      "prompt": "Write the filter: active `License` contracts whose `owner` payload field equals `Alice::1234`. (Unit 4.1)",
+      "choices": [
+        {
+          "text": "`WHERE payload->>'owner' = 'Alice::1234'`",
+          "correct": true
+        },
+        {
+          "text": "`WHERE payload.owner = 'Alice::1234'`",
+          "correct": false
+        },
+        {
+          "text": "`WHERE payload->'owner' = 'Alice::1234'::jsonb`",
+          "correct": false
+        },
+        {
+          "text": "`WHERE owner = 'Alice::1234'`",
+          "correct": false
+        },
+        {
+          "text": "`WHERE jsonb_extract(payload, 'owner') = 'Alice::1234'`",
+          "correct": false
+        },
+        {
+          "text": "`WHERE payload->>owner = 'Alice::1234'`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Contracts are queried by business information in the payload with JSONB operators in the `WHERE` clause; `->>` yields the field as text, so `payload->>'owner' = 'Alice::1234'` is the reference form.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: Query by information in payload",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=To%20query%20contracts%20by%20business%20information%20in%20the%20payload"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.1-c03",
+      "prompt": "Which filter correctly selects `TokenOpen` contracts whose `quantity` (under `token`) is greater than 42? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "`(payload->'token'->>'quantity')::decimal > 42`",
+          "correct": true
+        },
+        {
+          "text": "`payload->'token'->>'quantity' > '42'`",
+          "correct": false
+        },
+        {
+          "text": "`payload->'token'->'quantity' > 42`",
+          "correct": false
+        },
+        {
+          "text": "`CAST(payload->'token'->'quantity' AS text) > '42'`",
+          "correct": false
+        },
+        {
+          "text": "`payload->'token'->>'quantity'::decimal > 42`",
+          "correct": false
+        },
+        {
+          "text": "`quantity > 42`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Numeric values sit in the payload as strings, so the extracted text is cast to `decimal` before the numeric comparison, exactly as the reference query does; an uncast comparison compares strings, and `::` binds tighter than `->>`.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: Query by information in payload",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=To%20query%20contracts%20by%20business%20information%20in%20the%20payload"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.1-c04",
+      "prompt": "A per-issuer total of `TokenOpen` quantities is needed. Which aggregate expression is right? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "`sum((payload->'token'->>'quantity')::decimal)`",
+          "correct": true
+        },
+        {
+          "text": "`sum(cast(payload->'token'->'quantity' as text))`",
+          "correct": false
+        },
+        {
+          "text": "`sum(payload->'token'->'quantity')`",
+          "correct": false
+        },
+        {
+          "text": "`sum(payload->'token'->>'quantity'::decimal)`",
+          "correct": false
+        },
+        {
+          "text": "`count(distinct payload->'token'->>'quantity')::decimal`",
+          "correct": false
+        },
+        {
+          "text": "`sum(payload->>'token.quantity')`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS is backed by PostgreSQL, so SQL aggregates apply; because numerics are stored as strings, the extracted text is cast to `decimal` inside `sum(...)`, as in the reference aggregation query.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: Aggregate data from contract values",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=one%20can%20use%20aggregate%20functions%20available%20as%20part%20of%20Structured%20Query%20Language"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.1-c05",
+      "prompt": "Besides `payload` and `contract_id`, which columns does `active('Asset:Cash')` return for filtering and ordering? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "`template_fqn`, `created_at_offset`, `signatories`",
+          "correct": true
+        },
+        {
+          "text": "`party`, `choice`, `consuming`, `acting_parties`, `exercise_result`",
+          "correct": false
+        },
+        {
+          "text": "`transaction_id` only; everything else is inside `payload`",
+          "correct": false
+        },
+        {
+          "text": "`owner`, `amount` and the other template fields as real columns",
+          "correct": false
+        },
+        {
+          "text": "`effective_at`, `archive_reason`, `ledger_id`, `transaction_hash`",
+          "correct": false
+        },
+        {
+          "text": "`key`, `key_hash`, `maintainers`, `uniqueness`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "All functions returning contract data return the same columns: `template_fqn`, `payload_type`, `created_at_offset`, `created_effective_at`, the archive counterparts, `contract_id`, `payload`, package columns and the party arrays `signatories`, `observers` and `witnesses`.",
+      "reference": {
+        "title": "PQS SQL: Types of returned data",
+        "url": "https://docs.canton.network/appdev/reference/pqs-sql-reference#:~:text=All%20functions%20returning%20contract%20data%20return%20the%20following%20columns"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.1-c06",
+      "prompt": "You want `active(...)` to accept a template name without its package prefix. What is required? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "The partially qualified name must be unambiguous",
+          "correct": true
+        },
+        {
+          "text": "A `search_path` set to the package name",
+          "correct": false
+        },
+        {
+          "text": "The package must be the only one uploaded",
+          "correct": false
+        },
+        {
+          "text": "Nothing; package prefixes are always optional",
+          "correct": false
+        },
+        {
+          "text": "A `set_package(name)` call earlier in the session",
+          "correct": false
+        },
+        {
+          "text": "Impossible; the fully qualified form is mandatory",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The `name` may carry the package prefix or omit it (`asset-model:Asset:Cash`, `Asset:Cash` or just `Cash`); partially qualified identifiers fail if there is an ambiguous result.",
+      "reference": {
+        "title": "PQS SQL: Accessing contracts and exercises",
+        "url": "https://docs.canton.network/appdev/reference/pqs-sql-reference#:~:text=Partially%20qualified%20identifiers%20fail%20if%20there%20is%20an%20ambiguous%20result"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.1",
+        "eo": [
+          "EO-4.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.2-c01",
+      "prompt": "An `IssuerApproval` and an `IssuerProposal` share a `transferId` payload field. How do you pair them in PQS? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "A plain SQL `JOIN` of two `active()` calls",
+          "correct": true
+        },
+        {
+          "text": "`lookup_contract` on each approval, inside the application",
+          "correct": false
+        },
+        {
+          "text": "A `UNION ALL` of the two `active()` calls",
+          "correct": false
+        },
+        {
+          "text": "`active('IssuerApproval', 'IssuerProposal')` with both names",
+          "correct": false
+        },
+        {
+          "text": "Impossible; PQS cannot join across template types",
+          "correct": false
+        },
+        {
+          "text": "A `creates()` call with both templates in `from_offset`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "To join contracts from multiple Daml template types use standard `JOIN` syntax, for example `active('IssuerApproval') ia inner join active('IssuerProposal') ip on ia.payload->>'transferId' = ip.payload->>'transferId'`.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: Join contracts in ACS",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=To%20join%20contracts%20from%20multiple%20Daml%20template%20types%20use%20standard"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.2-c02",
+      "prompt": "Which function returns event counts per `template_fqn` for the currently active contracts? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "`summary_active()`",
+          "correct": true
+        },
+        {
+          "text": "`summary_creates()`",
+          "correct": false
+        },
+        {
+          "text": "`count_active()`",
+          "correct": false
+        },
+        {
+          "text": "`active_summary()`",
+          "correct": false
+        },
+        {
+          "text": "`stats('active')`",
+          "correct": false
+        },
+        {
+          "text": "`summary(active())`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The summary functions `summary_active`, `summary_creates`, `summary_archives`, `summary_exercises` and `summary_transients` retrieve event counts per `template_fqn`, so a per-template census does not need an aggregate over `active()`.",
+      "reference": {
+        "title": "PQS SQL: Summary functions",
+        "url": "https://docs.canton.network/appdev/reference/pqs-sql-reference#:~:text=The%20following%20functions%20retrieve%20event%20counts%20per"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.2-c03",
+      "prompt": "A list query uses `select * from active('Token')` and is slow. What is the first thing to change? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "List only the needed columns instead of `*`",
+          "correct": true
+        },
+        {
+          "text": "Add `limit 1000`",
+          "correct": false
+        },
+        {
+          "text": "Replace `active()` with the internal contracts table",
+          "correct": false
+        },
+        {
+          "text": "Add a hash index on `payload`",
+          "correct": false
+        },
+        {
+          "text": "Run `vacuum full` before each query",
+          "correct": false
+        },
+        {
+          "text": "Switch the data source to `TransactionStream`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Most read functions return an abundance of data including liveness, divulgence and disclosure metadata, joined from several internal tables; listing only the columns required lets the planner prune the unnecessary joins.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: Limit data fetching",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=List%20only%20columns%20with%20data%20required%20and%20avoid%20using"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.2",
+        "eo": [
+          "EO-4.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.3-c01",
+      "prompt": "An end-of-day report runs several `active()` queries that must all agree. How do you pin them to one ledger state? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "Give each `active()` call the same offset argument",
+          "correct": true
+        },
+        {
+          "text": "Run them inside one `SERIALIZABLE` PostgreSQL transaction",
+          "correct": false
+        },
+        {
+          "text": "Stop PQS for the duration of the report",
+          "correct": false
+        },
+        {
+          "text": "Add `ORDER BY created_at_offset` to each query",
+          "correct": false
+        },
+        {
+          "text": "Pass `now()` as the second argument",
+          "correct": false
+        },
+        {
+          "text": "Use `creates()` instead; `active()` cannot be pinned",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS is event-sourced, so the state at an arbitrary point in ledger history can be read by providing an offset explicitly, as in `active('IssuerApproval', 'some_offset')`; the same offset in each query gives one snapshot.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: Query state in the past",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=peek%20into%20the%20state%20at%20an%20arbitrary%20point%20in%20ledger%20history"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.3",
+        "eo": [
+          "EO-4.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.3-c02",
+      "prompt": "A session will run twenty queries as of one offset. What avoids passing the offset to every table function? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "`set_latest(offset)` once in the session",
+          "correct": true
+        },
+        {
+          "text": "`set_offset(offset)` once in the session",
+          "correct": false
+        },
+        {
+          "text": "`validate_offset_exists(offset)` once in the session",
+          "correct": false
+        },
+        {
+          "text": "`SET pqs.offset = ...` on the connection",
+          "correct": false
+        },
+        {
+          "text": "`nearest_offset(offset)` once in the session",
+          "correct": false
+        },
+        {
+          "text": "Nothing; the offset argument is required on every call",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`set_latest(offset)` nominates the offset of the latest data to include in observing the ledger, establishing the context for subsequent queries; passing offsets to the table functions is the alternative to the `set_*` functions.",
+      "reference": {
+        "title": "PQS SQL: Offset management",
+        "url": "https://docs.canton.network/appdev/reference/pqs-sql-reference#:~:text=nominates%20the%20offset%20of%20the%20latest%20data%20to%20include"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.3",
+        "eo": [
+          "EO-4.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.3-c03",
+      "prompt": "You need every `Cash` created between two offsets, both ends included. Which call? (Unit 4.3)",
+      "choices": [
+        {
+          "text": "`creates('Asset:Cash', from_offset := a, to_offset := b)`",
+          "correct": true
+        },
+        {
+          "text": "`active('Asset:Cash', a, b)`",
+          "correct": false
+        },
+        {
+          "text": "`creates('Asset:Cash') where created_at_offset > a and created_at_offset < b`",
+          "correct": false
+        },
+        {
+          "text": "`archives('Asset:Cash', a, b)`",
+          "correct": false
+        },
+        {
+          "text": "`lookup_contract('Asset:Cash', a, b)`",
+          "correct": false
+        },
+        {
+          "text": "`creates('Asset:Cash', a) union creates('Asset:Cash', b)`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`creates(name, from_offset, to_offset)` returns the create events of the template in the range; by default the offset edges in `creates()` and `archives()` represent closed ranges, and a `WHERE` refinement makes an edge open.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: Contracts created in an open offset range",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=SQL%20functions%20represent%20closed%20ranges"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.3",
+        "eo": [
+          "EO-4.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.4-c01",
+      "prompt": "A template declares a key. How do you find its active contracts for one key value in PQS? (Unit 4.4)",
+      "choices": [
+        {
+          "text": "`contract_key = jsonb_build_object(...)`",
+          "correct": true
+        },
+        {
+          "text": "`lookup_by_key('Template', jsonb_build_object(...))`",
+          "correct": false
+        },
+        {
+          "text": "Filter on `payload->>'key'`",
+          "correct": false
+        },
+        {
+          "text": "Keys are not stored; go through the Ledger API",
+          "correct": false
+        },
+        {
+          "text": "Call `active('Template', key)`",
+          "correct": false
+        },
+        {
+          "text": "Compare `contract_key_hash` with the key's text",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The key filtering form is `from active() where contract_key = jsonb_build_object('_1', 'Alice::1234...', '_2', 'some_value')`; there is also a `contract_key_hash` column, compared against a `bytea` hash rather than text.",
+      "reference": {
+        "title": "PQS (Participant Query Store): Key Filtering",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs#:~:text=Find%20active%20contracts%20by%20key"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.4",
+        "eo": [
+          "EO-4.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.4-c02",
+      "prompt": "A key query against PQS returns three active contracts for the same key. Is that a PQS bug? (Unit 4.4)",
+      "choices": [
+        {
+          "text": "No; several active contracts of a template may share a key",
+          "correct": true
+        },
+        {
+          "text": "Yes; keys are unique, so PQS has duplicated rows",
+          "correct": false
+        },
+        {
+          "text": "Yes; keys must be matched via `contract_key_hash`",
+          "correct": false
+        },
+        {
+          "text": "No; two of them must be archived rows shown by mistake",
+          "correct": false
+        },
+        {
+          "text": "No, but only one is active; the others are interface views",
+          "correct": false
+        },
+        {
+          "text": "Yes; the key index needs rebuilding",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "In Canton 3.x it is possible for multiple active contracts of the same template to share the same key, so a key filter can return zero, one or many rows and the application handles the many case.",
+      "reference": {
+        "title": "Contract Keys: Reference",
+        "url": "https://docs.canton.network/appdev/modules/m3-contract-keys#:~:text=it%20is%20possible%20for%20multiple%20active%20contracts%20of%20the%20same%20template"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.4",
+        "eo": [
+          "EO-4.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.4-c03",
+      "prompt": "A team adds a `key` clause to a template in a project that still targets Daml-LF 2.1. What has to change first? (Unit 4.4)",
+      "choices": [
+        {
+          "text": "The project must target Daml-LF 2.3 or later",
+          "correct": true
+        },
+        {
+          "text": "`--pipeline-filter-metadata` must include the template",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer must run protocol version 30",
+          "correct": false
+        },
+        {
+          "text": "`--target-encoding-excludenulls` must be switched off",
+          "correct": false
+        },
+        {
+          "text": "The PQS data source must be `TransactionTreeStream`",
+          "correct": false
+        },
+        {
+          "text": "The key's maintainers must be in `--pipeline-filter-parties`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Contract keys require Daml-LF 2.3 or later, selected with `--target=2.3` in the project's `build-options`; without it the template has no key for PQS to store in `contract_key`.",
+      "reference": {
+        "title": "Contract Keys: Enabling Contract Keys",
+        "url": "https://docs.canton.network/appdev/modules/m3-contract-keys#:~:text=Contract%20keys%20require%20Daml-LF%202.3%20or%20later"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.4",
+        "eo": [
+          "EO-4.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U5-5.1-c01",
+      "prompt": "A hot query filters `Token` on `payload->'wallet'->>'holder' = $1`, exact match only. Which index type do you give the helper? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "`hash`",
+          "correct": true
+        },
+        {
+          "text": "`btree`",
+          "correct": false
+        },
+        {
+          "text": "`gin`",
+          "correct": false
+        },
+        {
+          "text": "`brin`",
+          "correct": false
+        },
+        {
+          "text": "`gist`",
+          "correct": false
+        },
+        {
+          "text": "`jsonb_path_ops`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "For equality-only lookups on text fields a `hash` index is more compact; `create_index_for_contract('token_wallet_holder', 'Token', '(payload->''wallet''->>''holder'')', 'hash')` builds it, whereas btree serves ranges and ordering.",
+      "reference": {
+        "title": "PQS SQL: JSONB indexing",
+        "url": "https://docs.canton.network/appdev/reference/pqs-sql-reference#:~:text=For%20equality-only%20lookups%20on%20text%20fields"
+      },
+      "source": {
+        "unitId": "A4-U5",
+        "lmsUnitId": "2935",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U5-5.1-c02",
+      "prompt": "A query orders `TokenOpen` by `(payload->'wallet'->>'quantity')::decimal`. Which expression and type do you give `create_index_for_contract`? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "`((payload->''wallet''->>''quantity'')::decimal)`, `btree`",
+          "correct": true
+        },
+        {
+          "text": "`(payload->''wallet''->>''quantity'')` with `btree`, the cast is implied",
+          "correct": false
+        },
+        {
+          "text": "`(payload->''wallet''->''quantity'')` with `hash`",
+          "correct": false
+        },
+        {
+          "text": "`payload` with `gin`, which covers every field at once",
+          "correct": false
+        },
+        {
+          "text": "`((payload->''wallet''->>''quantity'')::text)` with `hash`",
+          "correct": false
+        },
+        {
+          "text": "`(payload->>''quantity'')::decimal` with `btree`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Provide the full expression used in the query, including operators and casts, since an index on the text expression does not match a query on the cast one; btree supports ordering and range filters.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: Add an index on expression over JSONB payload",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=Provide%20full%20expressions%20used%20in"
+      },
+      "source": {
+        "unitId": "A4-U5",
+        "lmsUnitId": "2935",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U5-5.1-c03",
+      "prompt": "You added an index and want to confirm the planner uses it. What do you do? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "Prefix the query with `explain analyze`",
+          "correct": true
+        },
+        {
+          "text": "Call `pg_stat_index('name')`",
+          "correct": false
+        },
+        {
+          "text": "Check that `create_index_for_contract` returned `true`",
+          "correct": false
+        },
+        {
+          "text": "Run the query twice and compare the timings",
+          "correct": false
+        },
+        {
+          "text": "Look for the index in `summary_active()`",
+          "correct": false
+        },
+        {
+          "text": "Restart PQS so it reports index usage at startup",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "To get an explanation of how the query performs, prefix the query text with `explain analyze`; this verifies that a query executes as expected, using the indexes you expect it to.",
+      "reference": {
+        "title": "PQS: Optimize: Query analysis",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/optimize#:~:text=To%20get%20an%20explanation%20of%20how%20the%20query%20performs"
+      },
+      "source": {
+        "unitId": "A4-U5",
+        "lmsUnitId": "2935",
+        "topicId": "5.1",
+        "eo": [
+          "EO-5.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U5-5.2-c01",
+      "prompt": "Archived contracts have made a PQS datastore far larger than its active set. Which command reclaims the space? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "`pqs.jar datastore postgres-document prune` with a prune target",
+          "correct": true
+        },
+        {
+          "text": "`vacuum full` on the contract tables",
+          "correct": false
+        },
+        {
+          "text": "Restarting PQS with `--pipeline-ledger-start Latest`",
+          "correct": false
+        },
+        {
+          "text": "`delete from __contracts_14 where archived_at_offset is not null`",
+          "correct": false
+        },
+        {
+          "text": "Setting `--pipeline-ledger-stop` to a recent offset",
+          "correct": false
+        },
+        {
+          "text": "Dropping the archive partitions by hand",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Pruning removes archived contracts with their create and archive events, and transactions that no longer reference active contracts, up to a target that can be an offset, timestamp or ISO 8601 duration; active contracts and their history remain.",
+      "reference": {
+        "title": "PQS: Operate: Data deletion and changes",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/operate#:~:text=Removes%20archived%20contracts%20and%20their%20associated"
+      },
+      "source": {
+        "unitId": "A4-U5",
+        "lmsUnitId": "2935",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U5-5.2-c02",
+      "prompt": "`datastore postgres-document prune --prune-target P90D` is run without `--prune-mode`. What happens? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Nothing is deleted; the effect is only displayed",
+          "correct": true
+        },
+        {
+          "text": "Data older than 90 days is pruned",
+          "correct": false
+        },
+        {
+          "text": "The command fails: `--prune-mode` is required",
+          "correct": false
+        },
+        {
+          "text": "Active contracts older than 90 days are removed",
+          "correct": false
+        },
+        {
+          "text": "The last 90 days are deleted, keeping older history",
+          "correct": false
+        },
+        {
+          "text": "Pruning runs, but only on archived interface views",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "By default the `prune` command performs a dry run that displays the effects of the pruning operation; `--prune-mode Force` executes it. The target may be an offset, a timestamp or a duration.",
+      "reference": {
+        "title": "PQS: Operate: Pruning from the command line",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/operate#:~:text=performs%20a%20dry%20run%2C%20meaning%20it%20displays%20the%20effects"
+      },
+      "source": {
+        "unitId": "A4-U5",
+        "lmsUnitId": "2935",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U5-5.2-c03",
+      "prompt": "Which PostgreSQL settings are singled out for attention under a high-churn PQS workload? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "`autovacuum_*`, `checkpoint_*` and `bgwriter_*`, among others",
+          "correct": true
+        },
+        {
+          "text": "`fsync = off` and `synchronous_commit = off`, to cut write latency on the ingest path",
+          "correct": false
+        },
+        {
+          "text": "`max_connections = 1`, to stop writer contention",
+          "correct": false
+        },
+        {
+          "text": "`jit = off` and `enable_seqscan = off`",
+          "correct": false
+        },
+        {
+          "text": "`shared_buffers = 0`, so the OS page cache does the work",
+          "correct": false
+        },
+        {
+          "text": "`default_transaction_isolation = serializable`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Users should at least consider the autovacuum, maintenance_work_mem, checkpoint, WAL size and bgwriter settings relevant to the expected workload; the stock PostgreSQL image ships untuned, and high performance needs a DBA.",
+      "reference": {
+        "title": "PQS: Optimize: PostgreSQL configuration",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/optimize#:~:text=Users%20should%20at%20least%20consider%20the%20following%20PostgreSQL%20configuration%20items"
+      },
+      "source": {
+        "unitId": "A4-U5",
+        "lmsUnitId": "2935",
+        "topicId": "5.2",
+        "eo": [
+          "EO-5.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U5-5.3-c01",
+      "prompt": "`explain analyze` shows a sequential scan on `active('Token')` although a matching payload index exists. Which cause is expected planner behaviour? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "The predicate matches a large share of the table",
+          "correct": true
+        },
+        {
+          "text": "Table functions such as `active()` never use indexes",
+          "correct": false
+        },
+        {
+          "text": "Indexes are used only after PQS restarts",
+          "correct": false
+        },
+        {
+          "text": "`explain analyze` always reports a sequential scan for JSONB",
+          "correct": false
+        },
+        {
+          "text": "The index sits on the wrong partition until `reindex`",
+          "correct": false
+        },
+        {
+          "text": "Hash indexes are ignored by the planner in PostgreSQL 14 and later",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "For a query whose predicate matches 20%+ of the table, a sequential scan is likely to be faster than an index scan; the planner is cost-based, so a low-selectivity predicate correctly picks the scan.",
+      "reference": {
+        "title": "PQS: Optimize: Indexing",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/optimize#:~:text=a%20sequential%20scan%20is%20likely%20to%20be%20faster%20than%20an%20index%20scan"
+      },
+      "source": {
+        "unitId": "A4-U5",
+        "lmsUnitId": "2935",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U5-5.3-c02",
+      "prompt": "A back-office screen pages through holdings with `limit 50 offset (page * 50)` and gets slower with every page. What is the recommended rewrite? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "`where the_key > prev_page_last_key order by the_key limit 50`",
+          "correct": true
+        },
+        {
+          "text": "Add a btree index on the `offset` expression",
+          "correct": false
+        },
+        {
+          "text": "Fetch all rows once and page in memory",
+          "correct": false
+        },
+        {
+          "text": "Keep `offset`, but add `order by created_at_offset desc` so the planner can seek",
+          "correct": false
+        },
+        {
+          "text": "Hold a server-side cursor open across HTTP requests",
+          "correct": false
+        },
+        {
+          "text": "Raise `--target-postgres-maxconnections`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Paginating with `OFFSET` makes PostgreSQL discard every skipped row on each page; the good pattern seeks from the last key seen with `where the_key > prev_page_last_key order by the_key limit page_size`.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: Paginate efficiently",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=is%20efficient%20and%20does%20not%20cause%20performance%20degradation"
+      },
+      "source": {
+        "unitId": "A4-U5",
+        "lmsUnitId": "2935",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U5-5.3-c03",
+      "prompt": "After indexing every payload field a report is still slow. What is named as the real key to fast payload queries? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "Controlling the selectivity of the query",
+          "correct": true
+        },
+        {
+          "text": "A GIN index over the whole payload",
+          "correct": false
+        },
+        {
+          "text": "Raising `work_mem` until sorts fit",
+          "correct": false
+        },
+        {
+          "text": "Moving the query to a read replica",
+          "correct": false
+        },
+        {
+          "text": "Switching every index to `hash`",
+          "correct": false
+        },
+        {
+          "text": "Disabling autovacuum while reports run",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Adding an index is not a panacea; the key to fast queries is controlling their selectivity, and every index and statistic also costs write and maintenance effort on a table PQS keeps inserting into.",
+      "reference": {
+        "title": "PQS: Optimize: Conclusion",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/optimize#:~:text=The%20key%20to%20fast%20queries%20is%20controlling%20their%20selectivity"
+      },
+      "source": {
+        "unitId": "A4-U5",
+        "lmsUnitId": "2935",
+        "topicId": "5.3",
+        "eo": [
+          "EO-5.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U6-6.1-c01",
+      "prompt": "The logs of an idle PQS have gone quiet and you suspect a stall. Which line should still appear with no ledger activity at all? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "The ledger keep-alive line, every 40 s by default",
+          "correct": true
+        },
+        {
+          "text": "A watermark-advanced line for every transaction ingested",
+          "correct": false
+        },
+        {
+          "text": "A checkpoint-saved line after every 128 transactions",
+          "correct": false
+        },
+        {
+          "text": "The startup banner, re-logged hourly",
+          "correct": false
+        },
+        {
+          "text": "A `/readyz` probe result every minute",
+          "correct": false
+        },
+        {
+          "text": "Nothing; an idle PQS logs nothing by design",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The ledger keep-alive output, with a frequency set by `--source-ledger-keepalive` (default 40s), should be seen repeated every 40 seconds even if there is no new activity on the ledger; its absence points at a stall.",
+      "reference": {
+        "title": "PQS: Troubleshoot: Suspicion that PQS is stalled",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/troubleshoot#:~:text=even%20if%20there%20is%20no%20new%20activity%20on%20the%20ledger"
+      },
+      "source": {
+        "unitId": "A4-U6",
+        "lmsUnitId": "2936",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U6-6.1-c02",
+      "prompt": "On the PQS Grafana dashboard the “Watermark history” curve is torn and zigzags under steady traffic. What does that indicate? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "An anomaly: inactivity followed by bursts of catch-up",
+          "correct": true
+        },
+        {
+          "text": "Normal behaviour for a participant with privacy-filtered offset gaps",
+          "correct": false
+        },
+        {
+          "text": "The dashboard's refresh interval is too short",
+          "correct": false
+        },
+        {
+          "text": "PQS is pruning the datastore in the background",
+          "correct": false
+        },
+        {
+          "text": "The Ledger API is batching completions, which is harmless",
+          "correct": false
+        },
+        {
+          "text": "Healthy operation; smooth curves would mean no traffic",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Watermark history is the time series of watermark progression throughput; for uniform traffic it should be smooth curves, and torn shapes or zigzag patterns with inactivity followed by spikes are anomalies.",
+      "reference": {
+        "title": "PQS: Troubleshoot: Watermark history",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/troubleshoot#:~:text=For%20uniform%20traffic%20it%20should%20represent%20smooth%20curves"
+      },
+      "source": {
+        "unitId": "A4-U6",
+        "lmsUnitId": "2936",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U6-6.1-c03",
+      "prompt": "A monitoring team asks where PQS serves Prometheus metrics and where its health endpoints listen by default. What do you tell them? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "Metrics on `0.0.0.0:9090`, health on `127.0.0.1:8080`",
+          "correct": true
+        },
+        {
+          "text": "Metrics on `127.0.0.1:8080`, health on `0.0.0.0:9090`",
+          "correct": false
+        },
+        {
+          "text": "Metrics on `6865`, health on `5432`",
+          "correct": false
+        },
+        {
+          "text": "Metrics and health share port `9090`",
+          "correct": false
+        },
+        {
+          "text": "Metrics through the participant's endpoint; PQS exposes none of its own",
+          "correct": false
+        },
+        {
+          "text": "Metrics on `0.0.0.0:9090`; PQS has no health endpoints",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Metrics listen on `0.0.0.0:9090` by default so existing monitoring can scrape them; the `/livez` and `/readyz` health endpoints are served on the interface and port set with `--health-address` and `--health-port`, default `127.0.0.1:8080`.",
+      "reference": {
+        "title": "PQS: Troubleshoot: Which metrics are available",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/troubleshoot#:~:text=so%20it%20is%20expected%20to%20be%20hooked%20into%20existing%20monitoring%20infrastructure"
+      },
+      "source": {
+        "unitId": "A4-U6",
+        "lmsUnitId": "2936",
+        "topicId": "6.1",
+        "eo": [
+          "EO-6.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U6-6.2-c01",
+      "prompt": "PQS was stopped for a long maintenance window, during which the participant pruned past the PQS checkpoint. What happens when PQS is started again? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "It fails to start and reports a non-reconcilable gap in history",
+          "correct": true
+        },
+        {
+          "text": "It resumes from the oldest remaining offset and logs the gap",
+          "correct": false
+        },
+        {
+          "text": "It starts and backfills the gap from the PQS backup automatically",
+          "correct": false
+        },
+        {
+          "text": "It starts normally; the pruned range is still in PostgreSQL",
+          "correct": false
+        },
+        {
+          "text": "It resets the datastore and re-ingests from `Genesis` on its own",
+          "correct": false
+        },
+        {
+          "text": "It starts, but `validate_offset_exists` fails for every offset",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS may fail to start due to a non-reconcilable gap in the events history, potentially caused by ledger pruning; history the participant has pruned cannot be re-read, so participant pruning must stay at or below the PQS checkpoint.",
+      "reference": {
+        "title": "PQS: Troubleshoot: Offset mismatches",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/troubleshoot#:~:text=non-reconcilable%20gap%20in%20the%20events%20history"
+      },
+      "source": {
+        "unitId": "A4-U6",
+        "lmsUnitId": "2936",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U6-6.2-c02",
+      "prompt": "A report must run as of an offset from last quarter. Which call checks that the datastore has complete history up to and including that offset? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "`validate_offset_exists(offset)`",
+          "correct": true
+        },
+        {
+          "text": "`set_latest(offset)`",
+          "correct": false
+        },
+        {
+          "text": "`nearest_offset(offset)` returning non-null",
+          "correct": false
+        },
+        {
+          "text": "`pruned_offset(offset)`, comparing the result to the offset",
+          "correct": false
+        },
+        {
+          "text": "`lookup_contract(offset)` returning at least one row",
+          "correct": false
+        },
+        {
+          "text": "`set_oldest(NULL)`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`validate_offset_exists(offset)` validates that the datastore has a complete history up to and including the offset, and returns an error if it is not available, too old or too new; `pruned_offset()` takes no argument.",
+      "reference": {
+        "title": "PQS SQL: Offset management",
+        "url": "https://docs.canton.network/appdev/reference/pqs-sql-reference#:~:text=validates%20that%20the%20datastore%20has%20a%20complete%20history%20up%20to%20and%20including"
+      },
+      "source": {
+        "unitId": "A4-U6",
+        "lmsUnitId": "2936",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U6-6.2-c03",
+      "prompt": "Which function tells a query author how far the PQS datastore itself has been pruned? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "`pruned_offset()`",
+          "correct": true
+        },
+        {
+          "text": "`set_oldest()`",
+          "correct": false
+        },
+        {
+          "text": "`get_pruned()`",
+          "correct": false
+        },
+        {
+          "text": "`prune_archived_to_offset()`",
+          "correct": false
+        },
+        {
+          "text": "`nearest_offset()`",
+          "correct": false
+        },
+        {
+          "text": "`validate_offset_exists()`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`pruned_offset()` returns the offset up to which the database has been pruned, or `NULL` if no pruning has occurred; `prune_archived_to_offset()` performs a prune, and `set_oldest` only scopes a session.",
+      "reference": {
+        "title": "PQS SQL: Offset management",
+        "url": "https://docs.canton.network/appdev/reference/pqs-sql-reference#:~:text=returns%20the%20offset%20up%20to%20which%20the%20database%20has%20been%20pruned"
+      },
+      "source": {
+        "unitId": "A4-U6",
+        "lmsUnitId": "2936",
+        "topicId": "6.2",
+        "eo": [
+          "EO-6.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U6-6.3-c01",
+      "prompt": "The PQS JVM was killed by the OOM killer mid-transaction. What must the operator do before starting it again? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "Nothing; on start it cleans up beyond the watermark and resumes",
+          "correct": true
+        },
+        {
+          "text": "Run `prune_archived_to_offset()` up to the watermark first",
+          "correct": false
+        },
+        {
+          "text": "Run `reset_to_offset` to the last complete transaction",
+          "correct": false
+        },
+        {
+          "text": "Drop the datastore and re-ingest from `Oldest`",
+          "correct": false
+        },
+        {
+          "text": "Replay the gap with `--pipeline-ledger-start Genesis`",
+          "correct": false
+        },
+        {
+          "text": "Call `validate_reset_offset` and then `set_latest(NULL)`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS was designed with failure friendliness: it needs no graceful shutdown, it is fine if the JVM is killed, and on restart it cleans up data beyond the current watermark, re-subscribes and continues from the watermark's offset.",
+      "reference": {
+        "title": "PQS: Troubleshoot: Is it safe to restart PQS",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/troubleshoot#:~:text=it%20does%20not%20require%20graceful%20shutdown%20or%20draining%20of%20active%20tasks"
+      },
+      "source": {
+        "unitId": "A4-U6",
+        "lmsUnitId": "2936",
+        "topicId": "6.3",
+        "eo": [
+          "EO-6.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U6-6.3-c02",
+      "prompt": "A party was onboarded while PQS kept running, and its early contracts are missing. Which recoveries are available? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "Reset to an offset before the party's first event, or purge and re-ingest",
+          "correct": true
+        },
+        {
+          "text": "Restart PQS; it backfills the party's history automatically",
+          "correct": false
+        },
+        {
+          "text": "Add the party to `--pipeline-filter-parties`; a restart fetches its history",
+          "correct": false
+        },
+        {
+          "text": "Call `set_oldest(NULL)` so queries include the party",
+          "correct": false
+        },
+        {
+          "text": "Prune the datastore to the onboarding offset and restart",
+          "correct": false
+        },
+        {
+          "text": "Nothing; the Ledger API ACS fills the gap at the next checkpoint",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS is not notified of new parties. If one was onboarded without stopping the pipeline, either purge the database and re-ingest from `Genesis` or `Latest`, or reset from an offset before the first event involving the party.",
+      "reference": {
+        "title": "PQS: Troubleshoot: No data for a recently onboarded party",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/troubleshoot#:~:text=PQS%20is%20not%20notified%20of%20new%20parties"
+      },
+      "source": {
+        "unitId": "A4-U6",
+        "lmsUnitId": "2936",
+        "topicId": "6.3",
+        "eo": [
+          "EO-6.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U6-6.3-c03",
+      "prompt": "`reset_to_offset(...)` is proposed to roll a PQS datastore back after a ledger disaster-recovery rollback. What precaution goes with it? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "Destructive and permanent; dry-run it with `validate_reset_offset`",
+          "correct": true
+        },
+        {
+          "text": "None; it only moves the session's `set_latest` pointer",
+          "correct": false
+        },
+        {
+          "text": "It must run while PQS is still streaming, so that the watermark follows it",
+          "correct": false
+        },
+        {
+          "text": "It is reversible for 24 hours via `undo_reset()`",
+          "correct": false
+        },
+        {
+          "text": "It only works for offsets newer than the watermark",
+          "correct": false
+        },
+        {
+          "text": "It requires `--pipeline-ledger-start Genesis` on the next start, to refill the gap",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Reset-to-offset deletes all transactions after a given offset; it is a dangerous, destructive and permanent procedure that must be coordinated, which is why a dry run with `validate_reset_offset` precedes `reset_to_offset`.",
+      "reference": {
+        "title": "PQS: Operate: Resetting",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/operate#:~:text=Reset%20is%20a%20dangerous%2C%20destructive%2C%20and%20permanent%20procedure"
+      },
+      "source": {
+        "unitId": "A4-U6",
+        "lmsUnitId": "2936",
+        "topicId": "6.3",
+        "eo": [
+          "EO-6.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.nio.file.attribute.FileTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -26,7 +27,8 @@ import tools.jackson.databind.json.JsonMapper;
 /**
  * Course files in the courses directory. The directory is listed on every request, so files can be
  * added, changed and removed while the service runs. A parsed file is cached until its modification
- * time or size changes. Invalid files are logged once per change and left out.
+ * time or size changes. Invalid files are logged once per change and left out. The list is ordered by
+ * the position of each course's group in flashcards.group-order, then by id.
  *
  * Author Claude/bentzn
  * Copyright 2026 bentzn
@@ -41,6 +43,7 @@ public class CourseStore {
 
     private final Path dirCourses;
     private final JsonMapper mapper;
+    private final List<String> lstGroupOrder;
     private final Map<String, Entry> mapCache = new ConcurrentHashMap<>();
 
 
@@ -55,9 +58,16 @@ public class CourseStore {
     }
 
 
-    public CourseStore(@Value("${flashcards.courses-dir}") String dirCoursesProp, JsonMapper mapper) {
+    /**
+     * @param dirCoursesProp the course directory
+     * @param groupOrderProp group names, comma separated; groups not named follow
+     * @param mapper the JSON mapper
+     */
+    public CourseStore(@Value("${flashcards.courses-dir}") String dirCoursesProp,
+            @Value("${flashcards.group-order:}") String groupOrderProp, JsonMapper mapper) {
         this.dirCourses = Path.of(dirCoursesProp).toAbsolutePath().normalize();
         this.mapper = mapper;
+        this.lstGroupOrder = parseGroupOrder(groupOrderProp);
         if (Files.isDirectory(dirCourses))
             LOG.info("Courses directory: {}", dirCourses);
         else
@@ -66,7 +76,8 @@ public class CourseStore {
 
 
     /**
-     * @return valid courses, ordered by id
+     * @return valid courses, ordered by the position of their group in the group order, then by id; groups
+     *         not in the group order, and courses without a group, come last
      */
     public List<CourseInfo> list() {
         List<String> lstIds = new ArrayList<>();
@@ -93,6 +104,8 @@ public class CourseStore {
             if (course != null)
                 lstInfos.add(toInfo(id, course));
         }
+        // List.sort is stable, so the id order holds within a rank
+        lstInfos.sort(Comparator.comparingInt(this::rankOf));
         return lstInfos;
     }
 
@@ -157,6 +170,29 @@ public class CourseStore {
         List<?> lstCards = (List<?>) course.get("cards");
         return new CourseInfo(id, (String) mapCourse.get("title"), (String) mapCourse.get("group"),
                 (String) mapCourse.get("trainingId"), lstCards.size());
+    }
+
+
+    private int rankOf(CourseInfo info) {
+        int idx = info.group() == null ? -1 : lstGroupOrder.indexOf(info.group());
+        return idx < 0 ? lstGroupOrder.size() : idx;
+    }
+
+
+    /**
+     * @param groupOrderProp group names, comma separated, null or empty for none
+     * @return the trimmed, non-empty names in order
+     */
+    static List<String> parseGroupOrder(String groupOrderProp) {
+        if (groupOrderProp == null)
+            return List.of();
+        List<String> lst = new ArrayList<>();
+        for (String group : groupOrderProp.split(",")) {
+            String groupTrimmed = group.trim();
+            if (!groupTrimmed.isEmpty())
+                lst.add(groupTrimmed);
+        }
+        return List.copyOf(lst);
     }
 
 
