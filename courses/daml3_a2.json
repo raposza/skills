@@ -1261,7 +1261,7 @@
           "correct": false
         },
         {
-          "text": "Package names resolved from the registry",
+          "text": "Modules this package exposes to importers",
           "correct": false
         },
         {
@@ -1278,10 +1278,10 @@
         }
       ],
       "show": 4,
-      "explanation": "`data-dependencies` lists dependencies of this project as .dar file paths, such as your own built interfaces DAR; `dependencies` holds the SDK libraries.",
+      "explanation": "`data-dependencies` imports compiled packages, a `.dar` or `.dalf` given by its path, such as your own built interfaces DAR; `dependencies` holds the SDK libraries.",
       "reference": {
-        "title": "Daml assistant config files: daml.yaml",
-        "url": "https://docs.canton.network/sdks-tools/development-tools/daml-assistant-config-files#:~:text=as%20a%20list%20of%20.dar%20file%20paths"
+        "title": "Daml Language Reference: Import a Daml Archive via data-dependencies",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=You%20can%20import%20a%20Daml%20archive%20%28.dar%29%20or%20Daml%2DLF%20package%20%28.dalf%29"
       },
       "source": {
         "unitId": "A2-U4",
@@ -1372,8 +1372,8 @@
       "show": 4,
       "explanation": "`module-prefixes` maps `<package-name>-<package-version>` to a prefix, so `import V1.Asset` and `import V2.Asset` name the two packages without a clash.",
       "reference": {
-        "title": "Daml assistant config files: daml.yaml",
-        "url": "https://docs.canton.network/sdks-tools/development-tools/daml-assistant-config-files#:~:text=would%20allow%20you%20to%20import%20modules%20from"
+        "title": "Daml Language Reference: Handling Module Name Collisions",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=It%20is%20also%20possible%20to%20add%20a%20prefix%20to%20all%20modules%20in%20a%20package"
       },
       "source": {
         "unitId": "A2-U4",
