@@ -559,6 +559,50 @@
       "curriculum_course": "A3"
     },
     {
+      "id": "A3-U2-2.4-c04",
+      "prompt": "`GET /v2/parties?filter-party=validator-` is sent to a participant. Which parties come back? (Unit 2.4)",
+      "choices": [
+        {
+          "text": "Those whose ID starts with `validator-`",
+          "correct": true
+        },
+        {
+          "text": "Only one whose ID is exactly `validator-`",
+          "correct": false
+        },
+        {
+          "text": "Those whose ID contains `validator-` anywhere",
+          "correct": false
+        },
+        {
+          "text": "Those hosted on participants named `validator-*`",
+          "correct": false
+        },
+        {
+          "text": "Those whose fingerprint starts with `validator-`",
+          "correct": false
+        },
+        {
+          "text": "Those allocated by the user `validator-`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The party filter searches for all party names known to the node that start with the given prefix; the prefix may be part of the hint or extend up to the full identifier, fingerprint included.",
+      "reference": {
+        "title": "Ledger API: party_management_service.proto (Canton 3.5.19)",
+        "url": "https://github.com/digital-asset/canton/blob/v3.5.19/community/ledger-api-proto/src/main/protobuf/com/daml/ledger/api/v2/admin/party_management_service.proto#L166-L171"
+      },
+      "source": {
+        "unitId": "A3-U2",
+        "lmsUnitId": "2855",
+        "topicId": "2.4",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A3"
+    },
+    {
       "id": "A3-U2-2.5-c01",
       "prompt": "You want the OpenAPI document that describes exactly what a given running participant serves. Where do you get it? (Unit 2.5)",
       "choices": [
@@ -1245,6 +1289,50 @@
           "EO-1.9"
         ],
         "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U3-3.4-c04",
+      "prompt": "One `/v2/updates` subscription must deliver `Order` contracts for party `broker` alone and `PriceFeed` contracts for every party. How is its `eventFormat` built? (Unit 3.4)",
+      "choices": [
+        {
+          "text": "`filtersByParty`: `Order`; `filtersForAnyParty`: `PriceFeed`",
+          "correct": true
+        },
+        {
+          "text": "`filtersByParty` for `broker`, naming both templates in one list",
+          "correct": false
+        },
+        {
+          "text": "`filtersForAnyParty`, naming `Order` and `PriceFeed` together",
+          "correct": false
+        },
+        {
+          "text": "`filtersByParty` keyed `*` for `PriceFeed` and `broker` for `Order`",
+          "correct": false
+        },
+        {
+          "text": "Two subscriptions; one `eventFormat` takes one kind of filter",
+          "correct": false
+        },
+        {
+          "text": "`filtersForAnyParty` with a `WildcardFilter` and an `Order` filter",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`filtersByParty` maps each party to its own filter; `filtersForAnyParty` holds filters that apply to all the parties on the participant. Both are optional fields of the same `EventFormat`, and a `filtersByParty` key must be a valid party ID.",
+      "reference": {
+        "title": "Ledger API: transaction_filter.proto (Canton 3.5.19)",
+        "url": "https://github.com/digital-asset/canton/blob/v3.5.19/community/ledger-api-proto/src/main/protobuf/com/daml/ledger/api/v2/transaction_filter.proto#L114-L130"
+      },
+      "source": {
+        "unitId": "A3-U3",
+        "lmsUnitId": "2856",
+        "topicId": "3.4",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "A3"
     },
@@ -2080,6 +2168,50 @@
       "curriculum_course": "A3"
     },
     {
+      "id": "A3-U5-5.1-c04",
+      "prompt": "A rejected command submission comes back with a `correlationId` in its error. Which value does Canton use for it? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "The request's submission ID",
+          "correct": true
+        },
+        {
+          "text": "The command ID of the submission",
+          "correct": false
+        },
+        {
+          "text": "The telemetry `traceId`",
+          "correct": false
+        },
+        {
+          "text": "The update ID of the transaction",
+          "correct": false
+        },
+        {
+          "text": "A fresh UUID for each error",
+          "correct": false
+        },
+        {
+          "text": "The participant's node ID",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The correlation ID lets the operator look up the log entries for the failed request; Canton uses the request's submission ID for it. `traceId` is the telemetry tracing ID.",
+      "reference": {
+        "title": "Canton error codes: error_codes.rst (Canton 3.5.19)",
+        "url": "https://github.com/digital-asset/canton/blob/v3.5.19/docs-open/src/sphinx/participant/reference/error_codes.rst#L70-L73"
+      },
+      "source": {
+        "unitId": "A3-U5",
+        "lmsUnitId": "2858",
+        "topicId": "5.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A3"
+    },
+    {
       "id": "A3-U5-5.2-c01",
       "prompt": "A `submit-and-wait` call fails with `DEADLINE_EXCEEDED` (category 3). What does that tell you about the command's outcome? (Unit 5.2)",
       "choices": [
@@ -2773,6 +2905,50 @@
       "curriculum_course": "A3"
     },
     {
+      "id": "A3-U6-6.1-c04",
+      "prompt": "Which OpenAPI generators are regularly tested against the JSON Ledger API specification? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "openapi-generator `java` and openapi-fetch",
+          "correct": true
+        },
+        {
+          "text": "swagger-codegen and openapi-typescript-codegen",
+          "correct": false
+        },
+        {
+          "text": "openapi-generator `typescript-fetch` and `kotlin`",
+          "correct": false
+        },
+        {
+          "text": "Kiota for Java and for TypeScript",
+          "correct": false
+        },
+        {
+          "text": "orval and openapi-generator `go`",
+          "correct": false
+        },
+        {
+          "text": "NSwag and openapi-generator `python`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Many code generators do not fully support OpenAPI 3.0.3, and those that do often contain bugs; the ones regularly tested are the `java` generator from openapi-generator.tech and OpenAPI fetch for TypeScript.",
+      "reference": {
+        "title": "JSON Ledger API OpenAPI specification (3.5)",
+        "url": "https://docs.digitalasset.com/build/3.5/reference/json-api/openapi.html#:~:text=We%20regularly%20test"
+      },
+      "source": {
+        "unitId": "A3-U6",
+        "lmsUnitId": "2859",
+        "topicId": "6.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A3"
+    },
+    {
       "id": "A3-U6-6.3-c01",
       "prompt": "A JVM backend must push very high command throughput to the ledger. Which transport is the better choice? (Unit 6.3)",
       "choices": [
@@ -2911,6 +3087,50 @@
       "curriculum_course": "A3"
     },
     {
+      "id": "A3-U6-6.3-c04",
+      "prompt": "A TypeScript app built on `@daml/ledger` and `@daml/react` moves to the JSON Ledger API v2 and wants replacements close to those APIs. Which packages? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "`@c7-digital/ledger` and `@c7-digital/react`",
+          "correct": true
+        },
+        {
+          "text": "`@daml/ledger` and `@daml/react`, both unchanged",
+          "correct": false
+        },
+        {
+          "text": "`@daml/types` and `@daml/hub-react`",
+          "correct": false
+        },
+        {
+          "text": "`@c7-digital/ledger` with the old `@daml/react`",
+          "correct": false
+        },
+        {
+          "text": "gRPC-web stubs and `@daml/react`",
+          "correct": false
+        },
+        {
+          "text": "`openapi-fetch` stubs with `@daml/react` hooks",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`@c7-digital/ledger` is an OpenAPI v2 compatible ledger client that can replace `@daml/ledger`, which targets the deprecated v1 API; `@c7-digital/react` provides the React hooks as a replacement for `@daml/react`. Both are community-maintained.",
+      "reference": {
+        "title": "@c7-digital/ledger README",
+        "url": "https://github.com/C7-Digital/c7_ledger/blob/48c909997660f86881f985c3b163c628fb46344e/ledger/README.md#:~:text=that%20could%20replace"
+      },
+      "source": {
+        "unitId": "A3-U6",
+        "lmsUnitId": "2859",
+        "topicId": "6.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A3"
+    },
+    {
       "id": "A3-U7-7.1-c01",
       "prompt": "An operator proposes binding the JSON Ledger API to a public IP with TLS and JWT auth and no proxy, to save a hop. What do the deployment rules say? (Unit 7.1)",
       "choices": [
@@ -3045,6 +3265,138 @@
           "EO-1.21"
         ],
         "origin": "mcq"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U7-7.1-c04",
+      "prompt": "Behind NGINX, a WebSocket consumer of the update stream is cut off each time the ledger has been quiet for a minute. What cuts it off? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "NGINX's 60 s `proxy_read_timeout`",
+          "correct": true
+        },
+        {
+          "text": "The participant's idle-stream limit",
+          "correct": false
+        },
+        {
+          "text": "Expiry of the JWT sent at connect",
+          "correct": false
+        },
+        {
+          "text": "The browser's WebSocket keep-alive",
+          "correct": false
+        },
+        {
+          "text": "NGINX's `keepalive_timeout` for clients",
+          "correct": false
+        },
+        {
+          "text": "The participant's 60 s checkpoint interval",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "By default NGINX closes a proxied WebSocket connection if the proxied server transmits no data within 60 seconds; `proxy_read_timeout` raises that limit.",
+      "reference": {
+        "title": "NGINX: WebSocket proxying",
+        "url": "https://nginx.org/en/docs/http/websocket.html#:~:text=By%20default%2C%20the%20connection%20will%20be%20closed%20if%20the%20proxied%20server%20does%20not%20transmit%20any%20data%20within%2060%20seconds"
+      },
+      "source": {
+        "unitId": "A3-U7",
+        "lmsUnitId": "2860",
+        "topicId": "7.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U7-7.1-c05",
+      "prompt": "Long-lived streams through NGINX keep closing whenever they are quiet for a while. Which setting do you raise, and where? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "`proxy_read_timeout`, in the `location`",
+          "correct": true
+        },
+        {
+          "text": "`client_body_timeout`, in the `server` block",
+          "correct": false
+        },
+        {
+          "text": "`keepalive_timeout`, in the `http` block",
+          "correct": false
+        },
+        {
+          "text": "`proxy_connect_timeout`, in the `location`",
+          "correct": false
+        },
+        {
+          "text": "`send_timeout`, in the `server` block",
+          "correct": false
+        },
+        {
+          "text": "`resolver_timeout`, in the `http` block",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`proxy_read_timeout` (default 60 s) is the time allowed between two reads from the proxied server; if nothing arrives within it, the connection is closed. It may be set in `http`, `server` or `location`, so the streaming paths can get a long value of their own.",
+      "reference": {
+        "title": "NGINX: proxy_read_timeout",
+        "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html#:~:text=If%20the%20proxied%20server%20does%20not%20transmit%20anything%20within%20this%20time%2C%20the%20connection%20is%20closed"
+      },
+      "source": {
+        "unitId": "A3-U7",
+        "lmsUnitId": "2860",
+        "topicId": "7.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A3"
+    },
+    {
+      "id": "A3-U7-7.1-c06",
+      "prompt": "A client wants its HTTP calls to the JSON Ledger API to continue its own W3C trace. Which request headers carry the trace context? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "`traceparent` and `tracestate`",
+          "correct": true
+        },
+        {
+          "text": "`X-B3-TraceId` and `X-B3-SpanId`",
+          "correct": false
+        },
+        {
+          "text": "`X-Request-Id` and `X-Correlation-Id`",
+          "correct": false
+        },
+        {
+          "text": "`uber-trace-id` alone",
+          "correct": false
+        },
+        {
+          "text": "`X-Trace-Id` and `X-Span-Id`",
+          "correct": false
+        },
+        {
+          "text": "`Authorization` and `traceId`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "W3C Trace Context travels in the `traceparent` and `tracestate` headers; the JSON Ledger API accepts both header names, case-insensitively since Canton 3.5.15.",
+      "reference": {
+        "title": "Canton 3.5.15 release notes",
+        "url": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-5-15#:~:text=accepts%20traceparent%20and%20tracestate%20request%20header%20names"
+      },
+      "source": {
+        "unitId": "A3-U7",
+        "lmsUnitId": "2860",
+        "topicId": "7.1",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "A3"
     },

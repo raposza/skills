@@ -697,6 +697,138 @@
       "curriculum_course": "A4"
     },
     {
+      "id": "A4-U3-3.2-c04",
+      "prompt": "PQS is started without `--source-ledger-port`. Which Ledger API port does it connect to? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "6865",
+          "correct": true
+        },
+        {
+          "text": "7575",
+          "correct": false
+        },
+        {
+          "text": "5011",
+          "correct": false
+        },
+        {
+          "text": "5432",
+          "correct": false
+        },
+        {
+          "text": "8080",
+          "correct": false
+        },
+        {
+          "text": "9090",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The PQS ledger source defaults to port 6865, the default port of the gRPC Ledger API, on host `localhost`.",
+      "reference": {
+        "title": "PQS: Configuration options",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/reference#:~:text=Ledger%20API%20port%20%28default%3A%206865%29"
+      },
+      "source": {
+        "unitId": "A4-U3",
+        "lmsUnitId": "2933",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U3-3.2-c05",
+      "prompt": "A setting passed to PQS through an environment variable seems to have no effect. Where do you check which settings it actually applied? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "The configuration banner in its startup log",
+          "correct": true
+        },
+        {
+          "text": "The participant's topology state",
+          "correct": false
+        },
+        {
+          "text": "PostgreSQL's `pg_settings` view",
+          "correct": false
+        },
+        {
+          "text": "The `/v2/version` response of the participant",
+          "correct": false
+        },
+        {
+          "text": "The output of `--help-verbose`",
+          "correct": false
+        },
+        {
+          "text": "Its health endpoint on port 8080",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An argument that is applied is quoted in the configuration banner that PQS writes to its logs at startup; if it is missing there, check the spelling of the argument.",
+      "reference": {
+        "title": "PQS: Troubleshoot",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/troubleshoot#:~:text=quoted%20in%20the%20configuration%20banner%20in%20the%20logs"
+      },
+      "source": {
+        "unitId": "A4-U3",
+        "lmsUnitId": "2933",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U3-3.2-c06",
+      "prompt": "`--pipeline-filter-parties` names a party that PQS's Ledger API user is not authorised to read. Whose data can PQS ingest? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "Only that of parties its user can read",
+          "correct": true
+        },
+        {
+          "text": "The named party's; the filter grants access",
+          "correct": false
+        },
+        {
+          "text": "Every party's; the filter is then ignored",
+          "correct": false
+        },
+        {
+          "text": "The named party's after one restart",
+          "correct": false
+        },
+        {
+          "text": "Every party hosted on the participant",
+          "correct": false
+        },
+        {
+          "text": "The named party's public contracts only",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "With authentication the party filter applies within the parties PQS's Ledger API user has access to; it cannot be used to reach data of parties the user is not authorised for. Match the user's read rights to the filter.",
+      "reference": {
+        "title": "PQS: Configure",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/configure#:~:text=cannot%20be%20used%20to%20access%20data%20for%20parties%20for%20which%20the"
+      },
+      "source": {
+        "unitId": "A4-U3",
+        "lmsUnitId": "2933",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A4"
+    },
+    {
       "id": "A4-U3-3.3-c01",
       "prompt": "A new PQS must hold all the history the participant still has, then keep streaming. Which start and stop settings? (Unit 3.3)",
       "choices": [
@@ -831,6 +963,50 @@
           "EO-3.3"
         ],
         "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U3-3.3-c04",
+      "prompt": "A new PQS starts on an empty database with no `--pipeline-ledger-start`, against a participant holding a year of history. What does it ingest? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "Only what comes after the latest offset",
+          "correct": true
+        },
+        {
+          "text": "The full history from the oldest offset",
+          "correct": false
+        },
+        {
+          "text": "Everything from genesis, or it fails",
+          "correct": false
+        },
+        {
+          "text": "Nothing until a start offset is given",
+          "correct": false
+        },
+        {
+          "text": "The last 30 days of history",
+          "correct": false
+        },
+        {
+          "text": "Only contracts its own user created",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`--pipeline-ledger-start` defaults to `Latest`: on an empty datastore PQS starts from the latest available offset of the ledger. `Oldest` starts from the oldest available offset, `Genesis` from the first, failing if that is not available.",
+      "reference": {
+        "title": "PQS: Configuration options",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/reference#:~:text=Start%20offset%20%28default%3A%20Latest%29"
+      },
+      "source": {
+        "unitId": "A4-U3",
+        "lmsUnitId": "2933",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "A4"
     },
@@ -1107,6 +1283,94 @@
           "EO-4.1"
         ],
         "origin": "mcq"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.1-c07",
+      "prompt": "A PQS query keeps rows where `payload->>'price' < '75.5'`, with no cast. What does `<` compare there? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "Two strings, as text",
+          "correct": true
+        },
+        {
+          "text": "Two numbers; PostgreSQL coerces the strings",
+          "correct": false
+        },
+        {
+          "text": "Two `jsonb` values",
+          "correct": false
+        },
+        {
+          "text": "Nothing; text cannot be compared with `<`",
+          "correct": false
+        },
+        {
+          "text": "Two decimals at the template's scale",
+          "correct": false
+        },
+        {
+          "text": "Two numbers, as PQS stores numbers",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`->>` extracts a JSON object field as `text`, and `'100'` is a text literal, so `<` orders strings by the collation, not numbers; PQS stores numeric payload values as strings by default. A numeric filter needs a cast such as `(payload->>'price')::decimal`.",
+      "reference": {
+        "title": "PostgreSQL 18: JSON functions and operators",
+        "url": "https://www.postgresql.org/docs/current/functions-json.html#:~:text=Extracts%20JSON%20object%20field%20with%20the%20given%20key%2C%20as"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A4"
+    },
+    {
+      "id": "A4-U4-4.1-c08",
+      "prompt": "`payload->'token'` and `payload->>'token'` are selected side by side from a PQS `jsonb` payload. What types come back? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "`jsonb`, then `text`",
+          "correct": true
+        },
+        {
+          "text": "`text`, then `jsonb`",
+          "correct": false
+        },
+        {
+          "text": "`jsonb` both times",
+          "correct": false
+        },
+        {
+          "text": "`text` both times",
+          "correct": false
+        },
+        {
+          "text": "`json`, then `numeric`",
+          "correct": false
+        },
+        {
+          "text": "`jsonb`, then the field's Daml type",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "On `jsonb`, `->` extracts an object field as `jsonb` and `->>` extracts it as `text`; chaining `->` keeps navigating JSON, and `->>` is used for the last step.",
+      "reference": {
+        "title": "PostgreSQL 18: JSON functions and operators",
+        "url": "https://www.postgresql.org/docs/current/functions-json.html#:~:text=Extracts%20JSON%20object%20field%20with%20the%20given%20key%2C%20as"
+      },
+      "source": {
+        "unitId": "A4-U4",
+        "lmsUnitId": "2934",
+        "topicId": "4.1",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "A4"
     },

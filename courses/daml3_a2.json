@@ -973,6 +973,94 @@
       "curriculum_course": "A2"
     },
     {
+      "id": "A2-U3-3.3-c04",
+      "prompt": "v2 of a template adds a contract key that v1 did not have, and changes nothing else. What becomes of v2 as an upgrade of v1? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "It is rejected",
+          "correct": true
+        },
+        {
+          "text": "Accepted; a key is additive like an `Optional` field",
+          "correct": false
+        },
+        {
+          "text": "Accepted; v1 contracts gain the key on next use",
+          "correct": false
+        },
+        {
+          "text": "Accepted with a warning",
+          "correct": false
+        },
+        {
+          "text": "Accepted once all v1 contracts are archived",
+          "correct": false
+        },
+        {
+          "text": "Rejected only while v1 contracts are active",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Adding or removing a key leads to an upgrade validation error, so v2 cannot be an upgrade of v1. In Daml 3 the upgrade check runs when the package is compiled, when the DAR is uploaded, and at runtime.",
+      "reference": {
+        "title": "Upgrade model in depth (Daml 2.10)",
+        "url": "https://docs.daml.com/concepts/ledger-model/upgrade-model-in-depth.html#:~:text=Adding%20or%20removing%20a%20key%20leads%20to%20a%20validation%20error"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U3-3.3-c05",
+      "prompt": "v1 of a template has a contract key; v2 removes the key definition and changes nothing else. Outcome? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "A validation error",
+          "correct": true
+        },
+        {
+          "text": "Accepted; existing contracts drop their key",
+          "correct": false
+        },
+        {
+          "text": "Accepted; a key is optional metadata",
+          "correct": false
+        },
+        {
+          "text": "Accepted with a warning",
+          "correct": false
+        },
+        {
+          "text": "Accepted if the key type was `Text`",
+          "correct": false
+        },
+        {
+          "text": "An error only while keyed contracts are active",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The presence of a key cannot change between versions: removing a key, like adding one, leads to a validation error. The key of a new version must be a valid upgrade of the prior version's key.",
+      "reference": {
+        "title": "Upgrade model in depth (Daml 2.10)",
+        "url": "https://docs.daml.com/concepts/ledger-model/upgrade-model-in-depth.html#:~:text=Adding%20or%20removing%20a%20key%20leads%20to%20a%20validation%20error"
+      },
+      "source": {
+        "unitId": "A2-U3",
+        "lmsUnitId": "2925",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A2"
+    },
+    {
       "id": "A2-U4-4.1-c01",
       "prompt": "Where should an interface definition live so that the templates implementing it can go on being upgraded? (Unit 4.1)",
       "choices": [
@@ -2349,6 +2437,50 @@
           "EO-7.2"
         ],
         "origin": "mcq"
+      },
+      "curriculum_course": "A2"
+    },
+    {
+      "id": "A2-U7-7.2-c04",
+      "prompt": "A pipeline uploads a new DAR with `POST /v2/dars` and sets no other parameter. Are its packages vetted? (Unit 7.2)",
+      "choices": [
+        {
+          "text": "Yes; upload vets them by default",
+          "correct": true
+        },
+        {
+          "text": "No; vetting is a separate topology request",
+          "correct": false
+        },
+        {
+          "text": "Only where auto-vetting is configured",
+          "correct": false
+        },
+        {
+          "text": "Only after a Canton Console `vet` command",
+          "correct": false
+        },
+        {
+          "text": "No; a package is vetted at its first create",
+          "correct": false
+        },
+        {
+          "text": "Only the main package, not its dependencies",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Package vetting is enabled by default on DAR upload operations: an upload that leaves the vetting option unset vets all the packages in the DAR.",
+      "reference": {
+        "title": "Smart contract upgrade",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=Package%20vetting%20is%20enabled%20by%20default%20on%20DAR%20upload%20operations"
+      },
+      "source": {
+        "unitId": "A2-U7",
+        "lmsUnitId": "2929",
+        "topicId": "7.2",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "A2"
     },

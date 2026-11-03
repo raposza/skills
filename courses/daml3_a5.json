@@ -7,6 +7,50 @@
   },
   "cards": [
     {
+      "id": "A5-U1-1.2-c01",
+      "prompt": "A team porting Daml 2 automation wants to keep its Daml Trigger for a new application on Daml 3. What is the status of Daml Triggers? (Unit 1.2)",
+      "choices": [
+        {
+          "text": "Deprecated; not for new applications",
+          "correct": true
+        },
+        {
+          "text": "Supported by a Daml 3 trigger runner",
+          "correct": false
+        },
+        {
+          "text": "Supported once rebuilt for Daml-LF 2",
+          "correct": false
+        },
+        {
+          "text": "Replaced by on-ledger triggers in Daml 3",
+          "correct": false
+        },
+        {
+          "text": "Supported, but only on LocalNet",
+          "correct": false
+        },
+        {
+          "text": "Renamed, with the same API, in Daml 3",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Daml Triggers are deprecated and are not supported in the next major release of Daml Enterprise; new applications should not implement them.",
+      "reference": {
+        "title": "Daml Triggers (Deprecated)",
+        "url": "https://docs.daml.com/triggers/index.html#:~:text=Daml%20Triggers%20are%20deprecated"
+      },
+      "source": {
+        "unitId": "A5-U1",
+        "lmsUnitId": "2939",
+        "topicId": "1.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A5"
+    },
+    {
       "id": "A5-U2-2.1-c01",
       "prompt": "Your settlement service must handle thousands of pending proposals a day and survive a crash halfway through. How should its work be organised? (Unit 2.1)",
       "choices": [
@@ -2211,6 +2255,50 @@
           "EO-6.2"
         ],
         "origin": "mcq"
+      },
+      "curriculum_course": "A5"
+    },
+    {
+      "id": "A5-U6-6.2-c04",
+      "prompt": "A stalled automation task must be followed from its detection read through its command into the Canton nodes as one trace. What makes that possible? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "Trace context passed on each call",
+          "correct": true
+        },
+        {
+          "text": "Matching timestamps across the logs",
+          "correct": false
+        },
+        {
+          "text": "An on-ledger audit contract per task",
+          "correct": false
+        },
+        {
+          "text": "Logging every task at `DEBUG` level",
+          "correct": false
+        },
+        {
+          "text": "A trace ID field in the Daml payload",
+          "correct": false
+        },
+        {
+          "text": "The participant's offset sequence",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A Ledger API client can decorate every call with an OpenTelemetry trace context, so that distributed traces and spans continue between the client and the Canton components; the context uses the W3C `traceparent` and `tracestate` format.",
+      "reference": {
+        "title": "Open tracing in Ledger API client applications",
+        "url": "https://docs.canton.network/appdev/deep-dives/open-tracing#:~:text=is%20decorated%20with%20an%20OpenTelemetry%20trace%20context"
+      },
+      "source": {
+        "unitId": "A5-U6",
+        "lmsUnitId": "2944",
+        "topicId": "6.2",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "A5"
     },

@@ -1,0 +1,1066 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "group": "Daml 2 Technical Solution Architect",
+    "title": "Technical Solution Architect Course 3: Delivering Functional Requirements",
+    "trainingId": "162"
+  },
+  "cards": [
+    {
+      "id": "T3-U1-c01",
+      "prompt": "Which tool does the testing guidance name as the primary one for unit-testing smart contract logic? (TSA2 3.1)",
+      "choices": [
+        {
+          "text": "Daml Script",
+          "correct": true
+        },
+        {
+          "text": "JUnit against LocalNet, with the Java bindings",
+          "correct": false
+        },
+        {
+          "text": "The Canton console",
+          "correct": false
+        },
+        {
+          "text": "Playwright",
+          "correct": false
+        },
+        {
+          "text": "Property-based tests in Scala",
+          "correct": false
+        },
+        {
+          "text": "PQS SQL assertions",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Daml Script is the primary tool for unit testing: test scripts of type Script () run against the in-memory sandbox in seconds, with no network overhead.",
+      "reference": {
+        "title": "Testing Strategies: Unit Testing with Daml Script",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=Daml%20Script%20is%20the%20primary%20tool%20for%20unit%20testing%20smart%20contract%20logic"
+      },
+      "source": {
+        "unitId": "T3-U1",
+        "lmsUnitId": "2638",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U1-c02",
+      "prompt": "Your integration tests need two parties on different validators and a PQS. Which environment does the testing guidance point to? (TSA2 3.1)",
+      "choices": [
+        {
+          "text": "LocalNet",
+          "correct": true
+        },
+        {
+          "text": "`dpm sandbox`",
+          "correct": false
+        },
+        {
+          "text": "DevNet",
+          "correct": false
+        },
+        {
+          "text": "A mocked ledger in the backend tests",
+          "correct": false
+        },
+        {
+          "text": "The Daml Script sandbox",
+          "correct": false
+        },
+        {
+          "text": "TestNet",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "dpm sandbox runs a single-process ledger for one backend; LocalNet is the multi-validator Docker Compose network needed for multiple parties on different validators, wallet integration or PQS.",
+      "reference": {
+        "title": "Testing Strategies: Integration Testing",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=Required%20when%20your%20tests%20need%20multiple%20parties%20on%20different%20validators"
+      },
+      "source": {
+        "unitId": "T3-U1",
+        "lmsUnitId": "2638",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U1-c03",
+      "prompt": "Where should the Daml Script tests for the production templates live? (TSA2 3.1)",
+      "choices": [
+        {
+          "text": "In their own package and DAR",
+          "correct": true
+        },
+        {
+          "text": "Beside the templates, in the production DAR",
+          "correct": false
+        },
+        {
+          "text": "In the backend's tests",
+          "correct": false
+        },
+        {
+          "text": "In the Canton console scripts",
+          "correct": false
+        },
+        {
+          "text": "In the frontend's end-to-end suite",
+          "correct": false
+        },
+        {
+          "text": "In a `tests` module of the production package",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Test DARs are for testing only and must not be deployed to validators, so tests go in a dedicated package that depends on the production DAR.",
+      "reference": {
+        "title": "Testing Strategies: Separating test code",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=These%20DAR%20files%20are%20for%20testing%20only%20and%20should%20not%20be%20deployed%20to%20validators"
+      },
+      "source": {
+        "unitId": "T3-U1",
+        "lmsUnitId": "2638",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U1-c04",
+      "prompt": "A frontend-driven end-to-end test must log in two users and check that a counterparty sees the result. Which tools does the testing guidance name? (TSA2 3.1)",
+      "choices": [
+        {
+          "text": "Selenium or Playwright",
+          "correct": true
+        },
+        {
+          "text": "The Canton console's scripting mode",
+          "correct": false
+        },
+        {
+          "text": "Daml Script with two parties",
+          "correct": false
+        },
+        {
+          "text": "Postman collections against the JSON API",
+          "correct": false
+        },
+        {
+          "text": "The wallet SDK's test harness",
+          "correct": false
+        },
+        {
+          "text": "cURL",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "For frontend-involved tests, browser automation tools such as Selenium or Playwright drive the sessions: logging in, creating contracts in the UI and verifying what counterparties see.",
+      "reference": {
+        "title": "Testing Strategies: Browser automation",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=use%20tools%20like"
+      },
+      "source": {
+        "unitId": "T3-U1",
+        "lmsUnitId": "2638",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U1-c05",
+      "prompt": "A test polls for a contract and sometimes fails because the reading party's validator has not received the transaction yet. What is the recommended fix? (TSA2 3.1)",
+      "choices": [
+        {
+          "text": "Poll with a timeout instead of a fixed sleep",
+          "correct": true
+        },
+        {
+          "text": "Submit through the reading party's validator instead",
+          "correct": false
+        },
+        {
+          "text": "Increase the fixed sleep to five seconds",
+          "correct": false
+        },
+        {
+          "text": "Read from the submitter's PQS",
+          "correct": false
+        },
+        {
+          "text": "Run the test on the sandbox only",
+          "correct": false
+        },
+        {
+          "text": "Make the reading party a signatory",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Propagation delay is a common source of flakiness: a command succeeds before the transaction reaches the reading party's validator. Use polling with timeouts rather than fixed sleeps.",
+      "reference": {
+        "title": "Testing Strategies: Dealing with Flaky Tests",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=Use%20polling%20with%20timeouts%20rather%20than%20fixed%20sleeps"
+      },
+      "source": {
+        "unitId": "T3-U1",
+        "lmsUnitId": "2638",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U1-c06",
+      "prompt": "End-to-end tests with time-dependent waits take hours on CI. What does the testing guidance recommend? (TSA2 3.1)",
+      "choices": [
+        {
+          "text": "Set the waits to milliseconds in test config",
+          "correct": true
+        },
+        {
+          "text": "Run the end-to-end tests weekly instead",
+          "correct": false
+        },
+        {
+          "text": "Replace them with Daml Script tests",
+          "correct": false
+        },
+        {
+          "text": "Mock the ledger in the end-to-end suite",
+          "correct": false
+        },
+        {
+          "text": "Skip the time-dependent workflows",
+          "correct": false
+        },
+        {
+          "text": "Run them against DevNet, which has fast time",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "For end-to-end tests, configure workflows to advance in milliseconds; pause and resume automation from the test harness to avoid races.",
+      "reference": {
+        "title": "Testing Strategies: Time-dependent workflows",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=configure%20workflows%20to%20advance%20in%20milliseconds"
+      },
+      "source": {
+        "unitId": "T3-U1",
+        "lmsUnitId": "2638",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c01",
+      "prompt": "At which two points in the execution model is ledger state read to check that a command's input contracts are still active? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Interpretation and validation",
+          "correct": true
+        },
+        {
+          "text": "Sequencing by the sequencer and mediation by the mediator",
+          "correct": false
+        },
+        {
+          "text": "Submission and PQS indexing",
+          "correct": false
+        },
+        {
+          "text": "Interpretation only; validation trusts the submitter",
+          "correct": false
+        },
+        {
+          "text": "Validation only; interpretation is pure",
+          "correct": false
+        },
+        {
+          "text": "Sequencing and PQS indexing",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Ledger state is read when the client builds the command, during interpretation to look up active contracts, and during validation when the transaction is reinterpreted; contention can arise between each pair.",
+      "reference": {
+        "title": "Scaling and Performance: Contention in Daml",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=During%20validation%2C%20ledger%20state%20is%20again%20used%20to%20look%20up%20contracts"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c02",
+      "prompt": "A contract referenced by a transaction was archived by an earlier-sequenced transaction. What does a confirming participant do? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Rejects it as a conflict with its active contract set",
+          "correct": true
+        },
+        {
+          "text": "Confirms it; archival is checked only by the submitter",
+          "correct": false
+        },
+        {
+          "text": "Confirms it and lets the mediator detect the conflict",
+          "correct": false
+        },
+        {
+          "text": "Re-creates the contract and confirms",
+          "correct": false
+        },
+        {
+          "text": "Waits for the contract to become active again",
+          "correct": false
+        },
+        {
+          "text": "Confirms it if the choice was non-consuming",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each confirming participant checks that input contracts are active in its local ACS; an archived or consumed input is a conflict, a potential double-spend.",
+      "reference": {
+        "title": "Smart Contract Consensus",
+        "url": "https://docs.canton.network/overview/reference/smart-contract-consensus#:~:text=Consistency%20against%20the%20local%20ACS"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c03",
+      "prompt": "A backend's command is rejected because its input contract is no longer active. What should it do next? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Rerun the whole task from a fresh PQS query",
+          "correct": true
+        },
+        {
+          "text": "Resubmit the same command with a new command ID",
+          "correct": false
+        },
+        {
+          "text": "Resubmit it against the archived contract's successor ID",
+          "correct": false
+        },
+        {
+          "text": "Wait for the mediator's final verdict and retry unchanged",
+          "correct": false
+        },
+        {
+          "text": "Drop the task; the ledger state is lost",
+          "correct": false
+        },
+        {
+          "text": "Retry only the submission step",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The entire block that processes the task is retried, not just the submission, so the command reflects the latest ledger state; the retry may find the task already done.",
+      "reference": {
+        "title": "Canton Network Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=The%20entire%20code%20block%20that%20processes%20the%20task%20should%20be%20retried"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c04",
+      "prompt": "Why is some contention unavoidable in a Canton application, however well it is designed? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Clients act on state that may already be stale",
+          "correct": true
+        },
+        {
+          "text": "The sequencer processes one transaction at a time",
+          "correct": false
+        },
+        {
+          "text": "Participants share one private contract store",
+          "correct": false
+        },
+        {
+          "text": "Daml forbids parallel submissions per party",
+          "correct": false
+        },
+        {
+          "text": "Every contract has a global lock",
+          "correct": false
+        },
+        {
+          "text": "The mediator serializes confirmations",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "There is always latency between a client submitting a command and other clients learning of the committed transaction, so conflicting commands on the same contract cannot be ruled out entirely.",
+      "reference": {
+        "title": "Scaling and Performance: Reduce Contention",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=This%20type%20of%20contention%20cannot%20be%20eliminated%20entirely"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c05",
+      "prompt": "Two automation tasks read the same overdraft facility from PQS and both issue loans against it. Which Daml mechanism should stop the second one? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Consuming the balance contract in the choice",
+          "correct": true
+        },
+        {
+          "text": "A longer PQS polling interval",
+          "correct": false
+        },
+        {
+          "text": "An `ensure` clause on the loan template",
+          "correct": false
+        },
+        {
+          "text": "A unique command ID per task",
+          "correct": false
+        },
+        {
+          "text": "Running the tasks on one thread",
+          "correct": false
+        },
+        {
+          "text": "An observer on the facility for the other task",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Daml guarantees only one consuming choice per contract: if both transactions consume the same contract, the second is rejected as write-write contention and the task retries on fresh state.",
+      "reference": {
+        "title": "Scaling and Performance: Contention in Daml",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=there%20can%20only%20be%20one%20consuming%20choice%20exercised%20per%20contract"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c06",
+      "prompt": "A command creates a contract and consumes nothing, so a retry could create it twice. How does the participant prevent the duplicate? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Command deduplication by change ID",
+          "correct": true
+        },
+        {
+          "text": "By a contract key on the created template",
+          "correct": false
+        },
+        {
+          "text": "By refusing creates without an input contract",
+          "correct": false
+        },
+        {
+          "text": "By the mediator comparing payloads",
+          "correct": false
+        },
+        {
+          "text": "By the sequencer dropping repeated messages",
+          "correct": false
+        },
+        {
+          "text": "By the backend's offset check",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The Ledger API deduplicates a command whose command ID, user and submitting parties match an earlier one within the deduplication period, rejecting the duplicate.",
+      "reference": {
+        "title": "Command Deduplication: How to Use",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=a%20Create%20command%20would%20create%20a%20fresh%20contract%20instance"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c07",
+      "prompt": "A backend pushes ledger events to an accounting system and must track how far it got. Which identifier does PQS and the Ledger API offer for this? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "The participant's ledger offset",
+          "correct": true
+        },
+        {
+          "text": "The synchronizer's block height",
+          "correct": false
+        },
+        {
+          "text": "The mediator's verdict timestamp",
+          "correct": false
+        },
+        {
+          "text": "The contract ID of the last contract",
+          "correct": false
+        },
+        {
+          "text": "The PQS row ID",
+          "correct": false
+        },
+        {
+          "text": "The command's deduplication key",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Both PQS and the Ledger API provide offset-based access to events, which a pull-based consumer uses to resume from where it stopped.",
+      "reference": {
+        "title": "Canton Network Application Architecture Design: Integrate with off-ledger systems",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=leveraging%20the%20offset-based%20access%20to%20events%20provided%20by%20both%20PQS%20and%20the%20Ledger%20API"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c08",
+      "prompt": "An automation run needs several PQS queries to build one command. What must hold across those queries? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "They use one consistent ledger offset",
+          "correct": true
+        },
+        {
+          "text": "They run inside one Ledger API transaction",
+          "correct": false
+        },
+        {
+          "text": "They are ordered by contract ID",
+          "correct": false
+        },
+        {
+          "text": "They read from the Ledger API, not PQS",
+          "correct": false
+        },
+        {
+          "text": "They complete within the deduplication period",
+          "correct": false
+        },
+        {
+          "text": "They lock the rows they read",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "When multiple queries are part of the same task run, a consistent ledger offset must be used in all of them, so that the command is built from one view of the state.",
+      "reference": {
+        "title": "Canton Network Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=ensure%20that%20a%20consistent%20ledger%20offset%20is%20utilized%20in%20all%20queries"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c09",
+      "prompt": "A backend must execute each automation task at most once despite crashes. How does the architecture guidance say automation should be structured? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "As retriable, independent units of work",
+          "correct": true
+        },
+        {
+          "text": "As one long-running transaction per workflow",
+          "correct": false
+        },
+        {
+          "text": "As a Daml trigger per template",
+          "correct": false
+        },
+        {
+          "text": "As a single-threaded loop over the transaction stream",
+          "correct": false
+        },
+        {
+          "text": "As stored procedures in PQS",
+          "correct": false
+        },
+        {
+          "text": "As event handlers on the sequencer",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Modularize automation into retriable tasks, well-defined independent units of work the automation is guaranteed to complete; they can then run with bounded parallelism.",
+      "reference": {
+        "title": "Canton Network Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=modularize%20it%20into%20retriable%20tasks"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c01",
+      "prompt": "At what granularity do Daml parties act on the ledger in the recommended application architecture? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "The organization",
+          "correct": true
+        },
+        {
+          "text": "One party per end-user of the frontend, for auditability",
+          "correct": false
+        },
+        {
+          "text": "One party per backend service",
+          "correct": false
+        },
+        {
+          "text": "One party per workflow instance",
+          "correct": false
+        },
+        {
+          "text": "One party per participant user",
+          "correct": false
+        },
+        {
+          "text": "One per application",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The backends use Daml parties to represent the app provider and the app users; parties act on and read from the ledger at the level of an organization.",
+      "reference": {
+        "title": "Canton Network Application Architecture Design: Backend",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=Daml%20parties%20act%20on%20the%20ledger%20and%20read%20data%20from%20it%20at%20the%20organization%20level"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c02",
+      "prompt": "A frontend wants to submit commands straight to the participant's Ledger API. What does the architecture guidance say about frontends and the ledger? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "They go through the backend",
+          "correct": true
+        },
+        {
+          "text": "Directly over the JSON Ledger API, with a token for the party",
+          "correct": false
+        },
+        {
+          "text": "Frontends may submit directly if they hold a party token",
+          "correct": false
+        },
+        {
+          "text": "Frontends read PQS directly and write via the backend",
+          "correct": false
+        },
+        {
+          "text": "Through the wallet",
+          "correct": false
+        },
+        {
+          "text": "Frontends submit directly on the app user's side only",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Frontends do not communicate with the ledger directly: they send commands to the backends, which send them to the ledger, where fine-grained access control can be applied.",
+      "reference": {
+        "title": "Canton Network Application Architecture Design: Frontend",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=frontends%20don%27t%20directly%20communicate%20with%20the%20ledger"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c03",
+      "prompt": "Whose identity provider should an app user's frontend log in through? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "The app user's own IAM",
+          "correct": true
+        },
+        {
+          "text": "The app provider's IAM, which issued the app",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer operator's IAM",
+          "correct": false
+        },
+        {
+          "text": "A federation run by the Canton Foundation",
+          "correct": false
+        },
+        {
+          "text": "The participant node's built-in user store",
+          "correct": false
+        },
+        {
+          "text": "Any IAM",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each organization's frontend should log in via that organization's IAM, which issues the access tokens used to submit commands to that organization's participant node.",
+      "reference": {
+        "title": "Canton Network Application Architecture Design: Frontend",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=each%20organization%E2%80%99s%20frontend%20should%20be%20configured%20to%20log%20in%20via%20that%20organization%E2%80%99s%20IAM"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c04",
+      "prompt": "A backend, an automation worker and an admin tool all talk to the participant. How should their credentials be arranged? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "A separate service account per component",
+          "correct": true
+        },
+        {
+          "text": "One shared service account for the organization",
+          "correct": false
+        },
+        {
+          "text": "The party's own key for all three",
+          "correct": false
+        },
+        {
+          "text": "A per-request token issued by the participant",
+          "correct": false
+        },
+        {
+          "text": "The admin tool's account reused by the others",
+          "correct": false
+        },
+        {
+          "text": "No accounts; mTLS identifies the hosts",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Separate service accounts for different components limit the blast radius if one token is compromised; the backend obtains its token with the client-credentials grant.",
+      "reference": {
+        "title": "Security Best Practices: Token management",
+        "url": "https://docs.canton.network/appdev/modules/m7-security#:~:text=Use%20separate%20service%20accounts%20for%20different%20application%20components"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c05",
+      "prompt": "A backend needs to submit commands as party P. Which right must its Ledger API user hold? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "`canActAs(P)`",
+          "correct": true
+        },
+        {
+          "text": "`canReadAs(P)`",
+          "correct": false
+        },
+        {
+          "text": "`participant_admin`",
+          "correct": false
+        },
+        {
+          "text": "`idp_admin`",
+          "correct": false
+        },
+        {
+          "text": "`canReadAsAnyParty`",
+          "correct": false
+        },
+        {
+          "text": "`public`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "canActAs(p) grants reading as p plus issuing commands on behalf of p; canReadAs(p) covers reads only. Command services require canActAs for the submitting party.",
+      "reference": {
+        "title": "Authorization: Access Tokens and Rights",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=with%20the%20added%20right%20of%20issuing%20commands%20on%20behalf%20of%20the%20party"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c06",
+      "prompt": "A participant user's rights are reduced after a token was issued. Does the application need a new token? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "No; rights are looked up per request",
+          "correct": true
+        },
+        {
+          "text": "Yes; rights are embedded in the token",
+          "correct": false
+        },
+        {
+          "text": "Yes, after the token's `exp`",
+          "correct": false
+        },
+        {
+          "text": "No; rights only change on restart",
+          "correct": false
+        },
+        {
+          "text": "Yes; the identity provider must reissue",
+          "correct": false
+        },
+        {
+          "text": "No, but the old token keeps the old rights",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "User access tokens name the participant user; the node looks up that user's current rights before authorizing, so rights change dynamically without new tokens.",
+      "reference": {
+        "title": "Authorization: User Access Tokens",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=without%20issuing%20new%20access%20tokens"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c07",
+      "prompt": "Integration tests need Ledger API tokens without a corporate identity provider. What do the docs offer for simpler setups? (TSA2 3.3; Daml 3: Canton 3.6 also accepts JWTs signed by an external party's own key)",
+      "choices": [
+        {
+          "text": "A shared-secret auth service and hand-made JWTs",
+          "correct": true
+        },
+        {
+          "text": "Disabling authorization is the only option",
+          "correct": false
+        },
+        {
+          "text": "Tokens minted by the participant's Admin API",
+          "correct": false
+        },
+        {
+          "text": "The Global Synchronizer's test identity provider",
+          "correct": false
+        },
+        {
+          "text": "Anonymous access for the sandbox",
+          "correct": false
+        },
+        {
+          "text": "A Keycloak instance is mandatory",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "auth-services can point at a JWKS endpoint or a shared secret for simpler setups; tokens for testing can be generated by hand, for example on jwt.io.",
+      "reference": {
+        "title": "Authorization: Enabling authorization",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=or%20a%20shared%20secret%2C%20for%20simpler%20setups"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c08",
+      "prompt": "What does a participant node verify about an access token before serving a request? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "Issuer, integrity, expiry, privileges",
+          "correct": true
+        },
+        {
+          "text": "Only that the token's party matches the request",
+          "correct": false
+        },
+        {
+          "text": "That the identity provider is online",
+          "correct": false
+        },
+        {
+          "text": "That the token was issued on this participant",
+          "correct": false
+        },
+        {
+          "text": "Only its signature",
+          "correct": false
+        },
+        {
+          "text": "That the user has exercised the choice before",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The ledger checks that the token was issued by a trusted issuer, has not been tampered with, has not expired, and carries privileges that authorize the request.",
+      "reference": {
+        "title": "Authorization: Acquire and Use Access Tokens",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=that%20the%20token%20was%20issued%20by%20one%20of%20its%20trusted%20token%20issuers"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c09",
+      "prompt": "Which component in the quickstart issues the backend's OAuth2 token, and by which grant? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "Keycloak, client-credentials grant",
+          "correct": true
+        },
+        {
+          "text": "The participant, by the authorization-code grant",
+          "correct": false
+        },
+        {
+          "text": "The validator app, by password grant",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer, by device grant",
+          "correct": false
+        },
+        {
+          "text": "The frontend, by implicit grant",
+          "correct": false
+        },
+        {
+          "text": "PQS, by refresh-token grant",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The cn-quickstart backend authenticates through Keycloak: it obtains its token with the client credentials grant using the backend service account.",
+      "reference": {
+        "title": "Backend Development: Get an auth token",
+        "url": "https://docs.canton.network/appdev/modules/m4-backend-dev#:~:text=Obtain%20a%20token%20using%20the%20client%20credentials%20grant%20with%20the%20backend%20service%20account"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    }
+  ]
+}

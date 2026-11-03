@@ -283,6 +283,94 @@
       "curriculum_course": "A1"
     },
     {
+      "id": "A1-U2-2.2-c04",
+      "prompt": "A package defines the `IAsset` interface and the templates that implement it, and `daml.yaml` passes no warning flags. What does the build do? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "Fails with a type-checker error",
+          "correct": true
+        },
+        {
+          "text": "Compiles; this is only a style recommendation",
+          "correct": false
+        },
+        {
+          "text": "Compiles with a warning",
+          "correct": false
+        },
+        {
+          "text": "Compiles; the DAR is refused at upload",
+          "correct": false
+        },
+        {
+          "text": "Compiles; the interface is split out automatically",
+          "correct": false
+        },
+        {
+          "text": "Fails only once a second version exists",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The smart contract upgrade type checker emits an error and refuses to compile a module of a package that defines both interfaces and templates, because that may make the package and its dependents not upgradeable. `-Wupgrade-interfaces` downgrades the error to a warning; `-Wno-upgrade-interfaces` disables it.",
+      "reference": {
+        "title": "Smart contract upgrade",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=emits%20an%20error%20and%20refuses%20to%20compile%20this%20module"
+      },
+      "source": {
+        "unitId": "A1-U2",
+        "lmsUnitId": "2917",
+        "topicId": "2.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U2-2.2-c05",
+      "prompt": "An exercise project keeps its interface and templates in one package on purpose. It must build, and the problem must still be reported. Which build option? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "`-Wupgrade-interfaces`",
+          "correct": true
+        },
+        {
+          "text": "`-Wno-upgrade-interfaces`",
+          "correct": false
+        },
+        {
+          "text": "`-Werror=upgrade-interfaces`",
+          "correct": false
+        },
+        {
+          "text": "`--target=1.17`",
+          "correct": false
+        },
+        {
+          "text": "`-Wupgrade-templates`",
+          "correct": false
+        },
+        {
+          "text": "`--no-upgrade-check`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`-Wupgrade-interfaces` downgrades the error to a warning, so the build succeeds and the problem is still reported; `-Wno-upgrade-interfaces` ignores it entirely. Compiling interfaces in a package of their own remains very strongly recommended.",
+      "reference": {
+        "title": "Smart contract upgrade",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=downgrade%20this%20error%20to%20a%20warning"
+      },
+      "source": {
+        "unitId": "A1-U2",
+        "lmsUnitId": "2917",
+        "topicId": "2.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A1"
+    },
+    {
       "id": "A1-U2-2.3-c01",
       "prompt": "An `interface instance IAsset for Cash` block defines `view` but omits the interface's `setOwner` method. What happens at build time? (Unit 2.3)",
       "choices": [
@@ -555,6 +643,50 @@
           "EO-3.1"
         ],
         "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U3-3.1-c04",
+      "prompt": "A Daml Script holds `iCid : ContractId IAsset` and calls `queryInterfaceContractId alice iCid`. What does it get back? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "`Optional` of the interface view",
+          "correct": true
+        },
+        {
+          "text": "`Optional` of the template's own record",
+          "correct": false
+        },
+        {
+          "text": "The template record, or an error if absent",
+          "correct": false
+        },
+        {
+          "text": "`Optional (ContractId Cash)`",
+          "correct": false
+        },
+        {
+          "text": "Every contract that implements `IAsset`",
+          "correct": false
+        },
+        {
+          "text": "The view, or an exception if archived",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`queryInterfaceContractId` queries for the contract view with the given contract ID; its result is `Script (Optional v)`, with `v` the interface's view type, and it returns `None` if there is no active contract the party is a stakeholder on.",
+      "reference": {
+        "title": "Daml Script: queryInterfaceContractId",
+        "url": "https://docs.canton.network/appdev/reference/daml-script/daml-script#:~:text=Query%20for%20the%20contract%20view%20with%20the%20given%20contract%20id"
+      },
+      "source": {
+        "unitId": "A1-U3",
+        "lmsUnitId": "2918",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "A1"
     },
@@ -1942,6 +2074,50 @@
       "curriculum_course": "A1"
     },
     {
+      "id": "A1-U6-6.1-c04",
+      "prompt": "A party saw a contract only through divulgence and now references it in its own command submissions. What is the status of relying on that? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "Deprecated since Daml Connect 1.14",
+          "correct": true
+        },
+        {
+          "text": "Supported; divulgence grants stakeholder rights",
+          "correct": false
+        },
+        {
+          "text": "Deprecated since Daml 3.0",
+          "correct": false
+        },
+        {
+          "text": "Never possible in any Daml version",
+          "correct": false
+        },
+        {
+          "text": "Supported while the participant is unpruned",
+          "correct": false
+        },
+        {
+          "text": "Added in Daml 3 as part of disclosure",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Daml Connect 1.14 officially deprecated the use of divulged contracts during interpretation, because it is incompatible with participant pruning: a party that learned of a contract through divulgence may never be told of its archival.",
+      "reference": {
+        "title": "Daml Connect 1.14.0 release notes",
+        "url": "https://daml.com/release-notes/1.14.0#:~:text=the%20behaviour%20is%20officially%20deprecated"
+      },
+      "source": {
+        "unitId": "A1-U6",
+        "lmsUnitId": "2921",
+        "topicId": "6.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A1"
+    },
+    {
       "id": "A1-U6-6.2-c01",
       "prompt": "Who obtains the disclosed-contract details for an `Offer`, and how do they reach the buyer that will use them? (Unit 6.2)",
       "choices": [
@@ -2076,6 +2252,50 @@
           "EO-6.2"
         ],
         "origin": "mcq"
+      },
+      "curriculum_course": "A1"
+    },
+    {
+      "id": "A1-U6-6.2-c04",
+      "prompt": "A Daml Script test gets an `Offer` from its stakeholder in disclosable form, then submits a buyer's command that uses it. Which Script functions does it use? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "`queryDisclosure`, then `submit` with `disclose`",
+          "correct": true
+        },
+        {
+          "text": "`queryContractId`, then `submit` with `disclose`",
+          "correct": false
+        },
+        {
+          "text": "`queryDisclosure`, then `submitMulti`",
+          "correct": false
+        },
+        {
+          "text": "`query`, then `submit` with `disclose`",
+          "correct": false
+        },
+        {
+          "text": "`queryInterfaceContractId`, then `submit`",
+          "correct": false
+        },
+        {
+          "text": "`queryFilter`, then `submit` with `discloseMany`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`queryDisclosure` returns `Optional Disclosure` for a contract ID; `disclose` turns a `Disclosure` into submit options that provide it to the transaction, and `submit` accepts those options. `submitWithDisclosures` still exists but is deprecated legacy API.",
+      "reference": {
+        "title": "Daml Script: disclose",
+        "url": "https://docs.canton.network/appdev/reference/daml-script/daml-script#:~:text=Provides%20an%20Explicit%20Disclosure%20to%20the%20transaction"
+      },
+      "source": {
+        "unitId": "A1-U6",
+        "lmsUnitId": "2921",
+        "topicId": "6.2",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "A1"
     },

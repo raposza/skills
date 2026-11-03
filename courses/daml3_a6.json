@@ -283,6 +283,50 @@
       "curriculum_course": "A6"
     },
     {
+      "id": "A6-U2-2.1-c07",
+      "prompt": "How should a Daml application's tests be spread over the unit, integration and end-to-end layers? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "Most unit, fewer integration, fewest end-to-end",
+          "correct": true
+        },
+        {
+          "text": "Most end-to-end, as they are the most realistic",
+          "correct": false
+        },
+        {
+          "text": "Roughly the same number of tests in each layer",
+          "correct": false
+        },
+        {
+          "text": "Mostly end-to-end, with unit tests only for edge cases",
+          "correct": false
+        },
+        {
+          "text": "Unit tests only, since the ledger is deterministic",
+          "correct": false
+        },
+        {
+          "text": "Fewest unit, since Daml Script is slow to run",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "There should be many more low-level unit tests than high-level broad-stack tests; each test belongs at the lowest level that catches its bug.",
+      "reference": {
+        "title": "Martin Fowler: TestPyramid",
+        "url": "https://martinfowler.com/bliki/TestPyramid.html#:~:text=many%20more%20low%2Dlevel%20UnitTests%20than%20high%20level%20BroadStackTests"
+      },
+      "source": {
+        "unitId": "A6-U2",
+        "lmsUnitId": "2947",
+        "topicId": "2.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A6"
+    },
+    {
       "id": "A6-U3-3.1-c01",
       "prompt": "A test wraps the owner's `exerciseCmd propCid Settle` in `submitMustFail`. Under what condition does that line pass? (Unit 3.1)",
       "choices": [
@@ -831,6 +875,94 @@
           "EO-4.1"
         ],
         "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U4-4.1-c07",
+      "prompt": "A test allocated a party with hint `Bob-${RUN_ID}`. How does its PQS query match that party in `payload->>'owner'`? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "`LIKE 'Bob-${RUN_ID}::%'`",
+          "correct": true
+        },
+        {
+          "text": "`= 'Bob-${RUN_ID}'`",
+          "correct": false
+        },
+        {
+          "text": "`LIKE '%::Bob-${RUN_ID}'`",
+          "correct": false
+        },
+        {
+          "text": "`= 'Bob-${RUN_ID}::'`",
+          "correct": false
+        },
+        {
+          "text": "`LIKE '${RUN_ID}::Bob-%'`",
+          "correct": false
+        },
+        {
+          "text": "`SIMILAR TO 'Bob'`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The allocated party ID is the supplied hint followed by `::` and the namespace fingerprint, so an exact match on the hint finds nothing; `%` in a `LIKE` pattern matches any sequence of characters. An `_` in the run ID would itself be a wildcard unless escaped.",
+      "reference": {
+        "title": "Manage Daml parties",
+        "url": "https://docs.canton.network/appdev/deep-dives/manage-daml-parties#:~:text=The%20resulting%20party%20id%20is%20composed%20of%20the%20supplied"
+      },
+      "source": {
+        "unitId": "A6-U4",
+        "lmsUnitId": "2949",
+        "topicId": "4.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U4-4.1-c08",
+      "prompt": "A harness starts `dpm sandbox` and connects at once; the connection is refused. Why? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "It takes a few seconds to initialise",
+          "correct": true
+        },
+        {
+          "text": "It needs `--json-api` to accept connections",
+          "correct": false
+        },
+        {
+          "text": "It listens only after a DAR is uploaded",
+          "correct": false
+        },
+        {
+          "text": "Its port is chosen at random each start",
+          "correct": false
+        },
+        {
+          "text": "It refuses clients without a JWT",
+          "correct": false
+        },
+        {
+          "text": "It must be started as root",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "After `dpm sandbox` is started, the sandbox takes a few seconds to initialise; an application that connects immediately may fail with `UNAVAILABLE: io exception - Connection refused`.",
+      "reference": {
+        "title": "Development issues",
+        "url": "https://docs.canton.network/appdev/troubleshooting-guide/development-issues#:~:text=takes%20a%20few%20seconds%20to%20initialize"
+      },
+      "source": {
+        "unitId": "A6-U4",
+        "lmsUnitId": "2949",
+        "topicId": "4.1",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "A6"
     },
@@ -1525,6 +1657,50 @@
       "curriculum_course": "A6"
     },
     {
+      "id": "A6-U5-5.2-c07",
+      "prompt": "Some integration tests fail now and then for no reason in the code, and the team reruns until green. What does that cost beyond the reruns? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "Trust in the whole suite",
+          "correct": true
+        },
+        {
+          "text": "Nothing, if each test is retried three times",
+          "correct": false
+        },
+        {
+          "text": "Only end-to-end coverage",
+          "correct": false
+        },
+        {
+          "text": "Deterministic DAR builds",
+          "correct": false
+        },
+        {
+          "text": "Only build time",
+          "correct": false
+        },
+        {
+          "text": "Only the flaky tests' own value",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Flaky tests erode developer trust and slow down iteration; once failures are routinely dismissed, a real failure is dismissed too. A reliable suite gives faster feedback and more confident deployments.",
+      "reference": {
+        "title": "Testing strategies",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=These%20flaky%20tests%20erode%20developer%20trust"
+      },
+      "source": {
+        "unitId": "A6-U5",
+        "lmsUnitId": "2950",
+        "topicId": "5.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A6"
+    },
+    {
       "id": "A6-U6-6.1-c01",
       "prompt": "What single question does a type-level compatibility test answer about v1 and v2 of a package? (Unit 6.1)",
       "choices": [
@@ -1935,6 +2111,94 @@
           "EO-7.1"
         ],
         "origin": "mcq"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U7-7.1-c04",
+      "prompt": "In what order should a CI pipeline run its test layers? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "Fastest first, slower and broader later",
+          "correct": true
+        },
+        {
+          "text": "Slowest first, to clear the costly check early",
+          "correct": false
+        },
+        {
+          "text": "All in parallel, after deployment",
+          "correct": false
+        },
+        {
+          "text": "End-to-end first, as it covers the most",
+          "correct": false
+        },
+        {
+          "text": "Upgrade check first, then unit tests",
+          "correct": false
+        },
+        {
+          "text": "Any order; total time is the same",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Longer-running tests, usually those with a broader scope, go in later stages so that they do not defer the feedback from the fast-running tests.",
+      "reference": {
+        "title": "Martin Fowler / Ham Vocke: The Practical Test Pyramid",
+        "url": "https://martinfowler.com/articles/practical-test-pyramid.html#:~:text=put%20the%20longer%20running%20tests"
+      },
+      "source": {
+        "unitId": "A6-U7",
+        "lmsUnitId": "2952",
+        "topicId": "7.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "A6"
+    },
+    {
+      "id": "A6-U7-7.1-c05",
+      "prompt": "Where does the upgrade-compatibility test go in a Daml application's CI pipeline? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "A separate stage after build and test",
+          "correct": true
+        },
+        {
+          "text": "Inside the unit-test stage, run first",
+          "correct": false
+        },
+        {
+          "text": "Before the build, so it fails fast",
+          "correct": false
+        },
+        {
+          "text": "In a manual checklist before release",
+          "correct": false
+        },
+        {
+          "text": "After the deployment to MainNet",
+          "correct": false
+        },
+        {
+          "text": "Inside the end-to-end test suite",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Upgrade testing is added to the CI pipeline as a separate stage that runs after the standard build and test.",
+      "reference": {
+        "title": "Testing upgrades",
+        "url": "https://docs.canton.network/appdev/modules/m6-testing-upgrades#:~:text=as%20a%20separate%20stage%20that%20runs%20after%20the%20standard%20build%20and%20test"
+      },
+      "source": {
+        "unitId": "A6-U7",
+        "lmsUnitId": "2952",
+        "topicId": "7.1",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "A6"
     },

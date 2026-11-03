@@ -1,0 +1,934 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "group": "Daml 2 Technical Solution Architect",
+    "title": "Technical Solution Architect Course 4: Non-Functional Requirements",
+    "trainingId": "163"
+  },
+  "cards": [
+    {
+      "id": "T4-U1-c01",
+      "prompt": "Why does committing a Canton transaction take longer than committing a database transaction within one organization? (TSA2 4.1)",
+      "choices": [
+        {
+          "text": "It waits for the stakeholders' confirmations",
+          "correct": true
+        },
+        {
+          "text": "Every participant re-executes every transaction",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer stores a copy of each contract",
+          "correct": false
+        },
+        {
+          "text": "Contracts are encrypted with slow asymmetric keys",
+          "correct": false
+        },
+        {
+          "text": "PQS must index the transaction first",
+          "correct": false
+        },
+        {
+          "text": "The mediator inspects the payload",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Under the signatory-based confirmation policy the mediator waits for confirmation from the participants hosting each signatory; both must approve before the transaction commits.",
+      "reference": {
+        "title": "Smart Contract Consensus: Single-Hosted Parties",
+        "url": "https://docs.canton.network/overview/reference/smart-contract-consensus#:~:text=Both%20must%20approve%20for%20the%20transaction%20to%20commit"
+      },
+      "source": {
+        "unitId": "T4-U1",
+        "lmsUnitId": "2646",
+        "topicId": "4.1",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U1-c02",
+      "prompt": "A design keeps a real-time profit-and-loss aggregate on one contract updated by every trade. Why is this a poor use of the ledger? (TSA2 4.1)",
+      "choices": [
+        {
+          "text": "Every trade contends on one contract",
+          "correct": true
+        },
+        {
+          "text": "Aggregates cannot be expressed in Daml",
+          "correct": false
+        },
+        {
+          "text": "The contract would exceed the size limit",
+          "correct": false
+        },
+        {
+          "text": "Observers cannot see numeric fields",
+          "correct": false
+        },
+        {
+          "text": "PQS cannot sum contract fields",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer rejects frequent updates",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Keeping large, frequently changed data on one contract causes write conflicts; shard data so that independent updates land on separate contracts.",
+      "reference": {
+        "title": "Scaling and Performance: Reduce Contention",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=Shard%20data"
+      },
+      "source": {
+        "unitId": "T4-U1",
+        "lmsUnitId": "2646",
+        "topicId": "4.1",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U1-c03",
+      "prompt": "Many small commands each pay the fixed per-transaction overhead. What does the performance guidance recommend? (TSA2 4.1)",
+      "choices": [
+        {
+          "text": "Batch several requests into one transaction",
+          "correct": true
+        },
+        {
+          "text": "Submit each command on its own thread",
+          "correct": false
+        },
+        {
+          "text": "Use synchronous submission to avoid retries",
+          "correct": false
+        },
+        {
+          "text": "Move the commands to a dedicated synchronizer",
+          "correct": false
+        },
+        {
+          "text": "Reduce the number of observers",
+          "correct": false
+        },
+        {
+          "text": "Submit through the JSON API",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Every transaction carries overhead: signatures, keys, serialization and transport. Design submitting applications to batch smaller requests into a single transaction, sized experimentally.",
+      "reference": {
+        "title": "Scaling and Performance: Batching",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=batches%20smaller%20requests%20together%20into%20a%20single%20transaction"
+      },
+      "source": {
+        "unitId": "T4-U1",
+        "lmsUnitId": "2646",
+        "topicId": "4.1",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U1-c04",
+      "prompt": "Which Daml design choice directly increases a transaction's number of views, and so its size and latency? (TSA2 4.1)",
+      "choices": [
+        {
+          "text": "More stakeholders on other participants",
+          "correct": true
+        },
+        {
+          "text": "More fields on the contracts",
+          "correct": false
+        },
+        {
+          "text": "Longer choice bodies",
+          "correct": false
+        },
+        {
+          "text": "Using interfaces instead of templates",
+          "correct": false
+        },
+        {
+          "text": "A higher `show` value",
+          "correct": false
+        },
+        {
+          "text": "Submitting with explicit disclosure",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each additional signatory or observer is a party that must take part in the protocol; keep the stakeholder set as small as the business logic requires.",
+      "reference": {
+        "title": "Scaling and Performance: Minimize stakeholders per transaction",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=Each%20additional%20signatory%20or%20observer%20on%20a%20contract%20adds%20a%20party"
+      },
+      "source": {
+        "unitId": "T4-U1",
+        "lmsUnitId": "2646",
+        "topicId": "4.1",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U1-c05",
+      "prompt": "A pre-trade analytics engine computes a netting result that the ledger workflow needs. Where should the computation run? (TSA2 4.1)",
+      "choices": [
+        {
+          "text": "Off-ledger; pass the result in",
+          "correct": true
+        },
+        {
+          "text": "In the choice body, for determinism",
+          "correct": false
+        },
+        {
+          "text": "In a Daml trigger on the participant",
+          "correct": false
+        },
+        {
+          "text": "In PQS, as a SQL function",
+          "correct": false
+        },
+        {
+          "text": "On the synchronizer, which has spare capacity",
+          "correct": false
+        },
+        {
+          "text": "In an `ensure` clause",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Querying off-ledger systems, including complex computations such as margin or netting, is a common backend integration; the ledger then receives the result.",
+      "reference": {
+        "title": "Canton Network Application Architecture Design: Integrate with off-ledger systems",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=netting%20computations%20for%20optimizing%20transaction%20settlements"
+      },
+      "source": {
+        "unitId": "T4-U1",
+        "lmsUnitId": "2646",
+        "topicId": "4.1",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U1-c06",
+      "prompt": "A single operator party is a stakeholder in every command of the application. What does the performance guidance call this? (TSA2 4.1)",
+      "choices": [
+        {
+          "text": "A bottleneck to avoid",
+          "correct": true
+        },
+        {
+          "text": "The recommended way to get total ordering",
+          "correct": false
+        },
+        {
+          "text": "A requirement for non-repudiation",
+          "correct": false
+        },
+        {
+          "text": "Necessary for the mediator's confirmation policy",
+          "correct": false
+        },
+        {
+          "text": "Harmless; parties scale horizontally",
+          "correct": false
+        },
+        {
+          "text": "Fewer views",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Plan the party topology so that parties partition into independent blocks; a single master party involved in every command bottlenecks the system.",
+      "reference": {
+        "title": "Scaling and Performance: System Design",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=avoid%20having%20a%20single%20master%20party%20that%20is%20involved%20in%20every%20command"
+      },
+      "source": {
+        "unitId": "T4-U1",
+        "lmsUnitId": "2646",
+        "topicId": "4.1",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U2-c01",
+      "prompt": "An operator schedules pruning on a participant. What does the node do? (TSA2 4.2)",
+      "choices": [
+        {
+          "text": "Removing old or unneeded data",
+          "correct": true
+        },
+        {
+          "text": "Archiving every contract whose expiry time has passed",
+          "correct": false
+        },
+        {
+          "text": "Table compression",
+          "correct": false
+        },
+        {
+          "text": "Backing up history to cold storage",
+          "correct": false
+        },
+        {
+          "text": "Removing parties that have left the node",
+          "correct": false
+        },
+        {
+          "text": "Deleting the active contract set older than a date",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Nodes forget a prefix of the history and store a snapshot that summarizes it; data needed for operation is kept, and active contracts are never pruned.",
+      "reference": {
+        "title": "Pruning",
+        "url": "https://docs.canton.network/overview/reference/pruning#:~:text=pruning%20refers%20to%20the%20removal%20of%20old%2C%20stale%2C%20or%20unneeded%20data"
+      },
+      "source": {
+        "unitId": "T4-U2",
+        "lmsUnitId": "2647",
+        "topicId": "4.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U2-c02",
+      "prompt": "Which nodes need pruning in a Canton deployment? (TSA2 4.2)",
+      "choices": [
+        {
+          "text": "Participants, sequencers, mediators",
+          "correct": true
+        },
+        {
+          "text": "Participants only; synchronizer data is immutable",
+          "correct": false
+        },
+        {
+          "text": "Sequencers only",
+          "correct": false
+        },
+        {
+          "text": "The Global Synchronizer only",
+          "correct": false
+        },
+        {
+          "text": "Participants and PQS only",
+          "correct": false
+        },
+        {
+          "text": "Mediators only",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Pruning removes old data from participants, sequencers and mediators, each operator setting its own schedule within the constraints Canton imposes.",
+      "reference": {
+        "title": "Pruning",
+        "url": "https://docs.canton.network/overview/reference/pruning#:~:text=from%20participants%2C%20sequencers%20and%20mediators"
+      },
+      "source": {
+        "unitId": "T4-U2",
+        "lmsUnitId": "2647",
+        "topicId": "4.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U2-c03",
+      "prompt": "Pruning is scheduled frequently but the database keeps growing. What is the likely reason? (TSA2 4.2)",
+      "choices": [
+        {
+          "text": "Too few contracts are archived",
+          "correct": true
+        },
+        {
+          "text": "Pruning only runs on the sequencer",
+          "correct": false
+        },
+        {
+          "text": "The retention window is too short",
+          "correct": false
+        },
+        {
+          "text": "PQS blocks it",
+          "correct": false
+        },
+        {
+          "text": "Pruning never frees space on PostgreSQL",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer retains a copy",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Pruning is only effective where archived contracts exist; if contracts stay active, attend to their lifetime and archive auxiliary contracts as soon as practical.",
+      "reference": {
+        "title": "Scaling and Performance: Managing ACS Size",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=pruning%20is%20only%20effective%20if%20there%20are%20archived%20contracts%20available%20for%20pruning"
+      },
+      "source": {
+        "unitId": "T4-U2",
+        "lmsUnitId": "2647",
+        "topicId": "4.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U2-c04",
+      "prompt": "Why should reference data for many parties be shared by explicit disclosure rather than by adding observers? (TSA2 4.2)",
+      "choices": [
+        {
+          "text": "Contracts with many observers hurt performance",
+          "correct": true
+        },
+        {
+          "text": "Observers cannot read reference data",
+          "correct": false
+        },
+        {
+          "text": "Explicit disclosure needs no DAR on the readers' nodes",
+          "correct": false
+        },
+        {
+          "text": "Observers must confirm every transaction",
+          "correct": false
+        },
+        {
+          "text": "Observer lists are limited to ten parties",
+          "correct": false
+        },
+        {
+          "text": "Disclosed contracts are not stored",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Maintaining visibility on-ledger for many parties is onerous and contracts with many observers should be avoided for performance; disclosure shares the contract out of band for submission.",
+      "reference": {
+        "title": "Canton Network Application Architecture Design: Serve reference data contracts",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=contracts%20with%20many%20observers%20should%20be%20avoided%20for%20performance%20reasons"
+      },
+      "source": {
+        "unitId": "T4-U2",
+        "lmsUnitId": "2647",
+        "topicId": "4.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U2-c05",
+      "prompt": "A large active contract set is slowing the participant. Which symptom does the performance guidance describe? (TSA2 4.2)",
+      "choices": [
+        {
+          "text": "Indexes outgrow the shared buffers",
+          "correct": true
+        },
+        {
+          "text": "The sequencer refuses new transactions",
+          "correct": false
+        },
+        {
+          "text": "The mediator times out confirmations",
+          "correct": false
+        },
+        {
+          "text": "Pruning stops working",
+          "correct": false
+        },
+        {
+          "text": "Parties can no longer be allocated",
+          "correct": false
+        },
+        {
+          "text": "PQS falls back to full scans of the ledger",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Large ACS means large indexes; once they exceed the shared-buffer space, contract lookups, streaming and pointwise lookups take increasingly longer.",
+      "reference": {
+        "title": "Scaling and Performance: Managing ACS Size",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=they%20will%20no%20longer%20fit%20into%20the%20shared-buffer%20space"
+      },
+      "source": {
+        "unitId": "T4-U2",
+        "lmsUnitId": "2647",
+        "topicId": "4.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U2-c06",
+      "prompt": "Most of the application's parties are hosted on one participant. What does the performance guidance say? (TSA2 4.2)",
+      "choices": [
+        {
+          "text": "An anti-pattern",
+          "correct": true
+        },
+        {
+          "text": "Ideal; one node means no cross-node transaction views",
+          "correct": false
+        },
+        {
+          "text": "Fine as long as the database is sized",
+          "correct": false
+        },
+        {
+          "text": "Required",
+          "correct": false
+        },
+        {
+          "text": "Recommended until the second synchronizer",
+          "correct": false
+        },
+        {
+          "text": "Acceptable if the parties are observers only",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Canton scales out by migrating parties to additional participants and sharding workflows; having almost all parties on one participant is an anti-pattern to avoid.",
+      "reference": {
+        "title": "Scaling and Performance: Network Scaling",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=having%20almost%20all%20of%20the%20parties%20on%20a%20single%20participant%20is%20an%20anti-pattern"
+      },
+      "source": {
+        "unitId": "T4-U2",
+        "lmsUnitId": "2647",
+        "topicId": "4.2",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U3-c01",
+      "prompt": "Which databases does an app user that runs a validator with PQS have to size? (TSA2 4.3)",
+      "choices": [
+        {
+          "text": "The participant's and PQS's",
+          "correct": true
+        },
+        {
+          "text": "The participant's only; PQS reads it over JDBC",
+          "correct": false
+        },
+        {
+          "text": "Sequencer, mediator and participant",
+          "correct": false
+        },
+        {
+          "text": "PQS only; the participant is in-memory",
+          "correct": false
+        },
+        {
+          "text": "One shared database",
+          "correct": false
+        },
+        {
+          "text": "Participant, sequencer and PQS",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The participant stores its state in PostgreSQL; PQS writes a denormalized projection of the transaction stream into its own PostgreSQL database.",
+      "reference": {
+        "title": "Validator Node Components: PQS",
+        "url": "https://docs.canton.network/overview/reference/validator-node-components#:~:text=writes%20a%20denormalized%20projection%20into%20its%20own%20PostgreSQL%20database"
+      },
+      "source": {
+        "unitId": "T4-U3",
+        "lmsUnitId": "2648",
+        "topicId": "4.3",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U3-c02",
+      "prompt": "Which databases does an operator that runs a synchronizer have beyond the participant's? (TSA2 4.3)",
+      "choices": [
+        {
+          "text": "Sequencer and mediator databases",
+          "correct": true
+        },
+        {
+          "text": "A single synchronizer database",
+          "correct": false
+        },
+        {
+          "text": "A topology database only",
+          "correct": false
+        },
+        {
+          "text": "None; the synchronizer is stateless",
+          "correct": false
+        },
+        {
+          "text": "A PQS database per connected participant",
+          "correct": false
+        },
+        {
+          "text": "An ordering-layer database only",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A Super Validator node needs separate PostgreSQL instances for the sequencer, the mediator, the participant and its apps; a dedicated synchronizer likewise persists sequencer and mediator state.",
+      "reference": {
+        "title": "Super Validator Components: Database Requirements",
+        "url": "https://docs.canton.network/overview/reference/super-validator-components#:~:text=stores%20mediator%20state%20and%20confirmation%20data"
+      },
+      "source": {
+        "unitId": "T4-U3",
+        "lmsUnitId": "2648",
+        "topicId": "4.3",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U3-c03",
+      "prompt": "Which stores make up the participant's PostgreSQL state that a backup and sizing exercise must cover? (TSA2 4.3)",
+      "choices": [
+        {
+          "text": "Ledger, sequencer client and topology",
+          "correct": true
+        },
+        {
+          "text": "The ACS and the DAR files only",
+          "correct": false
+        },
+        {
+          "text": "The ledger store and the mediator store",
+          "correct": false
+        },
+        {
+          "text": "The PQS tables and the ACS",
+          "correct": false
+        },
+        {
+          "text": "The topology store and the wallet",
+          "correct": false
+        },
+        {
+          "text": "Only the ledger store",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The primary participant stores are the ledger store (committed transactions and the ACS), the sequencer client store (messages from synchronizers) and the topology store.",
+      "reference": {
+        "title": "Validator Node Components: PostgreSQL",
+        "url": "https://docs.canton.network/overview/reference/validator-node-components#:~:text=The%20participant%20stores%20its%20state%20in%20PostgreSQL%20databases"
+      },
+      "source": {
+        "unitId": "T4-U3",
+        "lmsUnitId": "2648",
+        "topicId": "4.3",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U4-c01",
+      "prompt": "You are designing a participant deployment that must survive the loss of one node. Which replication model do participant nodes support? (TSA2 4.4)",
+      "choices": [
+        {
+          "text": "Active-passive with a shared database",
+          "correct": true
+        },
+        {
+          "text": "Active-active with a shared database",
+          "correct": false
+        },
+        {
+          "text": "Active-active with replicated databases",
+          "correct": false
+        },
+        {
+          "text": "Active-passive with separate database replicas",
+          "correct": false
+        },
+        {
+          "text": "A BFT replica set of three nodes",
+          "correct": false
+        },
+        {
+          "text": "Leader election with each node's own database",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A logical participant is an active and a passive physical node over one shared database; the passive node waits in warm standby and takes over if the active one fails.",
+      "reference": {
+        "title": "Active-Passive Participant Node Configuration",
+        "url": "https://docs.digitalasset.com/operate/3.5/explanations/participant-ha.html#:~:text=active-passive%20configuration%20with%20a%20shared%20database"
+      },
+      "source": {
+        "unitId": "T4-U4",
+        "lmsUnitId": "2649",
+        "topicId": "4.4",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U4-c02",
+      "prompt": "Why do the active and passive participant replicas need a shared database rather than two copies? (TSA2 4.4)",
+      "choices": [
+        {
+          "text": "For deduplication state and offsets",
+          "correct": true
+        },
+        {
+          "text": "Because PostgreSQL cannot replicate Canton's tables",
+          "correct": false
+        },
+        {
+          "text": "To let both nodes write in parallel",
+          "correct": false
+        },
+        {
+          "text": "Because the synchronizer addresses one database",
+          "correct": false
+        },
+        {
+          "text": "To halve the storage cost",
+          "correct": false
+        },
+        {
+          "text": "Because the mediator reads it",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The shared database carries the command deduplication state, preventing double submission on failover, and ledger offsets that applications need to fail over seamlessly.",
+      "reference": {
+        "title": "Active-Passive Participant Node Configuration: Shared Database",
+        "url": "https://docs.digitalasset.com/operate/3.5/explanations/participant-ha.html#:~:text=This%20prevents%20double%20submission%20of%20commands%20in%20case%20of%20failover"
+      },
+      "source": {
+        "unitId": "T4-U4",
+        "lmsUnitId": "2649",
+        "topicId": "4.4",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U4-c03",
+      "prompt": "How does a load balancer know which participant replica to send Ledger API requests to? (TSA2 4.4)",
+      "choices": [
+        {
+          "text": "It polls each node's health endpoint",
+          "correct": true
+        },
+        {
+          "text": "The passive node forwards requests to the active one",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer publishes the active node",
+          "correct": false
+        },
+        {
+          "text": "Both nodes answer; the client discards duplicates",
+          "correct": false
+        },
+        {
+          "text": "The database tells it which node holds the lock",
+          "correct": false
+        },
+        {
+          "text": "The mediator routes requests",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Nodes expose their active or passive status via a health endpoint; the load balancer polls it and sends requests only to the active node, so the polling frequency affects failover time.",
+      "reference": {
+        "title": "Active-Passive Participant Node Configuration",
+        "url": "https://docs.digitalasset.com/operate/3.5/explanations/participant-ha.html#:~:text=Nodes%20expose%20their%20active%20or%20passive%20status%20via%20a%20health%20endpoint"
+      },
+      "source": {
+        "unitId": "T4-U4",
+        "lmsUnitId": "2649",
+        "topicId": "4.4",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U4-c04",
+      "prompt": "Participant, mediator and sequencer databases are backed up one after another. Which must be backed up last? (TSA2 4.4)",
+      "choices": [
+        {
+          "text": "The sequencer",
+          "correct": true
+        },
+        {
+          "text": "The participant",
+          "correct": false
+        },
+        {
+          "text": "The mediator",
+          "correct": false
+        },
+        {
+          "text": "PQS",
+          "correct": false
+        },
+        {
+          "text": "Any order; they replay from each other",
+          "correct": false
+        },
+        {
+          "text": "The topology store",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A participant backup more recent than the sequencer's would be a ledger fork; back up mediators and participants before the sequencer, in any relative order.",
+      "reference": {
+        "title": "Canton Node Backup and Restore: Order of Backups",
+        "url": "https://docs.canton.network/global-synchronizer/production-operations/node-backup-restore#:~:text=Back%20up%20the%20mediators%20and%20participants%20before%20the%20sequencer"
+      },
+      "source": {
+        "unitId": "T4-U4",
+        "lmsUnitId": "2649",
+        "topicId": "4.4",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U4-c05",
+      "prompt": "A participant is restored from a backup that is older than the sequencer's. How does it recover the missing transactions? (TSA2 4.4)",
+      "choices": [
+        {
+          "text": "It replays them from the synchronizer",
+          "correct": true
+        },
+        {
+          "text": "It cannot; the transactions since the backup are lost",
+          "correct": false
+        },
+        {
+          "text": "It fetches them from the mediator",
+          "correct": false
+        },
+        {
+          "text": "It rebuilds them from PQS",
+          "correct": false
+        },
+        {
+          "text": "It asks the counter-participants",
+          "correct": false
+        },
+        {
+          "text": "It re-executes the backends' commands",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A participant can replay missing data from the synchronizer as long as the synchronizer's backup is more recent than the participant's.",
+      "reference": {
+        "title": "Canton Node Backup and Restore",
+        "url": "https://docs.canton.network/global-synchronizer/production-operations/node-backup-restore#:~:text=a%20participant%20can%20replay%20missing%20data%20from%20the%20synchronizer"
+      },
+      "source": {
+        "unitId": "T4-U4",
+        "lmsUnitId": "2649",
+        "topicId": "4.4",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    },
+    {
+      "id": "T4-U4-c06",
+      "prompt": "After a synchronizer restore, a participant is ahead of it and refuses to connect with `ForkHappened`. What are the operator's options? (TSA2 4.4)",
+      "choices": [
+        {
+          "text": "An older participant backup, or a new synchronizer",
+          "correct": true
+        },
+        {
+          "text": "Restart the participant with the fork flag",
+          "correct": false
+        },
+        {
+          "text": "Prune the participant past the fork",
+          "correct": false
+        },
+        {
+          "text": "Re-vet the packages on the new synchronizer",
+          "correct": false
+        },
+        {
+          "text": "Replay the participant's events into the sequencer",
+          "correct": false
+        },
+        {
+          "text": "Wait; the sequencer catches up",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "If a participant is ahead of a restored synchronizer it refuses to connect; restore its state to a backup from before the disaster, or recover with a new synchronizer as a repair strategy.",
+      "reference": {
+        "title": "Canton Node Backup and Restore: Order of Backups",
+        "url": "https://docs.canton.network/global-synchronizer/production-operations/node-backup-restore#:~:text=the%20participant%20will%20refuse%20to%20connect%20to%20the%20synchronizer"
+      },
+      "source": {
+        "unitId": "T4-U4",
+        "lmsUnitId": "2649",
+        "topicId": "4.4",
+        "eo": [],
+        "origin": "mcq"
+      },
+      "curriculum_course": "T4"
+    }
+  ]
+}
