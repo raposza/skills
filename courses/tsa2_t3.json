@@ -271,6 +271,314 @@
       "curriculum_course": "T3"
     },
     {
+      "id": "T3-U1-c07",
+      "prompt": "An app user has created its install request contract. Nothing happens until the provider's side acts. Why can the Daml model not complete the onboarding by itself? (TSA2 3.1)",
+      "choices": [
+        {
+          "text": "Contracts are passive; an off-ledger process must submit the next command",
+          "correct": true
+        },
+        {
+          "text": "The request has to be countersigned by the synchronizer first",
+          "correct": false
+        },
+        {
+          "text": "Daml choices run only on a schedule set in the DAR",
+          "correct": false
+        },
+        {
+          "text": "The provider's participant has not vetted the request template",
+          "correct": false
+        },
+        {
+          "text": "The contract is waiting for PQS to index it",
+          "correct": false
+        },
+        {
+          "text": "The mediator holds the request until the provider confirms",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Daml code has no independent thread of execution: contracts are passive records, and only a command from an off-ledger process, usually backend automation, advances the workflow.",
+      "reference": {
+        "title": "Canton Network Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=Contracts%20on%20the%20ledger%20are%20passive%20records%20of%20synchronized%20data"
+      },
+      "source": {
+        "unitId": "T3-U1",
+        "lmsUnitId": "2638",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U1-c08",
+      "prompt": "Onboarding an app user requires a KYC check in the provider's compliance system. At which point of the install workflow does the check belong? (TSA2 3.1)",
+      "choices": [
+        {
+          "text": "In the automation, before it accepts the request",
+          "correct": true
+        },
+        {
+          "text": "In the install request template's `ensure` clause",
+          "correct": false
+        },
+        {
+          "text": "In the frontend, before the request is submitted",
+          "correct": false
+        },
+        {
+          "text": "In a Daml trigger on the user's participant",
+          "correct": false
+        },
+        {
+          "text": "In PQS, as a query on the request payload",
+          "correct": false
+        },
+        {
+          "text": "After the install contract exists, in a later cleanup",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The provider's backend automation handles an onboarding request: it consults the off-ledger KYC system and exercises the accepting choice only when that system gives the green light.",
+      "reference": {
+        "title": "Canton Network Application Architecture Design: Automate on-ledger workflows",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=compliance%20system%20gives%20the%20green%20light"
+      },
+      "source": {
+        "unitId": "T3-U1",
+        "lmsUnitId": "2638",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U1-c09",
+      "prompt": "Your pipeline builds DAR files on every commit. Where should the built DARs go so that later stages and deployments use the same bytes? (TSA2 3.1)",
+      "choices": [
+        {
+          "text": "An artifact repository, named with the version",
+          "correct": true
+        },
+        {
+          "text": "The Git repository, committed beside the source",
+          "correct": false
+        },
+        {
+          "text": "The participant node, uploaded on every build",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer's package store",
+          "correct": false
+        },
+        {
+          "text": "A shared network drive",
+          "correct": false
+        },
+        {
+          "text": "Nowhere; each stage rebuilds its own DAR",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The package stage stores the DARs in the CI artifact repository, such as Artifactory, Nexus or S3; a naming convention that includes the version simplifies tracking.",
+      "reference": {
+        "title": "CI/CD Integration: DAR artifacts",
+        "url": "https://docs.canton.network/appdev/modules/m5-ci-cd-integration#:~:text=Store%20them%20in%20your%20CI%20artifact%20repository"
+      },
+      "source": {
+        "unitId": "T3-U1",
+        "lmsUnitId": "2638",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U1-c10",
+      "prompt": "Two CI runners build the same commit with the same SDK. Will the two DAR files be identical? (TSA2 3.1)",
+      "choices": [
+        {
+          "text": "Yes; DAR compilation is deterministic",
+          "correct": true
+        },
+        {
+          "text": "No; each build embeds a build timestamp",
+          "correct": false
+        },
+        {
+          "text": "No; the package ID includes the runner's host name",
+          "correct": false
+        },
+        {
+          "text": "Only if both runners share the build cache",
+          "correct": false
+        },
+        {
+          "text": "Only when the DAR is built with `--reproducible`",
+          "correct": false
+        },
+        {
+          "text": "No; the package ID is random per build",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "DAR compilation is deterministic: the same source code and SDK version produces the same DAR, which is what makes build caching and artifact promotion safe.",
+      "reference": {
+        "title": "CI/CD Integration: Build caching",
+        "url": "https://docs.canton.network/appdev/modules/m5-ci-cd-integration#:~:text=DAR%20compilation%20is%20deterministic"
+      },
+      "source": {
+        "unitId": "T3-U1",
+        "lmsUnitId": "2638",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U1-c11",
+      "prompt": "A backend integration test submits a command through the Ledger API. What should it assert on afterwards? (TSA2 3.1)",
+      "choices": [
+        {
+          "text": "The resulting ledger state or API response",
+          "correct": true
+        },
+        {
+          "text": "That the command ID appeared in the sequencer log",
+          "correct": false
+        },
+        {
+          "text": "That the Daml Script test for the template passed",
+          "correct": false
+        },
+        {
+          "text": "The number of views in the transaction",
+          "correct": false
+        },
+        {
+          "text": "That the mediator's verdict was positive",
+          "correct": false
+        },
+        {
+          "text": "The backend's log output",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Backend integration tests run the service against a sandbox or LocalNet, submit commands through the Ledger API and assert on the resulting ledger state or API responses.",
+      "reference": {
+        "title": "Testing Strategies: Backend integration tests",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=Assert%20on%20the%20resulting%20ledger%20state%20or%20API%20responses"
+      },
+      "source": {
+        "unitId": "T3-U1",
+        "lmsUnitId": "2638",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U1-c12",
+      "prompt": "The first automated demonstration of the core workflow should touch as many components as possible. Which test layer exercises validators, backends and frontends together? (TSA2 3.1)",
+      "choices": [
+        {
+          "text": "End-to-end tests",
+          "correct": true
+        },
+        {
+          "text": "Daml Script unit tests",
+          "correct": false
+        },
+        {
+          "text": "Backend integration tests against the sandbox",
+          "correct": false
+        },
+        {
+          "text": "Contract tests of the JSON API",
+          "correct": false
+        },
+        {
+          "text": "Load tests",
+          "correct": false
+        },
+        {
+          "text": "Static analysis of the DAR",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "End-to-end tests exercise workflows between end users and systems across multiple validators, backends and frontends; unit and integration tests cover the layers below.",
+      "reference": {
+        "title": "Testing Strategies: End-to-End Testing",
+        "url": "https://docs.canton.network/appdev/modules/m5-testing-strategies#:~:text=End-to-end%20tests%20exercise%20workflows%20between%20end%20users%20and%20systems%20across%20multiple%20validators"
+      },
+      "source": {
+        "unitId": "T3-U1",
+        "lmsUnitId": "2638",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U1-c13",
+      "prompt": "A team expects the backend of a Canton application to need a special, ledger-specific technology stack. Which stack should it use? (TSA2 3.1)",
+      "choices": [
+        {
+          "text": "The standard enterprise application stack",
+          "correct": true
+        },
+        {
+          "text": "A Daml Script runtime as the backend",
+          "correct": false
+        },
+        {
+          "text": "A Scala service embedded in the participant",
+          "correct": false
+        },
+        {
+          "text": "A trigger service instead of a backend",
+          "correct": false
+        },
+        {
+          "text": "A blockchain-specific framework",
+          "correct": false
+        },
+        {
+          "text": "A serverless function per choice",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Use the standard enterprise application stack for the backend: apart from the Daml model and the automation, a PQS-backed service is built like any other database-backed service.",
+      "reference": {
+        "title": "Canton Network Application Architecture Design: Key Takeaways",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=Use%20the%20standard%20enterprise%20application%20stack%20for%20building%20the%20Canton%20Network%20application%20backend"
+      },
+      "source": {
+        "unitId": "T3-U1",
+        "lmsUnitId": "2638",
+        "topicId": "3.1",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
       "id": "T3-U2-c01",
       "prompt": "At which two points in the execution model is ledger state read to check that a command's input contracts are still active? (TSA2 3.2)",
       "choices": [
@@ -667,6 +975,314 @@
       "curriculum_course": "T3"
     },
     {
+      "id": "T3-U2-c10",
+      "prompt": "A choice's validity depends on a limit contract that the backend only read off-ledger. How do you make the ledger detect that the limit changed before commit? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Fetch the limit contract inside the choice",
+          "correct": true
+        },
+        {
+          "text": "Pass the limit's value as a choice argument",
+          "correct": false
+        },
+        {
+          "text": "Query the limit from PQS at a fixed offset",
+          "correct": false
+        },
+        {
+          "text": "Make the limit contract an observer of the choice",
+          "correct": false
+        },
+        {
+          "text": "Submit with a shorter deduplication period",
+          "correct": false
+        },
+        {
+          "text": "Add the limit to the command's metadata",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "fetch cid fails if cid is not an active contract and aborts the whole transaction, so a fetched contract becomes an input whose archival by a concurrent transaction is detected at validation.",
+      "reference": {
+        "title": "Daml Language Reference: Updates, fetch",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=fails%20if%20cid%20is%20not%20the%20contract%20id%20of%20an%20active%20contract"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c11",
+      "prompt": "After fetching the contracts a choice depends on, where should the business validation happen so that a violation prevents the commit? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "In the choice body, with `assert`",
+          "correct": true
+        },
+        {
+          "text": "In the backend, after the completion arrives",
+          "correct": false
+        },
+        {
+          "text": "In an `ensure` clause on the created contract only",
+          "correct": false
+        },
+        {
+          "text": "In a PQS trigger on the new contract",
+          "correct": false
+        },
+        {
+          "text": "In the mediator's confirmation policy",
+          "correct": false
+        },
+        {
+          "text": "In the frontend, before submission",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "assert fails the transaction if its condition is false; checking the fetched contracts in the choice body means the verifier rejects the transaction when the constraint no longer holds.",
+      "reference": {
+        "title": "Daml Language Reference: Updates, assert",
+        "url": "https://docs.canton.network/appdev/reference/daml-language-reference#:~:text=Fails%20the%20transaction%20if%20the%20condition%20is%20false"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c12",
+      "prompt": "A backend fails over to a second participant node and resubmits a create command with the same change ID. Will deduplication catch the duplicate? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "No; deduplication is per participant",
+          "correct": true
+        },
+        {
+          "text": "Yes; the synchronizer shares the deduplication state",
+          "correct": false
+        },
+        {
+          "text": "Yes, within the deduplication period",
+          "correct": false
+        },
+        {
+          "text": "Only if both nodes host the same party",
+          "correct": false
+        },
+        {
+          "text": "Yes; the mediator compares change IDs",
+          "correct": false
+        },
+        {
+          "text": "Only when the command is a create",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Command deduplication is participant-local: all submissions for the same ledger change must go through the same participant, otherwise the duplicate is not detected.",
+      "reference": {
+        "title": "Command Deduplication: How Command Deduplication Works",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=all%20submissions%20for%20the%20same%20ledger%20change%20must%20be%20submitted%20via%20the%20same%20participant"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c13",
+      "prompt": "A command with change ID X is still in flight when the backend resubmits X after a timeout. What does the participant do with the second submission? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Rejects it as a duplicate",
+          "correct": true
+        },
+        {
+          "text": "Accepts it and executes both",
+          "correct": false
+        },
+        {
+          "text": "Queues it until the first one completes, then executes it",
+          "correct": false
+        },
+        {
+          "text": "Accepts it and cancels the first",
+          "correct": false
+        },
+        {
+          "text": "Executes it only if the first fails",
+          "correct": false
+        },
+        {
+          "text": "Merges the two into one transaction",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A submission is a duplicate when another submission for the same change ID is in flight or completed within the deduplication period; it is rejected with DUPLICATE_COMMAND.",
+      "reference": {
+        "title": "Command Deduplication: How Command Deduplication Works",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=another%20submission%20for%20the%20same%20change%20ID%20was%20in%20flight%20when%20this%20submission%20was%20processed"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c14",
+      "prompt": "An egress process records the offset it reached. The backend later fails over to a second participant hosting the same party. Can it resume from that offset? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "No; an offset belongs to its participant",
+          "correct": true
+        },
+        {
+          "text": "Yes; offsets are global across the synchronizer",
+          "correct": false
+        },
+        {
+          "text": "Yes, after converting it to a record time",
+          "correct": false
+        },
+        {
+          "text": "Yes; both participants assign the same offsets",
+          "correct": false
+        },
+        {
+          "text": "Only if the second participant is the active replica",
+          "correct": false
+        },
+        {
+          "text": "Yes; offsets are contract-ID based",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An offset is meaningful only in the context of its original participant node; another participant assigns its own offsets, so failover planning cannot rely on carrying offsets across nodes.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Offset",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=An%20offset%20is%20meaningful%20only%20in%20the%20context%20of%20its%20original%20Participant%20Node"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c15",
+      "prompt": "A backend must react to every contract creation as an event, not to state. Which source should it stream from? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "The Ledger API update stream",
+          "correct": true
+        },
+        {
+          "text": "PQS, emulating the stream with SQL",
+          "correct": false
+        },
+        {
+          "text": "The sequencer's message queue",
+          "correct": false
+        },
+        {
+          "text": "The mediator's verdict log",
+          "correct": false
+        },
+        {
+          "text": "The participant's private contract store",
+          "correct": false
+        },
+        {
+          "text": "The Scan API",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS complements the Ledger API's transaction stream and is best for state queries; to consume ledger events as a stream, source them directly from the Ledger API.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: emulate a stream of contract created events",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=the%20best%20approach%20is%20to%20source%20ledger%20events%20directly%20from%20the%20Ledger%20API"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c16",
+      "prompt": "Which component of a participant node turns a submitted command into a transaction by executing the Daml code? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "The Daml engine",
+          "correct": true
+        },
+        {
+          "text": "The Ledger API",
+          "correct": false
+        },
+        {
+          "text": "The private contract store",
+          "correct": false
+        },
+        {
+          "text": "The sequencer client",
+          "correct": false
+        },
+        {
+          "text": "PQS",
+          "correct": false
+        },
+        {
+          "text": "The mediator",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The participant's Daml engine is the runtime environment for Daml smart contracts: it interprets the command into a transaction, which the stakeholders' participants then validate.",
+      "reference": {
+        "title": "Participant Node Architecture: Daml Smart Contract Execution",
+        "url": "https://docs.canton.network/overview/reference/participant-overview#:~:text=runtime%20environment%20for%20Daml%20smart%20contracts"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
       "id": "T3-U3-c01",
       "prompt": "At what granularity do Daml parties act on the ledger in the recommended application architecture? (TSA2 3.3)",
       "choices": [
@@ -1059,6 +1675,314 @@
         "topicId": "3.3",
         "eo": [],
         "origin": "mcq"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c10",
+      "prompt": "A designer proposes to identify organizations on the ledger by their participant node IDs rather than by parties. What is the on-ledger identity in Canton? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "The party",
+          "correct": true
+        },
+        {
+          "text": "The participant node",
+          "correct": false
+        },
+        {
+          "text": "The Ledger API user",
+          "correct": false
+        },
+        {
+          "text": "The OAuth client ID",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer member ID",
+          "correct": false
+        },
+        {
+          "text": "The namespace key",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A party is the on-ledger identity in Canton, analogous to an address or account; signatories, observers and controllers are all parties, and participants merely host them.",
+      "reference": {
+        "title": "Glossary: Party",
+        "url": "https://docs.canton.network/overview/understand/glossary#:~:text=An%20on-ledger%20identity%20in%20Canton%2C%20analogous%20to%20an%20address%20or%20account"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c11",
+      "prompt": "A bank allocates one party per department on its own participant so that departments cannot see each other's ledger data. Who still sees all of it? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "The participant node itself",
+          "correct": true
+        },
+        {
+          "text": "Nobody; parties isolate data physically",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer operator",
+          "correct": false
+        },
+        {
+          "text": "The app provider's participant",
+          "correct": false
+        },
+        {
+          "text": "Only the department that submitted",
+          "correct": false
+        },
+        {
+          "text": "The mediator",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A party's validator is the one entity that sees all of that party's data; parties on one node separate Ledger API visibility, not storage, so internal access control belongs in the backend.",
+      "reference": {
+        "title": "Privacy Model: Privacy Guarantees",
+        "url": "https://docs.canton.network/appdev/deep-dives/privacy-model#:~:text=Your%20validator%20is%20the%20one%20entity%20that%20sees%20all%20your"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c12",
+      "prompt": "A backend service account needs to submit for the bank's trading party and its custody party. How many Ledger API users does that take? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "One; a user can hold rights on several parties",
+          "correct": true
+        },
+        {
+          "text": "Two; a user maps to exactly one party",
+          "correct": false
+        },
+        {
+          "text": "One per party per participant",
+          "correct": false
+        },
+        {
+          "text": "Two, plus one admin user",
+          "correct": false
+        },
+        {
+          "text": "None; parties authenticate themselves",
+          "correct": false
+        },
+        {
+          "text": "One per choice the backend exercises",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each user can be associated with one or more parties on the participant through actAs and readAs rights; the user-to-party relation is not one-to-one.",
+      "reference": {
+        "title": "Parties and users on a Canton ledger",
+        "url": "https://docs.canton.network/appdev/deep-dives/manage-daml-parties#:~:text=Each%20user%20can%20be%20associated%20with%20one%20or%20more%20parties%20allocated%20on%20that%20participant%20node"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c13",
+      "prompt": "A frontend talks to the Ledger API directly and needs to know which party its authenticated user acts for. Which user attribute carries that? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "The user's primary party",
+          "correct": true
+        },
+        {
+          "text": "The token's `sub` claim",
+          "correct": false
+        },
+        {
+          "text": "The user's identity provider ID",
+          "correct": false
+        },
+        {
+          "text": "The first `canReadAs` right",
+          "correct": false
+        },
+        {
+          "text": "The party hint",
+          "correct": false
+        },
+        {
+          "text": "The user's annotation `party`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each user is typically associated with a primary party and holds rights to act or read as parties; the frontend reads the primary party of the authenticated user from the user management service.",
+      "reference": {
+        "title": "gRPC Ledger API Services: User Management Service",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=Each%20user%20is%20typically%20associated%20with%20a%20primary%20party"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c14",
+      "prompt": "A provisioning script creates participant users for every end user of an identity provider. Which right does the script's own user need? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "`idp_admin` for that identity provider",
+          "correct": true
+        },
+        {
+          "text": "`canActAs` for every party involved",
+          "correct": false
+        },
+        {
+          "text": "`canReadAsAnyParty`",
+          "correct": false
+        },
+        {
+          "text": "`public`",
+          "correct": false
+        },
+        {
+          "text": "`canExecuteAs` for the operator party",
+          "correct": false
+        },
+        {
+          "text": "A party JWT signed by each user",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "idp_admin is the right to administer the users and parties belonging to the same identity provider configuration; participant_admin covers the whole node.",
+      "reference": {
+        "title": "Authorization: Access Tokens and Rights",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=the%20right%20to%20administer%20the%20users%20and%20parties%20belonging%20the%20same%20identity%20provider%20configuration"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c15",
+      "prompt": "Your IAM can issue Ledger API tokens in either the audience-based or the scope-based format. Which one should a new backend use? (TSA2 3.3; Daml 3: scope-based tokens are deprecated since Canton 3.5.1)",
+      "choices": [
+        {
+          "text": "Audience-based",
+          "correct": true
+        },
+        {
+          "text": "Scope-based",
+          "correct": false
+        },
+        {
+          "text": "Either; they are equivalent",
+          "correct": false
+        },
+        {
+          "text": "Custom Daml claims",
+          "correct": false
+        },
+        {
+          "text": "A party JWT",
+          "correct": false
+        },
+        {
+          "text": "A static access token",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Both formats are accepted, but the audience-based format should be used where possible; targeting an API with scope only is deprecated since Canton 3.5.1.",
+      "reference": {
+        "title": "Authorization: Audience-Based Tokens",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=use%20of%20the%20audience-based%20token%20format"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c16",
+      "prompt": "A backend endpoint takes a party identifier in the request body and submits a command for it. What must it check first? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "That the party matches the authenticated user",
+          "correct": true
+        },
+        {
+          "text": "That the party is hosted on the provider's node",
+          "correct": false
+        },
+        {
+          "text": "That the party has an active install contract",
+          "correct": false
+        },
+        {
+          "text": "That the party's name is a valid hint",
+          "correct": false
+        },
+        {
+          "text": "That PQS knows the party",
+          "correct": false
+        },
+        {
+          "text": "That the request arrived over mTLS",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "At system boundaries the backend validates all input before it reaches the Ledger API, including that party identifiers in requests match the authenticated user.",
+      "reference": {
+        "title": "Security Best Practices: Input validation at system boundaries",
+        "url": "https://docs.canton.network/appdev/modules/m7-security#:~:text=Validate%20that%20party%20identifiers%20in%20requests%20match%20the%20authenticated%20user"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "T3"
     }

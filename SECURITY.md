@@ -3,7 +3,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Security
 
-Reviewed 2026-11-03 for v0.1.6
+Reviewed 2026-11-05 for v0.1.7
 
 ## Reporting a vulnerability
 
