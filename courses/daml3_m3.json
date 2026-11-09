@@ -1,0 +1,4429 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "group": "Daml 2->3 Bridge",
+    "title": "Daml 2->3 Bridge Course 3: API & Integration Migration",
+    "trainingId": "179"
+  },
+  "cards": [
+    {
+      "id": "M3-U2-2.1-c01",
+      "prompt": "A Daml 2 service that called `POST /v1/exercise` and read the resulting events is migrated to `POST /v2/commands/submit-and-wait`, and now finds no events in the response. Why? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "`submit-and-wait` returns only the completion",
+          "correct": true
+        },
+        {
+          "text": "The events are there but nested under `completion.events`",
+          "correct": false
+        },
+        {
+          "text": "Events are only returned when `transactionShape` is added to `submit-and-wait`",
+          "correct": false
+        },
+        {
+          "text": "The participant drops events unless `readAs` lists the acting party",
+          "correct": false
+        },
+        {
+          "text": "`submit-and-wait` returns events only for `CreateCommand`, never for `ExerciseCommand`",
+          "correct": false
+        },
+        {
+          "text": "The service must call `/v2/events/events-by-contract-id` with the `commandId` first",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`submit-and-wait` waits for the result but returns no transaction; a caller that reads created or exercised events must use `submit-and-wait-for-transaction`.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait#:~:text=Submits%20a%20single%20composite%20command%20and%20waits%20for%20its%20result."
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.1-c02",
+      "prompt": "A v1 caller of `/v1/create` only checked that the HTTP status was 200 and ignored the body. Which v2 variant is the smallest correct target? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "`POST /v2/commands/submit-and-wait`",
+          "correct": true
+        },
+        {
+          "text": "`POST /v2/commands/submit-and-wait-for-transaction` with `TRANSACTION_SHAPE_LEDGER_EFFECTS`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/commands/submit-and-wait-for-transaction-tree`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/commands/create`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/commands/submit-and-wait-for-reassignment`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/state/active-contracts` followed by a client-side find",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The variant follows what the caller consumed: a status-only caller needs just the completion, which `submit-and-wait` returns; the transaction-returning variant adds data nobody reads.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Command Service",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=It%20returns%20the%20completion%20status%20of%20the%20command%20execution."
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.1-c03",
+      "prompt": "Migrated code sends `POST /v2/commands/exercise` and gets a 404. Where does the command type live in the JSON Ledger API v2? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "In the request body, as tagged command objects",
+          "correct": true
+        },
+        {
+          "text": "In the URL, as `/v2/commands/<type>`, exactly as in v1",
+          "correct": false
+        },
+        {
+          "text": "In a `X-Command-Type` HTTP header",
+          "correct": false
+        },
+        {
+          "text": "In a top-level `type` field next to `commandId`",
+          "correct": false
+        },
+        {
+          "text": "In the `templateId`, which encodes the choice name",
+          "correct": false
+        },
+        {
+          "text": "In a query parameter: `/v2/commands/submit-and-wait?type=exercise`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "v2 mirrors the gRPC service layout: one `submit-and-wait*` family of endpoints, and each element of `commands` is a tagged `CreateCommand`, `ExerciseCommand`, `CreateAndExerciseCommand` or `ExerciseByKeyCommand`.",
+      "reference": {
+        "title": "JSON API",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=translates%20JSON%20HTTP%20requests%20into%20gRPC%20Ledger%20API%20calls"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.1-c04",
+      "prompt": "You moved a tree-walking caller to `submit-and-wait-for-transaction` without `transactionShape`, and it no longer sees the events produced inside choice consequences. What happened? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "The default shape, `ACS_DELTA`, is the stakeholder view",
+          "correct": true
+        },
+        {
+          "text": "Consequence events are never returned by v2; they must be read from PQS",
+          "correct": false
+        },
+        {
+          "text": "`verbose: true` is required for nested events to appear",
+          "correct": false
+        },
+        {
+          "text": "The caller needs `CanReadAs` for every party in the tree before events are returned",
+          "correct": false
+        },
+        {
+          "text": "The default shape is `LEDGER_EFFECTS`, so the events are missing for another reason",
+          "correct": false
+        },
+        {
+          "text": "Consequence events only appear on the WebSocket variant of the endpoint",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "ACS delta includes only create and archive events for stakeholders; ledger effects is the witness view that includes events inside exercise consequences, the content the deprecated tree endpoint used to return.",
+      "reference": {
+        "title": "POST /v2/updates: transaction shapes",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=must%20be%20a%20witness%20of%20an%20event%20for%20it%20to%20be%20included"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.1-c05",
+      "prompt": "A community sample you copied calls `POST /v2/commands/submit-and-wait-for-transaction-tree`. What do you do before targeting a Canton 3.5 participant? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "Retarget to `submit-and-wait-for-transaction`, shape `LEDGER_EFFECTS`",
+          "correct": true
+        },
+        {
+          "text": "Keep it; the tree endpoint is the canonical way to get tree-shaped output",
+          "correct": false
+        },
+        {
+          "text": "Rename it to `/v2/commands/submit-and-wait-for-tree`",
+          "correct": false
+        },
+        {
+          "text": "Switch to `submit-and-wait`, which returns the tree in the completion",
+          "correct": false
+        },
+        {
+          "text": "Add `?shape=tree` to the URL of `submit-and-wait-for-transaction`",
+          "correct": false
+        },
+        {
+          "text": "Subscribe to `/v2/updates/trees` instead of submitting the command",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The tree endpoint is deprecated in Canton 3.4 and slated for removal in 3.5; the surviving endpoint delivers the same content when the body selects the ledger-effects shape.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait-for-transaction-tree",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait-for-transaction-tree#:~:text=use%20submit%2Dand%2Dwait%2Dfor%2Dtransaction%20instead"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.1-c06",
+      "prompt": "Which `transactionShape` value gives you the tree-like witness view, and which gives the flat stakeholder view? (Unit 2.1)",
+      "choices": [
+        {
+          "text": "`LEDGER_EFFECTS` is the witness view; `ACS_DELTA` the stakeholder view",
+          "correct": true
+        },
+        {
+          "text": "`TRANSACTION_SHAPE_ACS_DELTA` is the witness view; `TRANSACTION_SHAPE_LEDGER_EFFECTS` is the stakeholder view",
+          "correct": false
+        },
+        {
+          "text": "`TRANSACTION_SHAPE_TREE` and `TRANSACTION_SHAPE_FLAT`",
+          "correct": false
+        },
+        {
+          "text": "`TRANSACTION_SHAPE_LEDGER_EFFECTS` for both; the view is chosen by `readAs`",
+          "correct": false
+        },
+        {
+          "text": "`TRANSACTION_SHAPE_UNSPECIFIED` is the witness view",
+          "correct": false
+        },
+        {
+          "text": "The shape is fixed per endpoint; `transactionShape` only toggles verbosity",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Ledger effects returns transactions as trees (events with descendant information); ACS delta returns the flat list of created and archived events seen by stakeholders.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Transactions and transaction trees",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=which%20returns%20transactions%20as%20trees"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.1",
+        "eo": [
+          "EO-1.1"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.2-c01",
+      "prompt": "A migrated `JsCommands` body still carries `\"applicationId\": \"iou-app\"` and the participant rejects it. Which field replaces it? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "`userId`",
+          "correct": true
+        },
+        {
+          "text": "`submitterId`",
+          "correct": false
+        },
+        {
+          "text": "`clientId`",
+          "correct": false
+        },
+        {
+          "text": "`workflowId`",
+          "correct": false
+        },
+        {
+          "text": "`commandId`",
+          "correct": false
+        },
+        {
+          "text": "`actAs`, listing the application's party",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`applicationId` was renamed to `userId`; it names the participant user issuing the command, and that user's rights decide which parties the request may act as.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait-for-transaction: userId",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait-for-transaction#:~:text=Uniquely%20identifies%20the%20participant%20user%20that%20issued%20the%20command."
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.2-c02",
+      "prompt": "A `CreateCommand` sent to a Canton 3.5 participant uses `\"templateId\": \"abcd1234...:Iou:Iou\"`, the package-id hash from the Daml 2 app. What happens? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "Validation fails; it must be `#iou-app:Iou:Iou`",
+          "correct": true
+        },
+        {
+          "text": "It works",
+          "correct": false
+        },
+        {
+          "text": "It works as long as the DAR with that hash is uploaded and vetted",
+          "correct": false
+        },
+        {
+          "text": "The participant silently rewrites the hash to the package name",
+          "correct": false
+        },
+        {
+          "text": "It works, but the contract will not be upgradable later",
+          "correct": false
+        },
+        {
+          "text": "It fails only if more than one version of the package is vetted",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Package-id references were deprecated in Canton 3.3 and support was discontinued in 3.4 for all requests; the `#<package-name>:<module>:<entity>` form is required and keeps working across upgrades.",
+      "reference": {
+        "title": "Ledger API migration guide (Canton source)",
+        "url": "https://github.com/digital-asset/canton/blob/v3.7.1/docs-open/src/sphinx/sdk/reference/lapi-migration-guide.rst#:~:text=must%20switch%20to%20using%20the%20package-name%20reference%20format%20for%20all%20requests"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.2-c03",
+      "prompt": "A migrated request sets `\"actAs\": [\"Alice\"]` and the participant rejects the party as malformed. What must the value look like? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "A qualified id such as `Alice::1220abcd...`",
+          "correct": true
+        },
+        {
+          "text": "The user id, since parties are resolved from user management",
+          "correct": false
+        },
+        {
+          "text": "`Alice@participant1`",
+          "correct": false
+        },
+        {
+          "text": "The display name in lower case, `alice`",
+          "correct": false
+        },
+        {
+          "text": "A UUID assigned when the party was allocated",
+          "correct": false
+        },
+        {
+          "text": "`party:Alice` with the explicit `party:` prefix",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Daml 3 party identifiers are hint plus fingerprint suffix separated by `::`; bare display names like `Alice` are not valid parties.",
+      "reference": {
+        "title": "Ledger API Errors: PARTY_NOT_KNOWN",
+        "url": "https://docs.canton.network/appdev/troubleshooting-guide/ledger-api-errors#:~:text=Party%20IDs%20are%20case%2Dsensitive%20and%20include%20a%20fingerprint%20suffix"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.2-c04",
+      "prompt": "In a v2 `JsCommands` body, which field must name an identity that exists in the participant's user management and matches the token's `sub`? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "`userId`",
+          "correct": true
+        },
+        {
+          "text": "`commandId`",
+          "correct": false
+        },
+        {
+          "text": "`actAs`",
+          "correct": false
+        },
+        {
+          "text": "`workflowId`",
+          "correct": false
+        },
+        {
+          "text": "`readAs`",
+          "correct": false
+        },
+        {
+          "text": "`submissionId`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "User ids are the subjects of JWTs; `userId` identifies the submitting user whose granted rights bound `actAs` and `readAs`.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Change ID",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=The%20user%20IDs%20are%20referenced%20as%20subjects%20in%20the%20JWT%20tokens"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.2-c05",
+      "prompt": "Two requests arrive with identical `userId`, `commandId` and `actAs` within the deduplication window. What does the participant do with the second? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "Treats it as the same change and does not run it again",
+          "correct": true
+        },
+        {
+          "text": "Executes it; only `submissionId` is used for deduplication",
+          "correct": false
+        },
+        {
+          "text": "Executes it, because `workflowId` differs by default",
+          "correct": false
+        },
+        {
+          "text": "Rejects both and rolls back the first",
+          "correct": false
+        },
+        {
+          "text": "Executes it as a batch together with the first",
+          "correct": false
+        },
+        {
+          "text": "Queues it until the first completes, then executes it",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The triple (user id, act-as parties, command id) is the change ID; a resubmission with the same change ID inside the deduplication period is reported as a duplicate, not executed twice.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait-for-transaction: commandId",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait-for-transaction#:~:text=constitutes%20the%20change%20ID%20for%20the%20intended%20ledger%20change"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.2-c06",
+      "prompt": "What is `commandId` for, as opposed to `userId`? (Unit 2.2)",
+      "choices": [
+        {
+          "text": "A caller-chosen id of the intended change",
+          "correct": true
+        },
+        {
+          "text": "The identifier of the submitting application, renamed from `applicationId`",
+          "correct": false
+        },
+        {
+          "text": "The id of the transaction the participant will produce",
+          "correct": false
+        },
+        {
+          "text": "A party identifier the command acts as",
+          "correct": false
+        },
+        {
+          "text": "The identity-provider id that issued the token",
+          "correct": false
+        },
+        {
+          "text": "A hash of the command payload computed by the participant",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`userId` names who submits; `commandId` names which change is intended, so retries with the same id are deduplicated rather than executed twice.",
+      "reference": {
+        "title": "Error Handling: Idempotent Command Submission",
+        "url": "https://docs.canton.network/appdev/modules/m7-error-handling#:~:text=The%20Ledger%20API%20deduplicates%20commands%20by%20their%20command%20ID."
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.2",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.3-c01",
+      "prompt": "Your Daml 2 code called `/v1/query` with `\"query\": { \"status\": \"PENDING\" }`. Where does that payload predicate go in the v2 request? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "Nowhere; v2 has no payload filtering",
+          "correct": true
+        },
+        {
+          "text": "Into `eventFormat.query`",
+          "correct": false
+        },
+        {
+          "text": "Into a `payloadFilter` object next to `eventFormat`",
+          "correct": false
+        },
+        {
+          "text": "Into `TemplateFilter.value.where`",
+          "correct": false
+        },
+        {
+          "text": "Into the `cumulative` array as a `PayloadFilter` variant",
+          "correct": false
+        },
+        {
+          "text": "Into `filtersByParty` keyed by field name",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`/v2/state/active-contracts` filters by template, interface or wildcard only; the v1 `query` field is a removed capability, not a renamed one.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2: active contracts matching a query",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=and%20query%20result%20in%20client%20code"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.3-c02",
+      "prompt": "You are rewriting a v1 `templateIds` array into a v2 active-contracts request. Which structure carries the template selection? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "An `eventFormat` with per-party `cumulative` filters",
+          "correct": true
+        },
+        {
+          "text": "A top-level `templateIds` array, unchanged from v1",
+          "correct": false
+        },
+        {
+          "text": "A `filter` object with `templates` and `interfaces` arrays",
+          "correct": false
+        },
+        {
+          "text": "A `templateId` string on the request root",
+          "correct": false
+        },
+        {
+          "text": "A `where` clause in the `activeAtOffset` object",
+          "correct": false
+        },
+        {
+          "text": "An `updateFormat.includeTransactions.templateIds` list",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The v2 body wraps `eventFormat`; `filtersByParty` maps party to filters and `filtersForAnyParty` is the union of template, interface or wildcard filters applied for every party the user can read.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts: filtersForAnyParty",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=template%20filters%2C%20interface%20filters%2C%20or%20a%20wildcard"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.3-c03",
+      "prompt": "Which `identifierFilter` variant restricts a v2 active-contracts query to a single template, and what does `WildcardFilter` do instead? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "`TemplateFilter` picks one template; `WildcardFilter` takes all visible",
+          "correct": true
+        },
+        {
+          "text": "`InterfaceFilter` selects one template; `WildcardFilter` selects none",
+          "correct": false
+        },
+        {
+          "text": "`Empty` selects one template; `WildcardFilter` selects interfaces only",
+          "correct": false
+        },
+        {
+          "text": "`TemplateFilter` selects one template; `WildcardFilter` selects only archived contracts",
+          "correct": false
+        },
+        {
+          "text": "`WildcardFilter` selects one template by glob pattern",
+          "correct": false
+        },
+        {
+          "text": "`TemplateFilter` selects by package id; `WildcardFilter` selects by package name",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The four variants are `Empty`, `TemplateFilter` (one template), `InterfaceFilter` (contracts implementing an interface) and `WildcardFilter` (all templates).",
+      "reference": {
+        "title": "POST /v2/state/active-contracts: TemplateFilter",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=This%20filter%20matches%20contracts%20of%20a%20specific%20template."
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.3-c04",
+      "prompt": "You want the current active contract set from `/v2/state/active-contracts`. Where do you get the value for `activeAtOffset`? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "From `GET /v2/state/ledger-end`",
+          "correct": true
+        },
+        {
+          "text": "Omit it",
+          "correct": false
+        },
+        {
+          "text": "Set it to `-1`, which means latest",
+          "correct": false
+        },
+        {
+          "text": "Use the `completionOffset` of the first command you ever submitted",
+          "correct": false
+        },
+        {
+          "text": "Set it to `0`",
+          "correct": false
+        },
+        {
+          "text": "Read it from the `offset` claim of the JWT",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`activeAtOffset` is required and pins the snapshot; the ledger-end endpoint returns the latest absolute offset, which is what most application code should pass.",
+      "reference": {
+        "title": "JSON API: Ledger End",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=when%20querying%20the%20ACS%20to%20get%20the%20most%20recent%20state"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.3-c05",
+      "prompt": "A service reads the ledger-end offset once at startup and reuses it for every ACS query, and contracts created after startup never appear. Why? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "`activeAtOffset` pins each query to that old position",
+          "correct": true
+        },
+        {
+          "text": "The participant caches the first response per `userId`",
+          "correct": false
+        },
+        {
+          "text": "New contracts need `verbose: true` to be included",
+          "correct": false
+        },
+        {
+          "text": "The query is missing `includeCreatedEventBlob: true`",
+          "correct": false
+        },
+        {
+          "text": "The user lacks `CanReadAs` for contracts created after its token was issued",
+          "correct": false
+        },
+        {
+          "text": "Contracts appear only after they have been archived once",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The snapshot is computed at exactly `activeAtOffset`; a stale offset is the classic cause of an empty or outdated active-contracts response. Refresh it from ledger-end before querying.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts: activeAtOffset",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=snapshot%20of%20the%20active%20contracts%20will%20be%20computed"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.3-c06",
+      "prompt": "A migrated active-contracts request omits `activeAtOffset`, as v1 had no such field. What is the outcome? (Unit 2.3)",
+      "choices": [
+        {
+          "text": "The request fails; the field is required",
+          "correct": true
+        },
+        {
+          "text": "It succeeds and returns the current snapshot",
+          "correct": false
+        },
+        {
+          "text": "It succeeds but returns only contracts the user created",
+          "correct": false
+        },
+        {
+          "text": "It succeeds and streams until the client disconnects",
+          "correct": false
+        },
+        {
+          "text": "It is accepted with a deprecation warning header",
+          "correct": false
+        },
+        {
+          "text": "It returns the snapshot at the participant's pruning offset",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Unlike v1, every v2 ACS query names its offset explicitly: a valid absolute offset, or zero for the (empty) ledger begin.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts: activeAtOffset",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=valid%20absolute%20offset%20%28positive%20integer%29%20or%20ledger%20begin%20offset"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.3",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.4-c01",
+      "prompt": "A streaming client persisted v1 offsets like `\"0000000000000142\"` in a `VARCHAR` column and compared them as strings. What changes on Canton 3? (Unit 2.4)",
+      "choices": [
+        {
+          "text": "Offsets are `int64` integers",
+          "correct": true
+        },
+        {
+          "text": "Nothing; offsets stay zero-padded strings",
+          "correct": false
+        },
+        {
+          "text": "Offsets become UUIDs, so ordering is no longer possible",
+          "correct": false
+        },
+        {
+          "text": "Offsets become base64 strings that must be decoded before comparing",
+          "correct": false
+        },
+        {
+          "text": "Offsets become `(transactionId, nodeId)` pairs",
+          "correct": false
+        },
+        {
+          "text": "Offsets become floating-point timestamps",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Canton 3 offsets are non-negative integers; lexicographic string logic and string columns must become numeric, a schema migration that compile errors will not find.",
+      "reference": {
+        "title": "GET /v2/state/ledger-end: offset",
+        "url": "https://docs.canton.network/reference/json-api-reference/get-v2stateledger-end#:~:text=It%20will%20always%20be%20a%20non%2Dnegative%20integer."
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.4",
+        "eo": [
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.4-c02",
+      "prompt": "Your reconnect logic stored v1 `event_id` strings to skip events already seen. How are events identified on Canton 3? (Unit 2.4)",
+      "choices": [
+        {
+          "text": "By an `(offset, nodeId)` pair of integers",
+          "correct": true
+        },
+        {
+          "text": "By the same `event_id` string, now prefixed with `#`",
+          "correct": false
+        },
+        {
+          "text": "By the `updateId` alone",
+          "correct": false
+        },
+        {
+          "text": "By the contract id of the event",
+          "correct": false
+        },
+        {
+          "text": "By a `commandId` echoed on every event",
+          "correct": false
+        },
+        {
+          "text": "By a SHA-256 hash of the event payload",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`nodeId` is the event's position inside its transaction and the offset identifies the transaction; stored v1 event-id strings do not translate into this pair.",
+      "reference": {
+        "title": "POST /v2/events/events-by-contract-id: nodeId",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2eventsevents-by-contract-id#:~:text=The%20position%20of%20this%20event%20in%20the%20originating%20transaction%20or%20reassignment."
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.4",
+        "eo": [
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.4-c03",
+      "prompt": "A Daml 2 service looked up transactions through the `transaction-by-event-id` endpoint. What replaces that lookup on Canton 3? (Unit 2.4)",
+      "choices": [
+        {
+          "text": "`POST /v2/updates/update-by-offset` (or `update-by-id`)",
+          "correct": true
+        },
+        {
+          "text": "`POST /v2/updates/transaction-by-event-id`, unchanged",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/state/active-contracts` with the event id as filter",
+          "correct": false
+        },
+        {
+          "text": "`GET /v2/events/<event-id>`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/commands/submit-and-wait` with the original `commandId`",
+          "correct": false
+        },
+        {
+          "text": "A PQS query on the `event_id` column",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Event-id strings are gone, so lookups happen by offset (or update id); the legacy by-event-id endpoint has no v2 counterpart.",
+      "reference": {
+        "title": "POST /v2/updates/update-by-offset",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updatesupdate-by-offset#:~:text=Lookup%20an%20update%20by%20its%20offset."
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.4",
+        "eo": [
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.4-c04",
+      "prompt": "A React dashboard subscribed to `/v1/stream/query` for live changes to one template's contracts. What is the v2 replacement for this live ACS subscription? (Unit 2.4)",
+      "choices": [
+        {
+          "text": "The WebSocket variant of `/v2/state/active-contracts`",
+          "correct": true
+        },
+        {
+          "text": "Polling `POST /v2/state/active-contracts` every second",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/updates/flats` over HTTP",
+          "correct": false
+        },
+        {
+          "text": "Server-Sent Events on `/v2/stream/query`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/commands/submit-and-wait-for-transaction` with `TRANSACTION_SHAPE_ACS_DELTA`",
+          "correct": false
+        },
+        {
+          "text": "A gRPC-web call to `StateService.GetActiveContracts` from the browser",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The active-contracts endpoint has a streaming WebSocket version; it is the closest analog to v1's query stream.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2: Get All Active Contracts",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=streaming%20version%20of%20this%20endpoint%20in%20V2%2C%20which%20uses%20websockets"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.4",
+        "eo": [
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.4-c05",
+      "prompt": "Client code copied from a 3.4-era blog sends `POST /v2/updates/flats`. What is the safe retarget for a Canton 3.5 participant? (Unit 2.4)",
+      "choices": [
+        {
+          "text": "`/v2/updates`, with the shape inside `updateFormat`",
+          "correct": true
+        },
+        {
+          "text": "`/v2/updates/trees`, the non-deprecated sibling",
+          "correct": false
+        },
+        {
+          "text": "`/v2/updates/flat` (singular), the renamed path",
+          "correct": false
+        },
+        {
+          "text": "`/v2/state/active-contracts` with `beginExclusive`",
+          "correct": false
+        },
+        {
+          "text": "`/v2/updates` with `transactionShape: TRANSACTION_SHAPE_LEDGER_EFFECTS`, the only shape it supports",
+          "correct": false
+        },
+        {
+          "text": "Keep `/v2/updates/flats`; it is the canonical 3.5 endpoint",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`/v2/updates/flats` and `/v2/updates/trees` are kept for backwards compatibility and scheduled for removal; `/v2/updates` with an explicit shape replaces both.",
+      "reference": {
+        "title": "POST /v2/updates/flats (deprecated)",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updatesflats#:~:text=removed%20in%20the%20Canton%20version%203.5.0%2C%20use%20v2%2Fupdates%20instead"
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.4",
+        "eo": [
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U2-2.4-c06",
+      "prompt": "A subscription request has a top-level `filter` and `verbose`, the 3.4-era shape. Where does that content go in the canonical 3.5 request? (Unit 2.4)",
+      "choices": [
+        {
+          "text": "Inside `updateFormat.includeTransactions`",
+          "correct": true
+        },
+        {
+          "text": "It stays at the top level; `updateFormat` is only for reassignments",
+          "correct": false
+        },
+        {
+          "text": "Inside `activeAtOffset`",
+          "correct": false
+        },
+        {
+          "text": "Inside `includeReassignments`, which covers transactions too",
+          "correct": false
+        },
+        {
+          "text": "Into the WebSocket subprotocol header",
+          "correct": false
+        },
+        {
+          "text": "Into a `legacyFilter` field that 3.5 added for migrations",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The flat `filter`/`verbose` shape is legacy; `updateFormat` wraps `includeTransactions` (shape plus event format) and optionally `includeReassignments`.",
+      "reference": {
+        "title": "POST /v2/updates: updateFormat",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=A%20format%20specifying%20what%20updates%20to%20include%20and%20how%20to%20render%20them."
+      },
+      "source": {
+        "unitId": "M3-U2",
+        "lmsUnitId": "2826",
+        "topicId": "2.4",
+        "eo": [
+          "EO-1.4"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.1-c01",
+      "prompt": "A team keeps `@daml/ledger` and simply points `httpBaseUrl` at the participant's `/v2` endpoint. What happens? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "It fails; endpoints, shapes and auth all changed",
+          "correct": true
+        },
+        {
+          "text": "It works, since v2 is backwards compatible with the v1 wire format",
+          "correct": false
+        },
+        {
+          "text": "It works for reads but not for writes",
+          "correct": false
+        },
+        {
+          "text": "It works once the token is upgraded to a user-based JWT",
+          "correct": false
+        },
+        {
+          "text": "It works if the library version is pinned to the last Daml 2 release",
+          "correct": false
+        },
+        {
+          "text": "It works for `create` but `query` needs a `#` prefix",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "v2 mirrors the gRPC Ledger API and diverges substantially from v1; a v1 client library cannot be repointed, it has to be replaced by a v2-aware option.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2 Guide",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=thus%20it%20diverges%20substantially%20in%20some%20aspects%20from%20V1%20API"
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.1-c02",
+      "prompt": "A large TypeScript codebase on `@daml/ledger` must move to Canton 3 with as little redesign as possible, and community dependencies are acceptable. Which replacement? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "`@c7-digital/ledger`, which mirrors the old surface",
+          "correct": true
+        },
+        {
+          "text": "`@daml/react`, the maintained successor",
+          "correct": false
+        },
+        {
+          "text": "OpenAPI-generated bindings, the only option Digital Asset ships",
+          "correct": false
+        },
+        {
+          "text": "The Java bindings, after porting the service to Java",
+          "correct": false
+        },
+        {
+          "text": "dazl, the Python client",
+          "correct": false
+        },
+        {
+          "text": "Direct gRPC via `@grpc/grpc-js` with hand-written protos",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The community package targets v2 directly and keeps the `Ledger` constructor and `create`, `exercise`, `query` and `streamQueries` call shapes, which makes the conversion mostly mechanical.",
+      "reference": {
+        "title": "SDKs and APIs: Community Bindings",
+        "url": "https://docs.canton.network/appdev/modules/m4-sdks-apis"
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.1-c03",
+      "prompt": "Procurement forbids any community-maintained client library. What gives a typed v2 client from first-party artifacts only? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "Bindings generated from the OpenAPI and AsyncAPI specs",
+          "correct": true
+        },
+        {
+          "text": "`@daml/ledger`, which is first-party and still supported",
+          "correct": false
+        },
+        {
+          "text": "`@c7-digital/ledger`, since Digital Asset references it",
+          "correct": false
+        },
+        {
+          "text": "The TypeScript codegen from the DAR, which already includes an HTTP client",
+          "correct": false
+        },
+        {
+          "text": "A copy of the participant's gRPC stubs transpiled to TypeScript",
+          "correct": false
+        },
+        {
+          "text": "The Wallet SDK, which wraps every Ledger API endpoint",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The JSON Ledger API's full reference is its OpenAPI and AsyncAPI specs; running a generator against them yields a typed client without any dependency outside Digital Asset's published artifacts.",
+      "reference": {
+        "title": "JSON API",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=The%20full%20reference%20consists%20of%20the"
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.1-c04",
+      "prompt": "A React frontend used `@daml/react`, and the compliance team rejects community npm packages. How do you keep typed access and React-style hooks? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "A generated OpenAPI client with thin hooks on top",
+          "correct": true
+        },
+        {
+          "text": "Keep `@daml/react`; existing dependencies are exempt",
+          "correct": false
+        },
+        {
+          "text": "Use `@c7-digital/react`, which is community-maintained but endorsed",
+          "correct": false
+        },
+        {
+          "text": "Drop types entirely and call `fetch` from components",
+          "correct": false
+        },
+        {
+          "text": "Have React call PQS directly over SQL",
+          "correct": false
+        },
+        {
+          "text": "Use `dpm codegen-js`, which generates hooks",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Generated bindings give types and autocomplete from first-party artifacts; hand-written hooks around them recover most of the `@daml/react` developer experience.",
+      "reference": {
+        "title": "Frontend Development: TypeScript Code Generation",
+        "url": "https://docs.canton.network/appdev/modules/m4-frontend-dev#:~:text=interface%20from%20this%20spec%20at%20build%20time"
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.1-c05",
+      "prompt": "A team's policy allows only first-party client libraries shipped with the SDK. Does `@c7-digital/ledger`, the closest TypeScript replacement for `@daml/ledger`, qualify? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "No; it is community-maintained",
+          "correct": true
+        },
+        {
+          "text": "Yes",
+          "correct": false
+        },
+        {
+          "text": "Yes, as long as it is installed through `dpm`",
+          "correct": false
+        },
+        {
+          "text": "Only `@c7-digital/ledger` qualifies; `@c7-digital/react` does not",
+          "correct": false
+        },
+        {
+          "text": "Yes, once it is pinned to a Canton version",
+          "correct": false
+        },
+        {
+          "text": "Only for Node.js backends, not for browsers",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`@c7-digital/ledger` and `@c7-digital/react` are community-maintained rather than part of the SDK, which is exactly what a first-party-only policy rules out.",
+      "reference": {
+        "title": "SDKs and APIs: Community Bindings",
+        "url": "https://docs.canton.network/appdev/modules/m4-sdks-apis#:~:text=community%2Dmaintained%20Python%2C%20Rust%2C%20Go%2C%20C%23%2C%20and%20other%20Ledger%20API%20clients"
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.1-c06",
+      "prompt": "A Java backend service talked to the gRPC Ledger API in Daml 2. Which integration path is the default for it on Canton 3? (Unit 3.1)",
+      "choices": [
+        {
+          "text": "The Java bindings against gRPC",
+          "correct": true
+        },
+        {
+          "text": "`@c7-digital/ledger` via a Node.js sidecar",
+          "correct": false
+        },
+        {
+          "text": "OpenAPI-generated Java clients, because gRPC bindings were dropped",
+          "correct": false
+        },
+        {
+          "text": "Direct HTTP calls with `OkHttp` against `/v2`",
+          "correct": false
+        },
+        {
+          "text": "dazl, since it is the only maintained backend client",
+          "correct": false
+        },
+        {
+          "text": "PQS, which replaces the Ledger API for backends",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Java (and Python via dazl, and Go) services stay on their language-specific bindings; the TypeScript library question does not apply to them.",
+      "reference": {
+        "title": "SDKs and APIs: Java Bindings",
+        "url": "https://docs.canton.network/appdev/modules/m4-sdks-apis#:~:text=The%20generated%20Java%20classes%20integrate%20with%20the%20gRPC%20Ledger%20API%20client."
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.1",
+        "eo": [
+          "EO-1.5"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.2-c01",
+      "prompt": "A converted `ledger.create(Iou, { issuer: 'Alice', owner: 'Bob' })` call compiles but the participant rejects the parties. What is wrong? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "Parties must be qualified ids, not bare names",
+          "correct": true
+        },
+        {
+          "text": "The field names must be `issuerParty` and `ownerParty`",
+          "correct": false
+        },
+        {
+          "text": "Parties must be passed as `{ party: 'Alice' }` objects",
+          "correct": false
+        },
+        {
+          "text": "The codegen `Iou` type changed shape and needs regenerating",
+          "correct": false
+        },
+        {
+          "text": "The parties must be listed in the JWT `actAs` claim first",
+          "correct": false
+        },
+        {
+          "text": "`create` now takes a single `createArguments` object",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Daml 3 party identifiers carry a hint and a fingerprint suffix after `::`; the codegen type is unchanged, only the party strings are.",
+      "reference": {
+        "title": "Parties and users on a Canton ledger",
+        "url": "https://docs.canton.network/appdev/deep-dives/manage-daml-parties#:~:text=prefix%20before%20the%20double%20colon%20corresponds%20to%20the%20hint"
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.6"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.2-c02",
+      "prompt": "The converted client constructor now takes a user id in addition to the token. Why does a v2 client need to identify a user at all? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "The user's rights decide which parties it may act as",
+          "correct": true
+        },
+        {
+          "text": "The user id selects which participant node to connect to",
+          "correct": false
+        },
+        {
+          "text": "The user id is the password for the HTTP basic auth v2 uses",
+          "correct": false
+        },
+        {
+          "text": "The user id replaces `commandId` for deduplication",
+          "correct": false
+        },
+        {
+          "text": "The user id picks the package version for SCU",
+          "correct": false
+        },
+        {
+          "text": "The user id is only logging metadata",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Tokens no longer carry parties; the participant looks up the user's current rights on each request, so the user must exist with `CanActAs`/`CanReadAs` grants.",
+      "reference": {
+        "title": "Authorization: User Access Tokens",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=participant%20nodes%20look%20up%20the%20participant%20user%27s%20current%20rights"
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.6"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.2-c03",
+      "prompt": "In Daml 2 the client's base URL pointed at a separate JSON API server process. What does the converted client's base URL point at on Canton 3? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "The participant itself, which embeds the HTTP API",
+          "correct": true
+        },
+        {
+          "text": "A standalone `json-api` process you still start next to the participant",
+          "correct": false
+        },
+        {
+          "text": "The PQS endpoint, which proxies to the participant",
+          "correct": false
+        },
+        {
+          "text": "The identity provider, which forwards authenticated calls",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer's sequencer HTTP port",
+          "correct": false
+        },
+        {
+          "text": "Any participant; the URL is irrelevant because routing is by `userId`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "v2 is part of the participant node (`http-ledger-api` configuration), so the base URL is deployment-specific and belongs in configuration rather than hard-coded.",
+      "reference": {
+        "title": "JSON API",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=it%20is%20integrated%20directly%20into%20the%20participant%20node"
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.6"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.2-c04",
+      "prompt": "Converting `ledger.query(Iou, { currency: 'USD' })` to `@c7-digital/ledger`, what happens to the second argument? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "It has no equivalent; filter the result in code",
+          "correct": true
+        },
+        {
+          "text": "It is renamed to `where`",
+          "correct": false
+        },
+        {
+          "text": "It passes through unchanged to the v2 endpoint",
+          "correct": false
+        },
+        {
+          "text": "It becomes a `TemplateFilter` option",
+          "correct": false
+        },
+        {
+          "text": "It moves into the constructor as a default filter",
+          "correct": false
+        },
+        {
+          "text": "It is replaced by a `queryByPayload` method",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The library mirrors the v2 endpoint, which filters by template but never by payload values; for small sets client-side filtering after the fetch is the conversion.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2: active contracts matching a query",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=and%20query%20result%20in%20client%20code"
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.6"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.2-c05",
+      "prompt": "The same `query(Iou)` conversion runs against 200,000 active contracts on a high-traffic page. What should the read path become? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "A backend call that runs the filter as SQL in PQS",
+          "correct": true
+        },
+        {
+          "text": "`query(Iou)` with client-side filtering, which scales linearly",
+          "correct": false
+        },
+        {
+          "text": "`query(Iou, { currency: 'USD' })` with a newer library version",
+          "correct": false
+        },
+        {
+          "text": "One `/v2/events/events-by-contract-id` call per contract",
+          "correct": false
+        },
+        {
+          "text": "A `WildcardFilter` query, which is cheaper than a template filter",
+          "correct": false
+        },
+        {
+          "text": "A `submit-and-wait-for-transaction` that returns matching contracts",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Fetching the whole template set per request does not scale; filtering in SQL on PQS is the production read path, fronted by a backend rather than the browser.",
+      "reference": {
+        "title": "Performance Optimization: PQS Query Optimization",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=Prefer%20filtering%20in%20SQL%20over%20fetching%20all%20contracts"
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.6"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.2-c06",
+      "prompt": "To recover v1's filtered result, a developer fetches the template's active contracts and then calls a per-contract endpoint for each one. Does that help? (Unit 3.2)",
+      "choices": [
+        {
+          "text": "No; the response already carries each payload",
+          "correct": true
+        },
+        {
+          "text": "Yes; only the per-contract call returns the payload",
+          "correct": false
+        },
+        {
+          "text": "Yes; the per-contract call accepts a payload predicate",
+          "correct": false
+        },
+        {
+          "text": "Yes, but only if the contracts are keyed",
+          "correct": false
+        },
+        {
+          "text": "Yes; it halves the data on the wire",
+          "correct": false
+        },
+        {
+          "text": "No, because the per-contract endpoint needs the event id string",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Payload filtering is absent from the API, not hidden behind another endpoint; the `createArgument` of every active contract is in the first response.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts: createArgument",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=The%20arguments%20that%20have%20been%20used%20to%20create%20the%20contract."
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.2",
+        "eo": [
+          "EO-1.6"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.3-c01",
+      "prompt": "Porting a small order list to `@c7-digital/react`, how do you express what `useQuery(Order, { status: 'OPEN' })` did in Daml 2? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "`useQuery(Order)` and a `filter` on the payload",
+          "correct": true
+        },
+        {
+          "text": "`useQuery(Order, { status: 'OPEN' })`, unchanged",
+          "correct": false
+        },
+        {
+          "text": "`useQueryByPayload(Order, { status: 'OPEN' })`",
+          "correct": false
+        },
+        {
+          "text": "`useStreamQueries(Order, { status: 'OPEN' })`",
+          "correct": false
+        },
+        {
+          "text": "`useQuery(Order, { where: \"payload->>'status' = 'OPEN'\" })`",
+          "correct": false
+        },
+        {
+          "text": "`useLedger().query(Order, { status: 'OPEN' })`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The hook mirrors the v2 endpoint and takes no payload predicate; for a few hundred contracts the post-hook filter does the same job.",
+      "reference": {
+        "title": "PQS: When to Use PQS",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs#:~:text=works%20fine%20without%20PQS"
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.3",
+        "eo": [
+          "EO-1.7"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.3-c02",
+      "prompt": "After converting a `useQuery` call with a client-side filter, the component re-renders on contracts the filter never matches. Why? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "The hook subscribes to the whole template's active set",
+          "correct": true
+        },
+        {
+          "text": "The filter must be memoized with `useMemo` or it re-runs the query",
+          "correct": false
+        },
+        {
+          "text": "`@c7-digital/react` polls instead of streaming",
+          "correct": false
+        },
+        {
+          "text": "The participant pushes a full snapshot on every heartbeat",
+          "correct": false
+        },
+        {
+          "text": "The hook re-renders whenever the JWT is refreshed",
+          "correct": false
+        },
+        {
+          "text": "The component is missing a `key` prop per contract",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The data on the wire and in the hook is the whole template ACS; filtering happens after delivery, so unrelated changes still arrive. Usually fine in a UI, surprising in hot components.",
+      "reference": {
+        "title": "POST /v2/state/active-contracts",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2stateactive-contracts#:~:text=an%20expensive%20operation%20and%20if%20possible%20should%20not%20be%20repeated%20often"
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.3",
+        "eo": [
+          "EO-1.7"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U3-3.3-c03",
+      "prompt": "A React page's `useQuery` filter used to keep a 100,000-contract template manageable on the server. What is the usual Canton 3 fix? (Unit 3.3)",
+      "choices": [
+        {
+          "text": "Move the read to a backend endpoint over PQS",
+          "correct": true
+        },
+        {
+          "text": "Keep the hook and raise the WebSocket frame limit",
+          "correct": false
+        },
+        {
+          "text": "Run PQS inside the browser with a WebAssembly PostgreSQL",
+          "correct": false
+        },
+        {
+          "text": "Add `limit` to `useQuery` so only matching rows are sent",
+          "correct": false
+        },
+        {
+          "text": "Use `InterfaceFilter` to narrow by payload",
+          "correct": false
+        },
+        {
+          "text": "Switch the page to `useStreamQueries`, which filters server-side",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Read-heavy, filtered views are what PQS is for; most teams route them through a backend so the browser never receives the full template.",
+      "reference": {
+        "title": "Application Architecture: Where PQS Fits In",
+        "url": "https://docs.canton.network/appdev/modules/m4-app-architecture#:~:text=PQS%20is%20a%20better%20fit"
+      },
+      "source": {
+        "unitId": "M3-U3",
+        "lmsUnitId": "2828",
+        "topicId": "3.3",
+        "eo": [
+          "EO-1.7"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U4-4.1-c01",
+      "prompt": "Which JWT claim does a Canton 3 participant use to find the user whose rights govern the request? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "`sub`",
+          "correct": true
+        },
+        {
+          "text": "`actAs`",
+          "correct": false
+        },
+        {
+          "text": "`applicationId`",
+          "correct": false
+        },
+        {
+          "text": "`aud`",
+          "correct": false
+        },
+        {
+          "text": "`ledgerId`",
+          "correct": false
+        },
+        {
+          "text": "`scope`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`sub` is the required user id; the participant looks that user up in user management and resolves parties from its rights, so no party claims travel in the token.",
+      "reference": {
+        "title": "Authorization: Audience-Based Tokens",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=is%20a%20required%20field%20which%20specifies%20the%20participant%20user%27s%20ID"
+      },
+      "source": {
+        "unitId": "M3-U4",
+        "lmsUnitId": "2829",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U4-4.1-c02",
+      "prompt": "A token generator copied from a Daml 2 project emits a `https://daml.com/ledger-api` claim holding `applicationId`, `actAs` and `ledgerId`. What is the Daml 3 shape? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "A user-based token: `sub`, `aud` and `exp`",
+          "correct": true
+        },
+        {
+          "text": "The same namespaced claim with `applicationId` renamed to `userId`",
+          "correct": false
+        },
+        {
+          "text": "The same claim plus a `sub` that repeats `applicationId`",
+          "correct": false
+        },
+        {
+          "text": "`{ \"user\": ..., \"parties\": [...] }`",
+          "correct": false
+        },
+        {
+          "text": "`{ \"actAs\": [...], \"readAs\": [...] }` at the top level",
+          "correct": false
+        },
+        {
+          "text": "Only `aud`; the user is taken from the HTTP `Authorization` username",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Party rights moved from the token into user management; the token identifies the user and the participant resolves what that user may act as.",
+      "reference": {
+        "title": "Authorization: User Access Tokens",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=encode%20such%20participant%20user%20on%20whose%20behalf%20the%20request%20is%20issued"
+      },
+      "source": {
+        "unitId": "M3-U4",
+        "lmsUnitId": "2829",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U4-4.1-c03",
+      "prompt": "What does the `aud` claim of a user-based JWT have to match, and what happens when it does not? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "The audience the participant expects; a mismatch is a 401",
+          "correct": true
+        },
+        {
+          "text": "The user id; a mismatch yields 403",
+          "correct": false
+        },
+        {
+          "text": "The party the request acts as; a mismatch narrows `actAs`",
+          "correct": false
+        },
+        {
+          "text": "The package name; a mismatch rejects template ids",
+          "correct": false
+        },
+        {
+          "text": "The identity provider's issuer URL; a mismatch is ignored on sandbox",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer id; a mismatch routes to the default synchronizer",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`aud` restricts a token to participant nodes with the given id; checking it is the first step, so an audience mismatch surfaces as an immediate 401.",
+      "reference": {
+        "title": "Authorization: Audience-Based Tokens",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=restricts%20the%20token%20to%20participant%20nodes%20with%20the%20given%20ID"
+      },
+      "source": {
+        "unitId": "M3-U4",
+        "lmsUnitId": "2829",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U4-4.1-c04",
+      "prompt": "After a 401 from a sandbox, a developer rotates the HS256 secret used to sign the development token. Why does that rarely help? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "The sandbox does not verify signatures",
+          "correct": true
+        },
+        {
+          "text": "Because the sandbox only accepts RS256 tokens",
+          "correct": false
+        },
+        {
+          "text": "Because the secret must also be registered under `/v2/idps`",
+          "correct": false
+        },
+        {
+          "text": "Because the sandbox caches the old secret until restart",
+          "correct": false
+        },
+        {
+          "text": "Because the token also needs a `ledgerId` claim",
+          "correct": false
+        },
+        {
+          "text": "Because a 401 means the user lacks `CanActAs` rights",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An unsecured sandbox decodes the token to read `sub` and skips signature checks, so signature problems are not what produces the 401.",
+      "reference": {
+        "title": "Development Issues: Auth token issues",
+        "url": "https://docs.canton.network/appdev/troubleshooting-guide/development-issues#:~:text=have%20the%20wrong%20audience%2C%20or%20lack%20the%20required%20scope"
+      },
+      "source": {
+        "unitId": "M3-U4",
+        "lmsUnitId": "2829",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U4-4.1-c05",
+      "prompt": "What is the difference between a 401 `UNAUTHENTICATED` and a 403 `PERMISSION_DENIED` from the JSON Ledger API v2? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "401: the token was refused; 403: the user lacks the right",
+          "correct": true
+        },
+        {
+          "text": "401 means the user does not exist; 403 means the audience is wrong",
+          "correct": false
+        },
+        {
+          "text": "401 means the party is unknown; 403 means the token expired",
+          "correct": false
+        },
+        {
+          "text": "They are interchangeable; the participant picks one at random",
+          "correct": false
+        },
+        {
+          "text": "401 is returned by the JSON API, 403 only by gRPC",
+          "correct": false
+        },
+        {
+          "text": "401 means the signature failed; 403 means the signature passed but `aud` mismatched",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Authentication (token validity, audience, expiry) is checked first; only an authenticated user can then fail authorization for missing `CanActAs` or `CanReadAs`.",
+      "reference": {
+        "title": "Ledger API Errors: AUTH_INVALID_TOKEN",
+        "url": "https://docs.canton.network/appdev/troubleshooting-guide/ledger-api-errors#:~:text=missing%2C%20malformed%2C%20expired%2C%20or%20signed%20with%20an%20unrecognized%20key"
+      },
+      "source": {
+        "unitId": "M3-U4",
+        "lmsUnitId": "2829",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U4-4.1-c06",
+      "prompt": "A request returns 401 immediately, yet the user named in `sub` exists and has all rights. What does the ordering of participant checks tell you? (Unit 4.1)",
+      "choices": [
+        {
+          "text": "The token is checked before the user is looked up",
+          "correct": true
+        },
+        {
+          "text": "User lookup happens first, so the rights must be wrong after all",
+          "correct": false
+        },
+        {
+          "text": "The 401 comes from PQS, not the participant",
+          "correct": false
+        },
+        {
+          "text": "The participant checked `actAs` before the token; fix `actAs`",
+          "correct": false
+        },
+        {
+          "text": "Rights are checked first and a 401 means a right was revoked mid-request",
+          "correct": false
+        },
+        {
+          "text": "The 401 is a transient error; retry with backoff",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "An unauthenticated token is rejected before any user-management lookup; existence and rights of the user only matter once the token is accepted.",
+      "reference": {
+        "title": "Error Codes: Fix and retry",
+        "url": "https://docs.canton.network/appdev/reference/error-codes#:~:text=means%20your%20JWT%20token%20is%20missing%20or%20invalid"
+      },
+      "source": {
+        "unitId": "M3-U4",
+        "lmsUnitId": "2829",
+        "topicId": "4.1",
+        "eo": [
+          "EO-1.8"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U4-4.2-c01",
+      "prompt": "A correctly authenticated command as `Alice::1220...` returns 403. What do you change on the participant? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "Grant the user `CanActAs(Alice)`",
+          "correct": true
+        },
+        {
+          "text": "Add Alice to the token's `actAs` claim",
+          "correct": false
+        },
+        {
+          "text": "Register a new identity provider under `/v2/idps`",
+          "correct": false
+        },
+        {
+          "text": "Rotate the JWKS keys so the new rights are picked up",
+          "correct": false
+        },
+        {
+          "text": "Allocate Alice again under the user's name",
+          "correct": false
+        },
+        {
+          "text": "Set `readAs` to Alice in the request body",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`canActAs(p)` is the right to issue commands as party `p`; rights live on the user record, not in the token, so the fix is a grant, not a new token.",
+      "reference": {
+        "title": "Authorization: Access Tokens and Rights",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=with%20the%20added%20right%20of%20issuing%20commands%20on%20behalf%20of%20the%20party"
+      },
+      "source": {
+        "unitId": "M3-U4",
+        "lmsUnitId": "2829",
+        "topicId": "4.2",
+        "eo": [
+          "EO-1.9"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U4-4.2-c02",
+      "prompt": "A submission with a valid token is rejected with `PERMISSION_DENIED`; the user holds `CanActAs(Alice)` and the request names `actAs: [Alice, Bob]`. What rule is being enforced? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "`actAs` can narrow the user's rights but never extend them",
+          "correct": true
+        },
+        {
+          "text": "Each request may name only one acting party",
+          "correct": false
+        },
+        {
+          "text": "`actAs` must list parties in the order their rights were granted",
+          "correct": false
+        },
+        {
+          "text": "Bob has to be the user's `primaryParty` before he can be named",
+          "correct": false
+        },
+        {
+          "text": "A party beyond the grants is tolerated only when listed under `readAs` as well",
+          "correct": false
+        },
+        {
+          "text": "The token must carry a separate claim per acting party",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The user's granted rights are the upper bound; a request may act as a subset of them, so any party beyond the grants makes the whole request fail.",
+      "reference": {
+        "title": "Ledger API Errors: PERMISSION_DENIED",
+        "url": "https://docs.canton.network/appdev/troubleshooting-guide/ledger-api-errors#:~:text=does%20not%20have%20rights%20to%20act%20as%20the%20requested%20party"
+      },
+      "source": {
+        "unitId": "M3-U4",
+        "lmsUnitId": "2829",
+        "topicId": "4.2",
+        "eo": [
+          "EO-1.9"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U4-4.2-c03",
+      "prompt": "Moving from sandbox to production, how does the participant verify the signature of tokens issued by your identity provider? (Unit 4.2)",
+      "choices": [
+        {
+          "text": "Through an identity-provider config naming the JWKS URL",
+          "correct": true
+        },
+        {
+          "text": "By sharing the HS256 secret through `/v2/users`",
+          "correct": false
+        },
+        {
+          "text": "It does not; production participants trust any well-formed JWT",
+          "correct": false
+        },
+        {
+          "text": "By calling the IdP's token endpoint on every request",
+          "correct": false
+        },
+        {
+          "text": "By checking the signature against the party's topology key",
+          "correct": false
+        },
+        {
+          "text": "Through `POST /v2/dars`, which carries the signing certificate",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The participant fetches public keys from the configured JWKS URL and verifies each token against them; user provisioning on the participant is still required on top.",
+      "reference": {
+        "title": "POST /v2/idps: jwksUrl",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2idps#:~:text=to%20verify%20that%20the%20JWT%20has%20been%20signed%20with%20the%20loaded%20JWK"
+      },
+      "source": {
+        "unitId": "M3-U4",
+        "lmsUnitId": "2829",
+        "topicId": "4.2",
+        "eo": [
+          "EO-1.9"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U5-5.1-c01",
+      "prompt": "Which combination of conditions makes a v2 active-contracts fetch with client-side filtering an acceptable replacement for a v1 query-by-attribute call? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "A small ACS, a rare query, a simple predicate, no joins or history",
+          "correct": true
+        },
+        {
+          "text": "Any ACS size, as long as the query is infrequent",
+          "correct": false
+        },
+        {
+          "text": "Any frequency, as long as the predicate is a single field",
+          "correct": false
+        },
+        {
+          "text": "Large ACS, provided the client caches the first fetch",
+          "correct": false
+        },
+        {
+          "text": "A join across two templates, provided both are small",
+          "correct": false
+        },
+        {
+          "text": "A historical offset, provided it is recent",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Client-side filtering is for the small, infrequent, simple case; every other read pattern is a PQS candidate.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2: Streaming API",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=with%20client%2Dside%20filtering%20%28for%20infrequent%20queries%29"
+      },
+      "source": {
+        "unitId": "M3-U5",
+        "lmsUnitId": "2830",
+        "topicId": "5.1",
+        "eo": [
+          "EO-1.10"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U5-5.1-c02",
+      "prompt": "An admin page lists about 50 pending orders, filtered by status, refreshing every few seconds. Where should this read live on Canton 3? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "A `/v2/state/active-contracts` query, filtered in the client",
+          "correct": true
+        },
+        {
+          "text": "PQS, because every production read must go through SQL",
+          "correct": false
+        },
+        {
+          "text": "A `/v2/updates` subscription that rebuilds state in the browser",
+          "correct": false
+        },
+        {
+          "text": "`ExerciseByKeyCommand`, which returns matching contracts",
+          "correct": false
+        },
+        {
+          "text": "PQS, because status filtering needs an index",
+          "correct": false
+        },
+        {
+          "text": "A gRPC `GetEventsByContractId` loop",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "For a tiny set and a simple predicate, standing up PQS is operational overhead with no benefit; the client-side branch is real.",
+      "reference": {
+        "title": "PQS: When to Use PQS",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs#:~:text=For%20simple%20queries%20that%20are%20specific"
+      },
+      "source": {
+        "unitId": "M3-U5",
+        "lmsUnitId": "2830",
+        "topicId": "5.1",
+        "eo": [
+          "EO-1.10"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U5-5.1-c03",
+      "prompt": "A team replaced every v1 query with the v2 endpoint plus in-code filtering and the app is correct but slow under test. What did they skip? (Unit 5.1)",
+      "choices": [
+        {
+          "text": "Rethinking the read path",
+          "correct": true
+        },
+        {
+          "text": "Enabling `verbose: true`, which makes the endpoint use its index",
+          "correct": false
+        },
+        {
+          "text": "Setting `includeCreatedEventBlob`, which compresses the payloads",
+          "correct": false
+        },
+        {
+          "text": "Raising the participant's `max-streams` setting",
+          "correct": false
+        },
+        {
+          "text": "Batching queries into one `commands` array",
+          "correct": false
+        },
+        {
+          "text": "Switching from `TemplateFilter` to `WildcardFilter`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Every read now fetches a whole-template snapshot; putting PQS in front of reads from the start avoids the rework and keeps reads from competing with writes.",
+      "reference": {
+        "title": "Application Architecture: Where PQS Fits In",
+        "url": "https://docs.canton.network/appdev/modules/m4-app-architecture#:~:text=read%20path%20does%20not%20compete%20with%20your%20write%20path"
+      },
+      "source": {
+        "unitId": "M3-U5",
+        "lmsUnitId": "2830",
+        "topicId": "5.1",
+        "eo": [
+          "EO-1.10"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U5-5.2-c01",
+      "prompt": "In a PQS rewrite you compare a payload field to the string `'PENDING'`. Which operator extracts the field correctly? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "`payload->>'status'`",
+          "correct": true
+        },
+        {
+          "text": "`payload->'status'`, which returns text",
+          "correct": false
+        },
+        {
+          "text": "`payload.status`",
+          "correct": false
+        },
+        {
+          "text": "`payload['status']`",
+          "correct": false
+        },
+        {
+          "text": "`json_extract(payload, 'status')`",
+          "correct": false
+        },
+        {
+          "text": "`payload#>'status'` with a `::text` cast",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`->>` yields text, suitable for `= 'PENDING'`; `->` yields JSONB, which is for further navigation, not string comparison.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: by payload",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=To%20query%20contracts%20by%20business%20information%20in%20the%20payload"
+      },
+      "source": {
+        "unitId": "M3-U5",
+        "lmsUnitId": "2830",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U5-5.2-c02",
+      "prompt": "A v2 request body uses `#myapp:Order:Order`. How do you name the same template in a PQS `active()` call? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "`active('myapp:Order:Order')`, no `#`",
+          "correct": true
+        },
+        {
+          "text": "`active('#myapp:Order:Order')`",
+          "correct": false
+        },
+        {
+          "text": "`active('Order')` is invalid; the package is mandatory",
+          "correct": false
+        },
+        {
+          "text": "`active('myapp', 'Order', 'Order')`",
+          "correct": false
+        },
+        {
+          "text": "`active('Order:Order@myapp')`",
+          "correct": false
+        },
+        {
+          "text": "`active('abcd1234:Order:Order')` with the package-id hash",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS takes `package:Module:Template` (or a shorter form when unambiguous); the `#` belongs to Ledger API request bodies only.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: by type",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=the%20following%20forms%20are%20equivalent"
+      },
+      "source": {
+        "unitId": "M3-U5",
+        "lmsUnitId": "2830",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U5-5.2-c03",
+      "prompt": "Besides `payload`, which columns does a row from `active('myapp:Order:Order')` give you for a v1-query rewrite? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "`contract_id`, `created_at_offset`, signatories and observers",
+          "correct": true
+        },
+        {
+          "text": "Only `payload`; everything else needs a join to `contracts`",
+          "correct": false
+        },
+        {
+          "text": "`event_id` and `transaction_id` strings as in v1",
+          "correct": false
+        },
+        {
+          "text": "`status` and `amount` as typed columns generated from the template",
+          "correct": false
+        },
+        {
+          "text": "`template_hash` and `party_hint`",
+          "correct": false
+        },
+        {
+          "text": "`archived_at_offset`, since `active()` also returns archived rows",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each row is one active contract with its ledger-assigned id, the offset of its creating transaction, its stakeholder parties and the JSONB payload.",
+      "reference": {
+        "title": "PQS SQL: Contract columns",
+        "url": "https://docs.canton.network/appdev/reference/pqs-sql-reference#:~:text=Ledger%20offset%20of%20the%20transaction%20containing%20the%20creation%20event"
+      },
+      "source": {
+        "unitId": "M3-U5",
+        "lmsUnitId": "2830",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U5-5.2-c04",
+      "prompt": "Write the `WHERE` clause for orders whose payload `amount` is greater than 1000 so that `'200'` is not wrongly included. What is it? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "`WHERE (payload->>'amount')::numeric > 1000`",
+          "correct": true
+        },
+        {
+          "text": "`WHERE payload->>'amount' > 1000`",
+          "correct": false
+        },
+        {
+          "text": "`WHERE payload->'amount' > 1000`",
+          "correct": false
+        },
+        {
+          "text": "`WHERE amount > 1000`",
+          "correct": false
+        },
+        {
+          "text": "`WHERE payload->>'amount' > '1000'`",
+          "correct": false
+        },
+        {
+          "text": "`WHERE gt(payload->>'amount', 1000)`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`->>` returns text; without the cast the comparison is lexicographic (`'2'` sorts after `'1'`), so the cast to a numeric type is required for range predicates.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: Optimize",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=%28including%20operators%20and%20casts%29"
+      },
+      "source": {
+        "unitId": "M3-U5",
+        "lmsUnitId": "2830",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U5-5.2-c05",
+      "prompt": "A colleague writes `WHERE payload->'amount' > 1000` with the single-arrow operator. What is the problem? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "`->` returns JSONB",
+          "correct": true
+        },
+        {
+          "text": "`->` is not valid in a `WHERE` clause",
+          "correct": false
+        },
+        {
+          "text": "`->` only works on top-level string fields",
+          "correct": false
+        },
+        {
+          "text": "It is fine",
+          "correct": false
+        },
+        {
+          "text": "It needs `payload->'amount'::numeric`, cast applied to the key",
+          "correct": false
+        },
+        {
+          "text": "It must be `payload->>'amount' > '1000'` to compare as text",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The payload column is JSONB; the arrow operator keeps the JSONB type, while the double arrow extracts text that a cast can turn into a number.",
+      "reference": {
+        "title": "PQS SQL: Contract columns",
+        "url": "https://docs.canton.network/appdev/reference/pqs-sql-reference#:~:text=JSONB%20representation%20of%20contract%20data"
+      },
+      "source": {
+        "unitId": "M3-U5",
+        "lmsUnitId": "2830",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U5-5.2-c06",
+      "prompt": "A Daml 2 app ran two v1 queries (orders, customers) and joined them in memory. What does the PQS rewrite look like? (Unit 5.2)",
+      "choices": [
+        {
+          "text": "One SQL join across the two `active()` calls",
+          "correct": true
+        },
+        {
+          "text": "Two `active()` calls joined client-side, since PQS functions cannot be joined",
+          "correct": false
+        },
+        {
+          "text": "A `creates()` call with both templates listed",
+          "correct": false
+        },
+        {
+          "text": "A `lookup_contract()` per order to fetch its customer",
+          "correct": false
+        },
+        {
+          "text": "A `set_latest()` call that merges the two templates",
+          "correct": false
+        },
+        {
+          "text": "A `summary_active()` over both templates",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Table functions are ordinary relations, so standard `JOIN` syntax replaces the two-round-trip client-side join.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: join",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=To%20join%20contracts%20from%20multiple%20Daml%20template%20types%20use%20standard"
+      },
+      "source": {
+        "unitId": "M3-U5",
+        "lmsUnitId": "2830",
+        "topicId": "5.2",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U5-5.3-c01",
+      "prompt": "Once PQS is the production read surface, what is the Ledger API (gRPC or JSON v2) still used for? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "Commands, and event streams for fast reactions",
+          "correct": true
+        },
+        {
+          "text": "Nothing; PQS also accepts commands",
+          "correct": false
+        },
+        {
+          "text": "Historical reporting and aggregation",
+          "correct": false
+        },
+        {
+          "text": "Joins across templates",
+          "correct": false
+        },
+        {
+          "text": "Full-text search over payloads",
+          "correct": false
+        },
+        {
+          "text": "Only for uploading DARs",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The Ledger API is optimized for writes and streaming updates; filtered, aggregated or read-heavy queries go to PQS.",
+      "reference": {
+        "title": "Application Architecture: Where PQS Fits In",
+        "url": "https://docs.canton.network/appdev/modules/m4-app-architecture#:~:text=The%20Ledger%20API%20is%20optimized%20for%20command%20submission%20and%20streaming%20transaction%20updates."
+      },
+      "source": {
+        "unitId": "M3-U5",
+        "lmsUnitId": "2830",
+        "topicId": "5.3",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U5-5.3-c02",
+      "prompt": "Twelve callers each need \"active orders for customer X\". Without a shared data-fetch layer, what do you end up with? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "Every caller routes for itself",
+          "correct": true
+        },
+        {
+          "text": "Better performance",
+          "correct": false
+        },
+        {
+          "text": "A single PQS connection pool shared automatically",
+          "correct": false
+        },
+        {
+          "text": "Callers that cannot compile until PQS is deployed",
+          "correct": false
+        },
+        {
+          "text": "Automatic fallback to the v2 endpoint when PQS is down",
+          "correct": false
+        },
+        {
+          "text": "Stale reads",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A layer that abstracts the source keeps read concerns (PQS) separate from write concerns (Ledger API) and lets each read pattern be routed centrally.",
+      "reference": {
+        "title": "Backend Development: Backend Architecture",
+        "url": "https://docs.canton.network/appdev/modules/m4-backend-dev#:~:text=separates%20read%20concerns%20%28PQS%29%20from%20write%20concerns"
+      },
+      "source": {
+        "unitId": "M3-U5",
+        "lmsUnitId": "2830",
+        "topicId": "5.3",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U5-5.3-c03",
+      "prompt": "A Daml 2 app used `lookupByKey` to get the single contract for a key, but the PQS rewrite on Canton 3 returns a list. Why, and what do you do? (Unit 5.3)",
+      "choices": [
+        {
+          "text": "Keys are non-unique; the application picks its row",
+          "correct": true
+        },
+        {
+          "text": "PQS has a bug; add `LIMIT 1` and the semantics are restored",
+          "correct": false
+        },
+        {
+          "text": "The key column is unindexed",
+          "correct": false
+        },
+        {
+          "text": "The query forgot `set_latest()`, which deduplicates keys",
+          "correct": false
+        },
+        {
+          "text": "The list contains archived duplicates",
+          "correct": false
+        },
+        {
+          "text": "Keys are unique, so the extra rows are interface views",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Canton 3 keys may be shared by several contracts and PQS treats the key as data without enforcing uniqueness; choosing by recency or additional predicates is the application's job.",
+      "reference": {
+        "title": "Canton 3.5.1 release notes: Contract Keys",
+        "url": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-5-1#:~:text=meaning%20multiple%20contracts%20may%20share%20the%20same%20key"
+      },
+      "source": {
+        "unitId": "M3-U5",
+        "lmsUnitId": "2830",
+        "topicId": "5.3",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U6-6.1-c01",
+      "prompt": "A Java service subscribed with `UpdateService.SubscribeTrees` to follow choice consequences. What is the Canton 3 call? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "`GetUpdates` with `transaction_shape = TRANSACTION_SHAPE_LEDGER_EFFECTS`",
+          "correct": true
+        },
+        {
+          "text": "`GetUpdates` with `transaction_shape = TRANSACTION_SHAPE_ACS_DELTA`",
+          "correct": false
+        },
+        {
+          "text": "`GetTransactionTrees`, the renamed method",
+          "correct": false
+        },
+        {
+          "text": "`SubmitAndWaitForTransactionTree`",
+          "correct": false
+        },
+        {
+          "text": "`GetUpdateTrees` on `StateService`",
+          "correct": false
+        },
+        {
+          "text": "`SubscribeTrees` unchanged; only the package name moved",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The flat-versus-tree split collapsed into one subscription; ledger effects returns transactions as trees, the content `SubscribeTrees` used to deliver.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Transactions and transaction trees",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=which%20returns%20transactions%20as%20trees"
+      },
+      "source": {
+        "unitId": "M3-U6",
+        "lmsUnitId": "2831",
+        "topicId": "6.1",
+        "eo": [
+          "EO-1.13"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U6-6.1-c02",
+      "prompt": "What replaces a `SubscribeFlat` subscription, and which shape value preserves the old flat output? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "`GetUpdates` with `transaction_shape = TRANSACTION_SHAPE_ACS_DELTA`",
+          "correct": true
+        },
+        {
+          "text": "`GetUpdates` with `transaction_shape = TRANSACTION_SHAPE_LEDGER_EFFECTS`",
+          "correct": false
+        },
+        {
+          "text": "`GetActiveContracts`, which now streams transactions too",
+          "correct": false
+        },
+        {
+          "text": "`SubmitAndWait`, which returns flat transactions",
+          "correct": false
+        },
+        {
+          "text": "`GetFlatUpdates`",
+          "correct": false
+        },
+        {
+          "text": "`CompletionStream` with `verbose = true`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "ACS delta is the stream of changes to the active contract set (creates and archives), the same data the removed flat subscription carried.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Update Service",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=It%20returns%20a%20stream%20of%20changes%20to%20the%20active%20contract%20set"
+      },
+      "source": {
+        "unitId": "M3-U6",
+        "lmsUnitId": "2831",
+        "topicId": "6.1",
+        "eo": [
+          "EO-1.13"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U6-6.1-c03",
+      "prompt": "Client code ported to `GetUpdates` assumes every message is a transaction, as it did with `SubscribeFlat`. What goes wrong? (Unit 6.1)",
+      "choices": [
+        {
+          "text": "Reassignments and topology updates are silently dropped",
+          "correct": true
+        },
+        {
+          "text": "Nothing; `GetUpdates` only ever emits transactions",
+          "correct": false
+        },
+        {
+          "text": "The stream closes on the first non-transaction message",
+          "correct": false
+        },
+        {
+          "text": "The participant rejects the subscription at start",
+          "correct": false
+        },
+        {
+          "text": "Transactions arrive twice, once per shape",
+          "correct": false
+        },
+        {
+          "text": "The client receives completions instead of transactions",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`GetUpdates` returns `Update` messages, a superset of the old stream: transactions, reassignments between synchronizers and topology transactions.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Update Service",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=Updates%20can%20contain%20transactions%2C%20reassignments%20and%20topology%20transactions."
+      },
+      "source": {
+        "unitId": "M3-U6",
+        "lmsUnitId": "2831",
+        "topicId": "6.1",
+        "eo": [
+          "EO-1.13"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U6-6.2-c01",
+      "prompt": "Java code that compares two resume offsets with `String.compareTo()` stops compiling after you regenerate stubs for Canton 3. What do you change? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "Treat offsets as `Long` and compare numerically",
+          "correct": true
+        },
+        {
+          "text": "Wrap the offsets with `String.valueOf()` before comparing",
+          "correct": false
+        },
+        {
+          "text": "Zero-pad both offsets to 16 characters and keep `compareTo`",
+          "correct": false
+        },
+        {
+          "text": "Compare their `nodeId` components instead",
+          "correct": false
+        },
+        {
+          "text": "Parse them as `Instant` timestamps",
+          "correct": false
+        },
+        {
+          "text": "Use `Offset.fromHexString()` from the bindings",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Offsets are int64 everywhere on Canton 3; parameters, response fields and comparisons change from string to long, and the compiler points at most call sites.",
+      "reference": {
+        "title": "POST /v2/updates: beginExclusive",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=Exclusive%20lower%20bound%20offset%20of%20the%20requested%20ledger%20section"
+      },
+      "source": {
+        "unitId": "M3-U6",
+        "lmsUnitId": "2831",
+        "topicId": "6.2",
+        "eo": [
+          "EO-1.14"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U6-6.2-c02",
+      "prompt": "Compilation errors led you to every offset in Java code. Which offset change will the compiler not find? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "Database columns and logs that hold offsets as strings",
+          "correct": true
+        },
+        {
+          "text": "Offsets passed to `GetUpdates`, which are untyped",
+          "correct": false
+        },
+        {
+          "text": "Offsets inside `Identifier` messages",
+          "correct": false
+        },
+        {
+          "text": "Offsets in the JWT `exp` claim",
+          "correct": false
+        },
+        {
+          "text": "Offsets in PQS, which still stores them as text",
+          "correct": false
+        },
+        {
+          "text": "None; the compiler finds all of them",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Resume points, audit logs and last-processed markers live outside the type system; the offset is now an absolute integer, so stored strings need converting.",
+      "reference": {
+        "title": "GET /v2/state/ledger-end: offset",
+        "url": "https://docs.canton.network/reference/json-api-reference/get-v2stateledger-end#:~:text=the%20absolute%20offset%20of%20the%20ledger%20as%20viewed%20by%20the%20participant"
+      },
+      "source": {
+        "unitId": "M3-U6",
+        "lmsUnitId": "2831",
+        "topicId": "6.2",
+        "eo": [
+          "EO-1.14"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U6-6.2-c03",
+      "prompt": "Existing rows hold Daml 2 offsets like `\"0000000000000142\"`. How do you migrate them to the Canton 3 representation? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "Parse the digits to an integer in a `BIGINT` column",
+          "correct": true
+        },
+        {
+          "text": "Keep the strings; Canton 3 accepts both forms",
+          "correct": false
+        },
+        {
+          "text": "Hash them to produce the new integer offsets",
+          "correct": false
+        },
+        {
+          "text": "Drop them; offsets are no longer persisted by clients",
+          "correct": false
+        },
+        {
+          "text": "Prefix them with `#` like package names",
+          "correct": false
+        },
+        {
+          "text": "Split them on `:` into `(offset, nodeId)`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Canton 3 offsets are positive integers; the zero-padded v1 strings were numeric, so parsing them is the straightforward conversion.",
+      "reference": {
+        "title": "POST /v2/updates/update-by-offset: offset",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updatesupdate-by-offset#:~:text=Must%20be%20a%20valid%20absolute%20offset%20%28positive%20integer%29"
+      },
+      "source": {
+        "unitId": "M3-U6",
+        "lmsUnitId": "2831",
+        "topicId": "6.2",
+        "eo": [
+          "EO-1.14"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U6-6.2-c04",
+      "prompt": "Can a stored Daml 2 `event_id` like `#1220abcd...:0` be split on the colon to obtain a Canton 3 `(offset, nodeId)` pair? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "No; the first part is a transaction id",
+          "correct": true
+        },
+        {
+          "text": "Yes; the first part is the offset in hex",
+          "correct": false
+        },
+        {
+          "text": "Yes, after stripping the `#` prefix",
+          "correct": false
+        },
+        {
+          "text": "Yes; the second part is the offset and the first the node id",
+          "correct": false
+        },
+        {
+          "text": "Only if the event was a create event",
+          "correct": false
+        },
+        {
+          "text": "Yes, once the participant has been pruned",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Offsets are assigned by the participant and are not derivable from a transaction id; legacy event ids cannot be parsed forward into the pair format.",
+      "reference": {
+        "title": "POST /v2/events/events-by-contract-id: offset",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2eventsevents-by-contract-id#:~:text=The%20offset%20of%20origin.%20Offsets%20are%20managed%20by%20the%20participant%20nodes."
+      },
+      "source": {
+        "unitId": "M3-U6",
+        "lmsUnitId": "2831",
+        "topicId": "6.2",
+        "eo": [
+          "EO-1.14"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U6-6.2-c05",
+      "prompt": "A service just streams events from a resume offset and processes them in order, never referencing an event by id. How much does the event-id change affect it? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "Not at all for processing",
+          "correct": true
+        },
+        {
+          "text": "Completely; every event must now be re-fetched by id",
+          "correct": false
+        },
+        {
+          "text": "It must switch to `GetEventsByContractId` for each event",
+          "correct": false
+        },
+        {
+          "text": "It must rebuild its state from offset 0 on every start",
+          "correct": false
+        },
+        {
+          "text": "It must store `(offset, nodeId)` for every event it sees",
+          "correct": false
+        },
+        {
+          "text": "It must request `TRANSACTION_SHAPE_LEDGER_EFFECTS` to get ids",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Event ids matter only to code that stores them for replay, deduplication or correlation; an in-order consumer just subscribes from its offset.",
+      "reference": {
+        "title": "gRPC Ledger API Services: Update Service",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services#:~:text=read%20events%20from%20an%20arbitrary%20point%20on%20the%20ledger"
+      },
+      "source": {
+        "unitId": "M3-U6",
+        "lmsUnitId": "2831",
+        "topicId": "6.2",
+        "eo": [
+          "EO-1.14"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U6-6.2-c06",
+      "prompt": "A deduplication table holds v1 event-id strings and the service must still be able to look old events up by id after migrating. What do you do? (Unit 6.2)",
+      "choices": [
+        {
+          "text": "Rebuild it in `(offset, nodeId)` form by re-streaming",
+          "correct": true
+        },
+        {
+          "text": "Convert each string with a lookup against `/v2/updates/update-by-id`",
+          "correct": false
+        },
+        {
+          "text": "Keep the strings; the participant maps them on request",
+          "correct": false
+        },
+        {
+          "text": "Delete the table; deduplication is handled by `commandId` now",
+          "correct": false
+        },
+        {
+          "text": "Store the strings as `nodeId` and leave offset null",
+          "correct": false
+        },
+        {
+          "text": "Ask PQS for the mapping, which keeps legacy ids",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Stored ids cannot be translated, so when lookups are still needed the alternative to a replay barrier is re-streaming from offset zero to regenerate them.",
+      "reference": {
+        "title": "POST /v2/updates: beginExclusive",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=the%20lower%20bound%20is%20set%20to%20the%20beginning%20of%20the%20ledger"
+      },
+      "source": {
+        "unitId": "M3-U6",
+        "lmsUnitId": "2831",
+        "topicId": "6.2",
+        "eo": [
+          "EO-1.14"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U6-6.3-c01",
+      "prompt": "A Java `Identifier` is built with `setPackageId(\"iou-app\")`, the package name without `#`, and the participant reports an unknown package although the DAR is vetted. Why? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "Without `#` the value is read as a package-id hash",
+          "correct": true
+        },
+        {
+          "text": "`setPackageId` only accepts hashes",
+          "correct": false
+        },
+        {
+          "text": "The DAR must be re-uploaded with `vetAllPackages=true`",
+          "correct": false
+        },
+        {
+          "text": "Package names need the version suffix, `iou-app-1.0.0`",
+          "correct": false
+        },
+        {
+          "text": "The module and entity must be lower-cased when a name is used",
+          "correct": false
+        },
+        {
+          "text": "Names are resolved only on the JSON API, not on gRPC",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The builder method is unchanged; the `#<package-name>` value is what makes the identifier a version-agnostic, by-package-name reference.",
+      "reference": {
+        "title": "Smart Contract Upgrade: Package Selection in the Ledger API",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=scopes%20templates%20by%20package%2Dname%2C%20allowing%20version%2Dagnostic%20addressing"
+      },
+      "source": {
+        "unitId": "M3-U6",
+        "lmsUnitId": "2831",
+        "topicId": "6.3",
+        "eo": [
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U6-6.3-c02",
+      "prompt": "You publish `iou-app` version 1.1.0. What happens to client code that addresses templates as `#iou-app:Iou:Iou`? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "It keeps working without redeployment",
+          "correct": true
+        },
+        {
+          "text": "It must be rebuilt with the new package-id hash",
+          "correct": false
+        },
+        {
+          "text": "It keeps working only if 1.0.0 is unvetted first",
+          "correct": false
+        },
+        {
+          "text": "It breaks until `#iou-app` is changed to `#iou-app-1.1.0`",
+          "correct": false
+        },
+        {
+          "text": "It keeps working for reads but commands need the hash",
+          "correct": false
+        },
+        {
+          "text": "It silently targets 1.0.0 forever",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Package-id references couple clients to one build; by-package-name ids in commands and queries decouple the application from DAR uploads.",
+      "reference": {
+        "title": "Smart Contract Upgrade: Designing for asynchronous upgrade roll-outs",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=App%20components%20interacting%20with%20the%20Ledger%20API%20should%20use"
+      },
+      "source": {
+        "unitId": "M3-U6",
+        "lmsUnitId": "2831",
+        "topicId": "6.3",
+        "eo": [
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U6-6.3-c03",
+      "prompt": "You fixed `Identifier` construction in command code. Where else in a gRPC client must the package-name format be applied? (Unit 6.3)",
+      "choices": [
+        {
+          "text": "Everywhere identifiers are built, filters included",
+          "correct": true
+        },
+        {
+          "text": "Nowhere else; filters still require the package-id hash",
+          "correct": false
+        },
+        {
+          "text": "Only in `GetEventsByContractId`",
+          "correct": false
+        },
+        {
+          "text": "Only in `UpdateFormat`, not in filters",
+          "correct": false
+        },
+        {
+          "text": "Only in codegen output, which is regenerated automatically",
+          "correct": false
+        },
+        {
+          "text": "Only in PQS queries",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Every request must use the package-name format - update and active-contract queries, event lookups and command submission alike - since support for package-id references was discontinued.",
+      "reference": {
+        "title": "Ledger API migration guide (Canton source)",
+        "url": "https://github.com/digital-asset/canton/blob/v3.7.1/docs-open/src/sphinx/sdk/reference/lapi-migration-guide.rst#:~:text=Support%20is%20discontinued%20in%20Canton%203.4"
+      },
+      "source": {
+        "unitId": "M3-U6",
+        "lmsUnitId": "2831",
+        "topicId": "6.3",
+        "eo": [
+          "EO-1.15"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U7-7.1-c01",
+      "prompt": "A v2 submission returns HTTP 504 Gateway Timeout. What is the right client behaviour? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "Retry with backoff, same `commandId`",
+          "correct": true
+        },
+        {
+          "text": "Treat it as a definite failure and raise immediately",
+          "correct": false
+        },
+        {
+          "text": "Retry at once with a fresh `commandId` to avoid deduplication",
+          "correct": false
+        },
+        {
+          "text": "Re-authenticate",
+          "correct": false
+        },
+        {
+          "text": "Fall back to the v1 endpoint for the duration of the outage",
+          "correct": false
+        },
+        {
+          "text": "Ignore it",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A timeout does not mean failure; the command may have succeeded without the response arriving, so an idempotent resubmission with the same change ID is the safe path.",
+      "reference": {
+        "title": "Error Handling: Timeout",
+        "url": "https://docs.canton.network/appdev/modules/m7-error-handling#:~:text=It%20may%20have%20succeeded%20but%20the%20response%20did%20not%20arrive%20in%20time."
+      },
+      "source": {
+        "unitId": "M3-U7",
+        "lmsUnitId": "2832",
+        "topicId": "7.1",
+        "eo": [
+          "EO-1.16"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U7-7.1-c02",
+      "prompt": "A retry of a command returns HTTP 409 Conflict. What does it mean and what do you do? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "A duplicate of an earlier change; treat it as done",
+          "correct": true
+        },
+        {
+          "text": "The contract is locked by another party; retry with backoff",
+          "correct": false
+        },
+        {
+          "text": "The token audience conflicts with the participant; fix `aud`",
+          "correct": false
+        },
+        {
+          "text": "The package version conflicts; re-vet the DAR",
+          "correct": false
+        },
+        {
+          "text": "The command failed permanently; raise to the caller",
+          "correct": false
+        },
+        {
+          "text": "The offset is behind ledger end; refresh `activeAtOffset`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A second submission with the same user, parties and command id inside the deduplication window is reported as a duplicate; the original result stands.",
+      "reference": {
+        "title": "Error Handling: Idempotent Command Submission",
+        "url": "https://docs.canton.network/appdev/modules/m7-error-handling#:~:text=treated%20as%20a%20duplicate%20and%20returns%20the%20result%20of%20the%20first"
+      },
+      "source": {
+        "unitId": "M3-U7",
+        "lmsUnitId": "2832",
+        "topicId": "7.1",
+        "eo": [
+          "EO-1.16"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U7-7.1-c03",
+      "prompt": "You are writing a v2 retry helper. What should the retry decision branch on? (Unit 7.1)",
+      "choices": [
+        {
+          "text": "The error category, not the `cause` text",
+          "correct": true
+        },
+        {
+          "text": "The first word of `cause`",
+          "correct": false
+        },
+        {
+          "text": "The length of `context.tid`",
+          "correct": false
+        },
+        {
+          "text": "The HTTP method of the failed request",
+          "correct": false
+        },
+        {
+          "text": "Whether `cause` contains the word \"retry\"",
+          "correct": false
+        },
+        {
+          "text": "The `updateId`, which is present only on retryable errors",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Categories are the stable classification; transient ones warrant backoff, invalid ones do not, and the error details may carry a recommended retry interval.",
+      "reference": {
+        "title": "Error Codes: Machine-readable error details",
+        "url": "https://docs.canton.network/appdev/reference/error-codes#:~:text=contains%20the%20recommended%20retry%20interval%20when%20the%20error%20is%20retryable"
+      },
+      "source": {
+        "unitId": "M3-U7",
+        "lmsUnitId": "2832",
+        "topicId": "7.1",
+        "eo": [
+          "EO-1.16"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U7-7.2-c01",
+      "prompt": "Classify these two changes: renaming `applicationId` to `userId` at 200 call sites, and moving one query-by-attribute read pattern to PQS. Which is mechanical and which is redesign? (Unit 7.2)",
+      "choices": [
+        {
+          "text": "The rename is mechanical; the PQS move is redesign",
+          "correct": true
+        },
+        {
+          "text": "Both are mechanical, because both are code edits",
+          "correct": false
+        },
+        {
+          "text": "Both are redesign, because both change the wire format",
+          "correct": false
+        },
+        {
+          "text": "The rename is redesign; the PQS move is mechanical",
+          "correct": false
+        },
+        {
+          "text": "Neither; both are configuration changes",
+          "correct": false
+        },
+        {
+          "text": "Only changes that fail to compile count as mechanical",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Mechanical changes are line-level edits or compile errors; redesign changes alter architecture, and a payload-filtered read moving to PQS is one of those.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2: Get All Active Contracts Matching a Given Query",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=suitable%20for%20more%20demanding%20use%20cases"
+      },
+      "source": {
+        "unitId": "M3-U7",
+        "lmsUnitId": "2832",
+        "topicId": "7.2",
+        "eo": [
+          "EO-1.17"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U7-7.2-c02",
+      "prompt": "In the recommended migration order, JWT issuance comes right after library replacement. Why so early? (Unit 7.2)",
+      "choices": [
+        {
+          "text": "Every v2 call needs a valid user-based token",
+          "correct": true
+        },
+        {
+          "text": "Because tokens must be issued before DARs can be uploaded",
+          "correct": false
+        },
+        {
+          "text": "Because the token determines which library to pick",
+          "correct": false
+        },
+        {
+          "text": "Because PQS reads the JWT to filter rows",
+          "correct": false
+        },
+        {
+          "text": "Because token changes are the largest redesign item",
+          "correct": false
+        },
+        {
+          "text": "Because the sandbox refuses to start without an IdP configured",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each request to the JSON Ledger API must carry an access token; a small change, but it blocks every endpoint migration behind it.",
+      "reference": {
+        "title": "JSON API: Authentication",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-api#:~:text=come%20with%20an%20access%20token"
+      },
+      "source": {
+        "unitId": "M3-U7",
+        "lmsUnitId": "2832",
+        "topicId": "7.2",
+        "eo": [
+          "EO-1.17"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-U7-7.2-c03",
+      "prompt": "Service A has 250 v1 call sites and one read pattern; service B has 30 call sites and five payload-filtered read patterns. Which carries more schedule risk? (Unit 7.2)",
+      "choices": [
+        {
+          "text": "Service B; redesigns outweigh mechanical edits",
+          "correct": true
+        },
+        {
+          "text": "Service A, because effort is proportional to call-site count",
+          "correct": false
+        },
+        {
+          "text": "They are equal, since 250 edits roughly match five redesigns",
+          "correct": false
+        },
+        {
+          "text": "Service A, because mechanical edits cannot be parallelised",
+          "correct": false
+        },
+        {
+          "text": "Neither; risk depends only on lines of code",
+          "correct": false
+        },
+        {
+          "text": "Service B only if its calls are in Java",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Mechanical work scales with call sites but each item is small; redesign work scales with distinct patterns and needs architecture, testing and coordination.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2 Guide",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2"
+      },
+      "source": {
+        "unitId": "M3-U7",
+        "lmsUnitId": "2832",
+        "topicId": "7.2",
+        "eo": [
+          "EO-1.17"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX1-EX1-c01",
+      "prompt": "What does a successful `POST /v2/commands/submit-and-wait` response contain? (Exercise 1)",
+      "choices": [
+        {
+          "text": "The `updateId` and `completionOffset`, no events",
+          "correct": true
+        },
+        {
+          "text": "The created and archived events of the transaction",
+          "correct": false
+        },
+        {
+          "text": "The full transaction tree",
+          "correct": false
+        },
+        {
+          "text": "The new contract id as a top-level field",
+          "correct": false
+        },
+        {
+          "text": "The active contract set after the command",
+          "correct": false
+        },
+        {
+          "text": "Only an HTTP 200 with an empty body",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The completion-only variant tells you the command succeeded and where; reading contract ids or payloads requires the transaction-returning variant.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait: updateId",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait#:~:text=The%20id%20of%20the%20transaction%20that%20resulted%20from%20the%20submitted%20command."
+      },
+      "source": {
+        "unitId": "M3-EX1",
+        "lmsUnitId": "2963",
+        "topicId": "EX1",
+        "eo": [
+          "EO-1.1",
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX1-EX1-c02",
+      "prompt": "A service creates an `Invoice` and immediately needs the new contract id to exercise a choice on it in the next call. Which v2 target do you choose? (Exercise 1)",
+      "choices": [
+        {
+          "text": "`submit-and-wait-for-transaction`, reading the created event",
+          "correct": true
+        },
+        {
+          "text": "`POST /v2/commands/submit-and-wait`, reading `contractId` from the completion",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/commands/submit-and-wait-for-transaction-tree`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/commands/submit-and-wait` followed by `/v2/state/active-contracts`",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/commands/async/submit`, which returns the contract id synchronously",
+          "correct": false
+        },
+        {
+          "text": "`POST /v2/commands/submit-and-wait-for-reassignment`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The variant returns the transaction with its events; the default ACS-delta shape already includes the created event, so no shape setting is needed.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait-for-transaction",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait-for-transaction#:~:text=waits%20for%20its%20result%2C%20and%20returns%20the%20transaction"
+      },
+      "source": {
+        "unitId": "M3-EX1",
+        "lmsUnitId": "2963",
+        "topicId": "EX1",
+        "eo": [
+          "EO-1.1",
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX1-EX1-c03",
+      "prompt": "You use `submit-and-wait-for-transaction` only to read fields of the contract the command created. Must you set `transactionShape`? (Exercise 1)",
+      "choices": [
+        {
+          "text": "No; the default shape carries the created event",
+          "correct": true
+        },
+        {
+          "text": "Yes; without it the response carries no events",
+          "correct": false
+        },
+        {
+          "text": "Yes; `TRANSACTION_SHAPE_LEDGER_EFFECTS` is required for created events",
+          "correct": false
+        },
+        {
+          "text": "Yes; the default is `TRANSACTION_SHAPE_UNSPECIFIED`, which fails",
+          "correct": false
+        },
+        {
+          "text": "No, but then `verbose` must be set to true",
+          "correct": false
+        },
+        {
+          "text": "No; shape is selected by the endpoint URL",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The shape only matters when the caller needs the witness view of choice consequences; stakeholder-level creates and archives are the default output.",
+      "reference": {
+        "title": "POST /v2/commands/submit-and-wait-for-transaction: transactionShape",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2commandssubmit-and-wait-for-transaction#:~:text=What%20transaction%20shape%20to%20use%20for%20interpreting%20the%20filters"
+      },
+      "source": {
+        "unitId": "M3-EX1",
+        "lmsUnitId": "2963",
+        "topicId": "EX1",
+        "eo": [
+          "EO-1.1",
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX1-EX1-c04",
+      "prompt": "After a `create-and-exercise`, Daml 2 code inspected which contracts the choice archived as consequences. Which v2 request body reproduces that view? (Exercise 1)",
+      "choices": [
+        {
+          "text": "`submit-and-wait-for-transaction` with the ledger-effects shape",
+          "correct": true
+        },
+        {
+          "text": "`submit-and-wait-for-transaction` with the default shape",
+          "correct": false
+        },
+        {
+          "text": "`submit-and-wait-for-transaction-tree`",
+          "correct": false
+        },
+        {
+          "text": "`submit-and-wait` with `verbose: true`",
+          "correct": false
+        },
+        {
+          "text": "`/v2/updates/trees` after the command completes",
+          "correct": false
+        },
+        {
+          "text": "`submit-and-wait-for-transaction` with `transactionShape: TRANSACTION_SHAPE_TREE`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Tree-equivalent data comes from the ledger-effects shape on the surviving endpoint; the tree endpoint is deprecated and not a migration target.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2: Create a New Contract",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=To%20receive%20tree%2Dequivalent%20data"
+      },
+      "source": {
+        "unitId": "M3-EX1",
+        "lmsUnitId": "2963",
+        "topicId": "EX1",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX1-EX1-c05",
+      "prompt": "A colleague argues the tree-walking caller must be rewritten because v2 cannot expose ledger effects. Is that right? (Exercise 1)",
+      "choices": [
+        {
+          "text": "No; the ledger-effects shape exists for this",
+          "correct": true
+        },
+        {
+          "text": "Yes; v2 only returns stakeholder deltas",
+          "correct": false
+        },
+        {
+          "text": "Yes, unless the caller moves to gRPC",
+          "correct": false
+        },
+        {
+          "text": "No; the tree endpoint remains the supported way",
+          "correct": false
+        },
+        {
+          "text": "No; PQS exposes the tree through `exercises()`",
+          "correct": false
+        },
+        {
+          "text": "Yes; consequences are visible only to the synchronizer",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The deprecated tree endpoint says to use `submit-and-wait-for-transaction` instead; with `TRANSACTION_SHAPE_LEDGER_EFFECTS` the same content is returned.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2: Create a New Contract",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=do%20not%20migrate%20to%20it"
+      },
+      "source": {
+        "unitId": "M3-EX1",
+        "lmsUnitId": "2963",
+        "topicId": "EX1",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX1-EX1-c06",
+      "prompt": "What determines whether an event appears in an ACS-delta response versus a ledger-effects response? (Exercise 1)",
+      "choices": [
+        {
+          "text": "Stakeholder for ACS delta; witness for ledger effects",
+          "correct": true
+        },
+        {
+          "text": "ACS delta needs a witness; ledger effects needs a stakeholder",
+          "correct": false
+        },
+        {
+          "text": "ACS delta includes archived contracts only",
+          "correct": false
+        },
+        {
+          "text": "Both include the same events; ledger effects adds timestamps",
+          "correct": false
+        },
+        {
+          "text": "ACS delta is filtered by template",
+          "correct": false
+        },
+        {
+          "text": "ACS delta is for interfaces; ledger effects for templates",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "That is why consequence events inside a choice show up only in the witness (ledger-effects) view and not in the stakeholder (ACS-delta) view.",
+      "reference": {
+        "title": "POST /v2/updates: transaction shapes",
+        "url": "https://docs.canton.network/reference/json-api-reference/post-v2updates#:~:text=must%20be%20a%20stakeholder%20of%20an%20event%20for%20it%20to%20be%20included"
+      },
+      "source": {
+        "unitId": "M3-EX1",
+        "lmsUnitId": "2963",
+        "topicId": "EX1",
+        "eo": [
+          "EO-1.2"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX1-EX1-c07",
+      "prompt": "A migrated body uses `\"templateId\": \"iou-app:Main:Iou\"`, the package name without `#`. What does the participant do with it? (Exercise 1)",
+      "choices": [
+        {
+          "text": "Reads `iou-app` as a package id and rejects it",
+          "correct": true
+        },
+        {
+          "text": "Accepts it; the `#` is optional sugar",
+          "correct": false
+        },
+        {
+          "text": "Resolves the name through the DAR's manifest",
+          "correct": false
+        },
+        {
+          "text": "Accepts it but disables upgrades for that command",
+          "correct": false
+        },
+        {
+          "text": "Rewrites it to `#iou-app:Main:Iou` and logs a warning",
+          "correct": false
+        },
+        {
+          "text": "Accepts it only on `submit-and-wait`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "By-package-name addressing is signalled by the `#` prefix; without it the first segment is read as a package id, a format whose support has been discontinued.",
+      "reference": {
+        "title": "Ledger API migration guide (Canton source)",
+        "url": "https://github.com/digital-asset/canton/blob/v3.7.1/docs-open/src/sphinx/sdk/reference/lapi-migration-guide.rst#:~:text=is%20still%20supported%20but%20deprecated"
+      },
+      "source": {
+        "unitId": "M3-EX1",
+        "lmsUnitId": "2963",
+        "topicId": "EX1",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX1-EX1-c08",
+      "prompt": "Why does the Ledger API insist on `#<package-name>` rather than the Daml 2 package-id hash in template identifiers? (Exercise 1)",
+      "choices": [
+        {
+          "text": "A name is version-agnostic",
+          "correct": true
+        },
+        {
+          "text": "Hashes are too long for JSON",
+          "correct": false
+        },
+        {
+          "text": "Names are faster to validate than hashes",
+          "correct": false
+        },
+        {
+          "text": "Hashes would leak the compiler version",
+          "correct": false
+        },
+        {
+          "text": "Names let the participant skip vetting",
+          "correct": false
+        },
+        {
+          "text": "Names are required by PostgreSQL in PQS",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Package-id references bind clients to one build; the package-name format is what makes smart contract upgrades transparent to clients.",
+      "reference": {
+        "title": "Smart Contract Upgrade: Package Selection in the Ledger API",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=allowing%20version%2Dagnostic%20addressing%20of%20templates%20on%20the%20Ledger%20API"
+      },
+      "source": {
+        "unitId": "M3-EX1",
+        "lmsUnitId": "2963",
+        "topicId": "EX1",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX1-EX1-c09",
+      "prompt": "Does the `#` prefix from v2 request bodies also belong in PQS template names such as `active('#iou-app:Main:Iou')`? (Exercise 1)",
+      "choices": [
+        {
+          "text": "No; PQS takes the name without the prefix",
+          "correct": true
+        },
+        {
+          "text": "Yes; PQS mirrors the Ledger API format exactly",
+          "correct": false
+        },
+        {
+          "text": "Yes, but only in `creates()`",
+          "correct": false
+        },
+        {
+          "text": "No; PQS requires the package-id hash",
+          "correct": false
+        },
+        {
+          "text": "No; PQS takes only `Module:Template`",
+          "correct": false
+        },
+        {
+          "text": "Yes; without it PQS falls back to package ids",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS supports package-name queries (and has dropped direct package-id queries), but its naming is `package:Module:Template`; the `#` is Ledger API syntax.",
+      "reference": {
+        "title": "Smart Contract Upgrade: Upgrading Across the Stack (PQS)",
+        "url": "https://docs.canton.network/appdev/deep-dives/smart-contract-upgrade#:~:text=PQS%20only%20supports%20querying%20contracts%20via%20package%2Dname"
+      },
+      "source": {
+        "unitId": "M3-EX1",
+        "lmsUnitId": "2963",
+        "topicId": "EX1",
+        "eo": [
+          "EO-1.3"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX2-EX2-c01",
+      "prompt": "A nightly report joins `Order` and `Customer` contracts, and a colleague says the low frequency makes a v2 fetch with in-code filtering fine. What is wrong with that? (Exercise 2)",
+      "choices": [
+        {
+          "text": "A join on its own requires PQS",
+          "correct": true
+        },
+        {
+          "text": "Nothing; frequency is the deciding criterion",
+          "correct": false
+        },
+        {
+          "text": "Nothing",
+          "correct": false
+        },
+        {
+          "text": "The join must first be denormalised into one template",
+          "correct": false
+        },
+        {
+          "text": "Only historical joins require PQS",
+          "correct": false
+        },
+        {
+          "text": "Joins require a `/v2/updates` subscription, not PQS",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The routing decision is an OR over triggers (size, frequency, complexity, joins, history); one favourable factor does not cancel a join.",
+      "reference": {
+        "title": "PQS: When to Use PQS",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs#:~:text=Combining%20data%20from%20multiple%20template%20types"
+      },
+      "source": {
+        "unitId": "M3-EX2",
+        "lmsUnitId": "2964",
+        "topicId": "EX2",
+        "eo": [
+          "EO-1.10"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX2-EX2-c02",
+      "prompt": "A once-a-day job sums the `amount` of all active orders per customer. Client-side or PQS? (Exercise 2)",
+      "choices": [
+        {
+          "text": "PQS; aggregation decides it",
+          "correct": true
+        },
+        {
+          "text": "Client-side, because it runs once a day",
+          "correct": false
+        },
+        {
+          "text": "Client-side",
+          "correct": false
+        },
+        {
+          "text": "Neither",
+          "correct": false
+        },
+        {
+          "text": "PQS only if the ACS exceeds 5,000 contracts",
+          "correct": false
+        },
+        {
+          "text": "A `/v2/updates` stream that keeps a running total",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Sums, counts and averages across contract data are what PQS is for; fetching the whole template to add numbers in code is the wrong read path.",
+      "reference": {
+        "title": "PQS: When to Use PQS",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs#:~:text=Sums%2C%20counts%2C%20averages%20across%20contract%20data"
+      },
+      "source": {
+        "unitId": "M3-EX2",
+        "lmsUnitId": "2964",
+        "topicId": "EX2",
+        "eo": [
+          "EO-1.10"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX2-EX2-c03",
+      "prompt": "An admin screen lists roughly 50 contracts with one status predicate, and a proposal routes it to PQS to be safe. What do you say? (Exercise 2)",
+      "choices": [
+        {
+          "text": "Keep it client-side",
+          "correct": true
+        },
+        {
+          "text": "Agree; every read must go through PQS on Canton 3",
+          "correct": false
+        },
+        {
+          "text": "Agree",
+          "correct": false
+        },
+        {
+          "text": "Agree; status predicates need a JSONB index",
+          "correct": false
+        },
+        {
+          "text": "Disagree; it should use `ExerciseByKeyCommand` instead",
+          "correct": false
+        },
+        {
+          "text": "Disagree; it should subscribe to `/v2/updates/flats`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Small, simple, infrequent reads work fine on the Ledger API's active contract set query without PQS.",
+      "reference": {
+        "title": "PQS: When to Use PQS",
+        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs#:~:text=PQS%20queries%20hit%20PostgreSQL%2C%20not%20the%20participant"
+      },
+      "source": {
+        "unitId": "M3-EX2",
+        "lmsUnitId": "2964",
+        "topicId": "EX2",
+        "eo": [
+          "EO-1.10"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX2-EX2-c04",
+      "prompt": "For a report over every `Order` created between two offsets, including orders archived since, which PQS table function do you call? (Exercise 2)",
+      "choices": [
+        {
+          "text": "`creates('app:Order', from_offset, to_offset)`",
+          "correct": true
+        },
+        {
+          "text": "`active('app:Order')`",
+          "correct": false
+        },
+        {
+          "text": "`archives('app:Order')` alone",
+          "correct": false
+        },
+        {
+          "text": "`lookup_contract('app:Order')`",
+          "correct": false
+        },
+        {
+          "text": "`set_latest('app:Order')`",
+          "correct": false
+        },
+        {
+          "text": "A `UNION` of `active()` calls at three offsets",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "`creates()` returns the create events in a range, so contracts archived later are still present; `active()` describes a state, not a history.",
+      "reference": {
+        "title": "PQS SQL: Table functions",
+        "url": "https://docs.canton.network/appdev/reference/pqs-sql-reference#:~:text=create%20events%20of%20the%20target%20template%2Finterface%20views"
+      },
+      "source": {
+        "unitId": "M3-EX2",
+        "lmsUnitId": "2964",
+        "topicId": "EX2",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX2-EX2-c05",
+      "prompt": "What does `active('app:Order')` with no second argument return, and will archived orders ever be in it? (Exercise 2)",
+      "choices": [
+        {
+          "text": "The orders active at the latest offset, no archived ones",
+          "correct": true
+        },
+        {
+          "text": "All orders ever created, with an `archived` flag",
+          "correct": false
+        },
+        {
+          "text": "Orders active at the oldest retained offset",
+          "correct": false
+        },
+        {
+          "text": "Only orders archived since the last `set_latest()`",
+          "correct": false
+        },
+        {
+          "text": "Orders active at the time PQS was started",
+          "correct": false
+        },
+        {
+          "text": "The create and archive events of every order",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The table function materialises active instances as of the latest offset; history needs `creates()` or an explicit offset argument.",
+      "reference": {
+        "title": "PQS SQL: Table functions",
+        "url": "https://docs.canton.network/appdev/reference/pqs-sql-reference#:~:text=that%20existed%20at%20the%20time%20of%20the%20latest%20offset"
+      },
+      "source": {
+        "unitId": "M3-EX2",
+        "lmsUnitId": "2964",
+        "topicId": "EX2",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX2-EX2-c06",
+      "prompt": "An audit question asks which orders were active at offset 50000. Can PQS answer it, and how? (Exercise 2)",
+      "choices": [
+        {
+          "text": "Yes: `active('app:Order', 50000)`",
+          "correct": true
+        },
+        {
+          "text": "No; only the live Ledger API can serve historical snapshots",
+          "correct": false
+        },
+        {
+          "text": "Yes: `active('app:Order') WHERE created_at_offset = 50000`",
+          "correct": false
+        },
+        {
+          "text": "Yes, by replaying `/v2/updates` into a temporary table",
+          "correct": false
+        },
+        {
+          "text": "No; PQS stores only the current state",
+          "correct": false
+        },
+        {
+          "text": "Yes: `set_latest(50000)` followed by `creates()`",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS is event-sourced and can present state at any point in ledger history when an offset is given; the live Ledger API has no historical ACS.",
+      "reference": {
+        "title": "Query Contracts and Transactions with PQS: state in the past",
+        "url": "https://docs.canton.network/appdev/modules/m4-query-with-pqs#:~:text=by%20providing%20an%20offset%20explicitly"
+      },
+      "source": {
+        "unitId": "M3-EX2",
+        "lmsUnitId": "2964",
+        "topicId": "EX2",
+        "eo": [
+          "EO-1.11"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX2-EX2-c07",
+      "prompt": "You expose `findActiveOrders(customerId)` to the rest of the application. What must its callers know about PQS versus the v2 endpoint? (Exercise 2)",
+      "choices": [
+        {
+          "text": "Nothing; the function hides the source",
+          "correct": true
+        },
+        {
+          "text": "Which SQL table function it runs",
+          "correct": false
+        },
+        {
+          "text": "That it returns raw PQS rows for maximum flexibility",
+          "correct": false
+        },
+        {
+          "text": "That v2-backed calls return a different shape than PQS-backed ones",
+          "correct": false
+        },
+        {
+          "text": "That they must pass a PQS connection string",
+          "correct": false
+        },
+        {
+          "text": "That they must mark PQS calls in their own code",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A caller-facing surface that hides the backing store keeps reads and writes separated and lets routing change without touching callers.",
+      "reference": {
+        "title": "Backend Development: Add the REST Endpoints",
+        "url": "https://docs.canton.network/appdev/modules/m4-backend-dev#:~:text=keeping%20reads%20and%20writes%20separated"
+      },
+      "source": {
+        "unitId": "M3-EX2",
+        "lmsUnitId": "2964",
+        "topicId": "EX2",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX2-EX2-c08",
+      "prompt": "Why does a data-fetch layer exist at all, rather than returning PQS result sets directly to callers? (Exercise 2)",
+      "choices": [
+        {
+          "text": "The sources differ in shape and performance",
+          "correct": true
+        },
+        {
+          "text": "To add caching, which PQS cannot do",
+          "correct": false
+        },
+        {
+          "text": "Because PQS results are not serialisable",
+          "correct": false
+        },
+        {
+          "text": "Because the Ledger API forbids direct reads from application code",
+          "correct": false
+        },
+        {
+          "text": "To convert offsets back to strings for callers",
+          "correct": false
+        },
+        {
+          "text": "Because PQS requires a second JWT per call",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Reads go to PQS, writes go to the Ledger API; a layer in between keeps that split invisible to the code that asks for \"active orders for customer X\".",
+      "reference": {
+        "title": "Backend Development: Querying PQS",
+        "url": "https://docs.canton.network/appdev/modules/m4-backend-dev#:~:text=backend%20queries%20PQS%20rather%20than%20the%20Ledger%20API"
+      },
+      "source": {
+        "unitId": "M3-EX2",
+        "lmsUnitId": "2964",
+        "topicId": "EX2",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    },
+    {
+      "id": "M3-EX2-EX2-c09",
+      "prompt": "You have many read patterns to migrate and want to move the heavy ones to PQS first. How does the data-fetch layer help? (Exercise 2)",
+      "choices": [
+        {
+          "text": "Each pattern is routed inside the layer",
+          "correct": true
+        },
+        {
+          "text": "It migrates all patterns at once",
+          "correct": false
+        },
+        {
+          "text": "It lets callers choose the source per call",
+          "correct": false
+        },
+        {
+          "text": "It removes the need for PQS by caching the whole ACS",
+          "correct": false
+        },
+        {
+          "text": "It rewrites v1 `query` fields into SQL automatically",
+          "correct": false
+        },
+        {
+          "text": "It only helps once every pattern is on PQS",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS can come in incrementally: the demanding patterns go first and the small ones stay on client-side filtering, all behind one caller-facing surface.",
+      "reference": {
+        "title": "JSON Ledger API Migration to V2: active contracts matching a query",
+        "url": "https://docs.canton.network/sdks-tools/api-reference/json-ledger-api-migration-to-v2#:~:text=suitable%20for%20more%20demanding%20use%20cases"
+      },
+      "source": {
+        "unitId": "M3-EX2",
+        "lmsUnitId": "2964",
+        "topicId": "EX2",
+        "eo": [
+          "EO-1.12"
+        ],
+        "origin": "mcq"
+      },
+      "curriculum_course": "M3"
+    }
+  ]
+}

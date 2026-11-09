@@ -309,5 +309,5 @@ These apply to `prompt`, `choices[].text` and `explanation`.
 2. **Course identity.** `course` has no id field. Stored scores will need a stable course key. Should `trainingId` be
    required and unique, or should a `course.id` be added?
 3. **Card id scope.** Is `cards[].id` unique within the file only, or across all courses?
-4. **Several correct choices.** Should a card be allowed to have several correct choices, with one shown at random
-   (more variation)? Currently the rule is exactly one.
+4. **Several correct choices.** Decided: no. A card has exactly one correct choice; the variation comes from which
+   three of the five distractors are shown.

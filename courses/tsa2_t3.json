@@ -1283,6 +1283,886 @@
       "curriculum_course": "T3"
     },
     {
+      "id": "T3-U2-c17",
+      "prompt": "Two transactions touch the same contract at almost the same moment. Which layer decides which of them came first? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "The ordering layer, by sequencing them",
+          "correct": true
+        },
+        {
+          "text": "The Daml engine of the submitter",
+          "correct": false
+        },
+        {
+          "text": "The mediator, from the confirmations it collects",
+          "correct": false
+        },
+        {
+          "text": "Each participant, from its own clock",
+          "correct": false
+        },
+        {
+          "text": "The confirming participants, by a majority vote",
+          "correct": false
+        },
+        {
+          "text": "PQS, from the offsets it has already indexed",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Global consistency comes from the ordering layer establishing a total order of state changes.",
+      "reference": {
+        "title": "Smart Contract Consensus",
+        "url": "https://docs.canton.network/overview/reference/smart-contract-consensus#:~:text=establishing%20a%20total%20order%20of%20state%20changes"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c18",
+      "prompt": "Ordering alone does not make a transaction valid. Which layer answers for correctness? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "The smart contract consensus layer",
+          "correct": true
+        },
+        {
+          "text": "The sequencer, when it orders",
+          "correct": false
+        },
+        {
+          "text": "The Ledger API, at the moment it accepts the command",
+          "correct": false
+        },
+        {
+          "text": "The Daml engine of the submitting node, on its own",
+          "correct": false
+        },
+        {
+          "text": "The mediator, re-running the code",
+          "correct": false
+        },
+        {
+          "text": "The ordering layer, once the total order is fixed",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The ordering layer handles global consistency; the smart contract consensus layer handles correctness.",
+      "reference": {
+        "title": "Smart Contract Consensus",
+        "url": "https://docs.canton.network/overview/reference/smart-contract-consensus#:~:text=consensus%20layer%20handles%20correctness"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c19",
+      "prompt": "A transaction reaches a confirming participant. What does that participant check about the contracts the transaction uses? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "That they are active in its own contract set",
+          "correct": true
+        },
+        {
+          "text": "That the submitter held them while it built the transaction",
+          "correct": false
+        },
+        {
+          "text": "That their payloads match the sequencer's copy",
+          "correct": false
+        },
+        {
+          "text": "That nobody else has fetched them",
+          "correct": false
+        },
+        {
+          "text": "That they were created earlier in the same workflow",
+          "correct": false
+        },
+        {
+          "text": "That their signatories are local",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each confirming participant checks that the input contracts the transaction references are active in its local active contract set.",
+      "reference": {
+        "title": "Smart Contract Consensus",
+        "url": "https://docs.canton.network/overview/reference/smart-contract-consensus#:~:text=input%20contracts%20referenced%20in%20the%20transaction%20are%20active%20in%20its%20local%20Active%20Contract%20Set"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c20",
+      "prompt": "The mediator collects confirmations and rules on a transaction. What can it not do for itself? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Check the Daml logic",
+          "correct": true
+        },
+        {
+          "text": "Read the order the transaction was sequenced in",
+          "correct": false
+        },
+        {
+          "text": "Count the confirmations that have reached it",
+          "correct": false
+        },
+        {
+          "text": "Send its decision onwards to the participants",
+          "correct": false
+        },
+        {
+          "text": "Tell which participants the transaction involves",
+          "correct": false
+        },
+        {
+          "text": "Rule against a transaction whose confirmations are missing",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The mediator cannot independently verify Daml logic and relies on the confirming participants for that.",
+      "reference": {
+        "title": "Smart Contract Consensus",
+        "url": "https://docs.canton.network/overview/reference/smart-contract-consensus#:~:text=cannot%20independently%20verify%20Daml%20logic"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c21",
+      "prompt": "Confirmations have arrived for a transaction. What does the mediator produce from them? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "A verdict: commit or abort",
+          "correct": true
+        },
+        {
+          "text": "A signed copy of the transaction for each party",
+          "correct": false
+        },
+        {
+          "text": "A fresh sequencing timestamp for the commit",
+          "correct": false
+        },
+        {
+          "text": "An updated contract set for each participant involved",
+          "correct": false
+        },
+        {
+          "text": "A receipt that the submitter polls for afterwards",
+          "correct": false
+        },
+        {
+          "text": "A ledger offset at which the parties can query the result",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "From the confirmations the mediator issues a verdict, commit or abort.",
+      "reference": {
+        "title": "Smart Contract Consensus",
+        "url": "https://docs.canton.network/overview/reference/smart-contract-consensus#:~:text=mediator%20issues%20a%20verdict%3A%20commit%20or%20abort"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c22",
+      "prompt": "A trade has been ruled valid. How does every organization taking part in it learn the outcome? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "The sequencer delivers the verdict to them",
+          "correct": true
+        },
+        {
+          "text": "Each participant polls the mediator",
+          "correct": false
+        },
+        {
+          "text": "The submitter sends a signed digest",
+          "correct": false
+        },
+        {
+          "text": "Each side re-runs the transaction and compares results",
+          "correct": false
+        },
+        {
+          "text": "The mediator opens a connection to every participant",
+          "correct": false
+        },
+        {
+          "text": "PQS replicates the verdict between the organizations",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The sequencer distributes the mediator's verdict to all involved participants, so nothing further is exchanged.",
+      "reference": {
+        "title": "Smart Contract Consensus",
+        "url": "https://docs.canton.network/overview/reference/smart-contract-consensus#:~:text=sequencer%20distributes%20this%20verdict%20to%20all%20involved%20participants"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c23",
+      "prompt": "Two transactions each archive the same contract, and both are sequenced. What becomes of the second? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "It is rejected; the contract has already gone",
+          "correct": true
+        },
+        {
+          "text": "It waits in a queue until the contract is recreated",
+          "correct": false
+        },
+        {
+          "text": "It commits, and the first one is rolled back",
+          "correct": false
+        },
+        {
+          "text": "Both commit; the archive happens once",
+          "correct": false
+        },
+        {
+          "text": "It goes back to the submitter to be signed again",
+          "correct": false
+        },
+        {
+          "text": "The mediator merges the two into one transaction",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The one sequenced second finds the contract already archived and rejects.",
+      "reference": {
+        "title": "Smart Contract Consensus",
+        "url": "https://docs.canton.network/overview/reference/smart-contract-consensus#:~:text=sequenced%20second%20will%20find%20the%20contract%20already%20archived%20and%20reject"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c24",
+      "prompt": "Which component notices that two transactions are fighting over the same contract? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Each confirming participant, against its own set",
+          "correct": true
+        },
+        {
+          "text": "The sequencer, as it assigns the order",
+          "correct": false
+        },
+        {
+          "text": "The mediator, by comparing the two transactions",
+          "correct": false
+        },
+        {
+          "text": "PQS, when the rows it has indexed disagree",
+          "correct": false
+        },
+        {
+          "text": "The Ledger API, at the moment of submission",
+          "correct": false
+        },
+        {
+          "text": "The submitting participant's Daml engine",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Detection is local: each confirming participant checks the consumed contracts against its own active contract set.",
+      "reference": {
+        "title": "Smart Contract Consensus",
+        "url": "https://docs.canton.network/overview/reference/smart-contract-consensus#:~:text=confirming%20participant%20checks%20consumed%20contracts%20against%20its%20local%20ACS"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c25",
+      "prompt": "Why can two conflicting transactions never both commit, however close together they are submitted? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "The total ordering puts one of them first",
+          "correct": true
+        },
+        {
+          "text": "The sequencer runs the Daml code and rejects one",
+          "correct": false
+        },
+        {
+          "text": "The engine locks the contract",
+          "correct": false
+        },
+        {
+          "text": "The mediator waits before ruling",
+          "correct": false
+        },
+        {
+          "text": "Contract keys make the conflict impossible to express",
+          "correct": false
+        },
+        {
+          "text": "A submitter has to archive a contract before it may create one",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The sequencer's total ordering ensures conflicting transactions are sequenced, so one of them is always second.",
+      "reference": {
+        "title": "Smart Contract Consensus",
+        "url": "https://docs.canton.network/overview/reference/smart-contract-consensus#:~:text=total%20ordering%20ensures%20that%20conflicting%20transactions%20are%20sequenced"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c26",
+      "prompt": "A model uses no contract keys. Which guarantee makes a consuming exercise the point at which two workflows collide? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "A contract can be consumed only once",
+          "correct": true
+        },
+        {
+          "text": "A contract is fetched once",
+          "correct": false
+        },
+        {
+          "text": "A contract has one controller",
+          "correct": false
+        },
+        {
+          "text": "A create happens once",
+          "correct": false
+        },
+        {
+          "text": "A contract may be archived only by its own signatory",
+          "correct": false
+        },
+        {
+          "text": "A choice may be exercised only by a stated observer",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Daml guarantees there can be only one consuming choice exercised per contract, so the second attempt loses.",
+      "reference": {
+        "title": "Performance Optimization",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=only%20be%20one%20consuming%20choice%20exercised%20per%20contract"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c27",
+      "prompt": "An automation only reads a reference contract and never archives it, yet its transactions still fail under load. How? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Reading a contract another transaction consumes also contends",
+          "correct": true
+        },
+        {
+          "text": "Reads are serialized, so they queue up behind the writes",
+          "correct": false
+        },
+        {
+          "text": "A fetch holds a lock on the contract until the commit",
+          "correct": false
+        },
+        {
+          "text": "Reads count against the rate limit of the participant",
+          "correct": false
+        },
+        {
+          "text": "A fetch is refused if the contract was created too recently",
+          "correct": false
+        },
+        {
+          "text": "The contract must be re-fetched once per confirmation",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Contention is write-write and write-read alike, so a fetch of a contract another transaction consumes fails validation.",
+      "reference": {
+        "title": "Performance Optimization",
+        "url": "https://docs.canton.network/appdev/deep-dives/performance-optimization#:~:text=Avoid%20write-write%20and%20write-read%20contention%20on%20contracts"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c28",
+      "prompt": "A new service must talk to the ledger. Which interface does the participant expose to it? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "The Ledger API, over gRPC or JSON",
+          "correct": true
+        },
+        {
+          "text": "A JDBC endpoint on its store",
+          "correct": false
+        },
+        {
+          "text": "The sequencer's event stream",
+          "correct": false
+        },
+        {
+          "text": "A REST facade generated from the Daml model",
+          "correct": false
+        },
+        {
+          "text": "An administration console, one per hosted party",
+          "correct": false
+        },
+        {
+          "text": "The mediator's channel",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The participant node exposes the Ledger API, a gRPC or JSON-based API, to client applications and users.",
+      "reference": {
+        "title": "Participant Node Overview",
+        "url": "https://docs.canton.network/overview/reference/participant-overview#:~:text=to%20client%20applications%20and%20users"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c29",
+      "prompt": "An architect expects a participant's store to hold every contract its synchronizer has carried. What does it actually hold? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Only contracts with a local signatory or observer",
+          "correct": true
+        },
+        {
+          "text": "Every contract created on that synchronizer",
+          "correct": false
+        },
+        {
+          "text": "Every contract its parties have ever fetched",
+          "correct": false
+        },
+        {
+          "text": "Only the contracts its own submissions created",
+          "correct": false
+        },
+        {
+          "text": "The contracts the mediator has confirmed for it",
+          "correct": false
+        },
+        {
+          "text": "All active contracts, foreign payloads encrypted",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The store holds data only for Daml contracts whose signatories and observers are hosted on that participant.",
+      "reference": {
+        "title": "Participant Node Overview",
+        "url": "https://docs.canton.network/overview/reference/participant-overview#:~:text=signatories%20and%20observers%20are%20hosted%20on%20the%20Participant"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c30",
+      "prompt": "Two participants validate the same transaction and one of them rejects it. Against what did each decide? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Its own local view of the ledger",
+          "correct": true
+        },
+        {
+          "text": "A snapshot the sequencer attached to the transaction",
+          "correct": false
+        },
+        {
+          "text": "The submitter's shipped view",
+          "correct": false
+        },
+        {
+          "text": "The mediator's contract set",
+          "correct": false
+        },
+        {
+          "text": "Every stakeholder's view",
+          "correct": false
+        },
+        {
+          "text": "The last offset PQS had indexed on its behalf",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Each participant checks the inputs valid and unspent according to its own local view, which is why verdicts can differ.",
+      "reference": {
+        "title": "Participant Node Overview",
+        "url": "https://docs.canton.network/overview/reference/participant-overview#:~:text=according%20to%20its%20local%20view"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c31",
+      "prompt": "A design has the participant nodes opening connections to one another to agree on a transaction. What is wrong with it? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "They exchange those messages through the synchronizer",
+          "correct": true
+        },
+        {
+          "text": "Only the submitting node needs to talk to the others",
+          "correct": false
+        },
+        {
+          "text": "Agreement is reached before the command is ever submitted",
+          "correct": false
+        },
+        {
+          "text": "The mediator opens those connections on their behalf",
+          "correct": false
+        },
+        {
+          "text": "Participants compare database replicas",
+          "correct": false
+        },
+        {
+          "text": "Proposals travel between nodes over the Ledger API",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A participant uses the synchronizer to exchange transaction proposals and confirmations with other participants.",
+      "reference": {
+        "title": "Participant Node Overview",
+        "url": "https://docs.canton.network/overview/reference/participant-overview#:~:text=exchange%20messages%20related%20to%20transaction%20proposals%20and%20confirmations"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c32",
+      "prompt": "A backend must be able to resubmit safely after a crash. Which three fields of its submission identify the intended change? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "The acting parties, the user and the command id",
+          "correct": true
+        },
+        {
+          "text": "The command id, the workflow id and the offset",
+          "correct": false
+        },
+        {
+          "text": "The template id, the contract id and the party",
+          "correct": false
+        },
+        {
+          "text": "The submission id, the party and the timestamp",
+          "correct": false
+        },
+        {
+          "text": "The user and the synchronizer id",
+          "correct": false
+        },
+        {
+          "text": "The acting parties, the template id and the submission id",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Those three fields form the change id that identifies the intended ledger change.",
+      "reference": {
+        "title": "Command Deduplication",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=form%20the%20change%20ID%20that%20identifies%20the%20intended%20ledger%20change"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c33",
+      "prompt": "You want a resubmitted command recognized as a repeat over a stated stretch of ledger history. How is that stretch expressed? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "As a duration, or as an offset",
+          "correct": true
+        },
+        {
+          "text": "As a count of the transactions in between",
+          "correct": false
+        },
+        {
+          "text": "As a number of sequencer rounds",
+          "correct": false
+        },
+        {
+          "text": "As a window in the Daml model's own notion of time",
+          "correct": false
+        },
+        {
+          "text": "As a fraction of the configured pruning interval",
+          "correct": false
+        },
+        {
+          "text": "As a retention period set for each party",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The deduplication period is specified either as a duration or as a deduplication offset, inclusive.",
+      "reference": {
+        "title": "Command Deduplication",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=specified%20either%20as%20a%20deduplication%20duration%20or%20as%20a%20deduplication%20offset"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c34",
+      "prompt": "Where must every submission for one intended ledger change be sent, if a repeat is to be recognized as one? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "Through the same participant",
+          "correct": true
+        },
+        {
+          "text": "Through any participant that hosts the acting party",
+          "correct": false
+        },
+        {
+          "text": "Through the participant holding the input contract",
+          "correct": false
+        },
+        {
+          "text": "Through the synchronizer's primary sequencer",
+          "correct": false
+        },
+        {
+          "text": "Through whichever participant reports the lowest offset",
+          "correct": false
+        },
+        {
+          "text": "Through two participants, so that the check is replicated",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "For deduplication to work as intended, all submissions for the same ledger change must go via the same participant.",
+      "reference": {
+        "title": "Command Deduplication",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=all%20submissions%20for%20the%20same%20ledger%20change%20must%20be%20submitted%20via%20the%20same%20participant"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c35",
+      "prompt": "A command exercises a consuming choice on a named contract. Why is retrying it safe without any further machinery? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "The contract can be archived only once",
+          "correct": true
+        },
+        {
+          "text": "The participant caches the result",
+          "correct": false
+        },
+        {
+          "text": "The retry reuses the timestamp",
+          "correct": false
+        },
+        {
+          "text": "The engine skips the repeat",
+          "correct": false
+        },
+        {
+          "text": "The second attempt commits but has no effect",
+          "correct": false
+        },
+        {
+          "text": "The choice is evaluated before the first commit lands",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Such a command can be accepted at most once, because every contract can be archived at most once.",
+      "reference": {
+        "title": "Command Deduplication",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=every%20contract%20can%20be%20archived%20at%20most%20once"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U2-c36",
+      "prompt": "A submission fails because its input contract is gone, and the code retries the submission call where it stands. What should it retry instead? (TSA2 3.2)",
+      "choices": [
+        {
+          "text": "The whole block, query included",
+          "correct": true
+        },
+        {
+          "text": "Only the query, reusing the command it built",
+          "correct": false
+        },
+        {
+          "text": "The submission, under a fresh command id",
+          "correct": false
+        },
+        {
+          "text": "The submission, after waiting for the next offset",
+          "correct": false
+        },
+        {
+          "text": "Nothing: the participant retries on its behalf",
+          "correct": false
+        },
+        {
+          "text": "The command, this time against a second participant",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The entire code block that processes the task is retried, not just the ledger command submission inside it.",
+      "reference": {
+        "title": "Application Architecture Design",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=entire%20code%20block%20that%20processes%20the%20task%20should%20be%20retried"
+      },
+      "source": {
+        "unitId": "T3-U2",
+        "lmsUnitId": "2634",
+        "topicId": "3.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
       "id": "T3-U3-c01",
       "prompt": "At what granularity do Daml parties act on the ledger in the recommended application architecture? (TSA2 3.3)",
       "choices": [
@@ -1976,6 +2856,226 @@
       "reference": {
         "title": "Security Best Practices: Input validation at system boundaries",
         "url": "https://docs.canton.network/appdev/modules/m7-security#:~:text=Validate%20that%20party%20identifiers%20in%20requests%20match%20the%20authenticated%20user"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c17",
+      "prompt": "A read-only dashboard is to show what one party can see on the ledger. Which single right is enough for it? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "The right to read as that party",
+          "correct": true
+        },
+        {
+          "text": "The right to act as that party",
+          "correct": false
+        },
+        {
+          "text": "The read right, plus the participant administration right",
+          "correct": false
+        },
+        {
+          "text": "Participant administration, scoped down to the party",
+          "correct": false
+        },
+        {
+          "text": "The right to act as a read-only party allocated beside it",
+          "correct": false
+        },
+        {
+          "text": "An administration right on the identity provider",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Reading as a party grants the right to read ledger information visible to that party, and nothing more.",
+      "reference": {
+        "title": "Authorization",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=the%20right%20to%20read%20information%20off%20the%20ledger"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c18",
+      "prompt": "A service already holds the right to submit for a party. Does it need a separate right to read what that party sees? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "No; submitting carries the read right with it",
+          "correct": true
+        },
+        {
+          "text": "Yes, a read right as well",
+          "correct": false
+        },
+        {
+          "text": "Yes, for contracts it did not create",
+          "correct": false
+        },
+        {
+          "text": "No, reading needs no right",
+          "correct": false
+        },
+        {
+          "text": "Yes, and it must name each template it intends to read",
+          "correct": false
+        },
+        {
+          "text": "No, provided the party is the primary one for its user",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Acting as a party is reading as that party with the added right of issuing commands on its behalf.",
+      "reference": {
+        "title": "Authorization",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=with%20the%20added%20right%20of%20issuing%20commands%20on%20behalf%20of%20the%20party"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c19",
+      "prompt": "You are planning which service accounts a deployment has and what each may act for. Where does that configuration live? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "On the participant, as users with rights",
+          "correct": true
+        },
+        {
+          "text": "In the Daml model, as annotations on the parties",
+          "correct": false
+        },
+        {
+          "text": "In the identity provider only",
+          "correct": false
+        },
+        {
+          "text": "In the synchronizer's topology state",
+          "correct": false
+        },
+        {
+          "text": "In each backend's config file",
+          "correct": false
+        },
+        {
+          "text": "In the token itself",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A participant node stores a dynamic set of users together with their rights.",
+      "reference": {
+        "title": "Authorization",
+        "url": "https://docs.canton.network/appdev/deep-dives/authorization#:~:text=stores%20a%20dynamic%20set%20of%20users%20as%20well%20as%20their%20rights"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c20",
+      "prompt": "A deployment goes live with the Ledger API reachable over plain connections inside the data centre. What does that break? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "Production needs TLS on Ledger API connections",
+          "correct": true
+        },
+        {
+          "text": "Tokens stay on a private network",
+          "correct": false
+        },
+        {
+          "text": "The API has to sit behind a reverse proxy",
+          "correct": false
+        },
+        {
+          "text": "Only mutual TLS is accepted",
+          "correct": false
+        },
+        {
+          "text": "The API must bind to loopback",
+          "correct": false
+        },
+        {
+          "text": "A client certificate has to identify each acting party",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Production deployments must use TLS for all Ledger API connections; it is off by default only in local development.",
+      "reference": {
+        "title": "Security",
+        "url": "https://docs.canton.network/appdev/modules/m7-security#:~:text=Production%20deployments%20must%20use%20TLS%20for%20all%20Ledger%20API%20connections"
+      },
+      "source": {
+        "unitId": "T3-U3",
+        "lmsUnitId": "2637",
+        "topicId": "3.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T3"
+    },
+    {
+      "id": "T3-U3-c21",
+      "prompt": "Which credential does a client present to a validator's Ledger API to be let in at all? (TSA2 3.3)",
+      "choices": [
+        {
+          "text": "A signed token, in JWT form",
+          "correct": true
+        },
+        {
+          "text": "A client certificate issued by the validator",
+          "correct": false
+        },
+        {
+          "text": "A party identifier together with a shared secret",
+          "correct": false
+        },
+        {
+          "text": "An API key configured on the participant node",
+          "correct": false
+        },
+        {
+          "text": "A session cookie from the identity provider",
+          "correct": false
+        },
+        {
+          "text": "A signature over the command payload itself",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Canton validators protect the Ledger API with token-based authentication using JWTs.",
+      "reference": {
+        "title": "Security",
+        "url": "https://docs.canton.network/appdev/modules/m7-security#:~:text=protect%20the%20Ledger%20API%20with%20token-based%20authentication"
       },
       "source": {
         "unitId": "T3-U3",

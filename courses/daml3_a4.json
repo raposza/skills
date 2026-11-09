@@ -728,8 +728,8 @@
       "show": 4,
       "explanation": "The PQS ledger source defaults to port 6865, the default port of the gRPC Ledger API, on host `localhost`.",
       "reference": {
-        "title": "PQS: Configuration options",
-        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/reference#:~:text=Ledger%20API%20port%20%28default%3A%206865%29"
+        "title": "PQS user guide: Running the pipeline",
+        "url": "https://docs.daml.com/query/pqs-user-guide.html#:~:text=can%20be%20omitted%20as%20they%20are%20all%20defaults"
       },
       "source": {
         "unitId": "A4-U3",
@@ -998,8 +998,8 @@
       "show": 4,
       "explanation": "`--pipeline-ledger-start` defaults to `Latest`: on an empty datastore PQS starts from the latest available offset of the ledger. `Oldest` starts from the oldest available offset, `Genesis` from the first, failing if that is not available.",
       "reference": {
-        "title": "PQS: Configuration options",
-        "url": "https://docs.canton.network/sdks-tools/development-tools/pqs/reference#:~:text=Start%20offset%20%28default%3A%20Latest%29"
+        "title": "PQS user guide: Ledger streaming and recovery",
+        "url": "https://docs.daml.com/query/pqs-user-guide.html#:~:text=Start%20offset%20%28default%3A%20Latest%29"
       },
       "source": {
         "unitId": "A4-U3",

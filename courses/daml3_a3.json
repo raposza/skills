@@ -2936,8 +2936,8 @@
       "show": 4,
       "explanation": "Many code generators do not fully support OpenAPI 3.0.3, and those that do often contain bugs; the ones regularly tested are the `java` generator from openapi-generator.tech and OpenAPI fetch for TypeScript.",
       "reference": {
-        "title": "JSON Ledger API OpenAPI specification (3.5)",
-        "url": "https://docs.digitalasset.com/build/3.5/reference/json-api/openapi.html#:~:text=We%20regularly%20test"
+        "title": "JSON Ledger API OpenAPI (Canton source)",
+        "url": "https://github.com/digital-asset/canton/blob/v3.7.1/docs-open/src/sphinx/sdk/reference/json-api/openapi.rst#:~:text=We%20regularly%20test"
       },
       "source": {
         "unitId": "A3-U6",

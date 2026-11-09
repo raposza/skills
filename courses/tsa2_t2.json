@@ -404,7 +404,7 @@
     },
     {
       "id": "T2-U2-c04",
-      "prompt": "An app user wants its traders' orders checked against its own risk system before they reach the ledger. Which architecture does this require? (TSA2 2.2)",
+      "prompt": "An app user must check its traders' orders against its own risk system, which the app provider may not reach. Which architecture gives it that? (TSA2 2.2)",
       "choices": [
         {
           "text": "The user operates a backend of its own",
@@ -535,6 +535,270 @@
       "curriculum_course": "T2"
     },
     {
+      "id": "T2-U2-c07",
+      "prompt": "A new team asks what the Daml code of a multi-party application defines, beyond the contracts it creates. What does it amount to? (TSA2 2.2)",
+      "choices": [
+        {
+          "text": "The application's data schema and its rules",
+          "correct": true
+        },
+        {
+          "text": "The deployment topology of the nodes",
+          "correct": false
+        },
+        {
+          "text": "The authentication and authorization of the backends",
+          "correct": false
+        },
+        {
+          "text": "The algorithm the synchronizer runs",
+          "correct": false
+        },
+        {
+          "text": "The database schema of each participant's own store",
+          "correct": false
+        },
+        {
+          "text": "The off-ledger contracts with the legacy systems it integrates",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The Daml code is the application data schema and rules together; nodes, tokens and ordering sit outside it.",
+      "reference": {
+        "title": "Composition and Multi-Party Applications",
+        "url": "https://docs.canton.network/appdev/deep-dives/composition-multi-party#:~:text=data%20schema%20and%20rules%20for%20an%20application%20is%20called%20a%20Daml%20model"
+      },
+      "source": {
+        "unitId": "T2-U2",
+        "lmsUnitId": "2622",
+        "topicId": "2.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T2"
+    },
+    {
+      "id": "T2-U2-c08",
+      "prompt": "Two organizations will run a workflow together. Which part of their arrangement does the Daml language itself pin down? (TSA2 2.2)",
+      "choices": [
+        {
+          "text": "The shared state, with its permissions and ownership",
+          "correct": true
+        },
+        {
+          "text": "The network addresses each organization publishes",
+          "correct": false
+        },
+        {
+          "text": "The retry policy each side applies to a failed submission",
+          "correct": false
+        },
+        {
+          "text": "The order in which their nodes are started and connected",
+          "correct": false
+        },
+        {
+          "text": "The schedule on which each side prunes its own store",
+          "correct": false
+        },
+        {
+          "text": "The message format their backends exchange off-ledger",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The language defines the state the parties share, including who may act on it and who owns the data.",
+      "reference": {
+        "title": "Composition and Multi-Party Applications",
+        "url": "https://docs.canton.network/appdev/deep-dives/composition-multi-party#:~:text=shared%20state%20between%20the%20parties%2C%20including%20process%20permissions%20and%20data%20ownership"
+      },
+      "source": {
+        "unitId": "T2-U2",
+        "lmsUnitId": "2622",
+        "topicId": "2.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T2"
+    },
+    {
+      "id": "T2-U2-c09",
+      "prompt": "The backend belongs to the app provider. An app user's screen still has to show ledger data. Who serves it? (TSA2 2.2)",
+      "choices": [
+        {
+          "text": "The app provider's backend",
+          "correct": true
+        },
+        {
+          "text": "A PQS instance of its own",
+          "correct": false
+        },
+        {
+          "text": "The Ledger API, read directly",
+          "correct": false
+        },
+        {
+          "text": "The participant's administration API",
+          "correct": false
+        },
+        {
+          "text": "A copy of the private contract store",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer's event stream",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "In that architecture an app user's frontend reads through the app provider's backend, although it submits its commands itself.",
+      "reference": {
+        "title": "Application Architecture Design",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=frontends%20rely%20on%20the%20app%20provider"
+      },
+      "source": {
+        "unitId": "T2-U2",
+        "lmsUnitId": "2622",
+        "topicId": "2.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T2"
+    },
+    {
+      "id": "T2-U2-c10",
+      "prompt": "An organization weighs joining a shared workflow on another firm's infrastructure against running its own node. What does its own node preserve? (TSA2 2.2)",
+      "choices": [
+        {
+          "text": "Its data stays inside its own systems",
+          "correct": true
+        },
+        {
+          "text": "Its transactions commit without confirmation from others",
+          "correct": false
+        },
+        {
+          "text": "Its contracts are exempt from the total ordering",
+          "correct": false
+        },
+        {
+          "text": "It alone decides what the shared rules say",
+          "correct": false
+        },
+        {
+          "text": "Its submissions reach the ledger without the synchronizer",
+          "correct": false
+        },
+        {
+          "text": "It can read every contract that exists on the network",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Running the node keeps the organization's data within its own systems; nothing about ordering or validation changes.",
+      "reference": {
+        "title": "Composition and Multi-Party Applications",
+        "url": "https://docs.canton.network/appdev/deep-dives/composition-multi-party#:~:text=keep%20their%20data%20within%20their%20own%20systems"
+      },
+      "source": {
+        "unitId": "T2-U2",
+        "lmsUnitId": "2622",
+        "topicId": "2.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T2"
+    },
+    {
+      "id": "T2-U2-c11",
+      "prompt": "A workflow will span your application and a second one already live on the same network. What survives the join? (TSA2 2.2)",
+      "choices": [
+        {
+          "text": "Every property each application had, across both",
+          "correct": true
+        },
+        {
+          "text": "Only the privacy guarantees, not the atomicity",
+          "correct": false
+        },
+        {
+          "text": "Only the atomicity, and only once both sides upgrade together",
+          "correct": false
+        },
+        {
+          "text": "The guarantees of whichever application submits the transaction",
+          "correct": false
+        },
+        {
+          "text": "Nothing, until one shared Daml model is deployed for both",
+          "correct": false
+        },
+        {
+          "text": "The properties hold inside each application's own transactions only",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Integrating one multi-party application with another preserves all the properties of each across both.",
+      "reference": {
+        "title": "Composition and Multi-Party Applications",
+        "url": "https://docs.canton.network/appdev/deep-dives/composition-multi-party#:~:text=preserves%20all%20the%20properties%20of%20each%20across%20both%20applications"
+      },
+      "source": {
+        "unitId": "T2-U2",
+        "lmsUnitId": "2622",
+        "topicId": "2.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T2"
+    },
+    {
+      "id": "T2-U2-c12",
+      "prompt": "Someone assumes every node in a Canton deployment holds the whole application state, as a blockchain node would. What does a participant hold? (TSA2 2.2)",
+      "choices": [
+        {
+          "text": "A localized, private view of the ledger state",
+          "correct": true
+        },
+        {
+          "text": "A full replica of every contract on the network",
+          "correct": false
+        },
+        {
+          "text": "The state of the synchronizer it is connected to",
+          "correct": false
+        },
+        {
+          "text": "An encrypted copy of one global ledger",
+          "correct": false
+        },
+        {
+          "text": "Only the contracts its own parties created",
+          "correct": false
+        },
+        {
+          "text": "A cache of the synchronizer's authoritative store",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "A participant maintains a highly localized and private view, not a full copy of a global ledger.",
+      "reference": {
+        "title": "Participant Node Overview",
+        "url": "https://docs.canton.network/overview/reference/participant-overview#:~:text=highly%20localized%20and%20private%20view%20of%20the%20ledger%20state"
+      },
+      "source": {
+        "unitId": "T2-U2",
+        "lmsUnitId": "2622",
+        "topicId": "2.2",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T2"
+    },
+    {
       "id": "T2-U3-c01",
       "prompt": "You are designing the backend's shared helper for writing to the ledger. Which property matters most? (TSA2 2.3)",
       "choices": [
@@ -583,7 +847,7 @@
       "prompt": "A backend may resubmit a create command after a crash. Which technique makes the write safe without consuming any input contract? (TSA2 2.3)",
       "choices": [
         {
-          "text": "Command deduplication by command ID",
+          "text": "Deduplication on the change id, inside its period",
           "correct": true
         },
         {
@@ -608,10 +872,10 @@
         }
       ],
       "show": 4,
-      "explanation": "The participant stores the command ID and deduplicates later submissions with the same ID, so a command executes at most once; consuming an input is the other technique.",
+      "explanation": "The change id is the acting parties, the user and the command id; a repeat inside the deduplication period is refused. Consuming an input contract is the other technique.",
       "reference": {
-        "title": "Canton Network Application Architecture Design: Write",
-        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=The%20participant%20node%20stores%20the%20command%20ID%20and%20deduplicates%20later%20submissions"
+        "title": "Command Deduplication",
+        "url": "https://docs.canton.network/appdev/deep-dives/command-deduplication#:~:text=ensure%20such%20intended%20ledger%20changes%20are%20executed%20only%20once%20within%20the%20deduplication%20period"
       },
       "source": {
         "unitId": "T2-U3",
@@ -927,6 +1191,314 @@
         "topicId": "2.3",
         "eo": [],
         "origin": "mcq"
+      },
+      "curriculum_course": "T2"
+    },
+    {
+      "id": "T2-U3-c10",
+      "prompt": "Your design needs one component to hold the participant credentials and submit on the application's behalf. Which is it? (TSA2 2.3)",
+      "choices": [
+        {
+          "text": "The backend, which talks to the Ledger API",
+          "correct": true
+        },
+        {
+          "text": "The frontend, through the JSON endpoint",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer, which proxies calls",
+          "correct": false
+        },
+        {
+          "text": "PQS, which fronts every read and every write",
+          "correct": false
+        },
+        {
+          "text": "The Daml model, which exposes an API of its own",
+          "correct": false
+        },
+        {
+          "text": "An identity gateway placed in front of the participant",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Backends interact directly with the Ledger API and manage access to participant nodes.",
+      "reference": {
+        "title": "Application Architecture Design",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=interact%20directly%20with%20the%20Ledger%20API%20to%20manage%20access%20to%20participant%20nodes"
+      },
+      "source": {
+        "unitId": "T2-U3",
+        "lmsUnitId": "2626",
+        "topicId": "2.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T2"
+    },
+    {
+      "id": "T2-U3-c11",
+      "prompt": "An automation component and an integration service both need to read ledger data continuously. Which path should they take? (TSA2 2.3)",
+      "choices": [
+        {
+          "text": "PQS, queried as a database",
+          "correct": true
+        },
+        {
+          "text": "The Ledger API's active-contract stream",
+          "correct": false
+        },
+        {
+          "text": "The participant's own store, read directly",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer's sequenced event stream",
+          "correct": false
+        },
+        {
+          "text": "A replica of the private contract store, kept in step",
+          "correct": false
+        },
+        {
+          "text": "The completion stream, filtered down to the party",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "PQS is the recommended path for automation and integration components to reach ledger data.",
+      "reference": {
+        "title": "Application Architecture Design",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=recommended%20path%20for%20automation%20and%20integration%20components%20to%20access%20ledger%20data"
+      },
+      "source": {
+        "unitId": "T2-U3",
+        "lmsUnitId": "2626",
+        "topicId": "2.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T2"
+    },
+    {
+      "id": "T2-U3-c12",
+      "prompt": "A service needs a filtered, indexed view over ledger history. Why is the Ledger API a poor fit for it? (TSA2 2.3)",
+      "choices": [
+        {
+          "text": "It exposes current state and changes without filtering",
+          "correct": true
+        },
+        {
+          "text": "It serves only the contracts the submitter created itself",
+          "correct": false
+        },
+        {
+          "text": "It refuses a query that spans more than one party",
+          "correct": false
+        },
+        {
+          "text": "It keeps the whole transaction history for ever",
+          "correct": false
+        },
+        {
+          "text": "It returns identifiers, not payloads",
+          "correct": false
+        },
+        {
+          "text": "It answers one request per connection",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The Ledger API is optimized for exposing the current state of the ledger and the changes to it, unfiltered.",
+      "reference": {
+        "title": "Application Architecture Design",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=optimized%20for%20exposing%20the%20current%20state%20of%20the%20ledger%20and%20the%20changes%20to%20it%20without%20filtering"
+      },
+      "source": {
+        "unitId": "T2-U3",
+        "lmsUnitId": "2626",
+        "topicId": "2.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T2"
+    },
+    {
+      "id": "T2-U3-c13",
+      "prompt": "You are splitting a backend's on-ledger automation into pieces. What should each piece be? (TSA2 2.3)",
+      "choices": [
+        {
+          "text": "A unit of work it can finish on its own",
+          "correct": true
+        },
+        {
+          "text": "One piece per Daml party",
+          "correct": false
+        },
+        {
+          "text": "One piece per business process",
+          "correct": false
+        },
+        {
+          "text": "A step that may run only after the previous one commits",
+          "correct": false
+        },
+        {
+          "text": "A piece scoped to one participant node of the deployment",
+          "correct": false
+        },
+        {
+          "text": "A long-running task that holds its own ledger offset open",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Automation is modularized into well-defined, independent units of work it is guaranteed to complete.",
+      "reference": {
+        "title": "Application Architecture Design",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=independent%20units%20of%20work%20that%20the%20automation%20is%20guaranteed%20to%20complete"
+      },
+      "source": {
+        "unitId": "T2-U3",
+        "lmsUnitId": "2626",
+        "topicId": "2.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T2"
+    },
+    {
+      "id": "T2-U3-c14",
+      "prompt": "A heavy calculation already runs correctly in an existing system, and a workflow now needs its result. Which approach reuses it where it stands? (TSA2 2.3)",
+      "choices": [
+        {
+          "text": "In that system, reached by a backend service",
+          "correct": true
+        },
+        {
+          "text": "In Daml, validated on-ledger",
+          "correct": false
+        },
+        {
+          "text": "In the backend, ported across",
+          "correct": false
+        },
+        {
+          "text": "In the frontend, near the user",
+          "correct": false
+        },
+        {
+          "text": "In a choice body, called out through an oracle contract",
+          "correct": false
+        },
+        {
+          "text": "In the participant node, loaded as an extension",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Integration between off-ledger systems and the ledger is implemented via a backend service; the computation stays where it is.",
+      "reference": {
+        "title": "Application Architecture Design",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=implement%20integration%20between%20off-ledger%20systems%20and%20the%20ledger%20via%20a%20backend%20service"
+      },
+      "source": {
+        "unitId": "T2-U3",
+        "lmsUnitId": "2626",
+        "topicId": "2.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T2"
+    },
+    {
+      "id": "T2-U3-c15",
+      "prompt": "An application keeps one contract per completed workflow step so that users can look back over the history. What is the objection? (TSA2 2.3)",
+      "choices": [
+        {
+          "text": "Finished steps should not stay as active contracts",
+          "correct": true
+        },
+        {
+          "text": "An observer loses sight of a step once it ends",
+          "correct": false
+        },
+        {
+          "text": "A contract cannot carry the time at which a step ran",
+          "correct": false
+        },
+        {
+          "text": "Each step would need a participant node of its own",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer rejects a contract with no controller",
+          "correct": false
+        },
+        {
+          "text": "Only the submitting party would be able to read them",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "Information about completed workflow steps should not be held as active contracts; historic events serve that purpose.",
+      "reference": {
+        "title": "Application Architecture Design",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=avoid%20storing%20information%20about%20completed%20workflow%20steps%20in%20the%20form%20of%20active%20contracts"
+      },
+      "source": {
+        "unitId": "T2-U3",
+        "lmsUnitId": "2626",
+        "topicId": "2.3",
+        "eo": [],
+        "origin": "curriculum"
+      },
+      "curriculum_course": "T2"
+    },
+    {
+      "id": "T2-U3-c16",
+      "prompt": "A trader's screen must light up when a trade she started completes. Which component is responsible for telling her? (TSA2 2.3)",
+      "choices": [
+        {
+          "text": "The backend, which pushes the notification",
+          "correct": true
+        },
+        {
+          "text": "The frontend, polling the Ledger API",
+          "correct": false
+        },
+        {
+          "text": "The participant, over a socket",
+          "correct": false
+        },
+        {
+          "text": "The synchronizer, on commit",
+          "correct": false
+        },
+        {
+          "text": "PQS, which notifies its subscribers of new rows",
+          "correct": false
+        },
+        {
+          "text": "The Daml model, through a notification choice",
+          "correct": false
+        }
+      ],
+      "show": 4,
+      "explanation": "The read path of the backend delivers notifications about completed workflow steps to end-users.",
+      "reference": {
+        "title": "Application Architecture Design",
+        "url": "https://docs.canton.network/appdev/deep-dives/app-architecture-design#:~:text=deliver%20notifications%20about%20completed%20workflow%20steps%20to%20end-users"
+      },
+      "source": {
+        "unitId": "T2-U3",
+        "lmsUnitId": "2626",
+        "topicId": "2.3",
+        "eo": [],
+        "origin": "curriculum"
       },
       "curriculum_course": "T2"
     },

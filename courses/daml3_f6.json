@@ -544,8 +544,8 @@
       "show": 4,
       "explanation": "Deprecation in 3.4 left the Assistant working next to dpm for one more release; 3.5 removes it, which is why a 3.5 pipeline must call dpm.",
       "reference": {
-        "title": "Daml Assistant (3.4)",
-        "url": "https://archived.docs.digitalasset.com/build/3.4/component-howtos/smart-contracts/assistant.html#:~:text=Daml%20Assistant%20is%20deprecated%20from%203.4.x%2C%20and%20will%20be%20removed%20in%203.5"
+        "title": "Daml Assistant (Daml source, v3.4.11)",
+        "url": "https://github.com/digital-asset/daml/blob/v3.4.11/sdk/docs/manually-written/sdk/component-howtos/smart-contracts/assistant.rst#:~:text=Daml%20Assistant%20is%20deprecated%20from%203.4.x%2C%20and%20will%20be%20removed%20in"
       },
       "source": {
         "unitId": "F6-U3",
@@ -1050,8 +1050,8 @@
       "show": 4,
       "explanation": "Tokens now name a user, which is why `application_id` was renamed to `user_id`.",
       "reference": {
-        "title": "gRPC Ledger API Migration Guide: Application ID to User ID rename",
-        "url": "https://archived.docs.digitalasset.com/build/3.5/reference/lapi-migration-guide.html#:~:text=Application%20ID%20was%20already%20synonymous%20with%20the%20User%20ID"
+        "title": "Ledger API migration guide (Canton source)",
+        "url": "https://github.com/digital-asset/canton/blob/v3.7.1/docs-open/src/sphinx/sdk/reference/lapi-migration-guide.rst#:~:text=Application%20ID%20was%20already%20synonymous%20with%20the%20User%20ID"
       },
       "source": {
         "unitId": "F6-U4",

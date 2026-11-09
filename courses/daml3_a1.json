@@ -2078,7 +2078,7 @@
       "prompt": "A party saw a contract only through divulgence and now references it in its own command submissions. What is the status of relying on that? (Unit 6.1)",
       "choices": [
         {
-          "text": "Deprecated since Daml Connect 1.14",
+          "text": "Deprecated, since 2021",
           "correct": true
         },
         {
@@ -2103,10 +2103,10 @@
         }
       ],
       "show": 4,
-      "explanation": "Daml Connect 1.14 officially deprecated the use of divulged contracts during interpretation, because it is incompatible with participant pruning: a party that learned of a contract through divulgence may never be told of its archival.",
+      "explanation": "Use of divulged contracts in later transactions is listed as stable but deprecated, since 2021-06-16; a party should not rely on a contract it only ever saw through divulgence.",
       "reference": {
-        "title": "Daml Connect 1.14.0 release notes",
-        "url": "https://daml.com/release-notes/1.14.0#:~:text=the%20behaviour%20is%20officially%20deprecated"
+        "title": "Feature and component statuses: Ledger API",
+        "url": "https://docs.daml.com/2.7.5/support/component-statuses.html#:~:text=Use%20of%20divulged%20contracts%20in%20later%20transactions"
       },
       "source": {
         "unitId": "A1-U6",
