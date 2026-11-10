@@ -1463,7 +1463,7 @@
       "prompt": "A trader's screen must light up when a trade she started completes. Which component is responsible for telling her? (TSA2 2.3)",
       "choices": [
         {
-          "text": "The backend, which pushes the notification",
+"text": "The backend, which delivers the notification",
           "correct": true
         },
         {

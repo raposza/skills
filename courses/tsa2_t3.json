@@ -2868,7 +2868,7 @@
     },
     {
       "id": "T3-U3-c17",
-      "prompt": "A read-only dashboard is to show what one party can see on the ledger. Which single right is enough for it? (TSA2 3.3)",
+"prompt": "A read-only dashboard is to show what one party can see on the ledger. Which is the least right that is enough for it? (TSA2 3.3)",
       "choices": [
         {
           "text": "The right to read as that party",
