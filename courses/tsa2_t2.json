@@ -1284,7 +1284,7 @@
     },
     {
       "id": "T2-U3-c12",
-      "prompt": "A service needs a filtered, indexed view over ledger history. Why is the Ledger API a poor fit for it? (TSA2 2.3)",
+      "prompt": "A service needs an application-specific, indexed view over ledger history. Why is the Ledger API a poor fit? (TSA2 2.3)",
       "choices": [
         {
           "text": "It exposes current state and changes without filtering",
