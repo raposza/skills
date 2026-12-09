@@ -20,7 +20,7 @@ The cards are played in file order, every run; a redo of the missed cards keeps 
 | Syntax | Strict JSON (RFC 8259): no comments, no trailing commas |
 | Extension | `.json` |
 | One file | One course |
-| Unknown fields | Not allowed. They are a validation error (catches typos such as `explaination`). New required fields, or changed meaning, require a new `schemaVersion`; optional fields can be added within version 1 (`curriculum_course`, added 2026-10-11; `reference`, added 2026-10-14). Exception: `source`, see 3.5 |
+| Unknown fields | Not allowed. They are a validation error (catches typos such as `explaination`). New required fields, or changed meaning, require a new `schemaVersion`; optional fields can be added within version 1 (`curriculum_course`, added 2026-10-11; `reference`, added 2026-10-14; `explanation` on a choice, added 2026-12-06). Exception: `source`, see 3.5 |
 
 ---
 
@@ -34,7 +34,7 @@ The cards are played in file order, every run; a redo of the missed cards keeps 
     {
       id
       prompt
-      choices: [ { text, correct }, ... ]
+      choices: [ { text, correct, explanation? }, ... ]
       show?
       explanation?
       source?: { unitId?, lmsUnitId?, topicId?, eo?, origin? }
@@ -87,6 +87,7 @@ The cards are played in file order, every run; a redo of the missed cards keeps 
 |---|---|---|---|
 | `text` | string | yes | Non-empty, no leading or trailing whitespace. Unique within the card (exact, case-sensitive comparison) |
 | `correct` | boolean | yes | JSON `true` / `false`, never the strings `"true"` / `"false"` |
+| `explanation` | string | no | Non-empty if present. Why this choice is right, or what it gets wrong. Shown under the choice once the card is answered |
 
 ### 3.5 `source` (informational)
 
@@ -121,13 +122,13 @@ A validator must also check these:
 2. `choices[].text` is unique within a card.
 3. `choices[].text` has no leading or trailing whitespace.
 4. If `show` is present, `show ≤ choices.length`.
-5. Backticks come in pairs in `prompt`, `explanation` and every `choices[].text` (see 5), and so do ```` ``` ```` code fences.
+5. Backticks come in pairs in `prompt`, `explanation`, every `choices[].text` and every `choices[].explanation` (see 5), and so do ```` ``` ```` code fences.
 
 ---
 
 ## 5. Text conventions
 
-These apply to `prompt`, `choices[].text` and `explanation`.
+These apply to `prompt`, `choices[].text`, `choices[].explanation` and `explanation`.
 
 - **Plain text.** HTML is never interpreted; `<b>` is shown as the literal characters `<b>`.
 - **Inline code.** Wrap it in single backticks: `` `acc with balance = 0.0` ``. Backticks must come in pairs. A literal
@@ -155,6 +156,8 @@ These apply to `prompt`, `choices[].text` and `explanation`.
 - **Self-contained choices.** Every choice must make sense on its own. It may be shown with any subset of the others, so
   never write "None of the above", "All of the above" or "Both A and B".
 - **Explanation** says *why*, not only *what*. It is shown after wrong answers too, so it should teach the point.
+- **Explanations per choice.** An `explanation` on each choice says why the right one is right and what each wrong
+  one gets wrong. The player shows it under the choice after the answer, for every choice displayed.
 - **Card id convention** in the Daml example: `<course>-<unit>-<topic>-c<nn>`, e.g. `F1-U1-1.1-c01`. The format does not
   enforce it.
 
@@ -274,7 +277,8 @@ These apply to `prompt`, `choices[].text` and `explanation`.
       "required": ["text", "correct"],
       "properties": {
         "text": { "type": "string", "minLength": 1 },
-        "correct": { "type": "boolean" }
+        "correct": { "type": "boolean" },
+        "explanation": { "type": "string", "minLength": 1 }
       }
     },
     "reference": {

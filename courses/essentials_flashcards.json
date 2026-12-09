@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "course": {"title": "Essentials – Flashcards"},
+  "cards": [
+    {
+      "id": "ESS-1-c01",
+      "prompt": "What is a ledger?",
+      "choices": [
+        {"text": "A record of who owns what and who owes what to whom", "correct": true, "explanation": "That is the definition: a ledger records holdings and obligations."},
+        {"text": "A program that carries out an agreement between firms", "correct": false, "explanation": "That is a smart contract, which acts on a ledger; the ledger is the record itself."},
+        {"text": "A network of computers run by different organizations", "correct": false, "explanation": "That is how a distributed ledger is kept, not what a ledger is."},
+        {"text": "A list of the trades a firm plans to make this week", "correct": false, "explanation": "A ledger records what is owned and owed, not what is planned."}
+      ],
+      "source": {"lesson": "why-canton", "units": ["KU-A01.001"]}
+    },
+    {
+      "id": "ESS-1-c02",
+      "prompt": "Why is there nothing to reconcile when two firms rely on one shared ledger?",
+      "choices": [
+        {"text": "There is only one record, so no two versions to compare", "correct": true, "explanation": "Reconciliation compares separate copies; with one shared record there is only one version."},
+        {"text": "The shared ledger corrects each firm's own records every night", "correct": false, "explanation": "A shared ledger replaces the separate copies; it does not patch them."},
+        {"text": "Each firm sees only its own trades, never the other's", "correct": false, "explanation": "That is confidentiality; it is not why reconciliation disappears."},
+        {"text": "A trusted third party checks both records on their behalf", "correct": false, "explanation": "No third party is involved; the point is that there is a single record."}
+      ],
+      "source": {"lesson": "why-canton", "units": ["KU-A01.001"]}
+    },
+    {
+      "id": "ESS-1-c03",
+      "prompt": "What is a smart contract?",
+      "choices": [
+        {"text": "An agreement in program form that the ledger carries out as written", "correct": true, "explanation": "A smart contract records an agreement and the actions it allows; the ledger follows the program, not someone's reading of it."},
+        {"text": "A legal agreement that both parties sign electronically and file", "correct": false, "explanation": "An electronically signed document is not a program that the ledger carries out."},
+        {"text": "A contract whose terms stay hidden from the very parties who sign it", "correct": false, "explanation": "The parties can know the rules; what matters is that the ledger follows them exactly."},
+        {"text": "Software that negotiates the terms of a deal between two firms on their behalf", "correct": false, "explanation": "A smart contract carries out agreed rules; it does not negotiate them."}
+      ],
+      "source": {"lesson": "why-canton", "units": ["KU-A02.001"]}
+    },
+    {
+      "id": "ESS-1-c04",
+      "prompt": "Which problem does Canton address that most public blockchains do not?",
+      "choices": [
+        {"text": "One shared ledger, with each party seeing only its own data", "correct": true, "explanation": "That is what Canton offers: one synchronized record, and each party sees only the data it is entitled to."},
+        {"text": "Making every transaction visible to every participant on the network", "correct": false, "explanation": "That is how most public blockchains work, and it is the problem Canton addresses, not its answer."},
+        {"text": "Letting one firm change the shared ledger on its own authority", "correct": false, "explanation": "On a distributed ledger no single operator can change the record alone."},
+        {"text": "Removing the rules from contracts so that trades settle faster", "correct": false, "explanation": "Canton enforces the rules the parties agreed; it does not remove them."}
+      ],
+      "source": {"lesson": "why-canton", "units": ["KU-A01.002", "KU-A01.003"]}
+    },
+    {
+      "id": "ESS-2-c01",
+      "prompt": "What makes a digital asset more than an entry in a database?",
+      "choices": [
+        {"text": "It changes hands only under rules the ledger enforces", "correct": true, "explanation": "Nobody can simply edit it; every change follows the rules the asset carries."},
+        {"text": "It always represents an amount of cash held at a bank", "correct": false, "explanation": "A digital asset can represent cash, a bond, a fund share, or a right or an obligation."},
+        {"text": "It can never be transferred once it has been created", "correct": false, "explanation": "It can change hands, but only under the ledger's rules."},
+        {"text": "It is stored by one trusted bank on behalf of everyone", "correct": false, "explanation": "What matters is the rules the ledger enforces, not who stores the record."}
+      ],
+      "source": {"lesson": "digital-assets", "units": ["KU-A02.002"]}
+    },
+    {
+      "id": "ESS-2-c02",
+      "prompt": "In Daml, what is a template?",
+      "choices": [
+        {"text": "A standard form stating a contract's data, parties and choices", "correct": true, "explanation": "Every contract is made from a template, like a filled-in copy of a form."},
+        {"text": "One particular contract that is active on the ledger right now", "correct": false, "explanation": "That is a contract; it is made from a template."},
+        {"text": "An action that a party takes on an existing contract", "correct": false, "explanation": "That is a choice; the template declares which choices exist."},
+        {"text": "The legal document that accompanies a contract and explains it", "correct": false, "explanation": "A template is Daml code that the ledger runs, not a legal document."}
+      ],
+      "source": {"lesson": "digital-assets", "units": ["KU-A02.003"]}
+    },
+    {
+      "id": "ESS-2-c03",
+      "prompt": "Northbank's bond goes to Harbour Fund. What happens to the contract saying that Northbank holds it?",
+      "choices": [
+        {"text": "It is archived, and a new one for Harbour Fund is created", "correct": true, "explanation": "A contract never changes: an action archives it and creates new ones in its place."},
+        {"text": "Its holder is edited from Northbank to Harbour Fund", "correct": false, "explanation": "Contracts never change; the old one is archived and a new one created."},
+        {"text": "It stays active beside a new contract for Harbour Fund", "correct": false, "explanation": "Then both would hold the bond; the old contract is archived."},
+        {"text": "It stays active until Northbank archives it by hand later on", "correct": false, "explanation": "The archive happens in the same transaction that creates Harbour Fund's holding."}
+      ],
+      "source": {"lesson": "digital-assets", "units": ["KU-A02.003"]}
+    },
+    {
+      "id": "ESS-2-c04",
+      "prompt": "A trade was carried out on the ledger exactly as its contract says. What does that establish?",
+      "choices": [
+        {"text": "That it behaved as written, not that it binds in law", "correct": true, "explanation": "The ledger guarantees behaviour; whether the arrangement binds in law is for the legal documents, the governing law and the courts."},
+        {"text": "That a court will enforce the trade if it is challenged", "correct": false, "explanation": "Enforceability is decided by the legal documents, the governing law and the courts, not by the ledger."},
+        {"text": "That the parties also signed a legal agreement for it", "correct": false, "explanation": "Agreeing to a contract on the ledger is not the same as signing a legal agreement."},
+        {"text": "That no legal review of the contract is needed any more", "correct": false, "explanation": "Someone still has to check that the contract matches what was agreed and what the law requires."}
+      ],
+      "source": {"lesson": "digital-assets", "units": ["KU-A02.005"]}
+    },
+    {
+      "id": "ESS-3-c01",
+      "prompt": "What is a party on the ledger?",
+      "choices": [
+        {"text": "An identity that holds rights and obligations, such as a fund", "correct": true, "explanation": "That is the definition; a party can be a bank, a fund or a trading desk, and contracts name the parties they involve."},
+        {"text": "A computer that stores contracts for the organization running it", "correct": false, "explanation": "A party is an identity, not a machine."},
+        {"text": "A contract between two organizations that trade with each other", "correct": false, "explanation": "A contract names parties; a party is who holds the rights and obligations."},
+        {"text": "A change recorded on the ledger by one or more organizations", "correct": false, "explanation": "That is a transaction."}
+      ],
+      "source": {"lesson": "parties-and-transactions", "units": ["KU-A03.001"]}
+    },
+    {
+      "id": "ESS-3-c02",
+      "prompt": "What does it mean for a party to be a signatory of a contract?",
+      "choices": [
+        {"text": "It must authorize the contract's creation and is bound by it", "correct": true, "explanation": "The signatories are the parties whose consent the contract rests on."},
+        {"text": "It has signed the matching legal agreement outside the ledger", "correct": false, "explanation": "Signatory is a ledger role; it says nothing about a legal signature."},
+        {"text": "It can see the contract but cannot exercise any of its choices", "correct": false, "explanation": "That describes an observer."},
+        {"text": "It may exercise one particular choice named in the template", "correct": false, "explanation": "That describes a controller."}
+      ],
+      "source": {"lesson": "parties-and-transactions", "units": ["KU-A02.004"]}
+    },
+    {
+      "id": "ESS-3-c03",
+      "prompt": "A custodian must see a bond holding but must not be able to move it. Which role fits?",
+      "choices": [
+        {"text": "Observer", "correct": true, "explanation": "An observer can see the contract but cannot exercise its choices unless it is also a controller."},
+        {"text": "Signatory", "correct": false, "explanation": "A signatory must authorize the contract and is bound by it, which is far more than seeing it."},
+        {"text": "Controller", "correct": false, "explanation": "A controller may exercise a choice; as controller of Transfer the custodian could move the bond."},
+        {"text": "None needed", "correct": false, "explanation": "A contract is visible to the parties it names, not to every party on the network."}
+      ],
+      "source": {"lesson": "parties-and-transactions", "units": ["KU-A02.004"]}
+    },
+    {
+      "id": "ESS-3-c04",
+      "prompt": "What is a transaction?",
+      "choices": [
+        {"text": "One change to the ledger, made of one or more actions", "correct": true, "explanation": "Creating contracts, exercising choices and archiving contracts; the actions of one transaction belong and are recorded together."},
+        {"text": "A single contract between parties, stored on the ledger", "correct": false, "explanation": "One transaction can create and archive several contracts."},
+        {"text": "A message between two firms sent outside the ledger", "correct": false, "explanation": "A transaction is a change to the ledger itself."},
+        {"text": "The day's changes, collected and applied all at once", "correct": false, "explanation": "Each transaction is one change on its own."}
+      ],
+      "source": {"lesson": "parties-and-transactions", "units": ["KU-A03.002"]}
+    },
+    {
+      "id": "ESS-4-c01",
+      "prompt": "When does the ledger accept a change?",
+      "choices": [
+        {"text": "When every party whose authority it needs has given it", "correct": true, "explanation": "That is the signatories of each contract it creates and the controller of each choice it exercises; without their authority it is rejected."},
+        {"text": "When a majority of the parties on the network approve it", "correct": false, "explanation": "Only the parties whose authority the change needs count; the others are not asked."},
+        {"text": "When any one party named in the contract asks for it", "correct": false, "explanation": "Every party whose authority is needed must have given it."},
+        {"text": "When the party asking for it is trusted by the others", "correct": false, "explanation": "Trust is not the test; the authority the contracts require is."}
+      ],
+      "source": {"lesson": "privacy-authorization-atomicity", "units": ["KU-A03.004"]}
+    },
+    {
+      "id": "ESS-4-c02",
+      "prompt": "A bond is delivered against a payment in one transaction, and the payment fails. What happens to the delivery?",
+      "choices": [
+        {"text": "It fails too, and neither leg takes effect", "correct": true, "explanation": "All actions in a transaction take effect together, or none of them does."},
+        {"text": "It goes ahead, and the payment is retried", "correct": false, "explanation": "Then one side would have delivered without being paid; atomicity prevents that."},
+        {"text": "It goes ahead, and the seller claims later", "correct": false, "explanation": "Neither leg takes effect, so there is nothing to claim."},
+        {"text": "It goes ahead and is reversed the next day", "correct": false, "explanation": "Nothing needs reversing: the delivery never took effect."}
+      ],
+      "source": {"lesson": "privacy-authorization-atomicity", "units": ["KU-A03.003"]}
+    },
+    {
+      "id": "ESS-4-c03",
+      "prompt": "Who receives a part of a transaction?",
+      "choices": [
+        {"text": "Each stakeholder of a contract it concerns, that part only", "correct": true, "explanation": "Of the other parts a party sees neither the content nor who else took part."},
+        {"text": "Every party on the network, since all share one ledger", "correct": false, "explanation": "Firms that are not involved see nothing of it."},
+        {"text": "Every party involved in any part, the whole transaction", "correct": false, "explanation": "A party involved in one part does not see the others."},
+        {"text": "Only the party that started the transaction, nobody else", "correct": false, "explanation": "Every stakeholder of a contract concerned receives its part."}
+      ],
+      "source": {"lesson": "privacy-authorization-atomicity", "units": ["KU-A03.005"]}
+    },
+    {
+      "id": "ESS-4-c04",
+      "prompt": "Who are the stakeholders of a contract?",
+      "choices": [
+        {"text": "Its signatories and its observers", "correct": true, "explanation": "That is the definition; they are the parties that receive the parts of transactions concerning it."},
+        {"text": "Every party on the same network", "correct": false, "explanation": "Stakeholders are defined by the contract's roles, not by the network."},
+        {"text": "Only the party that created it", "correct": false, "explanation": "Every signatory and every observer is a stakeholder."},
+        {"text": "Any party that traded with a signatory", "correct": false, "explanation": "Earlier trades do not make a party a stakeholder of this contract."}
+      ],
+      "source": {"lesson": "privacy-authorization-atomicity", "units": ["KU-A03.005"]}
+    },
+    {
+      "id": "ESS-5-c01",
+      "prompt": "What does a participant node do?",
+      "choices": [
+        {"text": "Hosts parties: keeps their contracts, checks their transactions", "correct": true, "explanation": "It also connects the organization's applications to the ledger; on the Canton Network it is called a validator node."},
+        {"text": "Puts every transaction on the network into one agreed order", "correct": false, "explanation": "That is what a synchronizer does."},
+        {"text": "Stores a full copy of the whole ledger for its organization", "correct": false, "explanation": "A participant node stores only the contracts of the parties it hosts."},
+        {"text": "Writes the Daml contracts that its organization needs in order to trade", "correct": false, "explanation": "Contracts are written in Daml by people; the node stores them and checks transactions for its parties."}
+      ],
+      "source": {"lesson": "architecture", "units": ["KU-B01.001"]}
+    },
+    {
+      "id": "ESS-5-c02",
+      "prompt": "Which node holds the whole Canton ledger?",
+      "choices": [
+        {"text": "None; together the nodes keep one consistent ledger", "correct": true, "explanation": "Each node holds only its own parties' contracts; there is no node that sees it all."},
+        {"text": "The node of the largest participant on the network", "correct": false, "explanation": "No single node holds the whole ledger, however large its owner."},
+        {"text": "Every node, each keeping its own full copy of it", "correct": false, "explanation": "That is how most public blockchains work, not Canton."},
+        {"text": "A central node run by the operator of the network", "correct": false, "explanation": "There is no central database holding everything."}
+      ],
+      "source": {"lesson": "architecture", "units": ["KU-A01.005"]}
+    },
+    {
+      "id": "ESS-5-c03",
+      "prompt": "What can a synchronizer read of the transactions it puts in order?",
+      "choices": [
+        {"text": "Nothing of their content: it passes encrypted messages", "correct": true, "explanation": "It orders transactions and coordinates their confirmation without being able to read them."},
+        {"text": "Everything, so that it can check the authorization", "correct": false, "explanation": "It cannot read the content; the participant nodes check the transactions that concern them."},
+        {"text": "The amounts moved, but not the names of the parties", "correct": false, "explanation": "It can read no part of the content."},
+        {"text": "All of the content, which it is then bound to keep secret", "correct": false, "explanation": "It cannot read the content at all; secrecy does not depend on its discretion."}
+      ],
+      "source": {"lesson": "architecture", "units": ["KU-B02.001"]}
+    },
+    {
+      "id": "ESS-5-c04",
+      "prompt": "Two firms' applications run on different participant nodes. When can they take part in one transaction that commits for both or for neither?",
+      "choices": [
+        {"text": "When their nodes are connected to a shared synchronizer", "correct": true, "explanation": "Then the transaction commits for all of them or for none, and each sees only its own part."},
+        {"text": "Only when one firm runs both of the applications", "correct": false, "explanation": "Applications of different organizations can take part in one transaction."},
+        {"text": "Only when both firms use the same participant node", "correct": false, "explanation": "Each firm keeps its own node; sharing a synchronizer is what is needed."},
+        {"text": "Never: each firm's transactions always stay separate", "correct": false, "explanation": "Sharing a synchronizer is exactly what makes it possible."}
+      ],
+      "source": {"lesson": "architecture", "units": ["KU-B02.002"]}
+    },
+    {
+      "id": "ESS-6-c01",
+      "prompt": "What is Daml?",
+      "choices": [
+        {"text": "The language in which the contracts are written", "correct": true, "explanation": "Daml is the language; Canton runs Daml contracts across organizations."},
+        {"text": "The software that runs contracts across organizations", "correct": false, "explanation": "That is Canton, the protocol and its software."},
+        {"text": "The public network joined through the Global Synchronizer", "correct": false, "explanation": "That is the Canton Network."},
+        {"text": "The foundation that governs the Global Synchronizer", "correct": false, "explanation": "That is the Canton Foundation."}
+      ],
+      "source": {"lesson": "network-and-applications", "units": ["KU-A01.004"]}
+    },
+    {
+      "id": "ESS-6-c02",
+      "prompt": "Who runs the Global Synchronizer, and who governs it?",
+      "choices": [
+        {"text": "Super Validators run it; the Canton Foundation governs it", "correct": true, "explanation": "Independent organizations, the Super Validators, run the public synchronizer of the Canton Network; the Canton Foundation governs it."},
+        {"text": "The Canton Foundation runs it; Super Validators govern it", "correct": false, "explanation": "It is the other way round."},
+        {"text": "Every validator node runs it, and nobody at all governs it", "correct": false, "explanation": "Super Validators run it, and the Canton Foundation governs it."},
+        {"text": "A single bank runs it, and that bank's own board governs it", "correct": false, "explanation": "It is run by independent organizations, not by one firm."}
+      ],
+      "source": {"lesson": "network-and-applications", "units": ["KU-E01.001"]}
+    },
+    {
+      "id": "ESS-6-c03",
+      "prompt": "A tokenized money market fund from one provider is posted as collateral to meet a margin call on another provider's application. What lets this happen in one atomic transaction?",
+      "choices": [
+        {"text": "The Global Synchronizer, with no bridge between them", "correct": true, "explanation": "Assets and applications of different providers can be combined in one atomic transaction through it."},
+        {"text": "A bridge that copies the fund token to the other application", "correct": false, "explanation": "No bridge is needed: both take part in one transaction."},
+        {"text": "A reconciliation between the two providers at the end of the day", "correct": false, "explanation": "The transaction is atomic; there is nothing to reconcile afterwards."},
+        {"text": "Moving both applications onto one firm's participant node", "correct": false, "explanation": "Each provider keeps its own application."}
+      ],
+      "source": {"lesson": "network-and-applications", "units": ["KU-E01.002"]}
+    },
+    {
+      "id": "ESS-6-c04",
+      "prompt": "Which of these remains the institution's responsibility rather than Canton's?",
+      "choices": [
+        {"text": "Whether its contracts do what they are meant to do", "correct": true, "explanation": "Canton runs contracts as written; whether they are the right contracts stays with the institution."},
+        {"text": "Running each contract exactly as it is written", "correct": false, "explanation": "Canton provides that."},
+        {"text": "Committing each transaction completely or not at all", "correct": false, "explanation": "Canton provides that."},
+        {"text": "Giving each party only the data it is entitled to see", "correct": false, "explanation": "Canton provides that."}
+      ],
+      "source": {"lesson": "network-and-applications", "units": ["KU-A01.007", "KU-A01.008"]}
+    },
+    {
+      "id": "ESS-IP-c01",
+      "prompt": "Northbank delivers a bond to Harbour Fund, which pays with cash held in an application run by Quay Bank; both legs are in one transaction. The cash leg is rejected. What does Northbank end up with?",
+      "choices": [
+        {"text": "Its bond, unchanged: neither leg took effect", "correct": true, "explanation": "Both legs are in one transaction, so both take effect or neither does."},
+        {"text": "The cash from Harbour Fund, but no longer the bond", "correct": false, "explanation": "The cash leg was rejected, and atomicity stops the bond leg too."},
+        {"text": "Neither the bond nor the cash from Harbour Fund", "correct": false, "explanation": "The bond leg never took effect, so Northbank still holds the bond."},
+        {"text": "A claim against Harbour Fund for the unpaid cash", "correct": false, "explanation": "Nothing was delivered, so nothing is owed."}
+      ],
+      "source": {"integration": true, "units": ["KU-A03.003", "KU-B02.002"]}
+    },
+    {
+      "id": "ESS-IP-c02",
+      "prompt": "Northbank delivers a bond to Harbour Fund, which pays with cash held in an application run by Quay Bank; both legs are in one transaction. The trade succeeds. A fourth firm on the same network, not involved, looks for it. What does it see?",
+      "choices": [
+        {"text": "Nothing of the trade at all", "correct": true, "explanation": "Firms that are not stakeholders receive no part of the transaction."},
+        {"text": "The amounts, but not the names", "correct": false, "explanation": "It receives no part of the transaction at all."},
+        {"text": "The names, but not the amounts", "correct": false, "explanation": "It does not even learn who took part."},
+        {"text": "Everything, once it has settled", "correct": false, "explanation": "Settlement does not make the trade visible to others."}
+      ],
+      "source": {"integration": true, "units": ["KU-A03.005"]}
+    },
+    {
+      "id": "ESS-IP-c03",
+      "prompt": "Northbank delivers a bond to Harbour Fund, which pays with cash held in an application run by Quay Bank; both legs are in one transaction. Quay Bank is a stakeholder only in the cash leg. What does it receive?",
+      "choices": [
+        {"text": "The cash leg, and nothing of the bond leg", "correct": true, "explanation": "Each party receives only the parts concerning its contracts; of the bond leg it sees neither content nor participants."},
+        {"text": "The whole transaction, bond leg included", "correct": false, "explanation": "Quay Bank is not a stakeholder in the bond leg, so it does not receive it."},
+        {"text": "Nothing, as it is neither buyer nor seller", "correct": false, "explanation": "It is a stakeholder in the cash contracts and receives that part."},
+        {"text": "The bond leg, but nothing of the cash leg", "correct": false, "explanation": "It is the other way round: it receives the part it is a stakeholder in."}
+      ],
+      "source": {"integration": true, "units": ["KU-A03.005"]}
+    },
+    {
+      "id": "ESS-IP-c04",
+      "prompt": "Northbank delivers a bond to Harbour Fund, which pays with cash held in an application run by Quay Bank; both legs are in one transaction. The new bond holding names Harbour Fund as a signatory. Northbank tries to complete the transfer without Harbour Fund's authority. What happens?",
+      "choices": [
+        {"text": "The ledger rejects it for lack of Harbour Fund's authority", "correct": true, "explanation": "No contract can name a party as signatory without that party's authority."},
+        {"text": "It succeeds, because Northbank controls the Transfer choice", "correct": false, "explanation": "Controlling the choice is not enough when the new contract needs Harbour Fund's authority."},
+        {"text": "It succeeds, and Harbour Fund may reject the bond later", "correct": false, "explanation": "Without Harbour Fund's authority the new holding is never created."},
+        {"text": "It succeeds once Quay Bank authorizes it for Harbour Fund", "correct": false, "explanation": "No party can give another party's authority."}
+      ],
+      "source": {"integration": true, "units": ["KU-A02.004", "KU-A03.004"]}
+    },
+    {
+      "id": "ESS-IP-c05",
+      "prompt": "Northbank delivers a bond to Harbour Fund, which pays with cash held in an application run by Quay Bank; both legs are in one transaction. It settles. Later Harbour Fund says the trade breached its investment mandate and wants it undone. Which statement is right?",
+      "choices": [
+        {"text": "The ledger shows what was done; undoing it is a legal question", "correct": true, "explanation": "The ledger guarantees behaviour; mandates, legal agreements and the law remain with the institutions."},
+        {"text": "The ledger undoes the trade, since it is the record of what happened", "correct": false, "explanation": "The ledger carries out contracts as written; it does not rule on mandates."},
+        {"text": "Canton would have refused a trade that breached the mandate", "correct": false, "explanation": "Whether contracts and actions fit a mandate is the institution's responsibility, not Canton's."},
+        {"text": "The Canton Foundation decides, as it governs the network", "correct": false, "explanation": "The Foundation governs the Global Synchronizer, not the trades between parties."}
+      ],
+      "source": {"integration": true, "units": ["KU-A02.005", "KU-A01.008"]}
+    }
+  ]
+}

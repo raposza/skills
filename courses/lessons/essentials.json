@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "path": {
+    "title": "Essentials",
+    "qualification": "Q-ESS",
+    "flashcards": "essentials_flashcards",
+    "summary": "Canton in plain language: what it is, which problems it addresses and how it works, for anyone who works with it, from executives and lawyers to risk professionals and engineers. No prior knowledge needed."
+  },
+  "lessons": [
+    {
+      "id": "why-canton",
+      "title": "Why Canton exists",
+      "minutes": 5,
+      "objectives": ["OBJ-E00", "OBJ-E01"],
+      "units": ["KU-A01.001", "KU-A02.001", "KU-A01.002", "KU-A01.003"],
+      "body": [
+        {"p": "Canton lets organizations that do not fully trust one another keep one shared ledger. It is both a protocol and the software that implements it. Every change to the ledger follows rules the parties have agreed in advance, each party sees only the part of the ledger it is entitled to, and all of them end up with the same record without having to reconcile it afterwards."},
+        {"p": "This lesson takes that definition apart: what a ledger is, why sharing one is hard, and what Canton does differently. One simple trade runs through it: Northbank sells a bond to Harbour Fund, and Harbour Fund pays in cash."},
+        {"h": "Ledgers"},
+        {"p": "A ledger is a record of who owns what and who owes what to whom. Every bank and every fund keeps ledgers: accounts, positions, obligations to clients and to other firms."},
+        {"p": "After the trade, Northbank writes it into its ledger and Harbour Fund writes it into its own. Then people on both sides compare the two records to make sure they agree. This is reconciliation. When the records disagree, someone has to find out why, and until they do, neither firm is quite sure who owns what."},
+        {"p": "Multiply that by thousands of trades a day and many counterparties, and reconciliation becomes a large and permanent cost."},
+        {"h": "One shared record"},
+        {"p": "A shared ledger is one record that several organizations rely on together, instead of each keeping its own copy and reconciling it against the others'. If Northbank and Harbour Fund both rely on the same record of their trade, there is nothing to reconcile: there is only one version."},
+        {"h": "Smart contracts"},
+        {"p": "A smart contract is a program that records an agreement and the actions it allows, and that the ledger carries out exactly as written. The bond can state who holds it and what the holder may do with it. When an action is taken, the ledger follows the program, not someone's reading of it."},
+        {"h": "Distributed ledgers and blockchains"},
+        {"p": "A distributed ledger is a shared ledger kept on computers run by different organizations, with no single operator able to change it alone. A blockchain is one kind of distributed ledger."},
+        {"p": "On most public blockchains every node stores and can read every transaction. That openness is part of how they work, but it is a problem for finance. No bank wants its trades, its positions or its clients visible to every other participant, competitors included."},
+        {"h": "What Canton offers"},
+        {"p": "Canton gives organizations one synchronized ledger in which each party sees only the data it is entitled to. Northbank and Harbour Fund share one record of their trade, so there is nothing to reconcile, while other firms using the same network do not see it."},
+        {"p": "The rest of this course explains how that works, in business terms."},
+        {"h": "In short"},
+        {"ul": ["A ledger records who owns what and who owes what to whom.", "A shared ledger replaces separate copies that must be reconciled.", "A smart contract is an agreement that the ledger carries out exactly as written.", "On most public blockchains everyone can read everything; Canton keeps one synchronized record in which each party sees only its own data."]}
+      ]
+    },
+    {
+      "id": "digital-assets",
+      "title": "Digital assets and executable contracts",
+      "minutes": 5,
+      "objectives": ["OBJ-E03", "OBJ-E08"],
+      "units": ["KU-A02.002", "KU-A02.003", "KU-A02.005"],
+      "body": [
+        {"h": "What a digital asset is"},
+        {"p": "A digital asset is a record on a ledger that represents something of value, such as cash, a bond or a fund share, or a right or an obligation. What makes it more than an entry in a database is that it changes hands only under rules the ledger enforces."},
+        {"p": "Northbank's bond is such an asset. On the ledger it is a record saying that Northbank holds it. Nobody can simply edit that record to say that Harbour Fund holds it instead; the change has to follow the rules the asset carries."},
+        {"h": "Templates and contracts"},
+        {"p": "The contracts on a Canton ledger are written in a language called Daml. In Daml every contract is made from a template. A template is like a standard form: it states what data the contract holds, which parties it involves, and which actions it allows. Those actions are called choices."},
+        {"p": "A contract is one filled-in copy of the form. The bond template describes bonds in general; Northbank's holding of one particular bond is a contract made from it."},
+        {"h": "Contracts never change"},
+        {"p": "A contract on the ledger never changes. When something has to change, an action archives the contract and creates new ones in its place."},
+        {"p": "When Northbank's bond goes to Harbour Fund, Northbank's holding is not edited. The contract saying that Northbank holds the bond is archived, and a new contract saying that Harbour Fund holds it is created."},
+        {"h": "What the ledger guarantees, and what it does not"},
+        {"p": "Because the ledger carries out each contract exactly as written, everyone involved can rely on the contract behaving as its code says. That is a strong guarantee, but it is a guarantee about behaviour, not about law."},
+        {"p": "Agreeing to a contract on the ledger is not the same as signing a legal agreement. Whether the arrangement binds in law, and what remedies exist when something goes wrong, is decided by the legal documents, the governing law and the courts."},
+        {"p": "If Northbank and Harbour Fund came to dispute their trade, the ledger would show exactly what was done and under which rules. Whether a court would enforce the trade is a legal question, and the ledger does not answer it."},
+        {"p": "That is why lawyers and risk professionals have a part in this work: someone has to check that what a contract does matches what the parties agreed and what the law requires."},
+        {"h": "In short"},
+        {"ul": ["A digital asset represents value, a right or an obligation, and changes hands only under rules the ledger enforces.", "A Daml contract is made from a template that states its data, its parties and its choices.", "A contract never changes: an action archives it and creates new ones.", "The ledger guarantees how a contract behaves, not whether it binds in law."]}
+      ]
+    },
+    {
+      "id": "parties-and-transactions",
+      "title": "Parties, rights and transactions",
+      "minutes": 5,
+      "objectives": ["OBJ-E04"],
+      "units": ["KU-A03.001", "KU-A02.004", "KU-A03.002"],
+      "body": [
+        {"h": "Parties"},
+        {"p": "A party is an identity on the ledger that holds rights and obligations, such as a bank, a fund or a trading desk. Northbank and Harbour Fund are parties. So is the bond's issuer, and so may be a custodian."},
+        {"p": "Every contract names the parties it involves, and the role each party plays decides what it may see and do. There are three roles to know."},
+        {"h": "Signatories"},
+        {"p": "A signatory must authorize a contract's creation and is bound by it. A contract cannot name a party as signatory without that party's authority. The signatories are the parties whose consent the contract rests on."},
+        {"p": "As the previous lesson showed, this is a ledger role, not a legal signature: being a signatory means that the ledger needed the party's authority, not that a legal agreement was signed."},
+        {"h": "Observers"},
+        {"p": "An observer can see the contract but cannot exercise its choices unless it is also a controller. A bond holding might name a custodian as observer, so that the custodian sees the position without being able to move it."},
+        {"h": "Controllers"},
+        {"p": "A controller is the party allowed to exercise a particular choice. The bond template might make the holder the controller of a choice called Transfer. Then the holder can start a transfer of the bond; the custodian cannot."},
+        {"h": "Transactions"},
+        {"p": "A transaction is one change to the ledger, made of one or more actions: creating contracts, exercising choices on them, archiving them."},
+        {"p": "When Northbank's bond goes to Harbour Fund, that one transaction holds several actions: a choice is exercised, Northbank's holding is archived, and a new holding for Harbour Fund is created. They belong together, and they are recorded together."},
+        {"h": "In short"},
+        {"ul": ["A party is an identity on the ledger that holds rights and obligations.", "A signatory must authorize a contract's creation and is bound by it.", "An observer can see a contract; a controller may exercise a particular choice.", "A transaction is one change to the ledger: creating, exercising and archiving."]}
+      ]
+    },
+    {
+      "id": "privacy-authorization-atomicity",
+      "title": "Privacy, authorization and atomicity",
+      "minutes": 5,
+      "objectives": ["OBJ-E05"],
+      "units": ["KU-A03.003", "KU-A03.004", "KU-A03.005"],
+      "body": [
+        {"p": "Three guarantees let firms that do not fully trust each other share one ledger. Each has a technical name, and each has a plain business meaning."},
+        {"h": "Authorization: nobody acts for you without your authority"},
+        {"p": "The ledger accepts a change only when it carries the authority of every party it needs: the signatories of each contract it creates and the controller of each choice it exercises."},
+        {"p": "When Northbank's bond goes to Harbour Fund, the ledger checks that the controller of the transfer has acted. If the new holding names Harbour Fund as a signatory, Harbour Fund's authority is needed too, so the holding cannot be forced on it. No one can create obligations for a party, or act in its place, without authority that party has given."},
+        {"h": "Atomicity: all or nothing"},
+        {"p": "All actions in a transaction take effect together, or none of them does."},
+        {"p": "Northbank wants to be paid if it delivers the bond; Harbour Fund wants the bond if it pays. When both legs are in one transaction, either both complete or neither does. There is no moment at which one side has delivered and the other has not paid. Finance calls this delivery versus payment."},
+        {"h": "Confidentiality: each party sees its own part"},
+        {"p": "Each party receives only the parts of a transaction that concern contracts it is a stakeholder in. Of the other parts it sees neither the content nor who else took part. A stakeholder of a contract is one of its signatories or observers."},
+        {"p": "Firms elsewhere on the network see nothing of Northbank's trade with Harbour Fund. A party that takes part in only one leg of a trade receives that leg, not the rest."},
+        {"h": "Why the three belong together"},
+        {"p": "Authorization means that nobody can be bound or moved without consent. Atomicity means that a trade never stops halfway. Confidentiality means that sharing a ledger does not mean sharing your business. Together they let competitors use the same ledger for their trades with one another."},
+        {"h": "In short"},
+        {"ul": ["Authorization: a change needs the authority of every party it binds or acts for.", "Atomicity: every action in a transaction takes effect, or none does.", "Confidentiality: each party sees only the parts that concern its own contracts."]}
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "Canton architecture in business terms",
+      "minutes": 5,
+      "objectives": ["OBJ-E06", "OBJ-E07"],
+      "units": ["KU-B01.001", "KU-A01.005", "KU-B02.001", "KU-B02.002"],
+      "body": [
+        {"p": "So far the ledger has been described by what it guarantees. This lesson looks at the machinery, without the technical detail: two kinds of component, and how they let firms work together without one central system."},
+        {"h": "Participant nodes"},
+        {"p": "A participant node hosts parties: it stores their contracts, checks the transactions that concern them, and connects the organization's applications to the ledger. On the Canton Network it is called a validator node."},
+        {"p": "Northbank has a participant node that hosts Northbank as a party; Harbour Fund has its own. Each firm's applications, the systems its staff use to trade and settle, reach the ledger through that firm's node."},
+        {"h": "No single holder of the whole ledger"},
+        {"p": "No single node holds the whole ledger. Each participant node stores only the contracts of the parties it hosts, yet together the nodes keep one consistent ledger."},
+        {"p": "Northbank's node holds the contracts Northbank is part of. It does not hold Harbour Fund's other positions, or anyone else's. There is no central database with everything in it, and no node that sees it all."},
+        {"h": "Synchronizers"},
+        {"p": "A synchronizer puts transactions in one order for everyone and coordinates the participant nodes' confirmation of them. It passes encrypted messages and cannot read what they contain. A synchronizer can serve a private group of organizations or the public network."},
+        {"p": "When Northbank and Harbour Fund trade, their nodes are connected to the same synchronizer. It makes sure that both nodes see the same order of events and reach the same outcome, without being able to read the trade."},
+        {"h": "Applications of different organizations, one transaction"},
+        {"p": "Applications run by different organizations, each on its own participant node, can take part in one transaction when their nodes share a synchronizer. The transaction then commits for all of them or for none, and each sees only its own part."},
+        {"p": "The bond may be kept in an application run by one firm and the cash in an application run by a bank. Because the nodes involved share a synchronizer, one transaction can move the bond in one application and the cash in the other, and it completes for everyone or for no one."},
+        {"h": "In short"},
+        {"ul": ["A participant node hosts parties, stores their contracts and connects their applications.", "No node holds the whole ledger, yet together the nodes keep one consistent ledger.", "A synchronizer orders transactions and coordinates their confirmation without reading them.", "Nodes that share a synchronizer can take part in one all-or-nothing transaction."]}
+      ]
+    },
+    {
+      "id": "network-and-applications",
+      "title": "Canton Network and institutional applications",
+      "minutes": 5,
+      "objectives": ["OBJ-E02", "OBJ-E09", "OBJ-E10"],
+      "units": ["KU-A01.004", "KU-E01.001", "KU-E01.002", "KU-A01.006", "KU-A01.007", "KU-A01.008"],
+      "body": [
+        {"h": "Three names, three things"},
+        {"ul": ["Daml is the language in which the contracts are written.", "Canton is the protocol and the software that run Daml contracts across organizations with privacy.", "The Canton Network is the public network that runs Canton, connected by the Global Synchronizer."]},
+        {"p": "Canton can also run privately, with a synchronizer serving one group of organizations. The Canton Network is the public one."},
+        {"h": "The Global Synchronizer"},
+        {"p": "The Global Synchronizer is the public synchronizer of the Canton Network. Independent organizations called Super Validators run it, and the Canton Foundation governs it."},
+        {"p": "Through the Global Synchronizer, assets and applications of different providers can be combined in one atomic transaction, for example a tokenized money market fund posted as collateral to meet a margin call, without a bridge between them."},
+        {"h": "Typical uses"},
+        {"p": "Typical institutional uses include:"},
+        {"ul": ["tokenized assets such as bonds and fund shares", "payments", "collateral and financing", "settlement of one asset against another", "market infrastructure shared by several firms"]},
+        {"h": "What Canton provides"},
+        {"ul": ["It runs the contracts exactly as written.", "It accepts a change only with the authorization the contracts require.", "It gives each party the data it is entitled to, and no more.", "It commits each transaction completely or not at all."]},
+        {"h": "What remains with the institution"},
+        {"p": "Each institution remains responsible for:"},
+        {"ul": ["what its contracts and applications are meant to do, and whether they do it", "who may act for its parties", "running its own node and keeping its keys", "its legal agreements", "its regulatory obligations", "the systems it connects to the ledger"]},
+        {"p": "Canton makes the shared record trustworthy. It does not decide whether a contract is the right one, whether the people acting are the right people, or whether the arrangement is lawful. Those questions stay with the institutions and with the professionals who serve them."},
+        {"h": "In short"},
+        {"ul": ["Daml is the language; Canton is the protocol and software; the Canton Network is the public network.", "The Global Synchronizer is run by Super Validators and governed by the Canton Foundation.", "Canton provides the guarantees; the institution keeps responsibility for intent, people, operations and law."]}
+      ]
+    }
+  ]
+}

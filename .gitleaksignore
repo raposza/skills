@@ -1,0 +1,8 @@
+# Findings of gitleaks that were looked at and are not secrets, one fingerprint per line.
+# Copyright 2026 bentzn
+# SPDX-License-Identifier: Apache-2.0
+# Author Claude/bentzn
+#
+# A wrong answer of a Daml 2 to 3 Bridge card, in this repository's history since the Bridge courses were published:
+# a curl user that is a GitHub Actions secrets placeholder, not a credential.
+eced3d86a85f600bbf79d006c7010536d5e203f2:courses/daml3_m4.json:curl-auth-user:4218

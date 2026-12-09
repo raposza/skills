@@ -23,7 +23,7 @@ public final class CourseValidator {
     private static final Set<String> SET_KEYS_COURSE = Set.of("group", "title", "trainingId");
     private static final Set<String> SET_KEYS_CARD = Set.of("id", "prompt", "choices", "show", "explanation", "source",
             "curriculum_course", "reference");
-    private static final Set<String> SET_KEYS_CHOICE = Set.of("text", "correct");
+    private static final Set<String> SET_KEYS_CHOICE = Set.of("text", "correct", "explanation");
     private static final Set<String> SET_KEYS_REFERENCE = Set.of("title", "url");
 
 
@@ -110,6 +110,7 @@ public final class CourseValidator {
                     if (!setTexts.add(text))
                         lstErrors.add(pathChoice + ".text: duplicate text '" + text + "'");
                 }
+                checkText(mapChoice, "explanation", false, pathChoice, lstErrors);
                 Object correct = mapChoice.get("correct");
                 if (!(correct instanceof Boolean flagCorrect))
                     lstErrors.add(pathChoice + ".correct: required boolean");

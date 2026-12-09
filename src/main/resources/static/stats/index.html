@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  Raposza Skills - usage statistics
+  Author Claude/bentzn
+  Copyright 2026 bentzn
+  SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Raposza Skills - usage</title>
+<link rel="stylesheet" href="/raposza/fonts.css">
+<link rel="stylesheet" href="/raposza/tokens.css">
+<link rel="stylesheet" href="stats.css">
+</head>
+<body>
+<header>
+  <h1>Raposza Skills - usage</h1>
+  <form id="range">
+    <label>From <input type="date" id="from"></label>
+    <label>To <input type="date" id="to"></label>
+    <button type="submit">Show</button>
+  </form>
+  <p id="meta" class="muted"></p>
+</header>
+<main id="report"></main>
+<script src="stats.js"></script>
+</body>
+</html>

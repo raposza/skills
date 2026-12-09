@@ -1,0 +1,48 @@
+/*
+ * Raposza Skills - usage statistics page, on the Raposza design tokens.
+ * Author Claude/bentzn
+ * Copyright 2026 bentzn
+ * SPDX-License-Identifier: Apache-2.0
+ */
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 960px;
+  padding: var(--rz-pad-page);
+  background: var(--rz-surface);
+  color: var(--rz-fg);
+  font-family: var(--rz-font-sans);
+  font-size: var(--rz-font-size);
+  line-height: 1.4;
+}
+h1 { font-size: var(--rz-font-size-title); margin: 0 0 var(--rz-gap); }
+h2 { font-size: var(--rz-font-size-large); margin: calc(2 * var(--rz-gap)) 0 var(--rz-gap-small); }
+h3 { font-size: var(--rz-font-size); margin: var(--rz-gap) 0 var(--rz-gap-small); }
+form { display: flex; flex-wrap: wrap; gap: var(--rz-gap); align-items: end; }
+label { display: flex; flex-direction: column; gap: 2px; color: var(--rz-fg-muted); font-size: var(--rz-font-size-small); }
+input, button {
+  font: inherit;
+  color: var(--rz-fg);
+  padding: var(--rz-gap-small) var(--rz-gap);
+  border: 1px solid var(--rz-border);
+  border-radius: var(--rz-arc);
+  background: var(--rz-surface);
+}
+button { background: var(--rz-accent); color: var(--rz-surface); border-color: var(--rz-accent); font-weight: 600; cursor: pointer; }
+.muted { color: var(--rz-fg-muted); }
+.tiles { display: flex; flex-wrap: wrap; gap: var(--rz-gap); }
+.tile {
+  flex: 1 1 140px;
+  border: 1px solid var(--rz-border);
+  border-radius: var(--rz-arc-card);
+  padding: var(--rz-pad-card);
+  background: var(--rz-bg);
+}
+.tile .num { font-size: var(--rz-font-size-title); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tile .lbl { color: var(--rz-fg-muted); font-size: var(--rz-font-size-small); }
+table { border-collapse: collapse; width: 100%; margin-bottom: var(--rz-gap); }
+th, td { text-align: left; padding: 4px var(--rz-gap-small); border-bottom: 1px solid var(--rz-border); vertical-align: top; }
+th { color: var(--rz-fg-muted); font-weight: 600; font-size: var(--rz-font-size-small); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { display: inline-block; height: 0.8em; background: var(--rz-accent); border-radius: 2px; vertical-align: middle; }
+.error { color: var(--rz-bad); }

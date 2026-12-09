@@ -83,6 +83,18 @@ class CourseValidatorTest {
 
 
     @Test
+    void choiceExplanation() {
+        String choice = "{ \"text\": \"f\", \"correct\": false }";
+        assertEquals(List.of(), errorsOf(VALID.replace(choice,
+                "{ \"text\": \"f\", \"correct\": false, \"explanation\": \"`f` runs second\" }")));
+        assertInvalid(VALID.replace(choice, "{ \"text\": \"f\", \"correct\": false, \"explanation\": \"\" }"),
+                "choices[1].explanation: must be a non-empty string");
+        assertInvalid(VALID.replace(choice, "{ \"text\": \"f\", \"correct\": false, \"explanation\": \"`f\" }"),
+                "choices[1].explanation: unpaired backtick");
+    }
+
+
+    @Test
     void twoCorrect() {
         assertInvalid(VALID.replace("\"f\", \"correct\": false", "\"f\", \"correct\": true"), "exactly one");
     }
