@@ -5,6 +5,12 @@
 
 Releases before 0.1.12 carried no changelog; their history is the commit log.
 
+## 0.1.13 - 2026-12-10
+
+- The deployments Raposza runs carry the lesson audio, so a lesson can be read
+  aloud there. The recordings are still not in this repository, and the
+  service, the courses and the lessons are those of 0.1.12.
+
 ## 0.1.12 - 2026-12-09
 
 - Learning paths: short lessons in order, each on a page of its own, listed on
